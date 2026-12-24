@@ -1,7 +1,37 @@
 # ADE V5.4 R3.1 设计候选
-打开 ADE-V5.4-R3.1-交互原型.html（离线、独立HTML，不需要服务端）。查看 svg/ 内20路由各两尺寸，可编辑设计板；R3.1 首页及移动 Goal PNG 为SVG渲染，不是浏览器截图。所有接口状态是演示，无凭证输入或真实网络。
-设计规范、内容清单（MD/JSON）、Goal.schema.json、增量Goal合同（原R3完整全文）、验收矩阵（原90项+18）、测试及缺陷记录均在包内。content/ 是本轮固定远程 JSON 语义副本；baseline/ 是远程设计SVG/复盘和历史R2规范及合同，不用于覆盖生产。
-复验：
-node tests/verify-r31.js（模拟 DOM）
-python tests/verify-schema.py（需要 jsonschema 包）
-人工浏览器测试受当前云端环境限制未完成；打开本地HTML后按首页→需求配置→Goal、四模式/异常/撤销、证据、知识来源、普通指令、移动端及键盘逐项验证。不能上传公开站、不能视为已批准实施。完整验收仍按合同。
+
+打开 `ADE-V5.4-R3.1-交互原型.html`（离线独立 HTML，无服务端）；`svg/` 内 20 路由各两尺寸可编辑设计板。首页/移动 Goal PNG 是 SVG 渲染，不是浏览器截图。所有连接/模型/本地存储状态均为演示或离线规则，无真实凭证输入或真实网络。
+
+## 包内内容
+
+- `设计规范.md`、`content/` 固定语义 JSON 副本、原 R3.1 增量 Goal 合同/验收矩阵（原 90 + 新 18）、`Goal.schema.json`、R31-04 证据状态 schema、`内容清单.md/json`。
+- `baseline/`：远程设计 SVG/复盘及历史 R2 规范与合同，仅参考，不覆盖生产。
+- `R31-00`～`R31-08` 实施与验收记录；`tests/` 测试脚本、fixture、结果文本；`evidence/r31-05` 与 `evidence/r31-08` 的真实 Chrome 截图。
+- `ZIP-MANIFEST.txt`：本压缩包 124 条条目（117 文件 + 7 目录）的规范清单；`ADE-V5.4-R3.1-完整设计包.zip` 自身不在归档内。
+
+## 复验入口（从仓库根或解压目录运行）
+
+```text
+node scripts/verify.mjs
+node tests/verify-r31.js
+node tests/verify-browser-r31.mjs
+node tests/verify-full-acceptance-r31.mjs
+node tests/verify-data-contract.js
+node tests/verify-mode-capabilities.js
+node tests/verify-evidence-status.js
+node tests/verify-goal-contract.js
+node tests/verify-practice-governance.mjs
+node tests/verify-readonly-connection.mjs
+python tests/verify-schema.py   # 需 jsonschema；本机未安装，未运行
+```
+
+这些命令的第一行 `node` 浏览器/模块测试需在仓库根使用；若仅解压设计包，纯文档/数据/JSON 可直接查看，运行脚本所需 `scripts/` 位于仓库而不是本设计包内。Node 内置模块测试不安装依赖；Chrome 脚本需要本机已有 `/Applications/Google Chrome.app`。`python tests/verify-schema.py` 仍需外部 `jsonschema`，本机记录为 NOT_RUN，不得写成通过。
+
+## 当前结论（2026-12-25）
+
+- **设计候选，不是生产发布。** `design-candidate.json` 保持设计候选身份；未部署、未合并 main、未开 PR、未批准实施。
+- R31-02～07 模块与数据验证通过；R31-08 真实 Chrome 单引擎自测：六视口×20 路由、720px 等效重排、键盘 Tab/Enter、禁用存储、配置下载/导回、强制复制失败提示与无外网检查通过；修复了工具页 390/360/320 横向溢出。
+- **产品验收整体 PARTIAL，不能发布。** `R31-08-全量用户验收记录.md` 的 108 行状态为 DONE 3、PARTIAL 75、BLOCKED 30。原型无 JS 仅 98 字符不可用；第二浏览器引擎未启用；真实 GitHub/模型/私库/外发网关、真实部署、独立 Reviewer 与用户批准均缺失。模拟模块/单测/设计图不替代真实生产验收。
+- R31-09 仅准备独立复核材料与回滚交接；主 Agent 自测不能冒充独立复核，用户未签收。详见 `R31-09-独立复核与接收准备记录.md`。
+
+历史内容 ID/正文、既有下载和 zip 生成规则未因本 README 更新而删除；如需回退，参见 R31-09 记录中的只读回滚路径，不在候选上直接强推或重写历史。
