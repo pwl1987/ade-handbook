@@ -64,6 +64,7 @@
   ],
   "authorization": {
     "requested": "只读研究与方案",
+    "requestedActions": [],
     "allowed": [
       "read"
     ],
@@ -82,35 +83,75 @@
     {
       "id": "T01",
       "depends": [],
-      "action": "同步并核验基线、权限与证据"
+      "action": "同步并核验基线、权限与证据",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
     },
     {
       "id": "T02",
       "depends": [
         "T01"
       ],
-      "action": "核对需求与非目标、建立逐项验收"
+      "action": "核对需求与非目标、建立逐项验收",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
     },
     {
       "id": "T03",
       "depends": [
         "T02"
       ],
-      "action": "只读提出方案、不写入"
+      "action": "只读提出方案、不写入",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
     },
     {
       "id": "T04",
       "depends": [
         "T03"
       ],
-      "action": "执行选定验证并记录 PASS/FAIL/BLOCKED/NOT_RUN"
+      "action": "执行选定验证并记录 PASS/FAIL/BLOCKED/NOT_RUN",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
     },
     {
       "id": "T05",
       "depends": [
         "T04"
       ],
-      "action": "独立复核、回滚准备与人工交接"
+      "action": "独立复核、回滚准备与人工交接",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
     }
   ],
   "dependencies": [
@@ -187,5 +228,6 @@
     "referenceSHA": "fefdd64deb64e4159ce8f46987962ac32c62dd69"
   },
   "recovery": "取消/超时/证据冲突即暂停，保留可恢复状态；复测后重新确认。",
-  "decision": "人工确认不等于实施授权"
+  "decision": "人工确认不等于实施授权",
+  "revision": 1
 }

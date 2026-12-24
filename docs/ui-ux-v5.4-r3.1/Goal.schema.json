@@ -1,8 +1,13 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ade:goal-candidate:1.0",
+  "title": "ADE R3.1 统一 Goal 设计候选协议",
+  "description": "设计候选结构协议；任何状态都不授予实施、写入、发布或外发权限。业务充分性、逐 AC 覆盖、权限冲突、任务 DAG 与审定绑定由 scripts/goal-contract.mjs 的 Node 校验器补充。",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schemaVersion",
+    "revision",
     "status",
     "missing",
     "goal",
@@ -37,127 +42,34 @@
     "recovery"
   ],
   "properties": {
-    "schemaVersion": {
-      "const": "1.0"
-    },
-    "status": {
-      "enum": [
-        "DRAFT",
-        "READY_FOR_REVIEW",
-        "REVIEWED_CANDIDATE"
-      ]
-    },
-    "missing": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 0
-    },
-    "goal": {
-      "type": "string",
-      "minLength": 0
-    },
-    "projectType": {
-      "type": "string",
-      "minLength": 1
-    },
-    "audience": {
-      "type": "string",
-      "minLength": 1
-    },
+    "schemaVersion": { "const": "1.0" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "status": { "enum": ["DRAFT", "READY_FOR_REVIEW", "REVIEWED_CANDIDATE"] },
+    "missing": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 0 },
+    "goal": { "type": "string", "minLength": 0 },
+    "projectType": { "type": "string", "minLength": 1 },
+    "audience": { "type": "string", "minLength": 1 },
     "baseline": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "repo",
-        "ref",
-        "sha",
-        "environment",
-        "verification"
-      ],
+      "required": ["repo", "ref", "sha", "environment", "verification"],
       "properties": {
-        "repo": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "ref": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "sha": {
-          "anyOf": [
-            {
-              "type": "null"
-            },
-            {
-              "type": "string",
-              "pattern": "^[a-fA-F0-9]{40}$"
-            }
-          ]
-        },
-        "environment": {
-          "type": "string",
-          "minLength": 1
-        },
-        "verification": {
-          "enum": [
-            "未知",
-            "不适用",
-            "已证实",
-            "部分证实",
-            "存在冲突"
-          ]
-        }
+        "repo": { "type": ["string", "null"] },
+        "ref": { "type": ["string", "null"] },
+        "sha": { "anyOf": [{ "type": "null" }, { "type": "string", "pattern": "^[a-f0-9]{40}$" }] },
+        "environment": { "type": "string", "minLength": 1 },
+        "verification": { "enum": ["未知", "不适用", "已证实", "部分证实", "存在冲突"] }
       }
     },
     "scope": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "include",
-        "exclude",
-        "platform",
-        "constraints"
-      ],
+      "required": ["include", "exclude", "platform", "constraints"],
       "properties": {
-        "include": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        },
-        "exclude": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 1
-        },
-        "platform": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        },
-        "constraints": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        }
+        "include": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 0 },
+        "exclude": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 0 },
+        "platform": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 0 },
+        "constraints": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 0 }
       }
     },
     "acceptance": {
@@ -165,93 +77,34 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "criterion",
-          "procedure",
-          "evidence",
-          "status"
-        ],
+        "required": ["id", "criterion", "procedure", "evidence", "status"],
         "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^AC-[0-9]{2,}$"
-          },
-          "criterion": {
-            "type": "string",
-            "minLength": 1
-          },
-          "procedure": {
-            "type": "string",
-            "minLength": 1
-          },
-          "evidence": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "minItems": 1
-          },
-          "status": {
-            "enum": [
-              "通过",
-              "失败",
-              "未测试",
-              "阻塞",
-              "不适用"
-            ]
-          }
+          "id": { "type": "string", "pattern": "^AC-[0-9]{2,}$" },
+          "criterion": { "type": "string", "minLength": 1 },
+          "procedure": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 1 },
+          "status": { "enum": ["通过", "失败", "未测试", "阻塞", "不适用"] }
         }
       },
       "minItems": 0
     },
-    "verificationMethods": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 0
-    },
+    "verificationMethods": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 0 },
     "authorization": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "requested",
-        "allowed",
-        "denied",
-        "writer",
-        "lease"
-      ],
+      "required": ["requested", "requestedActions", "allowed", "denied", "writer", "lease"],
       "properties": {
-        "requested": {
-          "type": "string",
-          "minLength": 1
+        "requested": { "type": "string", "minLength": 1 },
+        "requestedActions": {
+          "type": "array",
+          "items": { "enum": ["write", "PR", "deploy", "production", "delete", "credential-transfer"] },
+          "uniqueItems": true,
+          "minItems": 0
         },
-        "allowed": {
-          "const": [
-            "read"
-          ]
-        },
-        "denied": {
-          "const": [
-            "write",
-            "PR",
-            "deploy",
-            "production",
-            "delete",
-            "credential-transfer"
-          ]
-        },
-        "writer": {
-          "type": "string",
-          "minLength": 1
-        },
-        "lease": {
-          "type": "string",
-          "minLength": 1
-        }
+        "allowed": { "const": ["read"] },
+        "denied": { "const": ["write", "PR", "deploy", "production", "delete", "credential-transfer"] },
+        "writer": { "type": "string", "minLength": 1 },
+        "lease": { "type": "string", "minLength": 1 }
       }
     },
     "tasks": {
@@ -259,195 +112,66 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "depends",
-          "action"
-        ],
+        "required": ["id", "depends", "action", "requires", "acceptance"],
         "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "depends": {
+          "id": { "type": "string", "pattern": "^T[0-9]{2,}$" },
+          "depends": { "type": "array", "items": { "type": "string", "pattern": "^T[0-9]{2,}$" }, "uniqueItems": true, "minItems": 0 },
+          "action": { "type": "string", "minLength": 1 },
+          "requires": {
             "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            },
-            "minItems": 0
+            "items": { "enum": ["read", "write", "PR", "deploy", "production", "delete", "credential-transfer"] },
+            "uniqueItems": true,
+            "minItems": 1
           },
-          "action": {
-            "type": "string",
-            "minLength": 1
-          }
+          "acceptance": { "type": "array", "items": { "type": "string", "pattern": "^AC-[0-9]{2,}$" }, "uniqueItems": true, "minItems": 0 }
         }
       },
       "minItems": 1
     },
-    "dependencies": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 1
-    },
-    "stop": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 0
-    },
-    "budget": {
-      "type": "string",
-      "minLength": 1
-    },
-    "rollback": {
-      "type": "string",
-      "minLength": 1
-    },
-    "handoff": {
-      "type": "string",
-      "minLength": 1
-    },
+    "dependencies": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 1 },
+    "stop": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 0 },
+    "budget": { "type": "string", "minLength": 1 },
+    "rollback": { "type": "string", "minLength": 1 },
+    "handoff": { "type": "string", "minLength": 1 },
     "evidence": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "type",
-          "source",
-          "sha",
-          "date",
-          "fact",
-          "coverage",
-          "status"
-        ],
+        "required": ["id", "type", "source", "sha", "date", "fact", "coverage", "status"],
         "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "type": {
-            "enum": [
-              "historical",
-              "live",
-              "user-supplied"
-            ]
-          },
-          "source": {
-            "type": "string",
-            "minLength": 1
-          },
-          "sha": {
-            "type": "string",
-            "minLength": 1
-          },
-          "date": {
-            "type": "string",
-            "minLength": 1
-          },
-          "fact": {
-            "type": "string",
-            "minLength": 1
-          },
-          "coverage": {
-            "type": "string",
-            "minLength": 1
-          },
-          "status": {
-            "enum": [
-              "已证实",
-              "部分证实",
-              "未知",
-              "存在冲突"
-            ]
-          }
+          "id": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["historical", "live", "user-supplied"] },
+          "source": { "type": "string", "minLength": 1 },
+          "sha": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "minLength": 1 },
+          "fact": { "type": "string", "minLength": 1 },
+          "coverage": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["已证实", "部分证实", "未知", "存在冲突"] }
         }
       },
       "minItems": 0
     },
-    "unknowns": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 1
-    },
-    "host": {
-      "type": "string",
-      "minLength": 1
-    },
-    "method": {
-      "type": "string",
-      "minLength": 1
-    },
-    "sourcePolicy": {
-      "type": "string",
-      "minLength": 1
-    },
-    "decision": {
-      "type": "string",
-      "minLength": 1
-    },
-    "risk": {
-      "type": "string",
-      "minLength": 1
-    },
-    "priority": {
-      "type": "string",
-      "minLength": 1
-    },
-    "contractKind": {
-      "type": "string",
-      "minLength": 1
-    },
-    "background": {
-      "type": "string",
-      "minLength": 1
-    },
-    "alternatives": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
-      "minItems": 1
-    },
+    "unknowns": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 1 },
+    "host": { "type": "string", "minLength": 1 },
+    "method": { "type": "string", "minLength": 1 },
+    "sourcePolicy": { "type": "string", "minLength": 1 },
+    "decision": { "type": "string", "minLength": 1 },
+    "risk": { "type": "string", "minLength": 1 },
+    "priority": { "type": "string", "minLength": 1 },
+    "contractKind": { "type": "string", "minLength": 1 },
+    "background": { "type": "string", "minLength": 1 },
+    "alternatives": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "minItems": 1 },
     "gates": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "criterion",
-          "status"
-        ],
+        "required": ["id", "criterion", "status"],
         "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "criterion": {
-            "type": "string",
-            "minLength": 1
-          },
-          "status": {
-            "enum": [
-              "通过",
-              "失败",
-              "未测试",
-              "阻塞",
-              "不适用"
-            ]
-          }
+          "id": { "type": "string", "pattern": "^G[0-9]+$" },
+          "criterion": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["通过", "失败", "未测试", "阻塞", "不适用"] }
         }
       },
       "minItems": 1
@@ -455,196 +179,100 @@
     "review": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "independent",
-        "userAcceptance",
-        "release"
-      ],
+      "required": ["independent", "userAcceptance", "release"],
       "properties": {
-        "independent": {
-          "enum": [
-            "通过",
-            "失败",
-            "未测试",
-            "阻塞",
-            "不适用"
-          ]
-        },
-        "userAcceptance": {
-          "enum": [
-            "通过",
-            "失败",
-            "未测试",
-            "阻塞",
-            "不适用"
-          ]
-        },
-        "release": {
-          "type": "string",
-          "minLength": 1
-        }
+        "independent": { "enum": ["通过", "失败", "未测试", "阻塞", "不适用"] },
+        "userAcceptance": { "enum": ["通过", "失败", "未测试", "阻塞", "不适用"] },
+        "release": { "type": "string", "minLength": 1 }
       }
     },
     "progress": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "planned",
-        "implemented",
-        "tested",
-        "accepted",
-        "released"
-      ],
+      "required": ["planned", "implemented", "tested", "accepted", "released"],
       "properties": {
-        "planned": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        },
-        "implemented": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        },
-        "tested": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        },
-        "accepted": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        },
-        "released": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "minItems": 0
-        }
+        "planned": { "type": "array", "items": { "type": "string", "pattern": "^T[0-9]{2,}$" }, "uniqueItems": true, "minItems": 0 },
+        "implemented": { "type": "array", "items": { "type": "string", "pattern": "^T[0-9]{2,}$" }, "uniqueItems": true, "minItems": 0 },
+        "tested": { "type": "array", "items": { "type": "string", "pattern": "^T[0-9]{2,}$" }, "uniqueItems": true, "minItems": 0 },
+        "accepted": { "type": "array", "items": { "type": "string", "pattern": "^T[0-9]{2,}$" }, "uniqueItems": true, "minItems": 0 },
+        "released": { "type": "array", "items": { "type": "string", "pattern": "^T[0-9]{2,}$" }, "uniqueItems": true, "minItems": 0 }
       }
     },
     "sourceVersion": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "design",
-        "content",
-        "referenceSHA"
-      ],
+      "required": ["design", "content", "referenceSHA"],
       "properties": {
-        "design": {
-          "type": "string",
-          "minLength": 1
-        },
-        "content": {
-          "type": "string",
-          "minLength": 1
-        },
-        "referenceSHA": {
-          "type": "string",
-          "minLength": 1
-        }
+        "design": { "type": "string", "minLength": 1 },
+        "content": { "type": "string", "minLength": 1 },
+        "referenceSHA": { "type": "string", "minLength": 1 }
       }
     },
-    "recovery": {
-      "type": "string",
-      "minLength": 1
+    "recovery": { "type": "string", "minLength": 1 },
+    "designApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmedBy", "confirmedAt", "designRevision", "statement", "contractDigest"],
+      "properties": {
+        "confirmedBy": { "type": "string", "minLength": 1 },
+        "confirmedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$" },
+        "designRevision": { "type": "integer", "minimum": 1 },
+        "statement": { "const": "仅确认设计，不授予实施授权" },
+        "contractDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
     }
   },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:ade:goal-candidate:1.0",
-  "title": "ADE R3.1 Goal design candidate",
   "allOf": [
     {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "DRAFT"
-          }
-        }
-      },
+      "if": { "required": ["status"], "properties": { "status": { "const": "DRAFT" } } },
       "then": {
-        "properties": {
-          "missing": {
-            "minItems": 1
-          }
-        }
+        "properties": { "missing": { "minItems": 1 } },
+        "not": { "required": ["designApproval"] }
       },
       "else": {
         "properties": {
-          "missing": {
-            "maxItems": 0
-          },
-          "goal": {
-            "minLength": 1
-          },
-          "acceptance": {
-            "minItems": 1
-          },
-          "verificationMethods": {
-            "minItems": 1
-          },
-          "stop": {
-            "minItems": 1
-          },
+          "missing": { "maxItems": 0 },
+          "goal": { "minLength": 1 },
+          "acceptance": { "minItems": 1 },
+          "verificationMethods": { "minItems": 1 },
           "scope": {
             "properties": {
-              "include": {
-                "minItems": 1
-              },
-              "platform": {
-                "minItems": 1
-              }
+              "include": { "minItems": 1 },
+              "exclude": { "minItems": 1 },
+              "platform": { "minItems": 1 }
             }
           },
+          "stop": { "minItems": 1 },
           "authorization": {
             "properties": {
-              "writer": {
-                "not": {
-                  "const": "待确认"
-                }
-              }
+              "writer": { "not": { "const": "待确认" } }
+            }
+          },
+          "tasks": {
+            "items": {
+              "properties": { "acceptance": { "minItems": 1 } }
             }
           },
           "baseline": {
             "anyOf": [
+              { "properties": { "sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" } } },
               {
                 "properties": {
-                  "sha": {
-                    "type": "string",
-                    "pattern": "^[a-fA-F0-9]{40}$"
-                  }
-                }
-              },
-              {
-                "properties": {
-                  "repo": {
-                    "type": "null"
-                  },
-                  "verification": {
-                    "const": "不适用"
-                  }
+                  "repo": { "type": "null" },
+                  "ref": { "type": "null" },
+                  "sha": { "type": "null" },
+                  "verification": { "const": "不适用" }
                 }
               }
             ]
           }
         }
       }
+    },
+    {
+      "if": { "required": ["status"], "properties": { "status": { "const": "REVIEWED_CANDIDATE" } } },
+      "then": { "required": ["designApproval"] },
+      "else": { "not": { "required": ["designApproval"] } }
     }
   ]
 }
