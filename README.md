@@ -1,42 +1,20 @@
-# ADE · AI 协同开发实战手册
+# ADE 全场景实战开发百科手册
 
-从零到上线，面向零基础用户、技术人员和小团队的 AI Agent 协同开发教程。V1.0（2026-12-24）。
+面向零基础开发者与实战团队的 AI Agent / ADE 协同开发百科规范（SOP）。不带练习册，打开即可按场景检索并复制命令、配置与解决指令投入真实项目。
 
-## 在线阅读
+- **主线工具**：国产智能体开发环境 **ZCode（智谱 Z.ai）** 与 **mCode（MiniMax Code）**
+- **融合方法论**：Context Engineering（Anthropic / Karpathy / Simon Willison）、Spec-Driven Development（SDD & Harper Reed）、`pstack` & `obra/superpowers`、`@shing19_eth` 沟通法、Ralph Wiggum 无状态长任务循环、`AGENTS.md` 渐进式披露、以及 `extract-taste` + `software-craft-glossary` 体验与工艺优化。
 
-**[打开 GitHub Pages 手册](https://pwl1987.github.io/ade-handbook/)**（Pages 发布完成后可访问）。
+## 在线阅读（单页官网）
 
-手册内含章节目录、可复制命令及提示词、完整下载入口。
+**[打开 GitHub Pages 实战百科](https://pwl1987.github.io/ade-handbook/)**
 
-## 原始文件
+## 仓库结构
 
-- [Markdown 手册](downloads/ADE-AI协同开发小白实战手册.md)
-- [离线 HTML 手册](downloads/ADE-AI协同开发小白实战手册.html)
-- [实战练习包 ZIP](downloads/ADE-实战练习包.zip)
-- [展开的练习源码和模板](examples/)
-
-## 练习项目
-
-进入 `examples/lesson-demo/`，使用 Node.js 24：
-
-```bash
-npm ci
-npm run check
-npm start
-```
-
-打开 http://127.0.0.1:3000。练习项目无运行依赖，任务存于内存，仅作教学，不适合直接开放公网。
-
-## 为什么这份手册从绿地和棕地项目出发
-
-- **绿地：** 需求 → 最小架构 → 可运行工程 → 验收。
-- **棕地：** 现状、Git 历史与工作区 → 基线 → 复现 → 增量改动。
-- 共用工具链：OS、Git / GitHub、ADE、Skill、MCP、CI、测试、部署与回滚。
-
-核心原则：先理解，再实施；用真实测试和运行证据判定结果；先做好一个 Agent，再扩展并行。
-
-## 验证状态与边界
-
-基础练习项目 Node 24 的 4 项自动化测试与独立 HTTP smoke test 已通过；Playwright 浏览器二进制缺失导致浏览器验收 BLOCKED，GitHub CI、Docker 及跨平台安装仍需在实际环境运行。网站托管的是静态文档和下载文件，不执行练习项目后端。
-
-参考资料及未核验情况见手册第 18 章。
+- [index.html](index.html) —— 浅色极简工程风单页百科官网（支持暗黑模式、6 大项目形态 / 5 大工作形态切换、三端系统命令联动、12 大场景指令分类筛选、一键复制、交互式发版清单）
+- [downloads/ADE-AI协同开发小白实战手册.md](downloads/ADE-AI协同开发小白实战手册.md) —— 完整 Markdown 百科原文
+- [templates/](templates/) —— 直接复制到项目里使用的标准资产：
+  - [AGENTS.md](templates/AGENTS.md) —— 40～100 行渐进式披露项目协作约定模板
+  - [提示词卡片.md](templates/提示词卡片.md) —— 12 大全场景实战解决指令库
+  - [项目执行清单.md](templates/项目执行清单.md) —— 一页式全流程 Checklist
+  - [ci-node-starter.yml](templates/ci-node-starter.yml) —— GitHub Actions CI 起步模板
