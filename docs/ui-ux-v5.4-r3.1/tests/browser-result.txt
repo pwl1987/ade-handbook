@@ -1,0 +1,14 @@
+REAL_BROWSER Chrome/159.0.8154.113 / @d5259508ce2741a8a95a777bc5322901f84ffbf2
+PASS real local HTML loaded at 1440 with no external page request
+PASS all nine rows x four modes are rendered verbatim from canonical capability data
+PASS home input recommends a real route; clicking it preserves intent and changes the page
+PASS needs selections survive stage navigation and generate a live Goal contract
+PASS AI and GitHub independently expose all five runtime states, failure falls back and invalidates consent
+PASS all 95 solution IDs are reachable by typing their full title into UI search and clicking the hit
+PASS 20 routes render in Chrome and all 46 chapters, 58 terms and 95 solutions retain exact IDs
+PASS valid deep links open exact chapter/term/instruction; malformed and prototype-key hashes return home
+PASS 390/360/320 mobile viewports have no page overflow, reveal the menu and scroll the capability table internally
+PASS SVG review: all 40 boards are well-formed and contain no stale 81-count or old mode-row claim
+PASS no runtime errors or disallowed page requests occurred during the whole run
+SUMMARY 11 PASS / 0 FAIL
+VERDICT PASS

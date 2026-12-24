@@ -524,11 +524,11 @@ function scanPrototype(html) {
     const assignment = new RegExp(`R\\.${property}=(?!=)([^;\\n]+)`, 'g');
     for (const matchAssignment of html.matchAll(assignment)) {
       for (const literal of matchAssignment[1].matchAll(/'([^']+)'/g)) {
-        if (['off', 'ok', 'error'].includes(literal[1])) states.add(literal[1]);
+        if (['未连接', '连接中', '已连接', '异常', '演示'].includes(literal[1])) states.add(literal[1]);
       }
     }
   }
-  const stateOrder = ['off', 'ok', 'error'];
+  const stateOrder = ['未连接', '连接中', '已连接', '异常', '演示'];
   scan.runtimeStates = stateOrder.filter((state) => states.has(state));
   for (const state of states) if (!stateOrder.includes(state)) scan.runtimeStates.push(state);
   return scan;
