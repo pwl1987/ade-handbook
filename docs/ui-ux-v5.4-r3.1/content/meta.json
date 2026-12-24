@@ -1,0 +1,1127 @@
+{
+  "version": "5.3.0",
+  "lastReviewed": "2026-12-24",
+  "title": "ADE 中文 AI 协同开发百科全书",
+  "subtitle": "不知道需求、下一步、界面方案或 Agent 做了什么？先选择你的困惑，让 Agent 帮你诊断、解释并推荐行动。无需安装 Skill。",
+  "primaryUser": "以 Goal 研发为主的个人项目负责人；先弄清目标与进度，再选择工作流。",
+  "hosts": [
+    {
+      "id": "zcode",
+      "name": "ZCode（智谱 Z.ai）",
+      "rulesFile": "根目录 AGENTS.md",
+      "skillsPath": "全局 ~/.zcode/skills/ · 项目 .zcode/skills/",
+      "hooksOrExt": "桌面端工作区生命周期与内置规则",
+      "mcpConfig": "~/.zcode/cli/config.json · 项目 .zcode/config.json",
+      "slashCmds": "$技能名（如 $verify-before-merge）",
+      "sandboxNote": "桌面端授权登录；自定义模型路由 ~/.zcode/v2/provider_config.json",
+      "pitfalls": "规则文件过长会稀释注意力，建议根目录 AGENTS.md 控制在 30～100 行。",
+      "testedStatus": "待实测",
+      "officialRef": "智谱 Z.ai 官方客户端与开放平台文档（核验 2026-12-24）"
+    },
+    {
+      "id": "mcode",
+      "name": "mCode（MiniMax Code）",
+      "rulesFile": "根目录 AGENTS.md（兼容项目指令）",
+      "skillsPath": "MCode Stack 技能生态与工作区目录",
+      "hooksOrExt": "桌面端 / CLI / 移动端多端进度协同",
+      "mcpConfig": "客户端设置或工作区 MCP 配置",
+      "slashCmds": "/status · /provider",
+      "sandboxNote": "CLI 安装：curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash（Win PowerShell: irm https://filecdn.minimax.chat/public/install.ps1 | iex）",
+      "pitfalls": "CLI 首次使用需 mcode login 完成浏览器授权；长任务注意及时收口交接。",
+      "testedStatus": "待实测",
+      "officialRef": "MiniMax Code 官方文档与 MCode Stack（核验 2026-12-24）"
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness（dsh）",
+      "rulesFile": "根目录 AGENTS.md / 插件上下文注入",
+      "skillsPath": "Cordis 插件与动态工具过滤列表",
+      "hooksOrExt": "基于 Cordis 的事件中间件（权限守卫 / 上下文压缩 / 沙箱）",
+      "mcpConfig": "动态工具注册插件与 MCP 适配器",
+      "slashCmds": "Web UI (:3080) · Standard / PTC / Minimal / Creation 模式",
+      "sandboxNote": "npx @deepseek-ai/dsh web 启动；Append-only 事件日志 + Trajectory 轨迹回放与 ctx.sessions.fork",
+      "pitfalls": "长日志若不落盘容易撑爆上下文；高危工具调用务必挂载审批拦截插件。",
+      "testedStatus": "待实测",
+      "officialRef": "deepseek-ai/deepseek-harness（MIT 开源，核验 2026-12-24）"
+    },
+    {
+      "id": "pi",
+      "name": "pi（@mariozechner/pi-coding-agent）",
+      "rulesFile": "根目录 AGENTS.md（兼容 CLAUDE.md / AGENTS.override.md）",
+      "skillsPath": "全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/）",
+      "hooksOrExt": "TypeScript Extensions（~/.pi/agent/extensions/ · .pi/agent/extensions/），监听 tool_call / onBeforeTurn / onToolResult",
+      "mcpConfig": "通过 pi-mcp-adapter 接入：~/.pi/agent/mcp.json · 项目 .pi/mcp.json",
+      "slashCmds": "pi install npm:<pkg> 安装扩展与预设",
+      "sandboxNote": "极简核心默认仅 read / write / edit / bash 4 工具与 ~1K token 系统提示词；支持 40+ 模型供应商",
+      "pitfalls": "默认不内置 MCP 与花哨工具，需要通过 pi install 或 TypeScript Extension 按需挂载（如 templates/pi-safety-hook.ts）。",
+      "testedStatus": "待实测",
+      "officialRef": "mariozechner/pi-coding-agent（核验 2026-12-24）"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sc-next",
+      "title": "不知道下一步 · 先导航",
+      "when": "适合任何阶段不明确或需求不清的项目。",
+      "solutionIds": [
+        "plan-08",
+        "plan-09",
+        "plan-13"
+      ]
+    },
+    {
+      "id": "sc-new",
+      "title": "绿地项目 · 从 0 到 1",
+      "when": "从目标和技术栈，到环境、第一批功能、验收与部署。",
+      "solutionIds": [
+        "plan-01",
+        "plan-02",
+        "plan-04",
+        "setup-05",
+        "dev-06",
+        "qa-01",
+        "ops-07"
+      ]
+    },
+    {
+      "id": "sc-brown",
+      "title": "棕地项目 · 接管与演进",
+      "when": "先认清实际代码和基线，按目标选择改造与回归。",
+      "solutionIds": [
+        "plan-01",
+        "dev-03",
+        "plan-07",
+        "maint-04",
+        "qa-05"
+      ]
+    },
+    {
+      "id": "sc-bug",
+      "title": "定位问题与修复 Bug",
+      "when": "先复现、追踪根因，再做授权范围内最小修复。",
+      "solutionIds": [
+        "dev-10",
+        "dev-01",
+        "agent-03",
+        "dev-02"
+      ]
+    },
+    {
+      "id": "sc-feat",
+      "title": "UI/UX与功能开发",
+      "when": "设计用户旅程、原型、实现及真实浏览器验证。",
+      "solutionIds": [
+        "ui-01",
+        "ui-02",
+        "dev-06",
+        "ui-04",
+        "ui-05"
+      ]
+    },
+    {
+      "id": "sc-test",
+      "title": "全量功能测试与独立验收",
+      "when": "从功能地图出发，实际测试、验证副作用、核验真实证据。",
+      "solutionIds": [
+        "qa-01",
+        "qa-02",
+        "qa-03",
+        "qa-05"
+      ]
+    },
+    {
+      "id": "sc-ops",
+      "title": "CI、发布与部署",
+      "when": "CI 配置、预发演练、发布准入；线上变更须授权。",
+      "solutionIds": [
+        "ops-06",
+        "ops-07",
+        "ops-08"
+      ]
+    },
+    {
+      "id": "sc-clean",
+      "title": "整理项目与清理旧规则",
+      "when": "盘点文件、AI 规则、人类文档、重复架构，确认后分批处理。",
+      "solutionIds": [
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "maint-06"
+      ]
+    },
+    {
+      "id": "sc-goal",
+      "title": "研究、规划与 Goal 自主研发",
+      "when": "从真正的需求到研究、技术选型、研发合同与下一阶段。",
+      "solutionIds": [
+        "plan-03",
+        "plan-05",
+        "plan-06",
+        "ops-09"
+      ]
+    },
+    {
+      "id": "sc-noskill",
+      "title": "不安装 Skill，直接使用指令",
+      "when": "普通对话也可以执行工程方法，按宿主真实能力降级。",
+      "solutionIds": [
+        "setup-07",
+        "setup-05",
+        "plan-06"
+      ]
+    },
+    {
+      "id": "sc-recovery",
+      "title": "Agent 跑偏、失控与换会话",
+      "when": "暂停猜测性操作，保护现场，再恢复任务。",
+      "solutionIds": [
+        "agent-02",
+        "agent-05",
+        "agent-07",
+        "maint-07"
+      ]
+    },
+    {
+      "id": "sc-goal-contract",
+      "title": "Goal 专用 · 需求到验收",
+      "when": "先确认真实需求和功能，再签发目标，完成后从证据接续。",
+      "solutionIds": [
+        "plan-09",
+        "plan-10",
+        "plan-11",
+        "plan-12",
+        "qa-07",
+        "plan-13"
+      ]
+    },
+    {
+      "id": "sc-verification-loop",
+      "title": "验证闭环 · 让 Agent 自己证明",
+      "when": "经常需要人类手动启动、点击和验证项目；先复用已有测试。",
+      "solutionIds": [
+        "plan-17",
+        "qa-12",
+        "qa-07",
+        "qa-13"
+      ]
+    },
+    {
+      "id": "sc-autonomy",
+      "title": "长时 Goal 与安全多 Agent",
+      "when": "需要并发或无人值守，先明确隔离、授权与停止条件。",
+      "solutionIds": [
+        "plan-12",
+        "ops-11",
+        "ops-10",
+        "agent-12",
+        "qa-05"
+      ]
+    },
+    {
+      "id": "sc-engineering-governance",
+      "title": "工程治理 · 错误复发、规则和知识",
+      "when": "反复返工或规则混乱，尽量转换为检查与可复用资产。",
+      "solutionIds": [
+        "dev-12",
+        "maint-10",
+        "agent-13",
+        "maint-09"
+      ]
+    }
+  ],
+  "verificationStatus": [
+    {
+      "target": "单一真源生成与 7 层门禁校验（node scripts/verify.mjs）",
+      "status": "构建后以实际 CI 结果为准",
+      "note": "校验生成一致性、指令结构、静态可读、互链及 CI 模板；不代表真实 Agent 执行已验证"
+    },
+    {
+      "target": "81 条解法在各宿主的真实运行",
+      "status": "待实测",
+      "note": "原创工作流与插件对应方法，非原生技能等价；未逐条执行宿主实验。"
+    },
+    {
+      "target": "四宿主路径与特性对照（ZCode / mCode / dsh / pi）",
+      "status": "参考公开资料（核验 2026-12-24）",
+      "note": "宿主版本更新快，实际路径以当前本机版本为准"
+    },
+    {
+      "target": "CI/CD 与 Hook 参考模板（templates/*.yml, templates/pi-safety-hook.ts）",
+      "status": "待目标环境实测",
+      "note": "已完成静态语法与安全边界校验，需在真实仓库/Runner 演练"
+    }
+  ],
+  "guidance": [
+    {
+      "title": "我完全不知道下一步",
+      "desc": "先对齐项目现状和真正目标，再推荐一步，不盲目开发。",
+      "id": "plan-08"
+    },
+    {
+      "title": "我连需求都说不清",
+      "desc": "从业务问题、用户和场景反推需求，允许回答不知道。",
+      "id": "plan-09"
+    },
+    {
+      "title": "我的功能想法对吗？",
+      "desc": "用功能地图和用户旅程判断必要、重复与缺失。",
+      "id": "plan-10"
+    },
+    {
+      "title": "我要设计 UI，不知道怎么开始",
+      "desc": "先确定工作流程、信息架构，再选方案和原型。",
+      "id": "ui-06"
+    },
+    {
+      "title": "我要发 Goal，不会拆任务",
+      "desc": "从已确认 PRD 到规格、任务和可直接执行的 Goal。",
+      "id": "plan-12"
+    },
+    {
+      "title": "Agent 到底做完了什么？",
+      "desc": "核对真实 Git、测试与运行证据，再决定下一批次。",
+      "id": "plan-13"
+    },
+    {
+      "title": "UI 到底有多少真正可用？",
+      "desc": "真实操作逐项核对设计、功能和体验差距。",
+      "id": "ui-07"
+    },
+    {
+      "title": "Agent 说的我看不懂",
+      "desc": "把技术反馈变为普通话、风险、决策和下一步。",
+      "id": "agent-09"
+    },
+    {
+      "title": "我不知道如何提问",
+      "desc": "先改写任务与验收，不自动执行。",
+      "id": "plan-14"
+    },
+    {
+      "title": "我不确定 Agent 真做对了",
+      "desc": "建立功能地图及可重复验证，拒绝假通过。",
+      "id": "qa-07"
+    },
+    {
+      "title": "我想说出来，不会写需求",
+      "desc": "用语音或普通文字说，AI 帮你整理并反问。",
+      "id": "plan-15"
+    },
+    {
+      "title": "我希望突破现状，但不能改坏",
+      "desc": "定义大胆目标、固定基线与真实验收，避免无根据承诺。",
+      "id": "plan-16"
+    },
+    {
+      "title": "我总得亲自替 Agent 测试",
+      "desc": "建立启动、诊断和真实操作的重复验证入口。",
+      "id": "qa-12"
+    },
+    {
+      "title": "我想让多个 Agent 长时间自行开发",
+      "desc": "安全隔离、写入边界、任务交接、预算和急停。",
+      "id": "ops-10"
+    }
+  ],
+  "workflow": [
+    {
+      "stage": "00 判断现状",
+      "id": "plan-08",
+      "output": "一页项目导航；明确现在该不该继续"
+    },
+    {
+      "stage": "01 发现需求",
+      "id": "plan-09",
+      "output": "问题、用户、目标、待验证假设"
+    },
+    {
+      "stage": "02 审查功能",
+      "id": "plan-10",
+      "output": "能力地图、优先级、非目标"
+    },
+    {
+      "stage": "03 确认 PRD",
+      "id": "plan-11",
+      "output": "已确认需求与逐项验收"
+    },
+    {
+      "stage": "04 UI/架构决策",
+      "id": "ui-06",
+      "output": "仅需设计时产出原型与决策；技术架构另见 plan-05"
+    },
+    {
+      "stage": "05 生成 Goal",
+      "id": "plan-12",
+      "output": "规格、任务、执行合同、启动指令"
+    },
+    {
+      "stage": "06 执行与验收",
+      "id": "qa-07",
+      "output": "真实功能证据；有差距则返回对应阶段"
+    },
+    {
+      "stage": "07 进度与下一轮",
+      "id": "plan-13",
+      "output": "用户能看懂的结果和唯一推荐动作"
+    }
+  ],
+  "toolkit": [
+    {
+      "name": "pstack",
+      "url": "https://github.com/cursor/plugins/tree/main/pstack",
+      "purpose": "按问题自动选择工程流程；优先关注需求澄清、接续、通俗解释及真实验收。",
+      "setup": "Cursor：/add-plugin pstack；Claude Code：/plugin marketplace add cursor/plugins，然后 /plugin install pstack@cursor-plugins；实际命令和适配以当前 README 为准。Antigravity 未验证原生安装，直接使用中文指令。",
+      "ids": [
+        "plan-09",
+        "plan-13",
+        "agent-09",
+        "qa-07"
+      ]
+    },
+    {
+      "name": "BMAD Method",
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "purpose": "需求、PRD、UX、架构、Epic/Story 的分阶段协作；适合需求还不清楚的大项目。",
+      "setup": "先阅读官方安装与适配说明；不必安装即可采用简化流程，小修复跳过大文档。",
+      "ids": [
+        "plan-09",
+        "plan-11",
+        "plan-12"
+      ]
+    },
+    {
+      "name": "GitHub Spec Kit / SDD",
+      "url": "https://github.github.com/spec-kit/",
+      "purpose": "把已明确需求转换为规格、实施计划与有序任务，保留可追溯产物。",
+      "setup": "按官方文档选择宿主集成；已有仓库先检查现有配置和变更风险，不强制覆盖。",
+      "ids": [
+        "plan-11",
+        "plan-12"
+      ]
+    },
+    {
+      "name": "Playwright",
+      "url": "https://playwright.dev/",
+      "purpose": "实际网页操作验证、UI 行为与回归；不能替代产品验收。",
+      "setup": "采用当前项目的包管理器和已允许的测试环境；安装命令查官方对应语言版本。",
+      "ids": [
+        "ui-07",
+        "qa-07"
+      ]
+    },
+    {
+      "name": "FxTwitter API",
+      "url": "https://github.com/FxEmbed/FxEmbed/wiki/Status-Fetch-API",
+      "purpose": "按已知公开 X 帖子 ID 获取数据，辅助来源核对；不是事实验证或完整搜索。",
+      "setup": "公共状态接口 https://api.fxtwitter.com/:screen_name/status/:id；本轮取得用户提供的公开原帖及关联长文 JSON（HTTP 200），时间线接口曾成功返回近期推文但后续请求出错，不保证完整覆盖。",
+      "ids": [
+        "plan-03"
+      ]
+    },
+    {
+      "name": "extract-taste（ibelick）",
+      "url": "https://github.com/ibelick/skills",
+      "purpose": "提取视觉风格线索，形成原创产品设计规范。MIT 仓库。",
+      "setup": "在官方仓库确认对应技能与宿主安装步骤；默认先复制指令。不得克隆他人专有 UI。",
+      "ids": [
+        "ui-08",
+        "ui-06"
+      ]
+    },
+    {
+      "name": "poteto/how",
+      "url": "https://github.com/poteto/how",
+      "purpose": "独立架构解释 Skill（MIT）；当前 pstack 也包含 how。",
+      "setup": "优先只使用一个来源，避免重复安装；查看当前 README 的宿主支持。",
+      "ids": [
+        "agent-10"
+      ]
+    },
+    {
+      "name": "brainmaxxing",
+      "url": "https://github.com/poteto/brainmaxxing",
+      "purpose": "持久记忆与 Skill 改进（MIT）；需注意隐私和陈旧结论。",
+      "setup": "不默认导入全部聊天或机密；先用人工确认的可复用经验清单，已有 pstack 优先评估 correct/automate-me。",
+      "ids": [
+        "agent-11"
+      ]
+    },
+    {
+      "name": "be-delusional（社区派生）",
+      "url": "https://github.com/DannyMac180/skills",
+      "purpose": "将温和优化转为可验证的挑战目标，而非承诺任意倍数（MIT 仓库）。",
+      "setup": "不需要安装；先用通用指令明确基线、硬约束和实验预算。",
+      "ids": [
+        "plan-16"
+      ]
+    },
+    {
+      "name": "software-craft-glossary",
+      "url": "https://github.com/Learnmore-smart/software-craft-glossary",
+      "purpose": "工程及交互术语参考；GitHub 许可证元数据为 NOASSERTION，复用内容需实际核实。",
+      "setup": "可先只读查阅；不要全量注入模型，按问题检索。",
+      "ids": [
+        "agent-09",
+        "ui-08"
+      ]
+    },
+    {
+      "name": "verification-skill-example",
+      "url": "https://github.com/poteto/verification-skill-example",
+      "purpose": "虚构桌面产品的验证 Skill 和功能地图示例；CLI 未随示例提供。",
+      "setup": "仅借鉴结构，实际验证脚本按当前项目编写；未核实许可，不直接复制文件。",
+      "ids": [
+        "qa-07",
+        "plan-10"
+      ]
+    },
+    {
+      "name": "Bombadil",
+      "url": "https://github.com/antithesishq/bombadil",
+      "purpose": "Web 与终端 UI 的性质测试工具（MIT）；随机行为测试的可选实现。",
+      "setup": "先复用现有 Playwright 或测试工具、核验目标环境，只有实际需要时按官方文档安装。",
+      "ids": [
+        "qa-08",
+        "qa-09"
+      ]
+    },
+    {
+      "name": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "purpose": "规格澄清、测试先行与分阶段工程工作流。",
+      "setup": "MIT；仓库元数据已查。先用现有测试复现，无需安装；宿主适配以当前 README 为准。",
+      "ids": [
+        "dev-06",
+        "dev-12"
+      ]
+    },
+    {
+      "name": "Compound Engineering",
+      "url": "https://github.com/EveryInc/compound-engineering-plugin",
+      "purpose": "把实际验证过的经验沉淀为可复用方法。",
+      "setup": "MIT；仓库元数据已查。勿自动将每条对话升级为项目规则，先做效益评估。",
+      "ids": [
+        "agent-13",
+        "maint-09"
+      ]
+    },
+    {
+      "name": "12-Factor Agents",
+      "url": "https://github.com/humanlayer/12-factor-agents",
+      "purpose": "参考确定性控制、上下文和可恢复状态的设计思路。",
+      "setup": "仅作阅读参考；许可证元数据 NOASSERTION，未逐条验证方法。",
+      "ids": [
+        "ops-10",
+        "agent-12"
+      ]
+    },
+    {
+      "name": "Matt Pocock Skills",
+      "url": "https://github.com/mattpocock/skills",
+      "purpose": "将需求追问、上下文与测试实践作为工具选择候选。",
+      "setup": "MIT；仓库元数据已查。先复制普通指令，具体技能名与宿主安装查上游。",
+      "ids": [
+        "plan-19",
+        "plan-09"
+      ]
+    },
+    {
+      "name": "Context7",
+      "url": "https://github.com/upstash/context7",
+      "purpose": "按需检索库与 SDK 文档，减少过时 API。",
+      "setup": "MIT；安装前审查访问范围、外传风险和宿主文档；官方文档仍为准。",
+      "ids": [
+        "plan-03",
+        "agent-04"
+      ]
+    },
+    {
+      "name": "Playwright MCP / Chrome DevTools MCP",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "purpose": "通过真实浏览器操作或诊断证据补齐测试；DevTools MCP：https://github.com/ChromeDevTools/chrome-devtools-mcp。",
+      "setup": "前者 Apache-2.0，后者 BSD-3-Clause；仓库元数据已查。真实宿主权限与隔离尚待实测，已有 CLI 足够时无需安装。",
+      "ids": [
+        "qa-12",
+        "ui-07"
+      ]
+    }
+  ],
+  "pstackSkills": [
+    [
+      "poteto-help",
+      "不知道用哪个技能",
+      "plan-08"
+    ],
+    [
+      "poteto-mode",
+      "按任务选择工作流",
+      "plan-12"
+    ],
+    [
+      "setup-pstack",
+      "配置模型角色与推理预算",
+      "setup-05"
+    ],
+    [
+      "in-your-own-words",
+      "确认 Agent 理解我的意思",
+      "plan-14"
+    ],
+    [
+      "reframe",
+      "重新定义模糊需求",
+      "plan-09"
+    ],
+    [
+      "sharpen",
+      "深化原始提示词",
+      "plan-14"
+    ],
+    [
+      "ketchup",
+      "追上开发进度",
+      "plan-13"
+    ],
+    [
+      "recall",
+      "恢复历史上下文",
+      "plan-13"
+    ],
+    [
+      "bro",
+      "把技术报告说成人话",
+      "agent-09"
+    ],
+    [
+      "teach",
+      "理解方案和变更",
+      "agent-10"
+    ],
+    [
+      "how",
+      "解释实际调用过程",
+      "agent-10"
+    ],
+    [
+      "why",
+      "解释设计为何形成",
+      "agent-10"
+    ],
+    [
+      "architect",
+      "先定义结构与接口",
+      "plan-18"
+    ],
+    [
+      "arena",
+      "多方案并行比较（仅有明确授权时）",
+      "plan-19"
+    ],
+    [
+      "swarm",
+      "独立切片协作（需权限和隔离）",
+      "ops-11"
+    ],
+    [
+      "interrogate",
+      "独立对抗性审查",
+      "qa-05"
+    ],
+    [
+      "blast-radius",
+      "分析变更影响",
+      "maint-08"
+    ],
+    [
+      "tdd",
+      "先复现再修复",
+      "dev-01"
+    ],
+    [
+      "show-me-your-work",
+      "记录决策与证据",
+      "agent-12"
+    ],
+    [
+      "figure-it-out",
+      "为特殊任务制定可验流程",
+      "plan-08"
+    ],
+    [
+      "create-verification-skill",
+      "建立真实验证功能地图",
+      "qa-12"
+    ],
+    [
+      "maintain-verification-skill",
+      "持续维护验证地图",
+      "qa-07"
+    ],
+    [
+      "create-formal-verification-skill",
+      "高风险状态机与并发性质验证",
+      "qa-14"
+    ],
+    [
+      "maintain-formal-verification-skill",
+      "维护形式化验证模型",
+      "qa-14"
+    ],
+    [
+      "statechart",
+      "展示状态、迁移与未证实路径",
+      "ui-09"
+    ],
+    [
+      "benchmark-checklist",
+      "验证性能指标可信度",
+      "qa-13"
+    ],
+    [
+      "correct",
+      "把反复错误变成护栏",
+      "agent-11"
+    ],
+    [
+      "no-prose",
+      "清理 AI 规则文档噪声",
+      "agent-11"
+    ],
+    [
+      "no-comments",
+      "审查无价值注释；不机械删必要说明",
+      "maint-01"
+    ],
+    [
+      "unslop",
+      "去除冗余表达、控制无用复杂度",
+      "maint-04"
+    ],
+    [
+      "technical-writing",
+      "清晰、分层的工程文档",
+      "maint-03"
+    ],
+    [
+      "reflect",
+      "把已验证经验沉淀为流程",
+      "agent-13"
+    ],
+    [
+      "automate-me",
+      "从重复任务提炼可复用方法",
+      "plan-17"
+    ],
+    [
+      "typescript-best-practices",
+      "TypeScript 项目实践（先核实适用）",
+      "plan-02"
+    ],
+    [
+      "ketchup-video",
+      "进度可视化；手册提供文本替代",
+      "plan-13"
+    ],
+    [
+      "make-bot-ui",
+      "特定 webhook 工作台；非默认，不直接开放写权限",
+      "ui-01"
+    ]
+  ],
+  "researchSources": [
+    [
+      "@poteto 原始公开分享索引",
+      "https://x.com/poteto",
+      "FxTwitter 公开时间线请求曾取得最新结果，后续请求失败；未收齐全部历史。"
+    ],
+    [
+      "pstack 官方仓库 README / 指南",
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "已核实 README、技能目录；以源码描述为依据，未逐技能实机验证。"
+    ],
+    [
+      "Matt Pocock × Lauren Tan 公开访谈",
+      "https://www.youtube.com/watch?v=MN9dGgmLyso",
+      "原视频及公开索引；借鉴环境与确定性验证、意图澄清，未完整转写。"
+    ],
+    [
+      "Syntax：Poteto 的代码质量访谈（2026-12-16）",
+      "https://www.youtube.com/watch?v=oUxt3qG3QvE",
+      "依据节目描述与章节；规则落地、目录结构与形式化验证。"
+    ],
+    [
+      "访谈、播客与演讲合集（第三方）",
+      "https://poteto.fyi/en/interviews/",
+      "提供多个访谈的索引与摘要；不代表全量已读或事实已核证。"
+    ],
+    [
+      "Shing 的 X 长文及原帖（2026-12-12）",
+      "https://x.com/shing19_eth/status/2131631652044677537",
+      "通过 FxTwitter API 读取完整关联文章正文，八个方法已逐项转为安全的原创指令；文章所列访谈/帖子数量与绩效数据不视为独立核验。"
+    ],
+    [
+      "BMAD 官方 Plan",
+      "https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/plan/plan-the-work.md",
+      "按任务复杂度决定是否产出 PRD、UX、架构和任务。"
+    ],
+    [
+      "GitHub Spec Kit 官方文档",
+      "https://github.github.com/spec-kit/",
+      "规格→计划→任务→实施，按需复核与收敛。"
+    ],
+    [
+      "Shing 长文",
+      "https://x.com/i/article/2131451774473318400",
+      "八种方法：口头描述、复述反问、三个扩展方向、实证目标、工艺术语、功能地图、状态图与四类测试。"
+    ],
+    [
+      "Poteto 访谈清单",
+      "https://poteto.fyi/en/interviews/",
+      "第三方索引包含 Latent Space、Matt Palmer、AI Engineer、YC Lightcone、Matt Pocock、Peter Yang、Perfology、8 月直播及 MTS，另外有 9 月 X 演讲；部分重复剪辑；未逐场完整观看。"
+    ],
+    [
+      "@poteto X 原帖 2126754224843473374",
+      "https://x.com/poteto/status/2126754224843473374",
+      "通过 FxTwitter 直接获取公开正文：挑战式目标与不变量，需按项目建立可验证边界。"
+    ],
+    [
+      "@poteto X 原帖 2127183911050690606",
+      "https://x.com/poteto/status/2127183911050690606",
+      "通过 FxTwitter 直接获取公开正文：强调实证证明，而非口头声称。"
+    ],
+    [
+      "@poteto X 原帖 2128224903812006072",
+      "https://x.com/poteto/status/2128224903812006072",
+      "通过 FxTwitter 直接获取公开正文：工程与交互概念学习；按场景解释给用户。"
+    ],
+    [
+      "@poteto X 原帖 2129499522242146793",
+      "https://x.com/poteto/status/2129499522242146793",
+      "通过 FxTwitter 直接获取公开正文：公开评价某 Skill；不能从短评推出完整安全评估。"
+    ],
+    [
+      "@poteto X 原帖 2082874054483255805",
+      "https://x.com/poteto/status/2082874054483255805",
+      "通过 FxTwitter 直接获取公开正文：建立并维护功能地图和真实应用验证。"
+    ],
+    [
+      "@poteto X 原帖 2119521036660314339",
+      "https://x.com/poteto/status/2119521036660314339",
+      "通过 FxTwitter 直接获取公开正文：形式化验证与状态图适用于高风险状态机。"
+    ],
+    [
+      "新增综合研究手册（原始材料，固定提交）",
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "共八节，涵盖 pstack、社区实践与 50 人经验索引；原稿完整保留。本文只采用通用可验证方法，人物归属、数据、排名和所有原帖尚未逐项独立核验。"
+    ],
+    [
+      "pstack poteto-mode 官方路由器",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/SKILL.md",
+      "本轮直接读取；目录枚举为 60 个技能目录（36 任务型、24 原则）及 22 个 playbook。中文方法独立改写，不等于原生能力。"
+    ]
+  ],
+  "engineeringAtlas": {
+    "source": "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+    "intro": "原文八章、50 位实践者的经验索引保留为研究材料；以下按问题重排，不为人物排名背书。首先用普通指令，之后再比较是否值得安装工具。",
+    "topics": [
+      [
+        "交付瓶颈与管理杠杆",
+        "I / III：把人工等待、复现和验证变成可重复工具；先单路验证后并发。",
+        [
+          "plan-17",
+          "qa-12"
+        ]
+      ],
+      [
+        "工程原则与架构减法",
+        "II / III：先定结构、减少复杂度、直接证伪失败前提。",
+        [
+          "plan-18",
+          "maint-10",
+          "dev-12",
+          "maint-08"
+        ]
+      ],
+      [
+        "需求、审美与测试捷径",
+        "IV：语音、复述、功能地图、状态图和四类自动化测试；原有入口继续可用。",
+        [
+          "plan-15",
+          "plan-14",
+          "plan-10",
+          "ui-09",
+          "qa-08",
+          "qa-09",
+          "qa-10",
+          "qa-11"
+        ]
+      ],
+      [
+        "多 Agent 与个人知识源",
+        "V：结构化交接、隔离权限、急停、过程与结论分开。",
+        [
+          "ops-11",
+          "ops-10",
+          "agent-12",
+          "maint-09"
+        ]
+      ],
+      [
+        "实践者与工具选择",
+        "VI / VII：以痛点选方法，核验宿主与许可后试用，不以名气、星数和 PR 数裁决。",
+        [
+          "plan-19",
+          "agent-13",
+          "plan-02"
+        ]
+      ],
+      [
+        "逐步落地而非一口吃成胖子",
+        "VIII：先一个功能的验证；再项目级功能地图；最后评估并发和自动治理。",
+        [
+          "qa-12",
+          "qa-07",
+          "agent-13",
+          "ops-10"
+        ]
+      ]
+    ],
+    "principles": [
+      [
+        "principle-laziness-protocol",
+        "最小有效改动，避免新增无价值层",
+        "maint-10"
+      ],
+      [
+        "principle-foundational-thinking",
+        "先定核心结构与共享状态",
+        "plan-18"
+      ],
+      [
+        "principle-redesign-from-first-principles",
+        "从目标重新推演架构，渐进迁移",
+        "maint-05"
+      ],
+      [
+        "principle-attack-the-premise",
+        "连续失败时直接检验共同前提",
+        "dev-12"
+      ],
+      [
+        "principle-subtract-before-you-add",
+        "先删减确认无用的复杂度",
+        "maint-10"
+      ],
+      [
+        "principle-minimize-reader-load",
+        "缩小隐藏状态与阅读负担",
+        "maint-10"
+      ],
+      [
+        "principle-outcome-oriented-execution",
+        "阶段收敛，明确兼容退出",
+        "plan-12"
+      ],
+      [
+        "principle-experience-first",
+        "用户体验优先于实现方便",
+        "ui-06"
+      ],
+      [
+        "principle-exhaust-the-design-space",
+        "必要时比较小原型",
+        "plan-19"
+      ],
+      [
+        "principle-build-the-lever",
+        "复用可重跑工具而非重复苦力",
+        "plan-17"
+      ],
+      [
+        "principle-model-the-domain",
+        "用合适结构表达领域状态",
+        "plan-18"
+      ],
+      [
+        "principle-boundary-discipline",
+        "边界校验，核心职责清楚",
+        "plan-18"
+      ],
+      [
+        "principle-type-system-discipline",
+        "类型约束非法状态",
+        "plan-18"
+      ],
+      [
+        "principle-make-operations-idempotent",
+        "验证重试收敛",
+        "plan-18"
+      ],
+      [
+        "principle-migrate-callers-then-delete-legacy-apis",
+        "迁移调用方再安全移除旧接口",
+        "maint-08"
+      ],
+      [
+        "principle-separate-before-serializing-shared-state",
+        "优先隔离共享写入",
+        "ops-11"
+      ],
+      [
+        "principle-prove-it-works",
+        "真实行为与副作用作证",
+        "qa-12"
+      ],
+      [
+        "principle-fix-root-causes",
+        "以最小复现找根因",
+        "dev-12"
+      ],
+      [
+        "principle-sequence-verifiable-units",
+        "可独立验证的小步交付",
+        "plan-12"
+      ],
+      [
+        "principle-test-behavior-not-implementation",
+        "从公开行为写测试",
+        "qa-07"
+      ],
+      [
+        "principle-explain-the-number",
+        "基准口径与反指标",
+        "qa-13"
+      ],
+      [
+        "principle-guard-the-context-window",
+        "保留必要上下文与外置状态",
+        "agent-07"
+      ],
+      [
+        "principle-never-block-on-the-human",
+        "可逆低风险问题主动尝试，遵守授权",
+        "plan-14"
+      ],
+      [
+        "principle-encode-lessons-in-structure",
+        "重复规则优先下沉到结构与检查",
+        "agent-13"
+      ]
+    ],
+    "playbooks": [
+      [
+        "authoring-a-skill",
+        "创建或改进可复用技能",
+        "agent-13"
+      ],
+      [
+        "autonomous-run",
+        "有限自主执行",
+        "ops-10"
+      ],
+      [
+        "autopilot-full",
+        "受控自治全流程",
+        "ops-10"
+      ],
+      [
+        "autopilot-stack",
+        "任务批次与依赖",
+        "ops-11"
+      ],
+      [
+        "babysit",
+        "跟踪 PR 实际检查",
+        "ops-09"
+      ],
+      [
+        "bug-fix",
+        "复现和根因修复",
+        "dev-01"
+      ],
+      [
+        "eval",
+        "对照评测",
+        "agent-13"
+      ],
+      [
+        "feature",
+        "功能开发",
+        "dev-06"
+      ],
+      [
+        "hillclimb",
+        "可测量指标渐进优化",
+        "qa-13"
+      ],
+      [
+        "investigation",
+        "调查和证据",
+        "plan-03"
+      ],
+      [
+        "multi-phase-plan",
+        "分阶段 Goal",
+        "plan-12"
+      ],
+      [
+        "opening-a-pr",
+        "提交与 PR 描述",
+        "dev-02"
+      ],
+      [
+        "pause-safely",
+        "安全暂停与交接",
+        "agent-12"
+      ],
+      [
+        "perf-issue",
+        "性能问题定位",
+        "qa-13"
+      ],
+      [
+        "prototype",
+        "小原型比较",
+        "plan-19"
+      ],
+      [
+        "refactoring",
+        "安全重构",
+        "maint-10"
+      ],
+      [
+        "runtime-forensics",
+        "运行时排查",
+        "dev-10"
+      ],
+      [
+        "session-pickup",
+        "会话恢复",
+        "maint-07"
+      ],
+      [
+        "shipping",
+        "经授权发布及回滚",
+        "ops-07"
+      ],
+      [
+        "trace-forensics",
+        "日志和追踪排查",
+        "dev-10"
+      ],
+      [
+        "visual-parity",
+        "对照自有或获授权设计基线",
+        "ui-07"
+      ],
+      [
+        "worktree-cleanup",
+        "隔离工作树收尾",
+        "ops-11"
+      ]
+    ]
+  }
+}
+

@@ -1,0 +1,6710 @@
+{
+  "baseline": "fefdd64deb64e4159ce8f46987962ac32c62dd69",
+  "counts": {
+    "chapters": 46,
+    "solutions": 95,
+    "glossary": 58,
+    "scenario": 15,
+    "guidance": 14,
+    "workflow": 8,
+    "pstackSkills": 36,
+    "principles": 24,
+    "playbooks": 22,
+    "topics": 6,
+    "source": 18,
+    "tool": 18,
+    "host": 4,
+    "route": 20
+  },
+  "objects": [
+    {
+      "kind": "chapters",
+      "id": "ch-01",
+      "title": "AI 协同开发入门：从零认识 Agent、Harness 与双路线",
+      "route": "#ch-01"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-02",
+      "title": "操作系统环境：Linux、Windows、macOS 与 WSL 配置",
+      "route": "#ch-02"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-03",
+      "title": "版本控制与协作：Git、GitHub、SSH 与 gh CLI",
+      "route": "#ch-03"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-04",
+      "title": "基础运行环境：Node.js、Python 与 Go 按需安装",
+      "route": "#ch-04"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-05",
+      "title": "Docker、容器化与远程开发环境",
+      "route": "#ch-05"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-06",
+      "title": "宿主工具：ZCode、mCode、Pi 与 Pi-Web",
+      "route": "#ch-06"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-07",
+      "title": "DeepSeek Harness (`dsh`) 架构与事件中间件实战",
+      "route": "#ch-07"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-08",
+      "title": "Codex、Claude Code 与 Antigravity 宿主使用指南",
+      "route": "#ch-08"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-09",
+      "title": "扩展体系：Skills、MCP、Plugins 与 Hooks 设计边界",
+      "route": "#ch-09"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-10",
+      "title": "代码搜索与结构化重构：`rg`、`fd` 与 `ast-grep`",
+      "route": "#ch-10"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-11",
+      "title": "文档检索、真实浏览器验证与辅助工具",
+      "route": "#ch-11"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-12",
+      "title": "绿地项目全生命周期独立路线（从 0 到上线）",
+      "route": "#ch-12"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-13",
+      "title": "棕地项目全生命周期独立路线（接管、修复与演进）",
+      "route": "#ch-13"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-14",
+      "title": "产品、架构与 UI/UX 设计：先想清楚再动手",
+      "route": "#ch-14"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-15",
+      "title": "如何与 Agent 高效沟通：契约式指令与零歧义表达",
+      "route": "#ch-15"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-16",
+      "title": "如何提问、质询与反思（Interrogate & Reflect）",
+      "route": "#ch-16"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-17",
+      "title": "如何设计 Goal 与长程自主研发任务",
+      "route": "#ch-17"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-18",
+      "title": "单 Agent 与多 Agent（Worktree / Swarm）协作边界",
+      "route": "#ch-18"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-19",
+      "title": "上下文工程与无损会话接续（Context Engineering & Handoff）",
+      "route": "#ch-19"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-20",
+      "title": "GitHub Issues、Projects 与 PR 标准化协作",
+      "route": "#ch-20"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-21",
+      "title": "开发、测试、预发与生产环境隔离及密钥边界",
+      "route": "#ch-21"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-22",
+      "title": "CI/CD 持续集成与自动化工作流（GitHub Actions）",
+      "route": "#ch-22"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-23",
+      "title": "单元、集成与端到端（E2E）分层测试",
+      "route": "#ch-23"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-24",
+      "title": "真实用户操作、模糊测试与异常场景验证",
+      "route": "#ch-24"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-25",
+      "title": "发布、监控、备份与一键回滚策略",
+      "route": "#ch-25"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-26",
+      "title": "Agent 失控与工程故障恢复（止损、重置与独立复核）",
+      "route": "#ch-26"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-27",
+      "title": "技术栈选型与验证：先约束再实验",
+      "route": "#ch-27"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-28",
+      "title": "项目整理与架构减法",
+      "route": "#ch-28"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-29",
+      "title": "AI 规则与人类文档的冲突治理",
+      "route": "#ch-29"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-30",
+      "title": "UI/UX 信息架构、原型与视觉基线",
+      "route": "#ch-30"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-31",
+      "title": "UI 测试与真实用户操作",
+      "route": "#ch-31"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-32",
+      "title": "全功能测试与独立交付验收",
+      "route": "#ch-32"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-33",
+      "title": "安全迁移与重构的全生命周期",
+      "route": "#ch-33"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-34",
+      "title": "知识有效性、工具版本与动态更新",
+      "route": "#ch-34"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-35",
+      "title": "不知道需求或下一步：项目发现与导航",
+      "route": "#ch-35"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-36",
+      "title": "Goal 的前置与后置：PRD、SDD、任务合同",
+      "route": "#ch-36"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-37",
+      "title": "读懂 Agent：进展、证据、问题和决策",
+      "route": "#ch-37"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-38",
+      "title": "工程方法与工具选择：pstack、BMAD、SDD",
+      "route": "#ch-38"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-39",
+      "title": "为什么 AI 写码快却交付慢：先找瓶颈再造杠杆",
+      "route": "#ch-39"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-40",
+      "title": "确定性治理七层：少写提示词，多做可靠工程",
+      "route": "#ch-40"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-41",
+      "title": "先定结构与影响范围：业务建模、幂等和安全迁移",
+      "route": "#ch-41"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-42",
+      "title": "从人工点验到可重复验收：Launch、Doctor、Drive",
+      "route": "#ch-42"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-43",
+      "title": "高风险验证：性能、状态机和反例",
+      "route": "#ch-43"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-44",
+      "title": "多 Agent 与无人值守：先隔离，再并行",
+      "route": "#ch-44"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-45",
+      "title": "经验如何复利：日志、错题、知识源与规则评测",
+      "route": "#ch-45"
+    },
+    {
+      "kind": "chapters",
+      "id": "ch-46",
+      "title": "工程流派与工具：学方法，不追随排名",
+      "route": "#ch-46"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-01",
+      "title": "项目诊断：先判断绿地、棕地与真实目标",
+      "route": "#command/plan-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-02",
+      "title": "自动判断技术栈与版本：从约束选型，而非追新",
+      "route": "#command/plan-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-03",
+      "title": "深度研究和竞品拆解：从证据形成可行方案",
+      "route": "#command/plan-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-04",
+      "title": "产品需求与验收合同：把想法变成明确功能",
+      "route": "#command/plan-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-05",
+      "title": "顶层架构与数据权威：避免模块重复、职责打架",
+      "route": "#command/plan-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-06",
+      "title": "将目标转成 Goal 研发任务与启动指令",
+      "route": "#command/plan-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-07",
+      "title": "下一阶段规划与缺口核验",
+      "route": "#command/plan-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-08",
+      "title": "我不知道下一步要做什么：项目导航",
+      "route": "#command/plan-08"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-09",
+      "title": "我不知道需求是什么：产品发现与访谈",
+      "route": "#command/plan-09"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-10",
+      "title": "我的功能设想对不对：功能地图与取舍",
+      "route": "#command/plan-10"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-11",
+      "title": "生成可验收 PRD：把需求变成产品合同",
+      "route": "#command/plan-11"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-12",
+      "title": "把 PRD 转成架构、规格、任务和 Goal",
+      "route": "#command/plan-12"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-13",
+      "title": "Goal 已经在跑：进度、证据与下一批次",
+      "route": "#command/plan-13"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-14",
+      "title": "提问加深：把我的简单指令变成高质量任务",
+      "route": "#command/plan-14"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-15",
+      "title": "用语音表达需求：让 Agent 帮我梳理",
+      "route": "#command/plan-15"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-16",
+      "title": "大胆目标，但必须实证：突破局部优化",
+      "route": "#command/plan-16"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-17",
+      "title": "研发太慢、并发没效果：找出真正的限制步骤",
+      "route": "#command/plan-17"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-18",
+      "title": "复杂功能先定数据与状态：让错误状态难以发生",
+      "route": "#command/plan-18"
+    },
+    {
+      "kind": "solutions",
+      "id": "plan-19",
+      "title": "难以选设计方案：用小原型而非空谈拍板",
+      "route": "#command/plan-19"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-01",
+      "title": "设计 UI/UX：先确定用户旅程与信息架构",
+      "route": "#command/ui-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-02",
+      "title": "制作可点击原型并锁定设计基线",
+      "route": "#command/ui-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-03",
+      "title": "提升界面视觉、字号、密度和可读性",
+      "route": "#command/ui-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-04",
+      "title": "真实浏览器 UI 测试：不能只看接口返回",
+      "route": "#command/ui-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-05",
+      "title": "无障碍与响应式检查",
+      "route": "#command/ui-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-06",
+      "title": "UI 不知道怎么设计：先确定页面该解决什么",
+      "route": "#command/ui-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-07",
+      "title": "UI 已经开发了什么：对照设计与实测",
+      "route": "#command/ui-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-08",
+      "title": "我喜欢某个界面：提炼风格而非照搬",
+      "route": "#command/ui-08"
+    },
+    {
+      "kind": "solutions",
+      "id": "ui-09",
+      "title": "大白话状态图：先走完所有异常才写代码",
+      "route": "#command/ui-09"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-01",
+      "title": "制定全量功能测试与验收矩阵",
+      "route": "#command/qa-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-02",
+      "title": "模拟真人的端到端与探索性测试",
+      "route": "#command/qa-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-03",
+      "title": "API、权限、数据完整性及跨模块联调",
+      "route": "#command/qa-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-04",
+      "title": "评估性能与容量：先基线再优化",
+      "route": "#command/qa-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-05",
+      "title": "独立验收：Agent 完成报告真实性复核",
+      "route": "#command/qa-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-06",
+      "title": "安全、隐私与依赖审查",
+      "route": "#command/qa-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-07",
+      "title": "独立真实验收：建立功能地图与可重复验证",
+      "route": "#command/qa-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-08",
+      "title": "随机 UI 探索与性质测试",
+      "route": "#command/qa-08"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-09",
+      "title": "Bug 防复发：回归与属性测试",
+      "route": "#command/qa-09"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-10",
+      "title": "测测试是否可靠：变异测试",
+      "route": "#command/qa-10"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-11",
+      "title": "黄金样本与真实副作用：不要只看 HTTP 200",
+      "route": "#command/qa-11"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-12",
+      "title": "建立 Launch / Doctor / Drive：让 Agent 能自己验收",
+      "route": "#command/qa-12"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-13",
+      "title": "性能提升是否真实：基准与反指标一起报",
+      "route": "#command/qa-13"
+    },
+    {
+      "kind": "solutions",
+      "id": "qa-14",
+      "title": "关键并发或状态机：不变量与反例验证",
+      "route": "#command/qa-14"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-01",
+      "title": "全仓库项目整理：文件、目录、历史资产与真实用途",
+      "route": "#command/maint-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-02",
+      "title": "AI 规则文档审计：AGENTS.md、Rules、Skills 冲突治理",
+      "route": "#command/maint-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-03",
+      "title": "面向人的文档治理：过期指南与重复说明",
+      "route": "#command/maint-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-04",
+      "title": "架构减法与过度设计审计",
+      "route": "#command/maint-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-05",
+      "title": "安全重构与迁移：契约、数据与渐进切换",
+      "route": "#command/maint-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-06",
+      "title": "知识与工具过期检测：主动查版本和替代方案",
+      "route": "#command/maint-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-07",
+      "title": "项目接管与交接档案：让下一位 Agent 快速理解",
+      "route": "#command/maint-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-08",
+      "title": "跨模块改动前查爆炸半径：哪些功能会被影响",
+      "route": "#command/maint-08"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-09",
+      "title": "整理个人知识源：事实、方法、案例、观点和错题",
+      "route": "#command/maint-09"
+    },
+    {
+      "kind": "solutions",
+      "id": "maint-10",
+      "title": "代码质量先减后加：找到好样板与坏范例",
+      "route": "#command/maint-10"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-01",
+      "title": "报错了帮我定位根因并修复",
+      "route": "#command/dev-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-02",
+      "title": "写 Commit 信息与 PR 描述",
+      "route": "#command/dev-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-03",
+      "title": "只读解释代码与调用链（接手陌生代码）",
+      "route": "#command/dev-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-04",
+      "title": "给指定函数或模块补齐测试",
+      "route": "#command/dev-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-05",
+      "title": "新项目立项与规格对齐（第一性原理 + 质询）",
+      "route": "#command/dev-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-06",
+      "title": "加小功能（访谈式 TDD 垂直切片）",
+      "route": "#command/dev-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-07",
+      "title": "改 UI / 修手感与 Design Tokens 升级",
+      "route": "#command/dev-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-08",
+      "title": "无测试老代码安全重构（特征测试锁行为）",
+      "route": "#command/dev-08"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-09",
+      "title": "升级依赖与排查供应链漏洞",
+      "route": "#command/dev-09"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-10",
+      "title": "看报错日志定位异常（不刷爆上下文）",
+      "route": "#command/dev-10"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-11",
+      "title": "前后端接口契约对齐与真实联调",
+      "route": "#command/dev-11"
+    },
+    {
+      "kind": "solutions",
+      "id": "dev-12",
+      "title": "同类修复连续失败：停止同一前提下的重试",
+      "route": "#command/dev-12"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-01",
+      "title": "上下文爆了 / 串味 / 越聊越笨（Context Rot）",
+      "route": "#command/agent-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-02",
+      "title": "Agent 跑偏 / 死循环不停试错（刹车止损）",
+      "route": "#command/agent-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-03",
+      "title": "怀疑测试“假通过”（Mock 造假 / 删断言）",
+      "route": "#command/agent-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-04",
+      "title": "怀疑 AI 编造了假包名或幻觉 API（Slopsquatting）",
+      "route": "#command/agent-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-05",
+      "title": "Agent 误删代码或把工作区改乱了（安全恢复）",
+      "route": "#command/agent-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-06",
+      "title": "规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）",
+      "route": "#command/agent-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-07",
+      "title": "跨会话无损交接（Ralph 无状态循环）",
+      "route": "#command/agent-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-08",
+      "title": "清理 AI 垃圾封装与过度设计（`/unslop`）",
+      "route": "#command/agent-08"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-09",
+      "title": "Agent 回答看不懂：翻译成普通话",
+      "route": "#command/agent-09"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-10",
+      "title": "Agent 为什么这样做：解释设计与决策记录",
+      "route": "#command/agent-10"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-11",
+      "title": "连续纠正 Agent 却仍犯错：建立可检查的护栏",
+      "route": "#command/agent-11"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-12",
+      "title": "长时 Goal 的黑匣子：看懂 Agent 整夜做了什么",
+      "route": "#command/agent-12"
+    },
+    {
+      "kind": "solutions",
+      "id": "agent-13",
+      "title": "把规则和 Skill 当成实验：验证是否真的提升",
+      "route": "#command/agent-13"
+    },
+    {
+      "kind": "solutions",
+      "id": "setup-01",
+      "title": "刚装好 Agent：诊断并配齐本机开发环境",
+      "route": "#command/setup-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "setup-02",
+      "title": "接入 GitHub 并初始化精简规则（默认单人模式）",
+      "route": "#command/setup-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "setup-03",
+      "title": "配置 Hooks（自动检查）、Skills 与最小只读 MCP",
+      "route": "#command/setup-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "setup-04",
+      "title": "搭建隔离测试/预发环境与 `.env` 密钥边界",
+      "route": "#command/setup-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "setup-05",
+      "title": "实际环境自检与工具最小安装清单",
+      "route": "#command/setup-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "setup-06",
+      "title": "连接 GitHub、仓库与远程 SSH：安全验收",
+      "route": "#command/setup-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "setup-07",
+      "title": "不用 Skill：普通对话如何复用工程方法",
+      "route": "#command/setup-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-01",
+      "title": "独立对抗性审查 + 安全与提示注入审计",
+      "route": "#command/ops-01"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-02",
+      "title": "乱序 / 模糊 / 真实 UI / 类人探索性测试",
+      "route": "#command/ops-02"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-03",
+      "title": "紧急线上救火（Hotfix）与回滚止血",
+      "route": "#command/ops-03"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-04",
+      "title": "多 Agent Git Worktree 并行开发与无冲突合并（进阶）",
+      "route": "#command/ops-04"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-05",
+      "title": "并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）",
+      "route": "#command/ops-05"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-06",
+      "title": "配置 CI：先最小可用，再扩展质量门",
+      "route": "#command/ops-06"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-07",
+      "title": "完整发布、部署、上线与回滚演练",
+      "route": "#command/ops-07"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-08",
+      "title": "观察与运维：日志、监控、备份、恢复",
+      "route": "#command/ops-08"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-09",
+      "title": "GitHub Issues、任务分解与实际进度对账",
+      "route": "#command/ops-09"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-10",
+      "title": "安全无人值守：任务循环、权限和急停",
+      "route": "#command/ops-10"
+    },
+    {
+      "kind": "solutions",
+      "id": "ops-11",
+      "title": "多 Agent 交接：各自负责且证据能接得上",
+      "route": "#command/ops-11"
+    },
+    {
+      "kind": "glossary",
+      "id": 0,
+      "title": "绿地项目 (Greenfield)",
+      "route": "#term-0"
+    },
+    {
+      "kind": "glossary",
+      "id": 1,
+      "title": "棕地项目 (Brownfield)",
+      "route": "#term-1"
+    },
+    {
+      "kind": "glossary",
+      "id": 2,
+      "title": "ADE / Harness",
+      "route": "#term-2"
+    },
+    {
+      "kind": "glossary",
+      "id": 3,
+      "title": "MCP (Model Context Protocol)",
+      "route": "#term-3"
+    },
+    {
+      "kind": "glossary",
+      "id": 4,
+      "title": "Hooks / Extensions",
+      "route": "#term-4"
+    },
+    {
+      "kind": "glossary",
+      "id": 5,
+      "title": "Skill (SKILL.md)",
+      "route": "#term-5"
+    },
+    {
+      "kind": "glossary",
+      "id": 6,
+      "title": "Context Engineering",
+      "route": "#term-6"
+    },
+    {
+      "kind": "glossary",
+      "id": 7,
+      "title": "Context Rot (上下文腐烂)",
+      "route": "#term-7"
+    },
+    {
+      "kind": "glossary",
+      "id": 8,
+      "title": "Progressive Disclosure",
+      "route": "#term-8"
+    },
+    {
+      "kind": "glossary",
+      "id": 9,
+      "title": "Reflect & Reverse",
+      "route": "#term-9"
+    },
+    {
+      "kind": "glossary",
+      "id": 10,
+      "title": "SDD (规格驱动开发)",
+      "route": "#term-10"
+    },
+    {
+      "kind": "glossary",
+      "id": 11,
+      "title": "Ralph Loop",
+      "route": "#term-11"
+    },
+    {
+      "kind": "glossary",
+      "id": 12,
+      "title": "Git Worktree (工作树)",
+      "route": "#term-12"
+    },
+    {
+      "kind": "glossary",
+      "id": 13,
+      "title": "Parallel Matrix CI",
+      "route": "#term-13"
+    },
+    {
+      "kind": "glossary",
+      "id": 14,
+      "title": "Self-Hosted Runner",
+      "route": "#term-14"
+    },
+    {
+      "kind": "glossary",
+      "id": 15,
+      "title": "Slop / Unslop",
+      "route": "#term-15"
+    },
+    {
+      "kind": "glossary",
+      "id": 16,
+      "title": "特征测试 (Characterization)",
+      "route": "#term-16"
+    },
+    {
+      "kind": "glossary",
+      "id": 17,
+      "title": "假通过 (Fake Pass)",
+      "route": "#term-17"
+    },
+    {
+      "kind": "glossary",
+      "id": 18,
+      "title": "乱序与模糊测试",
+      "route": "#term-18"
+    },
+    {
+      "kind": "glossary",
+      "id": 19,
+      "title": "类人探索性测试",
+      "route": "#term-19"
+    },
+    {
+      "kind": "glossary",
+      "id": 20,
+      "title": "Design Tokens & CLS",
+      "route": "#term-20"
+    },
+    {
+      "kind": "glossary",
+      "id": 21,
+      "title": "Optimistic UI (乐观反馈)",
+      "route": "#term-21"
+    },
+    {
+      "kind": "glossary",
+      "id": 22,
+      "title": "Error Boundary (故障隔离)",
+      "route": "#term-22"
+    },
+    {
+      "kind": "glossary",
+      "id": 23,
+      "title": "Slopsquatting (幻觉依赖投毒)",
+      "route": "#term-23"
+    },
+    {
+      "kind": "glossary",
+      "id": 24,
+      "title": "PRD（产品需求文档）",
+      "route": "#term-24"
+    },
+    {
+      "kind": "glossary",
+      "id": 25,
+      "title": "Goal（研发目标合同）",
+      "route": "#term-25"
+    },
+    {
+      "kind": "glossary",
+      "id": 26,
+      "title": "AC（验收条件）",
+      "route": "#term-26"
+    },
+    {
+      "kind": "glossary",
+      "id": 27,
+      "title": "Feature Map（功能地图）",
+      "route": "#term-27"
+    },
+    {
+      "kind": "glossary",
+      "id": 28,
+      "title": "Epic / Story（大任务 / 用户故事）",
+      "route": "#term-28"
+    },
+    {
+      "kind": "glossary",
+      "id": 29,
+      "title": "PASS / PARTIAL / BLOCKED / NOT_RUN",
+      "route": "#term-29"
+    },
+    {
+      "kind": "glossary",
+      "id": 30,
+      "title": "Exact SHA（精确提交）",
+      "route": "#term-30"
+    },
+    {
+      "kind": "glossary",
+      "id": 31,
+      "title": "Statechart（状态图）",
+      "route": "#term-31"
+    },
+    {
+      "kind": "glossary",
+      "id": 32,
+      "title": "Invariant（不变量）",
+      "route": "#term-32"
+    },
+    {
+      "kind": "glossary",
+      "id": 33,
+      "title": "Property Test（性质测试）",
+      "route": "#term-33"
+    },
+    {
+      "kind": "glossary",
+      "id": 34,
+      "title": "Mutation Test（变异测试）",
+      "route": "#term-34"
+    },
+    {
+      "kind": "glossary",
+      "id": 35,
+      "title": "Golden Test（黄金样本）",
+      "route": "#term-35"
+    },
+    {
+      "kind": "glossary",
+      "id": 36,
+      "title": "感知延迟 / Perceived latency",
+      "route": "#term-36"
+    },
+    {
+      "kind": "glossary",
+      "id": 37,
+      "title": "优雅降级 / Graceful degradation",
+      "route": "#term-37"
+    },
+    {
+      "kind": "glossary",
+      "id": 38,
+      "title": "信息气味 / Information scent",
+      "route": "#term-38"
+    },
+    {
+      "kind": "glossary",
+      "id": 39,
+      "title": "活性 / Liveness",
+      "route": "#term-39"
+    },
+    {
+      "kind": "glossary",
+      "id": 40,
+      "title": "无死锁 / Deadlock freedom",
+      "route": "#term-40"
+    },
+    {
+      "kind": "glossary",
+      "id": 41,
+      "title": "线性一致性 / Linearizability",
+      "route": "#term-41"
+    },
+    {
+      "kind": "glossary",
+      "id": 42,
+      "title": "空真 / Vacuously true",
+      "route": "#term-42"
+    },
+    {
+      "kind": "glossary",
+      "id": 43,
+      "title": "Coyote time / 宽容输入窗口",
+      "route": "#term-43"
+    },
+    {
+      "kind": "glossary",
+      "id": 44,
+      "title": "Hitstop / Impact frame（反馈强调）",
+      "route": "#term-44"
+    },
+    {
+      "kind": "glossary",
+      "id": 45,
+      "title": "Limiting step（限制步骤）",
+      "route": "#term-45"
+    },
+    {
+      "kind": "glossary",
+      "id": 46,
+      "title": "Managerial leverage（管理杠杆）",
+      "route": "#term-46"
+    },
+    {
+      "kind": "glossary",
+      "id": 47,
+      "title": "Data shape（数据结构）",
+      "route": "#term-47"
+    },
+    {
+      "kind": "glossary",
+      "id": 48,
+      "title": "Idempotency（幂等）",
+      "route": "#term-48"
+    },
+    {
+      "kind": "glossary",
+      "id": 49,
+      "title": "Blast radius（影响范围）",
+      "route": "#term-49"
+    },
+    {
+      "kind": "glossary",
+      "id": 50,
+      "title": "Launch / Doctor / Drive",
+      "route": "#term-50"
+    },
+    {
+      "kind": "glossary",
+      "id": 51,
+      "title": "Counter-metric（反指标）",
+      "route": "#term-51"
+    },
+    {
+      "kind": "glossary",
+      "id": 52,
+      "title": "Counterexample（反例）",
+      "route": "#term-52"
+    },
+    {
+      "kind": "glossary",
+      "id": 53,
+      "title": "Append-only runlog（只追加运行日志）",
+      "route": "#term-53"
+    },
+    {
+      "kind": "glossary",
+      "id": 54,
+      "title": "DAG（有向无环依赖图）",
+      "route": "#term-54"
+    },
+    {
+      "kind": "glossary",
+      "id": 55,
+      "title": "Tidy First（先整理）",
+      "route": "#term-55"
+    },
+    {
+      "kind": "glossary",
+      "id": 56,
+      "title": "TTL / Provenance（有效期 / 来源溯源）",
+      "route": "#term-56"
+    },
+    {
+      "kind": "glossary",
+      "id": 57,
+      "title": "Eval（评测）",
+      "route": "#term-57"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-next",
+      "title": "不知道下一步 · 先导航",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-new",
+      "title": "绿地项目 · 从 0 到 1",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-brown",
+      "title": "棕地项目 · 接管与演进",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-bug",
+      "title": "定位问题与修复 Bug",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-feat",
+      "title": "UI/UX与功能开发",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-test",
+      "title": "全量功能测试与独立验收",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-ops",
+      "title": "CI、发布与部署",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-clean",
+      "title": "整理项目与清理旧规则",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-goal",
+      "title": "研究、规划与 Goal 自主研发",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-noskill",
+      "title": "不安装 Skill，直接使用指令",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-recovery",
+      "title": "Agent 跑偏、失控与换会话",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-goal-contract",
+      "title": "Goal 专用 · 需求到验收",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-verification-loop",
+      "title": "验证闭环 · 让 Agent 自己证明",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-autonomy",
+      "title": "长时 Goal 与安全多 Agent",
+      "route": "#flow"
+    },
+    {
+      "kind": "scenario",
+      "id": "sc-engineering-governance",
+      "title": "工程治理 · 错误复发、规则和知识",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 0,
+      "title": "我完全不知道下一步",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 1,
+      "title": "我连需求都说不清",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 2,
+      "title": "我的功能想法对吗？",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 3,
+      "title": "我要设计 UI，不知道怎么开始",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 4,
+      "title": "我要发 Goal，不会拆任务",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 5,
+      "title": "Agent 到底做完了什么？",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 6,
+      "title": "UI 到底有多少真正可用？",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 7,
+      "title": "Agent 说的我看不懂",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 8,
+      "title": "我不知道如何提问",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 9,
+      "title": "我不确定 Agent 真做对了",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 10,
+      "title": "我想说出来，不会写需求",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 11,
+      "title": "我希望突破现状，但不能改坏",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 12,
+      "title": "我总得亲自替 Agent 测试",
+      "route": "#flow"
+    },
+    {
+      "kind": "guidance",
+      "id": 13,
+      "title": "我想让多个 Agent 长时间自行开发",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 0,
+      "title": "00 判断现状",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 1,
+      "title": "01 发现需求",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 2,
+      "title": "02 审查功能",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 3,
+      "title": "03 确认 PRD",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 4,
+      "title": "04 UI/架构决策",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 5,
+      "title": "05 生成 Goal",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 6,
+      "title": "06 执行与验收",
+      "route": "#flow"
+    },
+    {
+      "kind": "workflow",
+      "id": 7,
+      "title": "07 进度与下一轮",
+      "route": "#flow"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "poteto-help",
+      "title": "不知道用哪个技能",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "poteto-mode",
+      "title": "按任务选择工作流",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "setup-pstack",
+      "title": "配置模型角色与推理预算",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "in-your-own-words",
+      "title": "确认 Agent 理解我的意思",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "reframe",
+      "title": "重新定义模糊需求",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "sharpen",
+      "title": "深化原始提示词",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "ketchup",
+      "title": "追上开发进度",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "recall",
+      "title": "恢复历史上下文",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "bro",
+      "title": "把技术报告说成人话",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "teach",
+      "title": "理解方案和变更",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "how",
+      "title": "解释实际调用过程",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "why",
+      "title": "解释设计为何形成",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "architect",
+      "title": "先定义结构与接口",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "arena",
+      "title": "多方案并行比较（仅有明确授权时）",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "swarm",
+      "title": "独立切片协作（需权限和隔离）",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "interrogate",
+      "title": "独立对抗性审查",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "blast-radius",
+      "title": "分析变更影响",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "tdd",
+      "title": "先复现再修复",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "show-me-your-work",
+      "title": "记录决策与证据",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "figure-it-out",
+      "title": "为特殊任务制定可验流程",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "create-verification-skill",
+      "title": "建立真实验证功能地图",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "maintain-verification-skill",
+      "title": "持续维护验证地图",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "create-formal-verification-skill",
+      "title": "高风险状态机与并发性质验证",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "maintain-formal-verification-skill",
+      "title": "维护形式化验证模型",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "statechart",
+      "title": "展示状态、迁移与未证实路径",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "benchmark-checklist",
+      "title": "验证性能指标可信度",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "correct",
+      "title": "把反复错误变成护栏",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "no-prose",
+      "title": "清理 AI 规则文档噪声",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "no-comments",
+      "title": "审查无价值注释；不机械删必要说明",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "unslop",
+      "title": "去除冗余表达、控制无用复杂度",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "technical-writing",
+      "title": "清晰、分层的工程文档",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "reflect",
+      "title": "把已验证经验沉淀为流程",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "automate-me",
+      "title": "从重复任务提炼可复用方法",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "typescript-best-practices",
+      "title": "TypeScript 项目实践（先核实适用）",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "ketchup-video",
+      "title": "进度可视化；手册提供文本替代",
+      "route": "#atlas"
+    },
+    {
+      "kind": "pstackSkills",
+      "id": "make-bot-ui",
+      "title": "特定 webhook 工作台；非默认，不直接开放写权限",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-laziness-protocol",
+      "title": "最小有效改动，避免新增无价值层",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-foundational-thinking",
+      "title": "先定核心结构与共享状态",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-redesign-from-first-principles",
+      "title": "从目标重新推演架构，渐进迁移",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-attack-the-premise",
+      "title": "连续失败时直接检验共同前提",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-subtract-before-you-add",
+      "title": "先删减确认无用的复杂度",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-minimize-reader-load",
+      "title": "缩小隐藏状态与阅读负担",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-outcome-oriented-execution",
+      "title": "阶段收敛，明确兼容退出",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-experience-first",
+      "title": "用户体验优先于实现方便",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-exhaust-the-design-space",
+      "title": "必要时比较小原型",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-build-the-lever",
+      "title": "复用可重跑工具而非重复苦力",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-model-the-domain",
+      "title": "用合适结构表达领域状态",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-boundary-discipline",
+      "title": "边界校验，核心职责清楚",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-type-system-discipline",
+      "title": "类型约束非法状态",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-make-operations-idempotent",
+      "title": "验证重试收敛",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-migrate-callers-then-delete-legacy-apis",
+      "title": "迁移调用方再安全移除旧接口",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-separate-before-serializing-shared-state",
+      "title": "优先隔离共享写入",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-prove-it-works",
+      "title": "真实行为与副作用作证",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-fix-root-causes",
+      "title": "以最小复现找根因",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-sequence-verifiable-units",
+      "title": "可独立验证的小步交付",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-test-behavior-not-implementation",
+      "title": "从公开行为写测试",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-explain-the-number",
+      "title": "基准口径与反指标",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-guard-the-context-window",
+      "title": "保留必要上下文与外置状态",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-never-block-on-the-human",
+      "title": "可逆低风险问题主动尝试，遵守授权",
+      "route": "#atlas"
+    },
+    {
+      "kind": "principles",
+      "id": "principle-encode-lessons-in-structure",
+      "title": "重复规则优先下沉到结构与检查",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "authoring-a-skill",
+      "title": "创建或改进可复用技能",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "autonomous-run",
+      "title": "有限自主执行",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "autopilot-full",
+      "title": "受控自治全流程",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "autopilot-stack",
+      "title": "任务批次与依赖",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "babysit",
+      "title": "跟踪 PR 实际检查",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "bug-fix",
+      "title": "复现和根因修复",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "eval",
+      "title": "对照评测",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "feature",
+      "title": "功能开发",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "hillclimb",
+      "title": "可测量指标渐进优化",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "investigation",
+      "title": "调查和证据",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "multi-phase-plan",
+      "title": "分阶段 Goal",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "opening-a-pr",
+      "title": "提交与 PR 描述",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "pause-safely",
+      "title": "安全暂停与交接",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "perf-issue",
+      "title": "性能问题定位",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "prototype",
+      "title": "小原型比较",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "refactoring",
+      "title": "安全重构",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "runtime-forensics",
+      "title": "运行时排查",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "session-pickup",
+      "title": "会话恢复",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "shipping",
+      "title": "经授权发布及回滚",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "trace-forensics",
+      "title": "日志和追踪排查",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "visual-parity",
+      "title": "对照自有或获授权设计基线",
+      "route": "#atlas"
+    },
+    {
+      "kind": "playbooks",
+      "id": "worktree-cleanup",
+      "title": "隔离工作树收尾",
+      "route": "#atlas"
+    },
+    {
+      "kind": "topics",
+      "id": "交付瓶颈与管理杠杆",
+      "title": "I / III：把人工等待、复现和验证变成可重复工具；先单路验证后并发。",
+      "route": "#atlas"
+    },
+    {
+      "kind": "topics",
+      "id": "工程原则与架构减法",
+      "title": "II / III：先定结构、减少复杂度、直接证伪失败前提。",
+      "route": "#atlas"
+    },
+    {
+      "kind": "topics",
+      "id": "需求、审美与测试捷径",
+      "title": "IV：语音、复述、功能地图、状态图和四类自动化测试；原有入口继续可用。",
+      "route": "#atlas"
+    },
+    {
+      "kind": "topics",
+      "id": "多 Agent 与个人知识源",
+      "title": "V：结构化交接、隔离权限、急停、过程与结论分开。",
+      "route": "#atlas"
+    },
+    {
+      "kind": "topics",
+      "id": "实践者与工具选择",
+      "title": "VI / VII：以痛点选方法，核验宿主与许可后试用，不以名气、星数和 PR 数裁决。",
+      "route": "#atlas"
+    },
+    {
+      "kind": "topics",
+      "id": "逐步落地而非一口吃成胖子",
+      "title": "VIII：先一个功能的验证；再项目级功能地图；最后评估并发和自动治理。",
+      "route": "#atlas"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-01",
+      "title": "@poteto 原始公开分享索引",
+      "route": "https://x.com/poteto"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-02",
+      "title": "pstack 官方仓库 README / 指南",
+      "route": "https://github.com/cursor/plugins/tree/main/pstack"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-03",
+      "title": "Matt Pocock × Lauren Tan 公开访谈",
+      "route": "https://www.youtube.com/watch?v=MN9dGgmLyso"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-04",
+      "title": "Syntax：Poteto 的代码质量访谈（2026-12-16）",
+      "route": "https://www.youtube.com/watch?v=oUxt3qG3QvE"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-05",
+      "title": "访谈、播客与演讲合集（第三方）",
+      "route": "https://poteto.fyi/en/interviews/"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-06",
+      "title": "Shing 的 X 长文及原帖（2026-12-12）",
+      "route": "https://x.com/shing19_eth/status/2131631652044677537"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-07",
+      "title": "BMAD 官方 Plan",
+      "route": "https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/plan/plan-the-work.md"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-08",
+      "title": "GitHub Spec Kit 官方文档",
+      "route": "https://github.github.com/spec-kit/"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-09",
+      "title": "Shing 长文",
+      "route": "https://x.com/i/article/2131451774473318400"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-10",
+      "title": "Poteto 访谈清单",
+      "route": "https://poteto.fyi/en/interviews/"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-11",
+      "title": "@poteto X 原帖 2126754224843473374",
+      "route": "https://x.com/poteto/status/2126754224843473374"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-12",
+      "title": "@poteto X 原帖 2127183911050690606",
+      "route": "https://x.com/poteto/status/2127183911050690606"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-13",
+      "title": "@poteto X 原帖 2128224903812006072",
+      "route": "https://x.com/poteto/status/2128224903812006072"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-14",
+      "title": "@poteto X 原帖 2129499522242146793",
+      "route": "https://x.com/poteto/status/2129499522242146793"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-15",
+      "title": "@poteto X 原帖 2082874054483255805",
+      "route": "https://x.com/poteto/status/2082874054483255805"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-16",
+      "title": "@poteto X 原帖 2119521036660314339",
+      "route": "https://x.com/poteto/status/2119521036660314339"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-17",
+      "title": "新增综合研究手册（原始材料，固定提交）",
+      "route": "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md"
+    },
+    {
+      "kind": "source",
+      "id": "SRC-18",
+      "title": "pstack poteto-mode 官方路由器",
+      "route": "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/SKILL.md"
+    },
+    {
+      "kind": "tool",
+      "id": "pstack",
+      "title": "按问题自动选择工程流程；优先关注需求澄清、接续、通俗解释及真实验收。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "BMAD Method",
+      "title": "需求、PRD、UX、架构、Epic/Story 的分阶段协作；适合需求还不清楚的大项目。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "GitHub Spec Kit / SDD",
+      "title": "把已明确需求转换为规格、实施计划与有序任务，保留可追溯产物。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "Playwright",
+      "title": "实际网页操作验证、UI 行为与回归；不能替代产品验收。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "FxTwitter API",
+      "title": "按已知公开 X 帖子 ID 获取数据，辅助来源核对；不是事实验证或完整搜索。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "extract-taste（ibelick）",
+      "title": "提取视觉风格线索，形成原创产品设计规范。MIT 仓库。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "poteto/how",
+      "title": "独立架构解释 Skill（MIT）；当前 pstack 也包含 how。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "brainmaxxing",
+      "title": "持久记忆与 Skill 改进（MIT）；需注意隐私和陈旧结论。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "be-delusional（社区派生）",
+      "title": "将温和优化转为可验证的挑战目标，而非承诺任意倍数（MIT 仓库）。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "software-craft-glossary",
+      "title": "工程及交互术语参考；GitHub 许可证元数据为 NOASSERTION，复用内容需实际核实。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "verification-skill-example",
+      "title": "虚构桌面产品的验证 Skill 和功能地图示例；CLI 未随示例提供。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "Bombadil",
+      "title": "Web 与终端 UI 的性质测试工具（MIT）；随机行为测试的可选实现。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "Superpowers",
+      "title": "规格澄清、测试先行与分阶段工程工作流。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "Compound Engineering",
+      "title": "把实际验证过的经验沉淀为可复用方法。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "12-Factor Agents",
+      "title": "参考确定性控制、上下文和可恢复状态的设计思路。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "Matt Pocock Skills",
+      "title": "将需求追问、上下文与测试实践作为工具选择候选。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "Context7",
+      "title": "按需检索库与 SDK 文档，减少过时 API。",
+      "route": "#tools"
+    },
+    {
+      "kind": "tool",
+      "id": "Playwright MCP / Chrome DevTools MCP",
+      "title": "通过真实浏览器操作或诊断证据补齐测试；DevTools MCP：https://github.com/ChromeDevTools/chrome-devtools-mcp。",
+      "route": "#tools"
+    },
+    {
+      "kind": "host",
+      "id": "zcode",
+      "title": "ZCode（智谱 Z.ai）",
+      "route": "#tools"
+    },
+    {
+      "kind": "host",
+      "id": "mcode",
+      "title": "mCode（MiniMax Code）",
+      "route": "#tools"
+    },
+    {
+      "kind": "host",
+      "id": "dsh",
+      "title": "DeepSeek Harness（dsh）",
+      "route": "#tools"
+    },
+    {
+      "kind": "host",
+      "id": "pi",
+      "title": "pi（@mariozechner/pi-coding-agent）",
+      "route": "#tools"
+    },
+    {
+      "kind": "route",
+      "id": "home",
+      "title": "home",
+      "route": "#home"
+    },
+    {
+      "kind": "route",
+      "id": "diagnose",
+      "title": "diagnose",
+      "route": "#diagnose"
+    },
+    {
+      "kind": "route",
+      "id": "needs",
+      "title": "needs",
+      "route": "#needs"
+    },
+    {
+      "kind": "route",
+      "id": "feedback",
+      "title": "feedback",
+      "route": "#feedback"
+    },
+    {
+      "kind": "route",
+      "id": "flow",
+      "title": "flow",
+      "route": "#flow"
+    },
+    {
+      "kind": "route",
+      "id": "goal",
+      "title": "goal",
+      "route": "#goal"
+    },
+    {
+      "kind": "route",
+      "id": "ui",
+      "title": "ui",
+      "route": "#ui"
+    },
+    {
+      "kind": "route",
+      "id": "maint",
+      "title": "maint",
+      "route": "#maint"
+    },
+    {
+      "kind": "route",
+      "id": "test",
+      "title": "test",
+      "route": "#test"
+    },
+    {
+      "kind": "route",
+      "id": "commands",
+      "title": "commands",
+      "route": "#commands"
+    },
+    {
+      "kind": "route",
+      "id": "command",
+      "title": "command",
+      "route": "#command"
+    },
+    {
+      "kind": "route",
+      "id": "favorites",
+      "title": "favorites",
+      "route": "#favorites"
+    },
+    {
+      "kind": "route",
+      "id": "environment",
+      "title": "environment",
+      "route": "#environment"
+    },
+    {
+      "kind": "route",
+      "id": "database",
+      "title": "database",
+      "route": "#database"
+    },
+    {
+      "kind": "route",
+      "id": "tools",
+      "title": "tools",
+      "route": "#tools"
+    },
+    {
+      "kind": "route",
+      "id": "library",
+      "title": "library",
+      "route": "#library"
+    },
+    {
+      "kind": "route",
+      "id": "thinking",
+      "title": "thinking",
+      "route": "#thinking"
+    },
+    {
+      "kind": "route",
+      "id": "atlas",
+      "title": "atlas",
+      "route": "#atlas"
+    },
+    {
+      "kind": "route",
+      "id": "settings",
+      "title": "settings",
+      "route": "#settings"
+    },
+    {
+      "kind": "route",
+      "id": "practices",
+      "title": "practices",
+      "route": "#practices"
+    }
+  ],
+  "references": [
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-27",
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-28",
+      "target": "maint-01",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-29",
+      "target": "maint-02",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-30",
+      "target": "ui-01",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-31",
+      "target": "ui-04",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-32",
+      "target": "qa-01",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-33",
+      "target": "maint-05",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-34",
+      "target": "maint-06",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-35",
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-36",
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-37",
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-38",
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-39",
+      "target": "plan-17",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-40",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-41",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-42",
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-43",
+      "target": "qa-14",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-44",
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-45",
+      "target": "maint-09",
+      "valid": true
+    },
+    {
+      "kind": "chapter.solutionId",
+      "owner": "ch-46",
+      "target": "plan-19",
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-01",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-01",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-01",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-02",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-02",
+      "target": 9,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-02",
+      "target": 23,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-03",
+      "target": 9,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-03",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-03",
+      "target": 23,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-04",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-04",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-05",
+      "target": 9,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-05",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-05",
+      "target": 12,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-06",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-06",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-06",
+      "target": 11,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-06",
+      "target": 12,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-07",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-07",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-07",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-08",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-08",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-09",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-09",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-09",
+      "target": 24,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-10",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-10",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-10",
+      "target": 27,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-11",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-11",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-11",
+      "target": 24,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-11",
+      "target": 26,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-12",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-12",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-12",
+      "target": 25,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-12",
+      "target": 28,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-13",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-13",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-13",
+      "target": 25,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-13",
+      "target": 29,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-13",
+      "target": 30,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-14",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-14",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-15",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-15",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-16",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-16",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-17",
+      "target": 45,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-17",
+      "target": 46,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-18",
+      "target": 47,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "plan-18",
+      "target": 48,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-01",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-01",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-01",
+      "target": 21,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-02",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-02",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-03",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-03",
+      "target": 21,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-03",
+      "target": 22,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-04",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-04",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-04",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-05",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-05",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-05",
+      "target": 22,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-05",
+      "target": 44,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-06",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-06",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-06",
+      "target": 38,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-07",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-07",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-08",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-08",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-08",
+      "target": 36,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-08",
+      "target": 38,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-08",
+      "target": 43,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-08",
+      "target": 44,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-09",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-09",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-09",
+      "target": 31,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-09",
+      "target": 32,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-09",
+      "target": 37,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-09",
+      "target": 39,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ui-09",
+      "target": 40,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-01",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-01",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-01",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-02",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-02",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-02",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-03",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-03",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-03",
+      "target": 22,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-04",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-04",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-04",
+      "target": 36,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-05",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-05",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-05",
+      "target": 30,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-06",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-06",
+      "target": 23,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-07",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-07",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-07",
+      "target": 26,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-07",
+      "target": 27,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-07",
+      "target": 31,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-07",
+      "target": 40,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-07",
+      "target": 41,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-08",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-08",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-08",
+      "target": 33,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-08",
+      "target": 37,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-08",
+      "target": 39,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-08",
+      "target": 43,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-09",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-09",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-09",
+      "target": 32,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-09",
+      "target": 33,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-09",
+      "target": 41,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-10",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-10",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-10",
+      "target": 34,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-10",
+      "target": 42,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-11",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-11",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-11",
+      "target": 35,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-11",
+      "target": 42,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-12",
+      "target": 46,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-12",
+      "target": 50,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-13",
+      "target": 51,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-14",
+      "target": 48,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "qa-14",
+      "target": 52,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-01",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-01",
+      "target": 12,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-01",
+      "target": 15,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-02",
+      "target": 5,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-02",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-02",
+      "target": 8,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-02",
+      "target": 15,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-03",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-03",
+      "target": 8,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-03",
+      "target": 15,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-04",
+      "target": 15,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-04",
+      "target": 16,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-04",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-05",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-05",
+      "target": 16,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-05",
+      "target": 14,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-06",
+      "target": 5,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-06",
+      "target": 8,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-06",
+      "target": 23,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-07",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-07",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-07",
+      "target": 11,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-08",
+      "target": 49,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-09",
+      "target": 56,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "maint-10",
+      "target": 55,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-01",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-01",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-02",
+      "target": 15,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-03",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-03",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-04",
+      "target": 16,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-04",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-05",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-05",
+      "target": 9,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-05",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-06",
+      "target": 9,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-06",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-06",
+      "target": 21,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-07",
+      "target": 20,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-07",
+      "target": 21,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-07",
+      "target": 22,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-08",
+      "target": 1,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-08",
+      "target": 16,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-08",
+      "target": 21,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-09",
+      "target": 23,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-10",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-11",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-11",
+      "target": 21,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "dev-12",
+      "target": 52,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-01",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-01",
+      "target": 7,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-01",
+      "target": 11,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-02",
+      "target": 7,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-02",
+      "target": 11,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-03",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-04",
+      "target": 23,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-05",
+      "target": 12,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-06",
+      "target": 5,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-06",
+      "target": 8,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-07",
+      "target": 7,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-07",
+      "target": 11,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-08",
+      "target": 15,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-08",
+      "target": 16,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-09",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-09",
+      "target": 7,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-09",
+      "target": 29,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-10",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-10",
+      "target": 7,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-11",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-11",
+      "target": 7,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-12",
+      "target": 53,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-13",
+      "target": 46,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "agent-13",
+      "target": 57,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-01",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-02",
+      "target": 8,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-03",
+      "target": 2,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-03",
+      "target": 3,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-03",
+      "target": 4,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-03",
+      "target": 5,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-04",
+      "target": 2,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-05",
+      "target": 0,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-05",
+      "target": 2,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-05",
+      "target": 3,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-05",
+      "target": 5,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-06",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-06",
+      "target": 12,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-07",
+      "target": 2,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-07",
+      "target": 5,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-07",
+      "target": 6,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "setup-07",
+      "target": 8,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-01",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-01",
+      "target": 22,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-01",
+      "target": 23,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-02",
+      "target": 18,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-02",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-03",
+      "target": 14,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-04",
+      "target": 12,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-05",
+      "target": 13,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-05",
+      "target": 14,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-06",
+      "target": 13,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-06",
+      "target": 14,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-06",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-07",
+      "target": 14,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-07",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-07",
+      "target": 19,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-08",
+      "target": 14,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-08",
+      "target": 17,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-08",
+      "target": 22,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-09",
+      "target": 10,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-09",
+      "target": 11,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-09",
+      "target": 12,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-09",
+      "target": 28,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-10",
+      "target": 54,
+      "valid": true
+    },
+    {
+      "kind": "solution.relatedTerms",
+      "owner": "ops-11",
+      "target": 54,
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "dev-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "setup-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "setup-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-15",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 0,
+      "target": "plan-16",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "dev-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "dev-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "dev-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "maint-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "maint-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "maint-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-15",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 1,
+      "target": "plan-16",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 2,
+      "target": "setup-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 2,
+      "target": "ops-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 2,
+      "target": "setup-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 2,
+      "target": "setup-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 2,
+      "target": "setup-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 3,
+      "target": "setup-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 3,
+      "target": "setup-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 4,
+      "target": "setup-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 5,
+      "target": "agent-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 5,
+      "target": "ops-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 5,
+      "target": "setup-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 5,
+      "target": "maint-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 5,
+      "target": "maint-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 5,
+      "target": "setup-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 5,
+      "target": "setup-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "agent-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "dev-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "dev-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "plan-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "plan-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "plan-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "maint-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "maint-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "maint-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "setup-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "setup-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "agent-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 6,
+      "target": "agent-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 7,
+      "target": "agent-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 7,
+      "target": "agent-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 7,
+      "target": "agent-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 7,
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 7,
+      "target": "agent-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 7,
+      "target": "agent-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 8,
+      "target": "agent-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 8,
+      "target": "setup-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 8,
+      "target": "maint-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 8,
+      "target": "maint-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 8,
+      "target": "maint-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 8,
+      "target": "setup-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 9,
+      "target": "dev-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 9,
+      "target": "dev-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 9,
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 9,
+      "target": "plan-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 9,
+      "target": "plan-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "dev-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "dev-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "dev-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "plan-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "plan-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "plan-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "plan-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "ui-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "ui-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "qa-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "maint-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "ops-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "ui-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "ui-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "ui-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 10,
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 11,
+      "target": "agent-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 11,
+      "target": "agent-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 11,
+      "target": "agent-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 11,
+      "target": "plan-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 11,
+      "target": "maint-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 11,
+      "target": "ops-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 12,
+      "target": "ops-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 12,
+      "target": "agent-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 12,
+      "target": "plan-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 12,
+      "target": "plan-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 12,
+      "target": "maint-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 12,
+      "target": "setup-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 12,
+      "target": "ops-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 13,
+      "target": "ops-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 13,
+      "target": "ops-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 14,
+      "target": "ops-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 14,
+      "target": "ops-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 14,
+      "target": "maint-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 14,
+      "target": "ops-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 14,
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 14,
+      "target": "ops-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 15,
+      "target": "agent-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 15,
+      "target": "dev-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 15,
+      "target": "maint-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 15,
+      "target": "maint-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 15,
+      "target": "maint-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 15,
+      "target": "maint-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 16,
+      "target": "dev-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 16,
+      "target": "dev-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 16,
+      "target": "agent-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 16,
+      "target": "maint-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 16,
+      "target": "maint-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "agent-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "ops-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "dev-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "dev-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "plan-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "ui-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "ops-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "ops-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 17,
+      "target": "qa-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "ops-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 18,
+      "target": "qa-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "ops-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "ui-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "ui-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "qa-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "qa-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "qa-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 19,
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "dev-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 20,
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 21,
+      "target": "dev-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 21,
+      "target": "dev-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 21,
+      "target": "dev-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 21,
+      "target": "dev-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 21,
+      "target": "ui-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 21,
+      "target": "ui-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 22,
+      "target": "dev-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 22,
+      "target": "ops-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 22,
+      "target": "ui-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 22,
+      "target": "ui-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 22,
+      "target": "qa-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 22,
+      "target": "ops-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 23,
+      "target": "agent-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 23,
+      "target": "dev-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 23,
+      "target": "ops-01",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 23,
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 23,
+      "target": "plan-03",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 23,
+      "target": "qa-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 23,
+      "target": "maint-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 24,
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 24,
+      "target": "plan-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 25,
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 25,
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 26,
+      "target": "plan-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 26,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 27,
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 27,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 28,
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 28,
+      "target": "ops-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 29,
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 29,
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 30,
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 30,
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 31,
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 31,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 32,
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 32,
+      "target": "qa-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 33,
+      "target": "qa-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 33,
+      "target": "qa-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 34,
+      "target": "qa-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 35,
+      "target": "qa-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 36,
+      "target": "ui-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 36,
+      "target": "qa-04",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 37,
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 37,
+      "target": "qa-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 38,
+      "target": "ui-06",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 38,
+      "target": "ui-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 39,
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 39,
+      "target": "qa-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 40,
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 40,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 41,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 41,
+      "target": "qa-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 42,
+      "target": "qa-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 42,
+      "target": "qa-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 43,
+      "target": "ui-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 43,
+      "target": "qa-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 44,
+      "target": "ui-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 44,
+      "target": "ui-05",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 45,
+      "target": "plan-17",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 46,
+      "target": "plan-17",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 46,
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 46,
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 47,
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 48,
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 48,
+      "target": "qa-14",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 49,
+      "target": "maint-08",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 50,
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 51,
+      "target": "qa-13",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 52,
+      "target": "dev-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 52,
+      "target": "qa-14",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 53,
+      "target": "agent-12",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 54,
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 54,
+      "target": "ops-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 55,
+      "target": "maint-10",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 56,
+      "target": "maint-09",
+      "valid": true
+    },
+    {
+      "kind": "glossary.relatedSolutions",
+      "owner": 57,
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-next",
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-next",
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-next",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-new",
+      "target": "plan-01",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-new",
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-new",
+      "target": "plan-04",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-new",
+      "target": "setup-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-new",
+      "target": "dev-06",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-new",
+      "target": "qa-01",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-new",
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-brown",
+      "target": "plan-01",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-brown",
+      "target": "dev-03",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-brown",
+      "target": "plan-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-brown",
+      "target": "maint-04",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-brown",
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-bug",
+      "target": "dev-10",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-bug",
+      "target": "dev-01",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-bug",
+      "target": "agent-03",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-bug",
+      "target": "dev-02",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-feat",
+      "target": "ui-01",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-feat",
+      "target": "ui-02",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-feat",
+      "target": "dev-06",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-feat",
+      "target": "ui-04",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-feat",
+      "target": "ui-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-test",
+      "target": "qa-01",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-test",
+      "target": "qa-02",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-test",
+      "target": "qa-03",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-test",
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-ops",
+      "target": "ops-06",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-ops",
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-ops",
+      "target": "ops-08",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-clean",
+      "target": "maint-01",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-clean",
+      "target": "maint-02",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-clean",
+      "target": "maint-03",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-clean",
+      "target": "maint-04",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-clean",
+      "target": "maint-06",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal",
+      "target": "plan-03",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal",
+      "target": "plan-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal",
+      "target": "plan-06",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal",
+      "target": "ops-09",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-noskill",
+      "target": "setup-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-noskill",
+      "target": "setup-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-noskill",
+      "target": "plan-06",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-recovery",
+      "target": "agent-02",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-recovery",
+      "target": "agent-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-recovery",
+      "target": "agent-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-recovery",
+      "target": "maint-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal-contract",
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal-contract",
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal-contract",
+      "target": "plan-11",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal-contract",
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal-contract",
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-goal-contract",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-verification-loop",
+      "target": "plan-17",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-verification-loop",
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-verification-loop",
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-verification-loop",
+      "target": "qa-13",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-autonomy",
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-autonomy",
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-autonomy",
+      "target": "ops-10",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-autonomy",
+      "target": "agent-12",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-autonomy",
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-engineering-governance",
+      "target": "dev-12",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-engineering-governance",
+      "target": "maint-10",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-engineering-governance",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "scenario",
+      "owner": "sc-engineering-governance",
+      "target": "maint-09",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 0,
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 1,
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 2,
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 3,
+      "target": "ui-06",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 4,
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 5,
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 6,
+      "target": "ui-07",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 7,
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 8,
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 9,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 10,
+      "target": "plan-15",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 11,
+      "target": "plan-16",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 12,
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "guidance",
+      "owner": 13,
+      "target": "ops-10",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 0,
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 1,
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 2,
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 3,
+      "target": "plan-11",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 4,
+      "target": "ui-06",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 5,
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 6,
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "workflow",
+      "owner": 7,
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "poteto-help",
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "poteto-mode",
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "setup-pstack",
+      "target": "setup-05",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "in-your-own-words",
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "reframe",
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "sharpen",
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "ketchup",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "recall",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "bro",
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "teach",
+      "target": "agent-10",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "how",
+      "target": "agent-10",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "why",
+      "target": "agent-10",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "architect",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "arena",
+      "target": "plan-19",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "swarm",
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "interrogate",
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "blast-radius",
+      "target": "maint-08",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "tdd",
+      "target": "dev-01",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "show-me-your-work",
+      "target": "agent-12",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "figure-it-out",
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "create-verification-skill",
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "maintain-verification-skill",
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "create-formal-verification-skill",
+      "target": "qa-14",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "maintain-formal-verification-skill",
+      "target": "qa-14",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "statechart",
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "benchmark-checklist",
+      "target": "qa-13",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "correct",
+      "target": "agent-11",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "no-prose",
+      "target": "agent-11",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "no-comments",
+      "target": "maint-01",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "unslop",
+      "target": "maint-04",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "technical-writing",
+      "target": "maint-03",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "reflect",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "automate-me",
+      "target": "plan-17",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "typescript-best-practices",
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "ketchup-video",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "pstackSkills",
+      "owner": "make-bot-ui",
+      "target": "ui-01",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-laziness-protocol",
+      "target": "maint-10",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-foundational-thinking",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-redesign-from-first-principles",
+      "target": "maint-05",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-attack-the-premise",
+      "target": "dev-12",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-subtract-before-you-add",
+      "target": "maint-10",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-minimize-reader-load",
+      "target": "maint-10",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-outcome-oriented-execution",
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-experience-first",
+      "target": "ui-06",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-exhaust-the-design-space",
+      "target": "plan-19",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-build-the-lever",
+      "target": "plan-17",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-model-the-domain",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-boundary-discipline",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-type-system-discipline",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-make-operations-idempotent",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-migrate-callers-then-delete-legacy-apis",
+      "target": "maint-08",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-separate-before-serializing-shared-state",
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-prove-it-works",
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-fix-root-causes",
+      "target": "dev-12",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-sequence-verifiable-units",
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-test-behavior-not-implementation",
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-explain-the-number",
+      "target": "qa-13",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-guard-the-context-window",
+      "target": "agent-07",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-never-block-on-the-human",
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "principles",
+      "owner": "principle-encode-lessons-in-structure",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "authoring-a-skill",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "autonomous-run",
+      "target": "ops-10",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "autopilot-full",
+      "target": "ops-10",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "autopilot-stack",
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "babysit",
+      "target": "ops-09",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "bug-fix",
+      "target": "dev-01",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "eval",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "feature",
+      "target": "dev-06",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "hillclimb",
+      "target": "qa-13",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "investigation",
+      "target": "plan-03",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "multi-phase-plan",
+      "target": "plan-12",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "opening-a-pr",
+      "target": "dev-02",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "pause-safely",
+      "target": "agent-12",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "perf-issue",
+      "target": "qa-13",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "prototype",
+      "target": "plan-19",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "refactoring",
+      "target": "maint-10",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "runtime-forensics",
+      "target": "dev-10",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "session-pickup",
+      "target": "maint-07",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "shipping",
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "trace-forensics",
+      "target": "dev-10",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "visual-parity",
+      "target": "ui-07",
+      "valid": true
+    },
+    {
+      "kind": "playbooks",
+      "owner": "worktree-cleanup",
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "交付瓶颈与管理杠杆",
+      "target": "plan-17",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "交付瓶颈与管理杠杆",
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "工程原则与架构减法",
+      "target": "plan-18",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "工程原则与架构减法",
+      "target": "maint-10",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "工程原则与架构减法",
+      "target": "dev-12",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "工程原则与架构减法",
+      "target": "maint-08",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "plan-15",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "plan-14",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "ui-09",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "qa-08",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "qa-09",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "qa-10",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "需求、审美与测试捷径",
+      "target": "qa-11",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "多 Agent 与个人知识源",
+      "target": "ops-11",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "多 Agent 与个人知识源",
+      "target": "ops-10",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "多 Agent 与个人知识源",
+      "target": "agent-12",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "多 Agent 与个人知识源",
+      "target": "maint-09",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "实践者与工具选择",
+      "target": "plan-19",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "实践者与工具选择",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "实践者与工具选择",
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "逐步落地而非一口吃成胖子",
+      "target": "qa-12",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "逐步落地而非一口吃成胖子",
+      "target": "qa-07",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "逐步落地而非一口吃成胖子",
+      "target": "agent-13",
+      "valid": true
+    },
+    {
+      "kind": "topics",
+      "owner": "逐步落地而非一口吃成胖子",
+      "target": "ops-10",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-09",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-10",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-11",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "qa-05",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-02",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "ops-06",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "ops-08",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-08",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-13",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "agent-09",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "ops-06",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "ops-07",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "ops-08",
+      "valid": true
+    },
+    {
+      "kind": "ui literal",
+      "owner": "html",
+      "target": "plan-01",
+      "valid": true
+    }
+  ],
+  "broken": [],
+  "duplicates": [],
+  "sourceNote": "metadata verificationStatus 81 is stale; use solution count 95; preserve original bytes as reference, candidate UI derives count; production change only after approval."
+}

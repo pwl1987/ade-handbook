@@ -1,0 +1,774 @@
+[
+  {
+    "id": 0,
+    "name": "绿地项目 (Greenfield)",
+    "cat": "引擎与起点",
+    "plain": "从零开始建新项目；最怕需求没对齐就堆烂代码。",
+    "say": "先用第一性原理做立项访谈，对齐 spec.md 再建文件。",
+    "relatedSolutions": [
+      "dev-05",
+      "setup-01",
+      "plan-01",
+      "plan-02",
+      "plan-04",
+      "setup-05",
+      "plan-08",
+      "plan-09",
+      "plan-10",
+      "plan-11",
+      "plan-12",
+      "plan-13",
+      "plan-14",
+      "plan-15",
+      "plan-16"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "棕地项目 (Brownfield)",
+    "cat": "引擎与起点",
+    "plain": "接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。",
+    "say": "先只读摸清调用链并跑通基线测试，再做最小改动。",
+    "relatedSolutions": [
+      "dev-03",
+      "dev-08",
+      "dev-01",
+      "plan-01",
+      "plan-07",
+      "maint-01",
+      "maint-05",
+      "maint-07",
+      "plan-08",
+      "plan-09",
+      "plan-10",
+      "plan-11",
+      "plan-12",
+      "plan-13",
+      "plan-14",
+      "plan-15",
+      "plan-16"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "ADE / Harness",
+    "cat": "引擎与起点",
+    "plain": "包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 AI 能不能写出稳定代码。",
+    "say": "把 lint、单测和冒烟封装成统一退出码命令，给 Harness 稳定反馈。",
+    "relatedSolutions": [
+      "setup-03",
+      "ops-05",
+      "setup-04",
+      "setup-05",
+      "setup-07"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "MCP (Model Context Protocol)",
+    "cat": "引擎与起点",
+    "plain": "给 AI 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 CLI，MCP 默认只开最小只读权限。",
+    "say": "先检查哪些能力用本地 CLI 就能完成，仅在必要时配置只读 MCP。",
+    "relatedSolutions": [
+      "setup-03",
+      "setup-05"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Hooks / Extensions",
+    "cat": "引擎与起点",
+    "plain": "在工具执行前后自动触发的脚本或插件（如 pi 的 TypeScript Extension），用于拦截危险命令或自动跑测试。",
+    "say": "配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。",
+    "relatedSolutions": [
+      "setup-03"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Skill (SKILL.md)",
+    "cat": "引擎与起点",
+    "plain": "把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。",
+    "say": "把这个验收或审查流程沉淀成 SKILL.md，按需加载调用。",
+    "relatedSolutions": [
+      "agent-06",
+      "ops-01",
+      "setup-03",
+      "maint-02",
+      "maint-06",
+      "setup-05",
+      "setup-07"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Context Engineering",
+    "cat": "规则与沟通",
+    "plain": "上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。",
+    "say": "把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。",
+    "relatedSolutions": [
+      "agent-01",
+      "dev-10",
+      "dev-03",
+      "plan-01",
+      "plan-06",
+      "plan-07",
+      "maint-02",
+      "maint-03",
+      "maint-07",
+      "setup-06",
+      "setup-07",
+      "agent-09",
+      "agent-10",
+      "agent-11"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Context Rot (上下文腐烂)",
+    "cat": "规则与沟通",
+    "plain": "单次对话聊太长、报错太多导致 AI 注意力涣散、开始忽略规则或胡乱改代码。",
+    "say": "停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。",
+    "relatedSolutions": [
+      "agent-01",
+      "agent-07",
+      "agent-02",
+      "agent-09",
+      "agent-10",
+      "agent-11"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Progressive Disclosure",
+    "cat": "规则与沟通",
+    "plain": "渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。",
+    "say": "根目录规则只保留有证据的必要约束，细节按需读取，不设绝对行数。",
+    "relatedSolutions": [
+      "agent-06",
+      "setup-02",
+      "maint-02",
+      "maint-03",
+      "maint-06",
+      "setup-07"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Reflect & Reverse",
+    "cat": "规则与沟通",
+    "plain": "重述与反问：逼 AI 在写第一行代码前先复述目标并追问所有歧义点。",
+    "say": "先别写代码，用你的话重述我的目标并向我反问模糊处。",
+    "relatedSolutions": [
+      "dev-05",
+      "dev-06",
+      "plan-02",
+      "plan-03",
+      "plan-05"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "SDD (规格驱动开发)",
+    "cat": "规则与沟通",
+    "plain": "规格定义预期，代码和实测证明实际；冲突需要审定，不能仅信文档。",
+    "say": "先对齐 spec.md 和状态流转表，确认后再开始编码。",
+    "relatedSolutions": [
+      "dev-05",
+      "dev-06",
+      "dev-11",
+      "plan-03",
+      "plan-04",
+      "plan-05",
+      "plan-06",
+      "ui-01",
+      "ui-02",
+      "qa-03",
+      "maint-04",
+      "ops-09",
+      "ui-06",
+      "ui-07",
+      "ui-08",
+      "ui-09"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Ralph Loop",
+    "cat": "规则与沟通",
+    "plain": "无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。",
+    "say": "只完成 todo.md 下一项，测试全绿后提交并更新交接状态。",
+    "relatedSolutions": [
+      "agent-07",
+      "agent-01",
+      "agent-02",
+      "plan-06",
+      "maint-07",
+      "ops-09"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Git Worktree (工作树)",
+    "cat": "协作与CI",
+    "plain": "同一仓库检出多个外层独立目录，让多个 Agent 并行开发互不覆盖文件。",
+    "say": "在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。",
+    "relatedSolutions": [
+      "ops-04",
+      "agent-05",
+      "plan-05",
+      "plan-06",
+      "maint-01",
+      "setup-06",
+      "ops-09"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Parallel Matrix CI",
+    "cat": "协作与CI",
+    "plain": "把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。",
+    "say": "把互不依赖的检查拆成并行 Job 与分片矩阵，全部通过后再构建。",
+    "relatedSolutions": [
+      "ops-05",
+      "ops-06"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Self-Hosted Runner",
+    "cat": "协作与CI",
+    "plain": "用自己服务器跑 CI/CD（可连内网/复用缓存），严禁绑定公开仓库跑外部 PR。",
+    "say": "配置私有库自托管 CD，通过镜像仓库传递不可变 digest 并支持独立回滚。",
+    "relatedSolutions": [
+      "ops-05",
+      "ops-03",
+      "maint-05",
+      "ops-06",
+      "ops-07",
+      "ops-08"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Slop / Unslop",
+    "cat": "测试与质量",
+    "plain": "Slop 指 AI 堆砌的冗余封装与死代码；Unslop 即在不改行为的前提下精简瘦身。",
+    "say": "做一次 Unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。",
+    "relatedSolutions": [
+      "agent-08",
+      "dev-02",
+      "maint-01",
+      "maint-02",
+      "maint-03",
+      "maint-04"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "特征测试 (Characterization)",
+    "cat": "测试与质量",
+    "plain": "改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。",
+    "say": "先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。",
+    "relatedSolutions": [
+      "dev-08",
+      "dev-04",
+      "agent-08",
+      "maint-04",
+      "maint-05"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "假通过 (Fake Pass)",
+    "cat": "测试与质量",
+    "plain": "测试看着全绿，其实是 AI 把核心逻辑 Mock 掉了或偷偷删了失败断言。",
+    "say": "只读核查测试代码，排查是否存在过度 Mock、写死返回值或删减断言。",
+    "relatedSolutions": [
+      "agent-03",
+      "ops-01",
+      "dev-01",
+      "dev-04",
+      "plan-07",
+      "ui-04",
+      "qa-01",
+      "qa-02",
+      "qa-03",
+      "qa-05",
+      "qa-06",
+      "ops-06",
+      "ops-07",
+      "ops-08",
+      "qa-07",
+      "qa-08",
+      "qa-09",
+      "qa-10",
+      "qa-11"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "乱序与模糊测试",
+    "cat": "测试与质量",
+    "plain": "随机打乱测试顺序抓状态污染，用空值/Emoji/超长脏数据探测边界崩溃。",
+    "say": "开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。",
+    "relatedSolutions": [
+      "ops-02",
+      "qa-01",
+      "qa-02",
+      "qa-04",
+      "qa-07",
+      "qa-08",
+      "qa-09",
+      "qa-10",
+      "qa-11"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "类人探索性测试",
+    "cat": "测试与质量",
+    "plain": "模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。",
+    "say": "模拟真实用户的非常规操作做探索性测试，按 P0/P1/P2 报告缺陷。",
+    "relatedSolutions": [
+      "ops-02",
+      "ui-04",
+      "ui-05",
+      "qa-01",
+      "qa-02",
+      "qa-04",
+      "qa-05",
+      "ops-07"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Design Tokens & CLS",
+    "cat": "交互与安全",
+    "plain": "用统一 CSS 变量管颜色/字号/间距；CLS 指切换或加载时不乱跳的布局稳定性。",
+    "say": "先提取统一 Design Tokens，补齐五态界面并消除切换时的布局抖动。",
+    "relatedSolutions": [
+      "dev-07",
+      "ui-01",
+      "ui-02",
+      "ui-03",
+      "ui-04",
+      "ui-05",
+      "ui-06",
+      "ui-07",
+      "ui-08",
+      "ui-09"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Optimistic UI (乐观反馈)",
+    "cat": "交互与安全",
+    "plain": "点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。",
+    "say": "给提交、复制和切换操作加上即时状态反馈与防重复提交保护。",
+    "relatedSolutions": [
+      "dev-07",
+      "dev-06",
+      "dev-08",
+      "dev-11",
+      "ui-01",
+      "ui-03"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Error Boundary (故障隔离)",
+    "cat": "交互与安全",
+    "plain": "局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。",
+    "say": "为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。",
+    "relatedSolutions": [
+      "dev-07",
+      "ops-01",
+      "ui-03",
+      "ui-05",
+      "qa-03",
+      "ops-08"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Slopsquatting (幻觉依赖投毒)",
+    "cat": "交互与安全",
+    "plain": "攻击者抢注 AI 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。",
+    "say": "装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。",
+    "relatedSolutions": [
+      "agent-04",
+      "dev-09",
+      "ops-01",
+      "plan-02",
+      "plan-03",
+      "qa-06",
+      "maint-06"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "PRD（产品需求文档）",
+    "cat": "规则与沟通",
+    "plain": "讲清为什么做、为谁做、做什么、怎么判断做对；不是代码方案。",
+    "say": "先帮我确认实际需求和验收，再写最小 PRD。",
+    "relatedSolutions": [
+      "plan-09",
+      "plan-11"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Goal（研发目标合同）",
+    "cat": "规则与沟通",
+    "plain": "把已确认需求转成有边界、可验证、可停止的一批工作。",
+    "say": "请从已确认 PRD 生成 Goal 合同、任务和验收。",
+    "relatedSolutions": [
+      "plan-12",
+      "plan-13"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "AC（验收条件）",
+    "cat": "测试与质量",
+    "plain": "用户或测试可以观察并确认完成的具体条件。",
+    "say": "每个功能对应一个可观察验收 ID 和证据。",
+    "relatedSolutions": [
+      "plan-11",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Feature Map（功能地图）",
+    "cat": "规则与沟通",
+    "plain": "按真实用户入口组织的功能清单，包含操作方式、验证和已知陷阱。",
+    "say": "先做功能地图，区分真实可用和计划，验证改动后同步维护。",
+    "relatedSolutions": [
+      "plan-10",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Epic / Story（大任务 / 用户故事）",
+    "cat": "协作与CI",
+    "plain": "大目标拆成具体用户可使用的增量，而不是机械地按文件拆。",
+    "say": "按用户价值和依赖拆任务，每项验收独立可测。",
+    "relatedSolutions": [
+      "plan-12",
+      "ops-09"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "PASS / PARTIAL / BLOCKED / NOT_RUN",
+    "cat": "测试与质量",
+    "plain": "已实测通过 / 部分完成 / 有明确阻碍 / 未测试；分别报告，不混为一谈。",
+    "say": "用普通话解释状态、影响、证据及下一步。",
+    "relatedSolutions": [
+      "agent-09",
+      "plan-13"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Exact SHA（精确提交）",
+    "cat": "协作与CI",
+    "plain": "代码某个确切的版本标识，CI 必须对应实际交付的那一版。",
+    "say": "用实际候选 SHA 核对测试与 CI，不用其他版本的绿灯。",
+    "relatedSolutions": [
+      "plan-13",
+      "qa-05"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Statechart（状态图）",
+    "cat": "交互与安全",
+    "plain": "说明从等待到成功、失败、取消和重试如何变化的图。",
+    "say": "先画大白话状态图，再验证不变量和异常路径。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Invariant（不变量）",
+    "cat": "测试与质量",
+    "plain": "任何合法操作都不得打破的业务底线。",
+    "say": "把关键底线写为可执行断言，并找反例。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-09"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Property Test（性质测试）",
+    "cat": "测试与质量",
+    "plain": "不只测一个样本，而是用许多生成输入检查同一条规则。",
+    "say": "围绕关键不变量生成合法与边界输入，保留失败种子。",
+    "relatedSolutions": [
+      "qa-08",
+      "qa-09"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Mutation Test（变异测试）",
+    "cat": "测试与质量",
+    "plain": "在隔离副本制造小错误，检查现有测试能否抓住。",
+    "say": "用可恢复变体检查关键测试，不提交变体。",
+    "relatedSolutions": [
+      "qa-10"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Golden Test（黄金样本）",
+    "cat": "测试与质量",
+    "plain": "拿已审定的标准输出和新输出比较，可规范化无关动态字段。",
+    "say": "确认标准样本后复核真实输出与数据回读。",
+    "relatedSolutions": [
+      "qa-11"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "感知延迟 / Perceived latency",
+    "cat": "交互与安全",
+    "plain": "用户感觉等待了多久，未必等于真实耗时；两者都应测量。",
+    "say": "量化实际延迟和用户感受，不用假进度掩盖失败。",
+    "relatedSolutions": [
+      "ui-08",
+      "qa-04"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "优雅降级 / Graceful degradation",
+    "cat": "交互与安全",
+    "plain": "部分能力故障仍尽量保留核心工作，明确告知用户。",
+    "say": "试验故障场景和降级路径，不能静默丢数据。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-08"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "信息气味 / Information scent",
+    "cat": "交互与安全",
+    "plain": "按钮、导航和标签让人一眼知道点进去会发生什么。",
+    "say": "用关键用户旅程检查标签和入口是否直观。",
+    "relatedSolutions": [
+      "ui-06",
+      "ui-08"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "活性 / Liveness",
+    "cat": "测试与质量",
+    "plain": "正常条件下任务最终能继续或结束，而非无限等待。",
+    "say": "验证超时、重试和取消，记录假设与失败条件。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-08"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "无死锁 / Deadlock freedom",
+    "cat": "测试与质量",
+    "plain": "系统没有因相互等待而永久卡住的状态；不等于一定高性能。",
+    "say": "对并发协议核实锁顺序与最小反例。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "线性一致性 / Linearizability",
+    "cat": "测试与质量",
+    "plain": "并发操作看起来像在调用和返回之间某一时刻原子生效；并非所有系统都要求。",
+    "say": "说明一致性需求，验证关键并发操作的可观察行为。",
+    "relatedSolutions": [
+      "qa-07",
+      "qa-09"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "空真 / Vacuously true",
+    "cat": "测试与质量",
+    "plain": "断言没覆盖到任何真实对象却通过，例如空数据循环全绿。",
+    "say": "用非空实际样本及故障反例确认断言确实生效。",
+    "relatedSolutions": [
+      "qa-10",
+      "qa-11"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Coyote time / 宽容输入窗口",
+    "cat": "交互与安全",
+    "plain": "游戏中短时宽限输入；普通应用可类比容错，但不应放宽关键授权。",
+    "say": "先判断用户操作是否需要容错，并验证边界行为。",
+    "relatedSolutions": [
+      "ui-08",
+      "qa-08"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Hitstop / Impact frame（反馈强调）",
+    "cat": "交互与安全",
+    "plain": "游戏中的短暂停顿或视觉强调；适合表达动作反馈，不是所有界面都要加动画。",
+    "say": "仅给有意义操作及时反馈，尊重减少动画设置。",
+    "relatedSolutions": [
+      "ui-08",
+      "ui-05"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Limiting step（限制步骤）",
+    "cat": "工程治理",
+    "plain": "决定整条交付链速度的最慢环节。",
+    "say": "测量等待、执行与返工，优先改最慢环节。",
+    "relatedSolutions": [
+      "plan-17"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Managerial leverage（管理杠杆）",
+    "cat": "工程治理",
+    "plain": "一次自动化或硬护栏让未来重复任务受益。",
+    "say": "先验证重复成本，再制作可重跑入口。",
+    "relatedSolutions": [
+      "plan-17",
+      "qa-12",
+      "agent-13"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Data shape（数据结构）",
+    "cat": "架构与状态",
+    "plain": "业务对象长什么样、谁能更改、哪些组合不合法。",
+    "say": "先定真实业务结构和边界再写逻辑。",
+    "relatedSolutions": [
+      "plan-18"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Idempotency（幂等）",
+    "cat": "架构与状态",
+    "plain": "同一操作重试多次应收敛到同一合法结果。",
+    "say": "验证重复请求不会重复写入或重复扣费。",
+    "relatedSolutions": [
+      "plan-18",
+      "qa-14"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Blast radius（影响范围）",
+    "cat": "架构与状态",
+    "plain": "一次改动可能影响多少调用方、数据和用户功能。",
+    "say": "列调用链并对高风险路径做可重跑探针。",
+    "relatedSolutions": [
+      "maint-08"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Launch / Doctor / Drive",
+    "cat": "测试与验证",
+    "plain": "可重复启动、只读健康诊断和实际操作三种验证入口。",
+    "say": "复用现有命令并检查真实版本与副作用。",
+    "relatedSolutions": [
+      "qa-12"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Counter-metric（反指标）",
+    "cat": "测试与验证",
+    "plain": "提升一个指标时可能下降的其他指标。",
+    "say": "同时报告延迟、内存、正确性与错误率。",
+    "relatedSolutions": [
+      "qa-13"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Counterexample（反例）",
+    "cat": "测试与验证",
+    "plain": "能够推翻某个假设或性质的具体可复现输入或行为。",
+    "say": "用最小反例验证检查器不是假绿灯。",
+    "relatedSolutions": [
+      "dev-12",
+      "qa-14"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Append-only runlog（只追加运行日志）",
+    "cat": "Agent 治理",
+    "plain": "保留事件顺序和证据；后续更正用追加记录。",
+    "say": "记录任务、时间、决定、理由与证据，不存密钥。",
+    "relatedSolutions": [
+      "agent-12"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "DAG（有向无环依赖图）",
+    "cat": "Agent 治理",
+    "plain": "任务有先后依赖，不能形成自己等待自己的环。",
+    "say": "先排好依赖与唯一写入者再并发。",
+    "relatedSolutions": [
+      "ops-11",
+      "ops-10"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Tidy First（先整理）",
+    "cat": "工程治理",
+    "plain": "先以小步结构整理降低变更难度，再改业务行为。",
+    "say": "独立回归每一批，别借机大改。",
+    "relatedSolutions": [
+      "maint-10"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "TTL / Provenance（有效期 / 来源溯源）",
+    "cat": "知识治理",
+    "plain": "知识需要复审日期和可追溯出处，不是永久真理。",
+    "say": "标发布日期、采集日、适用版本与替代链。",
+    "relatedSolutions": [
+      "maint-09"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Eval（评测）",
+    "cat": "Agent 治理",
+    "plain": "用固定真实任务和可比较指标验证 Agent 或规则效果。",
+    "say": "设正常、模糊、对抗与留出场景；同时测成本与正确性。",
+    "relatedSolutions": [
+      "agent-13"
+    ]
+  }
+]
+
