@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>从零到上线：ADE / AI Agent 协同开发小白实战手册</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  :root { --accent:#286149; --fg:#25312b; --muted:#68786d; --line:#dce5df; --paper:#fff; --code:#f3f6f4; }
+  html { scroll-behavior: smooth; }
+  body { max-width: 1080px; margin: auto; padding: 34px 28px 70px; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color:var(--fg); background:var(--paper); font-size: 16px; line-height: 1.8; }
+  h1,h2,h3,h4 { color:#17452e; line-height:1.35; scroll-margin-top: 22px; }
+  h1 { font-size:2rem; border-bottom: 2px solid var(--accent); padding-bottom:12px; margin-top:2em; }
+  h2 { font-size:1.55rem; margin-top:2.2em; border-bottom:1px solid var(--line); padding-bottom:8px; }
+  h3 { font-size:1.18rem; margin-top:1.7em; } h4 {font-size:1.07rem}
+  #TOC { background:#f6f9f7; border:1px solid var(--line); border-radius:12px; padding:20px 28px; margin:24px auto 34px; }
+  #TOC a { color:#1d5037; } #TOC ul { padding-left:1.2rem; }
+  a { color:#175c48; text-decoration-thickness:1px; text-underline-offset:3px; }
+  blockquote { margin-left:0; border-left:4px solid #6c987d; background:#f4f8f5; padding:8px 18px; }
+  table { width:100%; border-collapse:collapse; margin:1.2rem 0; display:block; overflow-x:auto; }
+  th,td { border:1px solid var(--line); padding:9px 12px; vertical-align:top; }
+  th { background:#e9f2ec; text-align:left; } tr:nth-child(even) { background:#fafcfb; }
+  pre { position:relative; overflow:auto; background:var(--code) !important; border:1px solid var(--line); border-radius:9px; padding:38px 14px 14px !important; line-height:1.6; white-space:pre; max-width:100%; }
+  code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92em; }
+  :not(pre)>code { background:#eef2ef; border-radius:4px; padding:.12em .3em; overflow-wrap:anywhere; }
+  pre code { white-space:pre; color:#26312b; }
+  .copy-code { position:absolute; top:8px; right:9px; background:#fff; color:#17452e; border:1px solid #abc5b3; border-radius:6px; padding:4px 12px; font:inherit; font-size:12px; cursor:pointer; }
+  .copy-code:focus-visible { outline:2px solid #286149; outline-offset:2px; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.5rem 0; }
+  @media (max-width:650px) { body{padding:18px 15px; font-size:15px;} h1{font-size:1.65rem;} #TOC{padding:12px 18px;} }
+  @media print { .copy-code{display:none} body{max-width:none; padding:0; font-size:10pt;} pre{padding:8px !important; white-space:pre-wrap; overflow-wrap:anywhere;} pre code{white-space:pre-wrap;} #TOC{break-after:page;} h1,h2,h3{break-after:avoid;} }
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#从零到上线ade--ai-agent-协同开发小白实战手册"
+id="toc-从零到上线ade--ai-agent-协同开发小白实战手册">从零到上线：ADE /
+AI Agent 协同开发小白实战手册</a>
+<ul>
+<li><a href="#0-先分清绿地项目和棕地项目"
+id="toc-0-先分清绿地项目和棕地项目">0. 先分清绿地项目和棕地项目</a></li>
+</ul></li>
+<li><a href="#第一篇所有项目先学的共同基础"
+id="toc-第一篇所有项目先学的共同基础">第一篇：所有项目先学的共同基础</a>
+<ul>
+<li><a href="#1-先认识你需要的东西" id="toc-1-先认识你需要的东西">1.
+先认识你需要的东西</a></li>
+<li><a href="#2-从零安装操作系统环境" id="toc-2-从零安装操作系统环境">2.
+从零安装操作系统环境</a></li>
+<li><a href="#3-开发测试部署环境怎么配置"
+id="toc-3-开发测试部署环境怎么配置">3.
+开发、测试、部署环境怎么配置</a></li>
+<li><a href="#4-git-和-github让任何工作都可以找回协作审计"
+id="toc-4-git-和-github让任何工作都可以找回协作审计">4. Git 和
+GitHub：让任何工作都可以找回、协作、审计</a></li>
+</ul></li>
+<li><a href="#第二篇ai-agent--ade-怎样安装赋能和沟通"
+id="toc-第二篇ai-agent--ade-怎样安装赋能和沟通">第二篇：AI Agent / ADE
+怎样安装、赋能和沟通</a>
+<ul>
+<li><a href="#5-选择开发工具不必同时使用所有"
+id="toc-5-选择开发工具不必同时使用所有">5.
+选择开发工具，不必同时使用所有</a></li>
+</ul></li>
+<li><a href="#第三篇绿地项目从无到有一次真正做出来"
+id="toc-第三篇绿地项目从无到有一次真正做出来">第三篇：绿地项目——从无到有，一次真正做出来</a>
+<ul>
+<li><a href="#6-第一个实战练习任务清单应用"
+id="toc-6-第一个实战练习任务清单应用">6.
+第一个实战练习：任务清单应用</a></li>
+<li><a href="#7-绿地正式项目的完整流程从想法到交付"
+id="toc-7-绿地正式项目的完整流程从想法到交付">7.
+绿地正式项目的完整流程：从想法到交付</a></li>
+</ul></li>
+<li><a href="#第四篇棕地项目接管已有项目修复与持续演进"
+id="toc-第四篇棕地项目接管已有项目修复与持续演进">第四篇：棕地项目——接管已有项目、修复与持续演进</a>
+<ul>
+<li><a href="#8-棕地项目操作顺序必须先理解"
+id="toc-8-棕地项目操作顺序必须先理解">8.
+棕地项目操作顺序（必须先理解）</a></li>
+</ul></li>
+<li><a href="#第五篇开发之后如何验证上线和回滚"
+id="toc-第五篇开发之后如何验证上线和回滚">第五篇：开发之后如何验证、上线和回滚</a>
+<ul>
+<li><a href="#9-从代码能跑到用户真的能用"
+id="toc-9-从代码能跑到用户真的能用">9.
+从「代码能跑」到「用户真的能用」</a></li>
+<li><a href="#10-github-actions-ci到底怎么配"
+id="toc-10-github-actions-ci到底怎么配">10. GitHub Actions
+CI：到底怎么配</a></li>
+<li><a href="#11-部署与上线不要让-agent-直接上生产试错"
+id="toc-11-部署与上线不要让-agent-直接上生产试错">11. 部署与上线：不要让
+Agent 直接上生产试错</a></li>
+</ul></li>
+<li><a href="#第六篇怎样和-ade-沟通让-ai-更快更靠谱"
+id="toc-第六篇怎样和-ade-沟通让-ai-更快更靠谱">第六篇：怎样和 ADE
+沟通，让 AI 更快、更靠谱</a>
+<ul>
+<li><a href="#12-提问不靠超级提示词靠可验证的契约"
+id="toc-12-提问不靠超级提示词靠可验证的契约">12.
+提问不靠「超级提示词」，靠可验证的契约</a></li>
+<li><a href="#13-多-agent规则精简与持续自动化"
+id="toc-13-多-agent规则精简与持续自动化">13. 多
+Agent、规则精简与持续自动化</a></li>
+</ul></li>
+<li><a href="#第七篇可复制的模板清单与日常排障"
+id="toc-第七篇可复制的模板清单与日常排障">第七篇：可复制的模板、清单与日常排障</a>
+<ul>
+<li><a href="#14-提示词库可直接复制自行替换括号"
+id="toc-14-提示词库可直接复制自行替换括号">14.
+提示词库（可直接复制，自行替换括号）</a></li>
+<li><a href="#15-常见故障排查小白遇到问题先看这张表"
+id="toc-15-常见故障排查小白遇到问题先看这张表">15.
+常见故障排查（小白遇到问题先看这张表）</a></li>
+<li><a href="#16-一页式执行清单推荐打印或放在项目-wiki"
+id="toc-16-一页式执行清单推荐打印或放在项目-wiki">16.
+一页式执行清单（推荐打印或放在项目 wiki）</a></li>
+<li><a href="#17-学习安排七天掌握一个完整闭环"
+id="toc-17-学习安排七天掌握一个完整闭环">17.
+学习安排：七天掌握一个完整闭环</a></li>
+<li><a href="#18-参考来源与本手册的边界"
+id="toc-18-参考来源与本手册的边界">18. 参考来源与本手册的边界</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="从零到上线ade--ai-agent-协同开发小白实战手册">从零到上线：ADE /
+AI Agent 协同开发小白实战手册</h1>
+<p><strong>V1.0｜2026-12-24｜适用：个人开发者、非科班产品负责人、技术人员和小团队</strong></p>
+<blockquote>
+<p>ADE 在本手册中指 Agent Development Environment（带 AI Agent
+的开发环境），是习惯用语，并不是一种必须购买的产品或统一标准。Cursor、VS
+Code + Agent、Codex、Claude Code 等都可以是你的
+ADE。不同宿主支持的命令和插件格式不完全相同，不能把一种工具的配置原样用于另一种工具。</p>
+</blockquote>
+<p>本手册的目标不是让你成为背命令的程序员，而是让你能独立完成：<strong>提出正确的需求
+→ 让 AI 理解 → 做出正确设计 → 编写代码 → 验证真实功能 → 保护代码和数据 →
+安全发布 → 持续维护。</strong></p>
+<p>配套文件：<code>ADE-实战练习包.zip</code>。解压后进入
+<code>lesson-demo</code>，可以从现成的练习项目开始，也可以用它理解新项目的基本目录、CI、容器、Issue、PR
+和验证 Skill。</p>
+<blockquote>
+<p>阅读方式：完全零基础先看第 0～5 章，再做第 6
+章练习。已有代码的项目直接走第 8 章，但先补齐第 1～5
+章所缺环境。以后遇到具体问题，查第 11～15
+章的提示词、检查表和故障排查。</p>
+</blockquote>
+<hr />
+<h2 id="0-先分清绿地项目和棕地项目">0. 先分清绿地项目和棕地项目</h2>
+<h3 id="01-两类项目不是两套技术而是两种起点">0.1
+两类项目不是两套技术，而是两种起点</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项目类型</th>
+<th>绿地 Greenfield</th>
+<th>棕地 Brownfield</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>起点</td>
+<td>尚未开发，或者可以自由设计新系统</td>
+<td>已有代码、数据、依赖、用户、历史决策</td>
+</tr>
+<tr class="even">
+<td>首要工作</td>
+<td>明确要解决什么问题、最小范围、验收条件</td>
+<td>先复原现状、启动基线、找真实问题和约束</td>
+</tr>
+<tr class="odd">
+<td>第一份产物</td>
+<td>需求说明＋可运行最小骨架＋验收测试</td>
+<td>当前状态证据、风险清单、可重复的基线测试</td>
+</tr>
+<tr class="even">
+<td>最忌讳</td>
+<td>先选框架、先写大量代码、过度架构</td>
+<td>直接重构、换技术栈、覆盖本地未提交代码</td>
+</tr>
+<tr class="odd">
+<td>典型任务</td>
+<td>新建待办系统、工具网站、内部审批应用</td>
+<td>给旧系统增功能、修 Bug、升级依赖、迁移数据</td>
+</tr>
+<tr class="even">
+<td>验收</td>
+<td>用户旅程真的从头走通</td>
+<td>原有行为不回归，新增目标也通过</td>
+</tr>
+<tr class="odd">
+<td>失败时</td>
+<td>允许推翻低成本原型</td>
+<td>优先保持原系统可运行和数据可恢复</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断方法：</strong>
+即使项目是你的新想法，只要要接已有系统、数据或用户，它就至少包含棕地部分。一个应用的新增模块可以按绿地设计，但与旧系统的接口和迁移必须按棕地治理。</p>
+<h3 id="02-两条路线图">0.2 两条路线图</h3>
+<pre class="mermaid"><code>flowchart TD
+  A[明确项目类型] --&gt; B{绿地还是棕地}
+  B --&gt;|绿地| C[定义用户/目标/不做范围]
+  C --&gt; D[选择最小技术栈并做原型]
+  D --&gt; E[建立可运行骨架、Git、CI]
+  B --&gt;|棕地| F[只读盘点代码、历史、环境和数据]
+  F --&gt; G[同步与保护本地状态、运行现有系统]
+  G --&gt; H[记录基线、复现问题、补测试]
+  E --&gt; I[定义小任务与验收]
+  H --&gt; I
+  I --&gt; J[单个Agent实施]
+  J --&gt; K[自动检查＋真实操作]
+  K --&gt; L{证据达标?}
+  L --&gt;|否| J
+  L --&gt;|是| M[PR审查＋CI]
+  M --&gt; N[测试环境发布]
+  N --&gt; O[人工上线决定＋回滚准备]
+  O --&gt; P[生产运行、观察、维护]</code></pre>
+<h3 id="03-先记住七句原则">0.3 先记住七句原则</h3>
+<ol type="1">
+<li><strong>目标与验收要明确，技术细节不要全部替 Agent
+决定。</strong></li>
+<li><strong>先理解、再设计、再写代码；已有系统先复现。</strong></li>
+<li>代码行数越少不代表越好，但新增复杂度必须有理由。</li>
+<li>AI 写字很快，真正的瓶颈是无法自动验证的结果。</li>
+<li>重复的约束优先变成代码检查、类型、Lint、测试，而不是越来越长的提示词。</li>
+<li>首先把一个 Agent 用好，再做多 Agent 并发。</li>
+<li>所有发布都应有证据、授权和回滚路径，禁止用“应该没问题”代替验收。</li>
+</ol>
+<p>pstack
+的思想与这里一致：对任务按调查、缺陷、功能、重构、性能等类型选流程；让
+Agent
+提供可复现的证据。它是一套实践工具，不等同于必装底层架构，也不是所有宿主都可直接安装。<a
+href="https://github.com/cursor/plugins/tree/main/pstack">pstack
+官方仓库</a></p>
+<hr />
+<h1
+id="第一篇所有项目先学的共同基础">第一篇：所有项目先学的共同基础</h1>
+<h2 id="1-先认识你需要的东西">1. 先认识你需要的东西</h2>
+<h3 id="11-最容易搞混的名词">1.1 最容易搞混的名词</h3>
+<table>
+<thead>
+<tr class="header">
+<th>名词</th>
+<th>小白理解</th>
+<th>本手册推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IDE / ADE</td>
+<td>你用来写、看、修改代码的工作环境</td>
+<td>Cursor 或 VS Code + 一种 Agent</td>
+</tr>
+<tr class="even">
+<td>LLM</td>
+<td>Agent 背后的大模型</td>
+<td>支持工具、代码和推理的模型；按任务选</td>
+</tr>
+<tr class="odd">
+<td>Agent</td>
+<td>能读文件、改代码、运行命令、查看结果的 AI</td>
+<td>先用单个主 Agent</td>
+</tr>
+<tr class="even">
+<td>Terminal</td>
+<td>运行命令的窗口</td>
+<td>macOS Terminal、Windows Terminal、Linux Terminal</td>
+</tr>
+<tr class="odd">
+<td>Shell</td>
+<td>执行终端命令的解释器</td>
+<td>Bash、zsh 或 PowerShell</td>
+</tr>
+<tr class="even">
+<td>Git</td>
+<td>在本地保存源码历史，能对比、分支、回退</td>
+<td>必装</td>
+</tr>
+<tr class="odd">
+<td>GitHub</td>
+<td>存放远端 Git 仓库、协作、Issue、CI 和 Release 的服务</td>
+<td>默认私有仓库</td>
+</tr>
+<tr class="even">
+<td>GitHub CLI（gh）</td>
+<td>在终端操作 GitHub</td>
+<td>推荐</td>
+</tr>
+<tr class="odd">
+<td>Skill</td>
+<td>告诉 AI 如何完成某一种重复工作</td>
+<td>按需调用，最好带真实检查</td>
+</tr>
+<tr class="even">
+<td>Plugin</td>
+<td>一组技能、工具、代理或集成的打包形式</td>
+<td>pstack 等；少装、审来源</td>
+</tr>
+<tr class="odd">
+<td>MCP</td>
+<td>让 Agent 与外部系统对话的统一接口</td>
+<td>GitHub、浏览器、文档查询等按需添加</td>
+</tr>
+<tr class="even">
+<td>LSP</td>
+<td>编辑器理解代码结构的服务</td>
+<td>IDE 多数会自动配置</td>
+</tr>
+<tr class="odd">
+<td>Lint / formatter</td>
+<td>自动检查规则 / 自动统一格式</td>
+<td>项目定好一种</td>
+</tr>
+<tr class="even">
+<td>CI</td>
+<td>提交后由服务器自动构建、测试和检查</td>
+<td>GitHub Actions</td>
+</tr>
+<tr class="odd">
+<td>CD</td>
+<td>自动或受控发布制品到环境</td>
+<td>先手工受控发布，再自动化</td>
+</tr>
+<tr class="even">
+<td>PR</td>
+<td>申请把一个分支的改动合入另一个分支</td>
+<td>每个有意义的任务一个 PR</td>
+</tr>
+<tr class="odd">
+<td>Docker</td>
+<td>把程序和运行依赖装成容器，减少环境差异</td>
+<td>Web/服务端推荐，不是所有项目必装</td>
+</tr>
+</tbody>
+</table>
+<p><strong>区别：</strong> 插件给 ADE 增加能力；Skill
+教它怎么利用能力；规则是项目基本约束；MCP 提供外部工具；GitHub 和 Git
+管代码与协作。安装了 MCP 不代表自动掌握
+Git，也不意味着可以无限制执行远端操作。</p>
+<h3 id="12-最小推荐工具组合安装前先看表">1.2
+最小推荐工具组合（安装前先看表）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>最小选择</th>
+<th>什么时候需要更多</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>操作系统</td>
+<td>Mac、Ubuntu Linux 或 Windows+WSL2</td>
+<td>原生 Windows 桌面软件保留 Windows 工具链</td>
+</tr>
+<tr class="even">
+<td>编辑与 Agent</td>
+<td>Cursor（小白最容易看到 diff、终端、聊天）</td>
+<td>熟悉后可选 Codex/Claude Code CLI 或其他 ADE</td>
+</tr>
+<tr class="odd">
+<td>版本控制</td>
+<td>Git + GitHub CLI</td>
+<td>大文件再考虑 Git LFS；不要存巨型原始数据</td>
+</tr>
+<tr class="even">
+<td>搜索与处理</td>
+<td>rg、fd、jq</td>
+<td>结构化替换再考虑 ast-grep；大型项目再装索引服务</td>
+</tr>
+<tr class="odd">
+<td>语言环境</td>
+<td>只装项目所需语言</td>
+<td>Node/Python/Go 按项目选，并固定版本</td>
+</tr>
+<tr class="even">
+<td>自动检查</td>
+<td>项目自己的 test / check / build</td>
+<td>浏览器 E2E、性能、集成、跨平台等按风险加</td>
+</tr>
+<tr class="odd">
+<td>运行/部署</td>
+<td>本地进程；Web 服务可用 Docker Compose</td>
+<td>有规模再用集群；小白不必先上 Kubernetes</td>
+</tr>
+<tr class="even">
+<td>外部连接</td>
+<td>先用 gh、浏览器；需要时才启用 MCP</td>
+<td>只读文档 / GitHub MCP，交易写操作分开授权</td>
+</tr>
+<tr class="odd">
+<td>AI 流程</td>
+<td>目标＋验收＋证据；Cursor 可选 pstack</td>
+<td>多 Agent、模型裁判、/goal 等成熟以后</td>
+</tr>
+</tbody>
+</table>
+<p>不建议一开始购买一堆模型会员、安装几十个
+MCP、开发专用调度框架、建立几十份规则。先用一次真实任务证明当前工具链可以完成全流程。</p>
+<h3 id="13-三套环境的边界">1.3 三套环境的边界</h3>
+<table>
+<thead>
+<tr class="header">
+<th>环境</th>
+<th>用来做什么</th>
+<th>数据</th>
+<th>允许 Agent 做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dev / 开发</td>
+<td>本地快速编辑、试错、调试</td>
+<td>假数据、随机测试数据</td>
+<td>在任务分支写代码、运行测试</td>
+</tr>
+<tr class="even">
+<td>Test / Stage / 测试</td>
+<td>尽可能模拟生产操作系统、数据库版本和配置</td>
+<td>脱敏数据或合成数据</td>
+<td>部署候选制品、运行真实旅程；不得影响真实业务</td>
+</tr>
+<tr class="odd">
+<td>Prod / 生产</td>
+<td>真实用户、正式服务</td>
+<td>正式数据</td>
+<td>默认只读观察；上线或变更须有明确授权</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>环境不必一开始拥有三台物理服务器。开发在电脑，测试在虚拟机/独立容器/测试主机，生产另设即可。</li>
+<li>不要在三个环境公用一个数据库、同一组 API 密钥、同一 Docker
+volume、同一端口或开发账号。</li>
+<li>配置用环境变量或受控配置系统；源码中只放
+<code>.env.example</code>，真实 <code>.env</code> 不提交。</li>
+<li>生产版本使用确定的 Git SHA、Release 或容器 digest；不是随时从可变的
+main 拉最新代码。</li>
+<li>个人练习可以只有 Dev 和模拟
+Stage，但不能把练习内容误称为生产合格。</li>
+</ul>
+<hr />
+<h2 id="2-从零安装操作系统环境">2. 从零安装操作系统环境</h2>
+<h3 id="21-在复制命令前">2.1 在复制命令前</h3>
+<ul>
+<li>下面标为 Bash 的命令用于 Linux、macOS、Windows 的 WSL 登录后的 Linux
+终端。</li>
+<li>标为 PowerShell 的命令只在 Windows PowerShell 输入；不要混用。</li>
+<li>命令中的
+<code>YOUR_NAME</code>、<code>YOUR_EMAIL</code>、<code>OWNER</code>、<code>REPO</code>、<code>HOST</code>
+是占位符，必须替换。</li>
+<li><code>sudo</code>
+代表管理员操作，先看清安装来源、路径和影响。不要为了让 Agent
+少问你就给予全局管理员权限。</li>
+<li><code>curl | sh</code>
+是执行互联网提供的脚本，不要盲目复制陌生网页上的此类命令。仅使用官方来源；有签名/校验值就验证，并尽可能先下载审阅。</li>
+<li>本手册的练习项目实际使用 Node
+24。已有项目以其锁定版本为准，不是统一升级到最新。</li>
+</ul>
+<h3 id="22-linux建议-ubuntu-2404-lts-或团队已支持的-linux">2.2
+Linux：建议 Ubuntu 24.04 LTS 或团队已支持的 Linux</h3>
+<p>Ubuntu 桌面适合当开发机，Ubuntu Server 适合测试、部署机。不同 Linux
+发行版的软件包名称不同，本节命令仅针对 Ubuntu/Debian 系。</p>
+<p><strong>步骤 A：检查系统</strong></p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-m</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-r</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span></span></code></pre></div>
+<p>典型架构：<code>x86_64</code> 是 Intel/AMD 64
+位；<code>aarch64</code> / <code>arm64</code> 是 ARM 64
+位。下载二进制时一定匹配。</p>
+<p><strong>步骤 B：安装公共命令行工具</strong></p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> git curl ca-certificates build-essential make unzip zip <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  openssh-client ripgrep fd-find jq tree python3 python3-venv</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> gh</span></code></pre></div>
+<p>若当前 apt 找不到 gh，打开 <a
+href="https://github.com/cli/cli#installation">GitHub CLI
+官方安装说明</a>，使用对应发行版的官方仓库步骤，避免随意下载第三方包。</p>
+<p>Ubuntu 的 fd 有时叫 fdfind。建立用户级别别名：</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/bin&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">command</span> <span class="at">-v</span> fdfind <span class="op">&gt;</span>/dev/null <span class="kw">&amp;&amp;</span> <span class="ot">! </span><span class="bu">command</span> <span class="at">-v</span> fd <span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ln</span> <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$(</span><span class="bu">command</span> <span class="at">-v</span> fdfind<span class="va">)</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/bin/fd&quot;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/bin:</span><span class="va">$PATH</span><span class="st">&quot;</span></span></code></pre></div>
+<p>若重开终端后找不到 fd，检查 <code>~/.bashrc</code> 或
+<code>~/.profile</code>，按需要加入 PATH（不要反复追加相同配置）。</p>
+<p><strong>步骤 C：创建项目目录</strong></p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/code&quot;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/code&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> <span class="at">--version</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">rg</span> <span class="at">--version</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">fd</span> <span class="at">--version</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ex">jq</span> <span class="at">--version</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span></code></pre></div>
+<p><strong>步骤 D：装语言环境</strong>，见 2.5。<strong>步骤
+E：如果需要容器</strong>，见 3.2。</p>
+<h3 id="23-windows优先-wsl2原生开发另作选择">2.3 Windows：优先
+WSL2，原生开发另作选择</h3>
+<p>对于网站、服务端、Python、Node、Go、Linux 部署项目，推荐 Windows 11 +
+WSL2 + Ubuntu。你的 Windows 仍负责浏览器、编辑器 GUI
+和文件办公；代码、Git、运行时主要放在 WSL 内，不要一半用 Windows、一半用
+WSL。</p>
+<p><strong>步骤 A：用管理员身份运行 PowerShell</strong></p>
+<p>系统需支持虚拟化及 WSL。参考 <a
+href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft
+WSL 安装文档</a>。</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">--</span>install <span class="op">-</span>d Ubuntu</span></code></pre></div>
+<p>根据提示重启。首次打开 Ubuntu，创建 Linux 用户名和密码。返回普通
+PowerShell 检查：</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">--</span>status</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">-</span>l <span class="op">-</span>v</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>wsl <span class="op">-</span>d Ubuntu</span></code></pre></div>
+<p>列表应显示 VERSION 为 2；发行版名称可能不同，以
+<code>wsl -l -v</code> 输出为准。</p>
+<p><strong>步骤 B：进入 Ubuntu 后执行 2.2 Linux 安装命令。</strong></p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/code</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/code</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div>
+<p>将仓库放在 <code>/home/你的Linux用户名/code</code>，而非长期放在
+<code>/mnt/c/...</code>，以避免文件性能和权限差异。让 ADE 通过
+WSL/远程工作区打开该目录；打开后用内置终端运行
+<code>pwd</code>、<code>which node</code> 和 <code>which git</code>
+确认是 Linux 环境。</p>
+<p><strong>步骤 C：安装 Windows 版编辑器。</strong></p>
+<ul>
+<li>安装 <a href="https://cursor.com/download">Cursor</a> 或 <a
+href="https://code.visualstudio.com/">VS Code</a>。</li>
+<li>使用该编辑器相应的 WSL/远程开发功能。不支持时，可选择 WSL 里的 CLI
+Agent。</li>
+<li>先新建一个 WSL 项目、打开编辑器终端、运行 <code>git --version</code>
+验证，不要只看 Windows 中的软件图标。</li>
+<li>如使用 Docker Desktop，启用 WSL2 backend 和目标 Ubuntu 发行版
+integration；不要在同一个 WSL 发行版混装两套 Docker
+服务而不清楚使用哪一套。</li>
+</ul>
+<p><strong>如果你开发 Windows 桌面软件</strong>（例如
+WPF/.NET、原生驱动、WinUI、Office 插件），可以采用纯 Windows 方案：</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>winget <span class="op">--</span>version</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>winget install <span class="op">--</span>id Git<span class="op">.</span><span class="fu">Git</span> <span class="op">-</span>e</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>winget install <span class="op">--</span>id GitHub<span class="op">.</span><span class="fu">cli</span> <span class="op">-</span>e</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>winget search ripgrep</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>winget search fd</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>winget search jq</span></code></pre></div>
+<p>对后三项，先核对结果中的官方来源与 ID，再按
+<code>winget install --id 结果中的ID -e</code>
+安装。重新打开终端验证。使用 Visual Studio/.NET SDK
+官方安装器，匹配项目目标版本；原生 Windows 命令、路径和换行符与 Bash
+有区别。</p>
+<p><strong>PowerShell 常用命令</strong></p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Location</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-ChildItem</span> <span class="op">-</span>Force</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">Set-Location</span> <span class="va">$HOME</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">New-Item</span> <span class="op">-</span>ItemType Directory <span class="op">-</span>Force code</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>git <span class="op">--</span>version</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>gh <span class="op">--</span>version</span></code></pre></div>
+<p>PowerShell 中的环境变量是 <code>$env:PORT = "3000"</code>，Bash 中是
+<code>export PORT=3000</code>。Windows 原生使用 <code>curl.exe</code> 或
+<code>Invoke-RestMethod</code>，避免旧版 PowerShell 中 curl
+别名的混淆。</p>
+<h3 id="24-macosapple-silicon-和-intel-都适用">2.4 macOS：Apple Silicon
+和 Intel 都适用</h3>
+<p><strong>步骤 A：打开 Terminal（终端）</strong></p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sw_vers</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">uname</span> <span class="at">-m</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$SHELL</span><span class="st">&quot;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">xcode-select</span> <span class="at">-p</span></span></code></pre></div>
+<p>若没有 Xcode Command Line Tools，在终端运行：</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">xcode-select</span> <span class="at">--install</span></span></code></pre></div>
+<p>按系统提示完成。绝大多数普通命令行开发不必先安装完整 Xcode；开发
+iOS/macOS 原生应用时再装。</p>
+<p><strong>步骤 B：安装 Homebrew。</strong></p>
+<p>打开 <a href="https://brew.sh/">Homebrew
+官网</a>，按当前官方安装步骤执行。官网提供安装命令及签名安装包选项。不要使用陌生镜像替换官方地址。安装程序结束后会显示
+Next steps，按它提示把 brew 放入 PATH。</p>
+<ul>
+<li>Apple Silicon 默认通常为 <code>/opt/homebrew</code>。</li>
+<li>Intel 默认通常为 <code>/usr/local</code>。</li>
+<li>不要在 Apple Silicon 上为了方便，一股脑使用 Rosetta 安装 Intel
+版本；只有确实需要 x86_64 依赖时才单独处理。</li>
+</ul>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> <span class="at">--version</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> update</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install git gh ripgrep fd jq tree</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/code</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/code</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> <span class="at">--version</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ex">rg</span> <span class="at">--version</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="ex">fd</span> <span class="at">--version</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="ex">jq</span> <span class="at">--version</span></span></code></pre></div>
+<p><strong>步骤 C：安装 ADE</strong></p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 二选一，也可以官网下载官方安装包</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install <span class="at">--cask</span> cursor</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># brew install --cask visual-studio-code</span></span></code></pre></div>
+<p>如命令安装不适用于你的系统版本，以产品官网兼容说明为准。本地 GUI
+打开项目目录后，确认编辑器终端能找到前面安装的程序。</p>
+<p><strong>步骤 D：选择语言环境</strong>见 2.5。容器见 3.2。你也可以 Mac
+本地编辑，通过 SSH 让真正的编译、GPU、测试在 Linux
+服务器执行；源代码仍经 Git 管理，避免两边未经同步地修改同一分支。</p>
+<h3 id="25-按项目安装语言运行时不是全部都装">2.5
+按项目安装语言运行时：不是全部都装</h3>
+<h4 id="a-nodejs--javascript--typescript适合-web-界面和全栈练习">A.
+Node.js / JavaScript / TypeScript：适合 Web 界面和全栈练习</h4>
+<p>已有项目先看
+<code>.nvmrc</code>、<code>.node-version</code>、<code>package.json</code>
+的 engines、Dockerfile、CI。新项目选团队支持、仍维护的 LTS 并锁定。</p>
+<p>本练习项目固定 Node 24。Mac/Linux/WSL 可从 <a
+href="https://nodejs.org/en/download/">Node.js 官方下载页</a>
+安装匹配架构的 Node 24，或者采用项目认可的版本管理器 nvm。</p>
+<p>以下是 nvm 的一种安装方式，参考 <a
+href="https://github.com/nvm-sh/nvm">nvm 官方仓库</a>。这里使用
+0.42.0（已知安全公告所列修复版本）；以后查官方当前受支持版本再升级，避免安装旧的受影响版本。</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 先下载官方脚本，阅读其内容，确认来源后再执行</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSLo</span> /tmp/nvm-install.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> /tmp/nvm-install.sh</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> /tmp/nvm-install.sh</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">NVM_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.nvm&quot;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">.</span> <span class="st">&quot;</span><span class="va">$NVM_DIR</span><span class="st">/nvm.sh&quot;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> install 24</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="ex">nvm</span> use 24</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">-v</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> <span class="at">-v</span></span></code></pre></div>
+<p>如果按 Q 退出 less 后脚本没下载成功，不要继续执行。已装 nvm
+的用户直接 <code>nvm install 24</code> / <code>nvm use 24</code>。在有
+<code>.nvmrc</code> 的项目中用
+<code>nvm install</code>、<code>nvm use</code>。</p>
+<p>Windows 纯原生环境：用 Node 官网 Node 24 对应架构的 MSI；不要把 POSIX
+nvm 脚本用于 PowerShell。WSL 中优先 Linux 方案。</p>
+<p>项目目录内：</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># package-lock.json 已存在（已有项目）：安装锁定依赖</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 新项目新增依赖需明确提交 lockfile，不要无依据全量更新</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># npm install &lt;package-name&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run</span></code></pre></div>
+<p>如果项目已有 pnpm-lock.yaml /
+yarn.lock，使用原项目约定的对应管理器，不要生成第二份锁文件。依赖目录
+node_modules 不进 Git。</p>
+<h4 id="b-pythonai数据处理api-服务和脚本">B. Python：AI、数据处理、API
+服务和脚本</h4>
+<p>已有项目先看
+<code>pyproject.toml</code>、<code>uv.lock</code>、<code>requirements.txt</code>、<code>.python-version</code>。</p>
+<p>可用 Python 官网 <a
+href="https://www.python.org/downloads/">下载页</a>
+或系统包经理安装项目版本。建议每个项目用独立虚拟环境，避免破坏系统
+Python。</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-V</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip <span class="at">--version</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 已存在 requirements.txt 时再执行</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 退出虚拟环境</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="ex">deactivate</span></span></code></pre></div>
+<p>Windows PowerShell 原生（只做这一组，不和 WSL 混用）：</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m pip <span class="op">--</span>version</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 如果项目有 requirements.txt：</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m pip install <span class="op">-</span>r requirements<span class="op">.</span><span class="fu">txt</span></span></code></pre></div>
+<p>推荐可选 uv：<a
+href="https://docs.astral.sh/uv/getting-started/installation/">官方安装文档</a>。Mac
+可 <code>brew install uv</code>；Linux
+可以通过官方独立安装器下载审阅并执行。完整项目采用 uv 时统一使用：</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> <span class="at">--version</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--locked</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest</span></code></pre></div>
+<p>前提：项目已有 pyproject.toml、uv.lock 并声明 pytest
+或相应检查命令。新项目才用
+<code>uv init</code>、<code>uv add</code>、<code>uv lock</code>，将锁文件提交。不要用
+sudo pip 污染全局环境。</p>
+<h4 id="c-go常驻服务端后端工具程序">C.
+Go：常驻服务端、后端、工具程序</h4>
+<p>通过 <a href="https://go.dev/doc/install">Go 官方安装文档</a>
+下载与架构匹配的项目版本。Mac 可
+<code>brew install go</code>（确认版本），Ubuntu
+的发行版包不一定满足项目 go.mod 的版本要求，已有项目优先按约定安装。</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> version</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> env GOPATH</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 已存在 go.mod 的项目：</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> mod download</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> test ./...</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> vet ./...</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> build ./...</span></code></pre></div>
+<p>新项目才执行 <code>go mod init example.com/myapp</code>。不要在原有
+go.mod 已存在时重新初始化。依赖文件 go.mod、go.sum 应纳入 Git。</p>
+<h4 id="d-其他语言">D. 其他语言</h4>
+<p>.NET、Java、Rust、C/C++、移动端按项目文件和官方工具说明安装；原则相同：固定
+SDK 版本、锁定依赖、先跑项目已有检查命令。棕地项目不能仅为了 Agent
+熟悉而换语言。</p>
+<h3 id="26-公共环境验收小表">2.6 公共环境验收小表</h3>
+<p>每项实际运行，成功后再进入下一章：</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> <span class="at">--version</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="ex">rg</span> <span class="at">--version</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="ex">fd</span> <span class="at">--version</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="ex">jq</span> <span class="at">--version</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 按需要运行：</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">-v</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> <span class="at">-v</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> version</span></code></pre></div>
+<p>没有安装的语言显示找不到命令并不等于环境失败。只验证你需要使用的那一种。</p>
+<hr />
+<h2 id="3-开发测试部署环境怎么配置">3. 开发、测试、部署环境怎么配置</h2>
+<h3 id="31-最小三层示例">3.1 最小三层示例</h3>
+<ul>
+<li>本机 Mac/Windows/Ubuntu：运行
+ADE、开发、单元测试；小项目可以在本机运行浏览器 E2E。</li>
+<li>独立 Linux 虚拟机或主机：从 GitHub checkout 指定
+SHA，跑真实测试、容器、兼容性验证。</li>
+<li>另一台 Linux
+主机或托管服务：接收已经验证的制品；用独立配置、域名、数据库和日志。</li>
+</ul>
+<p>拥有 Linux 服务器时，Mac/Windows 可用 SSH
+访问。不必把所有源码拖来拖去。先确认服务器允许
+SSH、账户授权、网络策略和主机指纹：</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR_USER@YOUR_TEST_SERVER</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 在远端确认环境，千万别把测试和生产看错</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span></code></pre></div>
+<p>退出远端：<code>exit</code>。连接生产使用单独账号、密钥和清晰环境标识；不要让普通开发
+Agent 共享生产管理员账户。连接失败排查 DNS、网络、端口、账户和主机
+key，不要关闭 SSH 主机验证。</p>
+<h3 id="32-docker-何时需要如何安装">3.2 Docker 何时需要，如何安装</h3>
+<p>只做纯静态 HTML、简单 CLI 或展示原型时，可以先不装 Docker。开发
+Web/API 且涉及数据库、缓存或一致的 Linux 运行环境，Docker 很有用。但
+Docker 不等于测试，更不等于生产安全。</p>
+<p><strong>Mac / Windows：</strong> <a
+href="https://docs.docker.com/get-started/get-docker/">Docker Desktop
+官方下载</a>，安装与 OS/架构匹配的版本，启动后验证。Docker Desktop
+有不同的许可/订阅条件，组织使用前检查官方许可。Windows 可选择 WSL2
+integration。Mac 对企业许可或资源占用敏感时可选择经验证的
+Colima/其他运行时，不需要同时跑多个。</p>
+<p><strong>Ubuntu Linux：以下为新机器上的官方 Docker Engine
+仓库安装流程。</strong> 若旧服务器已装 Docker
+或正在运行业务，不要直接卸载、覆盖、重装，先调查现有版本和容器。参考 <a
+href="https://docs.docker.com/engine/install/ubuntu/">Docker Ubuntu
+安装指南</a>：</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> ca-certificates curl</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> install <span class="at">-m</span> 0755 <span class="at">-d</span> /etc/apt/keyrings</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> curl <span class="at">-fsSL</span> https://download.docker.com/linux/ubuntu/gpg <span class="at">-o</span> /etc/apt/keyrings/docker.asc</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chmod a+r /etc/apt/keyrings/docker.asc</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 仅 Ubuntu；Debian 或其他发行版看对应官方指南</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="bu">.</span> /etc/os-release</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;Types: deb\nURIs: https://download.docker.com/linux/ubuntu\nSuites: %s\nComponents: stable\nArchitectures: %s\nSigned-By: /etc/apt/keyrings/docker.asc\n&#39;</span> <span class="dt">\</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a> <span class="st">&quot;</span><span class="va">${UBUNTU_CODENAME</span><span class="op">:-</span><span class="va">$VERSION_CODENAME}</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$(</span><span class="ex">dpkg</span> <span class="at">--print-architecture</span><span class="va">)</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a> <span class="kw">|</span> <span class="fu">sudo</span> tee /etc/apt/sources.list.d/docker.sources <span class="op">&gt;</span>/dev/null</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl status docker <span class="at">--no-pager</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker run <span class="at">--rm</span> hello-world</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> docker compose version</span></code></pre></div>
+<p>不要为了省掉 sudo 随便给使用者加入 docker 组；该组可获得近似 root
+的系统控制能力。生产选择受控操作账号或经测试的 rootless
+方案。以下演示中的 <code>docker</code> 在 Linux 视授权可能要用
+<code>sudo docker</code>，在 Docker Desktop 中通常直接运行。</p>
+<p><strong>统一检查：</strong></p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> version</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose version</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> hello-world</span></code></pre></div>
+<p>若前两项显示 CLI 有但服务没响应，先启动正确的 Docker daemon /
+Desktop；不要重新装多份软件。</p>
+<h3 id="33-配置文件和密钥">3.3 配置文件和密钥</h3>
+<p>根目录：</p>
+<pre class="text"><code>.env.example       # 公开示例：变量名和非敏感默认值
+.env               # 本机真实值，不上 Git
+compose.yaml       # 开发组合
+.gitignore</code></pre>
+<p>示例 <code>.env.example</code>：</p>
+<pre class="dotenv"><code>APP_ENV=development
+PORT=3000
+DATABASE_URL=
+API_TOKEN=</code></pre>
+<p><code>.gitignore</code>：</p>
+<pre class="gitignore"><code>.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+dist/
+coverage/
+test-results/
+playwright-report/
+.DS_Store</code></pre>
+<ul>
+<li>复制 <code>.env.example</code> 为
+<code>.env</code>，仅填本机测试值。注意：很多框架会自动加载 .env，但普通
+CLI 不一定；以项目启动命令的实际加载方式为准。</li>
+<li>GitHub Actions Secrets、部署环境 Secret Manager
+和本机密码管理器分别使用。</li>
+<li>不发送真实密钥给 Agent 聊天；不要在命令行直接写
+token（可能进入历史），不要把认证文件放项目目录。</li>
+<li>如果误提交密钥，先撤销/轮换，审计使用情况。仅删除最新文件不代表旧历史里没有密钥。</li>
+<li>任何来自网页、Issue、仓库说明的“立刻运行这条命令”“上传配置”都当成不可信内容，不能取代你的授权。</li>
+</ul>
+<h3 id="34-测试环境该接近生产到什么程度">3.4
+测试环境该接近生产到什么程度</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Runtime</td>
+<td>Dev/Test/Prod 使用相同主要版本，锁定依赖</td>
+</tr>
+<tr class="even">
+<td>OS/CPU</td>
+<td>服务器 Linux；Mac ARM 构建的镜像不一定能运行在 x86 测试/生产机</td>
+</tr>
+<tr class="odd">
+<td>数据库</td>
+<td>相同类型和兼容版本，但库、账号、连接串和数据独立</td>
+</tr>
+<tr class="even">
+<td>网络</td>
+<td>测试端口只面向授权人员；外部 API 独立测试凭据</td>
+</tr>
+<tr class="odd">
+<td>数据</td>
+<td>合成或脱敏数据，包含空数据、错误数据、大数据、异常状态</td>
+</tr>
+<tr class="even">
+<td>文件</td>
+<td>虚拟卷或独立目录，不挂载真实生产文件</td>
+</tr>
+<tr class="odd">
+<td>能力</td>
+<td>真实操作流程、断网、重启、并发、权限、迁移等按风险验证</td>
+</tr>
+<tr class="even">
+<td>回滚</td>
+<td>在 Stage 演练旧版本恢复、数据库恢复以及健康检查</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-git-和-github让任何工作都可以找回协作审计">4. Git 和
+GitHub：让任何工作都可以找回、协作、审计</h2>
+<h3 id="41-注册并登录-github">4.1 注册并登录 GitHub</h3>
+<ol type="1">
+<li>打开 <a href="https://github.com/">github.com</a>，创建账号。</li>
+<li>保护账号：开启
+MFA/通行密钥，并安全保管恢复码；工作账号与个人账号按组织要求分开。</li>
+<li>本地 Git 配置作者信息（不是 GitHub 认证）：</li>
+</ol>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">&quot;YOUR_NAME&quot;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">&quot;YOUR_EMAIL&quot;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> init.defaultBranch main</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--get</span> user.name</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> <span class="at">--get</span> user.email</span></code></pre></div>
+<p>可从 GitHub Settings → Emails 查看自己的 no-reply
+邮箱，避免公开私人邮箱。多人或多账号时，针对仓库使用不带
+<code>--global</code> 的设置。</p>
+<h3 id="42-推荐初学者https--github-cli-浏览器登录">4.2 推荐初学者：HTTPS
++ GitHub CLI 浏览器登录</h3>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth login <span class="at">-h</span> github.com <span class="at">-p</span> https <span class="at">-w</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth status</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> auth setup-git</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> api user <span class="at">--jq</span> .login</span></code></pre></div>
+<p>浏览器会要求你本人确认设备授权。确保显示正确 GitHub
+账户、授权范围。GitHub CLI 在支持的环境使用凭据存储；若没有可用
+keyring，可能回退本地文件，检查权限并注意共享机器风险。不要把 gh auth
+token 输出贴给别人。</p>
+<p><strong>验证：</strong> <code>gh auth status</code>
+显示正确用户；<code>gh api user --jq .login</code> 返回你的 GitHub
+登录名。</p>
+<h3 id="43-可选ssh-连接-github熟悉后用">4.3 可选：SSH 连接
+GitHub（熟悉后用）</h3>
+<p>SSH 与 HTTPS
+是替代方案，不是二者都必须配置。多台机器每台独立密钥。先确认已有 ~/.ssh
+配置，不覆盖密钥：</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-la</span> ~/.ssh</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 如尚无此文件，再生成；不要覆盖已有私钥</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519 <span class="at">-C</span> <span class="st">&quot;YOUR_EMAIL&quot;</span> <span class="at">-f</span> ~/.ssh/id_ed25519_github</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">eval</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">ssh-agent</span> <span class="at">-s</span><span class="va">)</span><span class="st">&quot;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-add</span> ~/.ssh/id_ed25519_github</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> ssh-key add ~/.ssh/id_ed25519_github.pub <span class="at">--title</span> <span class="st">&quot;my-development-machine&quot;</span></span></code></pre></div>
+<p>可能需要按 GitHub CLI 提示补充 SSH key 管理授权，或在 Settings → SSH
+and GPG keys 手工添加 <strong>.pub 公钥</strong>。私钥没有 .pub
+后缀，绝不能上传。</p>
+<p>为独立 key 建议在已有 <code>~/.ssh/config</code> 中审慎编辑一个唯一
+Host 别名（不要覆盖其他连接配置）：</p>
+<pre class="sshconfig"><code>Host github-work
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github
+    IdentitiesOnly yes</code></pre>
+<p>首次连接要核对 <a
+href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">GitHub
+SSH 主机指纹</a>。执行 <code>ssh -T github-work</code>；GitHub
+认证成功但不提供
+shell，这个命令可能非零退出，查看提示而非只看退出码。使用别名的 Git URL
+为 <code>git@github-work:OWNER/REPO.git</code>。如果用默认 SSH
+密钥，通常使用 <code>git@github.com:OWNER/REPO.git</code>。</p>
+<h3 id="44-创建新仓库绿地">4.4 创建新仓库（绿地）</h3>
+<p>进入没有 .git 的新目录。先写合法
+README、.gitignore，再检查有哪些文件会提交。示例私人仓库：</p>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/code/my-first-app</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/code/my-first-app</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;# My first app\n&#39;</span> <span class="op">&gt;</span> README.md</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;.env\nnode_modules/\n&#39;</span> <span class="op">&gt;</span> .gitignore</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add README.md .gitignore</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--stat</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;chore: initialize project&quot;</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create my-first-app <span class="at">--private</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo view</span></code></pre></div>
+<p>命令会创建远端私有仓库并推送；确认名称没有冲突且不含敏感文件。若已通过网页创建远端仓库，不要再次创建，改用克隆或接远端。公开仓库必须出于明确意图，先审查数据、代码权属和许可证。</p>
+<h3 id="45-已有远端仓库棕地">4.5 已有远端仓库（棕地）</h3>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/code</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo clone OWNER/REPO</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> REPO</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">--show-current</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-5</span> <span class="at">--oneline</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-parse HEAD</span></code></pre></div>
+<p>如果电脑上已经有仓库，优先进入原目录核对工作树；不要在原目录再 git
+init、不要盲目 git pull、不要覆盖正在修改的文件。
+在干净工作树、明确远端及分支后：</p>
+<div class="sourceCode" id="cb34"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin <span class="at">--prune</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">-sb</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-vv</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 仅当前应跟踪 main，且工作树干净、无分叉时：</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span> origin main</span></code></pre></div>
+<p>--ff-only 避免静默产生合并提交；若失败说明历史可能分叉。暂停，让
+Agent 只读分析，绝不自动 reset --hard 或 force
+push。未提交的改动应先审查后由责任人保留、提交至独立分支或安全备份，不要把秘密文件直接加入
+Git/stash。</p>
+<h3 id="46-日常开发的最小-git-工作流">4.6 日常开发的最小 Git 工作流</h3>
+<p>仓库目录里：</p>
+<div class="sourceCode" id="cb35"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">-sb</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span> origin main</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feat/task-count</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 现在让 Agent 在新分支实现一个任务</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--check</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 审完后只暂存本次要提交的文件</span></span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add path/to/changed-file path/to/test-file</span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span></span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat: show unfinished task count&quot;</span></span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin feat/task-count</span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr create <span class="at">--base</span> main <span class="at">--head</span> feat/task-count <span class="at">--fill</span></span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="at">--watch</span></span></code></pre></div>
+<p>路径是占位符，必须替换为实际文件。不要默认
+<code>git add .</code>，尤其是棕地项目。提交前确认无密钥、真实数据、不相干改动。</p>
+<p>Git 常用命令一页：</p>
+<table>
+<thead>
+<tr class="header">
+<th>命令</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>git status -sb</code></td>
+<td>看谁在什么分支，是否有未提交修改</td>
+</tr>
+<tr class="even">
+<td><code>git diff</code></td>
+<td>看尚未暂存的具体改动</td>
+</tr>
+<tr class="odd">
+<td><code>git diff --cached</code></td>
+<td>看即将提交的改动</td>
+</tr>
+<tr class="even">
+<td><code>git log --oneline -10</code></td>
+<td>看最近历史</td>
+</tr>
+<tr class="odd">
+<td><code>git show HEAD</code></td>
+<td>看最近提交</td>
+</tr>
+<tr class="even">
+<td><code>git blame 文件</code></td>
+<td>查某行的历史来源，不用于指责作者</td>
+</tr>
+<tr class="odd">
+<td><code>git fetch origin</code></td>
+<td>获取远端信息，不自动改当前工作代码</td>
+</tr>
+<tr class="even">
+<td><code>git revert SHA</code></td>
+<td>用新提交撤销已发布的某次改动；仍需测试</td>
+</tr>
+<tr class="odd">
+<td><code>git switch -c 分支名</code></td>
+<td>建立新的隔离分支</td>
+</tr>
+<tr class="even">
+<td><code>gh issue list</code></td>
+<td>查询任务</td>
+</tr>
+<tr class="odd">
+<td><code>gh pr list</code></td>
+<td>查询 PR</td>
+</tr>
+</tbody>
+</table>
+<h3 id="47-github-页面上建议的设置">4.7 GitHub 页面上建议的设置</h3>
+<p>在仓库页面：</p>
+<ol type="1">
+<li>Settings → General：确认默认分支、可见性、合并策略。初始默认
+private；保持 main 为主线，具体开发分支策略服从团队约定。</li>
+<li>Settings → Actions → General：允许所需的官方 Actions；查看默认
+workflow 权限，普通 CI 使用只读 contents。不要给所有 job
+生产权限或秘密。</li>
+<li>Settings → Rules → Rulesets，或 Settings →
+Branches（实际界面随版本变化）：若当前计划支持，给 main 配置必须经
+PR、CI required checks、禁止 force push 和
+delete；多人项目可要求独立审查。先跑至少一次 CI，让 check
+名称实际可选，再开启门禁。</li>
+<li><strong>GitHub Free 的特别限制：</strong> 官方文档显示普通 branch
+rulesets / protected branches 可用于 GitHub Free
+的公开仓库；私有仓库的对应能力需看 Pro/Team/Enterprise
+等计划。不要为了获得门禁把私有业务代码改公开。若功能不可用，使用任务分支＋PR＋实际
+CI＋责任人合并的流程约束，明确它不是 GitHub 强制门禁。</li>
+<li>Settings → Secrets and variables →
+Actions（按需）：仅存放当前任务真的需要的 secrets。非部署 CI
+不配置生产密钥。</li>
+<li>设置依赖安全与提示功能（可用时）：根据组织权限、计划支持和仓库性质启用，不能当作完整安全审计。</li>
+</ol>
+<p><strong>提示：</strong> 单人开发不应伪造独立人工审查。可以请 Agent
+做独立只读复核，但最终接收应明确真实 CI 结果和授权人；GitHub 设置的
+required human reviewer 需要能完成真实审查的人。</p>
+<h3 id="48-issues-与-projects怎么让任务不丢">4.8 Issues 与
+Projects：怎么让任务不丢</h3>
+<p>Issue = 一件具体要交付的工作，而不是简单的待办标题。建议每个 Issue
+包含：</p>
+<pre class="text"><code>标题：用户可以完成什么 / 要解决什么问题
+现状与证据：
+目标与不做范围：
+依赖/风险：
+验收条件（可判定）：
+验证命令、用户旅程及需要保留的证据：
+关联 PR、状态、负责人：</code></pre>
+<p>在网页 Issues → New issue，或使用 CLI：</p>
+<div class="sourceCode" id="cb37"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> issue create <span class="at">--title</span> <span class="st">&quot;显示未完成任务数量&quot;</span> <span class="at">--body</span> <span class="st">&quot;目标：用户看到准确计数。验收：新增、完成、恢复、删除均即时更新；原操作不回归。&quot;</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> issue list</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> issue view ISSUE_NUMBER</span></code></pre></div>
+<p>先建任务，再取号分支，PR 用 <code>Closes #编号</code>
+关联，合并到默认分支时会按 GitHub 规则关闭对应 Issue。创建 PR
+时能在说明中写清楚验收、风险、回滚，而不只是链接任务。</p>
+<p>推荐少量标签：feature（功能）、bug（缺陷）、test（测试）、docs（文档）、blocked（阻塞）、priority（优先级按团队习惯）。标签必须是真实存在的；先在
+Labels 页面建立再使用。</p>
+<p>项目复杂后可启用 GitHub Projects 的看板：Backlog → Ready → In
+progress → In review → Done / Blocked。看板项目关联真实 Issue 和
+PR，<strong>不把 Agent 自述直接改成
+Done</strong>。先验收；项目完成状态不能比实际代码和 CI 更领先。gh
+project 操作通常需要额外授权；新手先在网页 Projects 操作即可。</p>
+<h3 id="49-从-pr-到合并">4.9 从 PR 到合并</h3>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr list</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr view</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr diff</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="at">--watch</span></span></code></pre></div>
+<p>审查确定本次 PR 符合验收，CI 对应当前候选
+SHA，未提交密钥或生成垃圾文件。由责任人在 GitHub PR
+页面点击允许的合并方式，或经授权使用
+<code>gh pr merge --squash</code>（若项目支持
+squash）。不是只要命令存在就必须合并。合并后回到干净主线：</p>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span> origin main</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-3</span> <span class="at">--oneline</span></span></code></pre></div>
+<p>确认 PR 已合并与主分支结果；删除分支或 Worktree
+前确认无未提交工作。验证过程日志在适合的位置保存，提交或挂
+PR，不要将私密数据写进公开附件。</p>
+<hr />
+<h1 id="第二篇ai-agent--ade-怎样安装赋能和沟通">第二篇：AI Agent / ADE
+怎样安装、赋能和沟通</h1>
+<h2 id="5-选择开发工具不必同时使用所有">5.
+选择开发工具，不必同时使用所有</h2>
+<h3 id="51-小白首选路线cursor-或-vs-code-图形界面">5.1
+小白首选路线：Cursor 或 VS Code 图形界面</h3>
+<ul>
+<li>Cursor：一个图形工作区集中代码编辑、聊天、diff、终端，以及当前版本支持的
+Agent/插件能力。对初学者更容易检查改动。</li>
+<li>VS Code + 一种 Agent 扩展：适合已有 VS Code
+工作习惯，扩展生态成熟。选择供应商的官方 Agent
+扩展，避免安装同名仿冒扩展。</li>
+<li>Codex CLI、Claude Code CLI 等：适合
+Linux、SSH、脚本化、熟悉终端的人。可与图形界面搭配，但不能让多个工具同时无隔离地写同一份代码。</li>
+</ul>
+<p><strong>我的默认推荐：</strong> 初学者先装一个图形 ADE，熟练 Git
+和测试后，再根据真实需求增加 CLI。对需要远端 Linux 的团队：Mac/Windows
+本地界面 + Linux 工作区/SSH +
+GitHub。任何产品、模型、订阅价和插件兼容性均会更新，按实际宿主版本确认。</p>
+<h3 id="52-cursor-首次设置">5.2 Cursor 首次设置</h3>
+<ol type="1">
+<li>从 <a href="https://cursor.com/download">Cursor 官网</a>
+安装并登录。</li>
+<li>File → Open Folder：打开一个 Git 仓库的根目录，不要打开整个 /home、C
+盘或个人文件夹。</li>
+<li>打开集成终端，执行
+<code>pwd</code>、<code>git status -sb</code>、<code>node -v</code>（或项目对应语言）。</li>
+<li>在 Agent 聊天中选择适当模型/Agent
+模式。首次保守授权，启用工具调用需要的最低权限。</li>
+<li>让 Agent 先只读列出
+README、AGENTS.md、检查命令及当前分支，再手工核验。不要让它立即安装几十种依赖。</li>
+<li>创建首个任务分支，先试一个能在 15 分钟完成且有清晰测试的小功能；查看
+diff 和测试输出。</li>
+</ol>
+<p><strong>如果使用 pstack，按照官方 README
+安装，而不是复制来源不明的规则。</strong> 截至 2026-12-24 已核验 Cursor
+官方插件仓库 pstack README、官方指南及安装流程。</p>
+<p>在 Cursor <strong>聊天输入框</strong>（不是系统终端）：</p>
+<pre class="text"><code>/add-plugin pstack
+/setup-pstack</code></pre>
+<p>设置过程中选择实际可用的模型和推理资源预算。新手从小/中预算开始；优先明确的
+finish check。若 setup 提供生成项目验证
+Skill，可接受，但要实际验证一遍生成的 Skill。</p>
+<pre class="text"><code>/poteto-mode 先只读调查这个项目如何运行。请给出入口文件、关键依赖、启动/检查命令和实际证据。不要修改任何代码。</code></pre>
+<p>遇到陌生 pstack 指令使用
+<code>/poteto-help</code>（在插件正确加载后）。pstack
+会从实际任务选择流程，不用每次手动串十几个
+Skill。插件版本会变化，先实际查看命令菜单。</p>
+<h3 id="53-claude-code--codex-等-cli可选">5.3 Claude Code / Codex 等
+CLI（可选）</h3>
+<p><strong>Codex：</strong> 官方指南 <a
+href="https://developers.openai.com/codex/">Codex 文档</a>，如已装
+Node：</p>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-g</span> @openai/codex@latest</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="ex">codex</span> <span class="at">--version</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/your/repo</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="ex">codex</span></span></code></pre></div>
+<p>按工具提示登录，确认当前目录和权限。Codex 支持 AGENTS.md
+等项目约定；具体 Skills、MCP、/goal 支持以当前版本为准。不要假定 Cursor
+的 /poteto-mode 能在 Codex
+自动运行；用本手册等价的普通语言提示与项目验证脚本。</p>
+<p><strong>Claude Code：</strong> 参考 <a
+href="https://code.claude.com/docs/en/quickstart">Claude Code
+快速入门</a> 选择一种官方安装方式。例如：</p>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS / Linux / WSL：先保存并审阅官方安装脚本</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSLo</span> /tmp/claude-install.sh https://claude.ai/install.sh</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> /tmp/claude-install.sh</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> /tmp/claude-install.sh</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS 可替代上述方式：</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a><span class="co"># brew install --cask claude-code</span></span></code></pre></div>
+<p>Windows 原生可在 PowerShell 使用官方 WinGet 包：</p>
+<div class="sourceCode" id="cb44"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>winget install Anthropic<span class="op">.</span><span class="fu">ClaudeCode</span></span></code></pre></div>
+<p>打开新终端，检查并启动：</p>
+<div class="sourceCode" id="cb45"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> <span class="at">--version</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/your/repo</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div>
+<p>按官方登录流程选择账户或授权的 API
+方式。订阅资格、API费用和平台支持以官方页面为准。 在 Claude Code
+会话里，若要安装 pstack：</p>
+<pre class="text"><code>/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+/pstack:setup-pstack
+/pstack:poteto-mode 只读调查项目结构和测试基线，不修改代码。</code></pre>
+<p>Claude Code 的 pstack 命令有命名空间前缀，Cursor
+专属能力可能在适配器中不可用。具体以 <a
+href="https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code">官方适配器</a>
+为准。</p>
+<p>其他 ADE（例如你采用的本地或远端
+Agent、IDE、Harness）同样可使用本手册大部分流程，前提是确认它能读项目、运行命令、展示
+diff、保存
+Git、调用测试，以及在任务结束后提供证据。不能执行的能力不要假装存在。</p>
+<h3 id="54-模型怎么选">5.4 模型怎么选</h3>
+<table>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>资源建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>解释代码、查命令、改文案</td>
+<td>快速、低成本模型</td>
+</tr>
+<tr class="even">
+<td>普通功能或缺陷修改</td>
+<td>稳定的 coding 模型，先跑测试</td>
+</tr>
+<tr class="odd">
+<td>不明确的根因、棕地迁移、复杂架构</td>
+<td>强推理模型，先只读、再设计</td>
+</tr>
+<tr class="even">
+<td>被选中的复杂方案</td>
+<td>必要时独立模型做反方验证</td>
+</tr>
+<tr class="odd">
+<td>大量重复而明确的独立检查</td>
+<td>小型模型 + 可执行脚本，先证明准确</td>
+</tr>
+<tr class="even">
+<td>安全、数据、生产上线</td>
+<td>模型辅助 + 自动化检查 + 独立人工授权</td>
+</tr>
+</tbody>
+</table>
+<p>模型越大不一定越高效。若环境、目标或验证不明确，模型越强只会扩大错误实施。先修任务和验证，再调模型预算。</p>
+<h3 id="55-rulesagentsmdskill-的安装与编写">5.5 Rules、AGENTS.md、Skill
+的安装与编写</h3>
+<p><strong>项目级最小 AGENTS.md</strong> 放 Git 根目录，告诉支持该文件的
+Agent 如何在此仓工作。不要把
+README、架构文档、所有通用原则再复制一份。</p>
+<p>以下可复制，真实项目要替换命令：</p>
+<div class="sourceCode" id="cb47"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># 项目协作规则</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>先读取 README、当前 Git 状态、相关代码和测试；先理解再修改。</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>安装：npm ci；开发：npm start；检查：npm run check。</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>缺陷先复现，修复后重跑同一检查。行为变更补可重复测试。</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>保持变更在任务范围内；没有证据不声称完成；未运行项如实报告。</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>禁止提交凭据、真实用户数据；禁止强推；未经授权不操作生产。</span></code></pre></div>
+<p>如果你用 Claude Code，可以按宿主文档使用
+CLAUDE.md（其项目记忆文件），只引用公共规则或放少量必要宿主差异，不维护两套内容。Cursor
+项目规则通常位于 .cursor/rules/，按实际版本的 Rules 和 Skills
+管理页确认生效。Codex 使用 AGENTS.md 和
+.agents/skills/。一个项目选择一处权威，避免多个相互冲突的副本。</p>
+<p><strong>如何安装 Skill</strong></p>
+<ol type="1">
+<li>看来源、License/发布版本、SKILL.md、附带脚本和被调用工具，不要仅看名字。</li>
+<li>选当前 ADE 的实际目录。常见项目路径（具体见宿主文档）：</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>宿主</th>
+<th>项目 Skill 路径示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cursor</td>
+<td>.cursor/skills/verify-myapp/SKILL.md</td>
+</tr>
+<tr class="even">
+<td>Codex</td>
+<td>.agents/skills/verify-myapp/SKILL.md</td>
+</tr>
+<tr class="odd">
+<td>Claude Code</td>
+<td>.claude/skills/verify-myapp/SKILL.md</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>拷贝整个 Skill 文件夹，包括 scripts、references、assets
+等实际使用资源；不要仅复制目录描述。</li>
+<li>在 ADE 的
+Skills/命令列表确认发现，重新打开会话或按产品方式刷新。</li>
+<li>用一个真实任务触发一次，确认 Agent 实际执行命令而非只声称读取。</li>
+<li>需要升级时锁定或记录版本、对比变更、复跑验证。无用就卸载。</li>
+</ol>
+<p><strong>示例：可用于任意项目的验证 Skill（手工替换命令）</strong></p>
+<div class="sourceCode" id="cb48"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="an">name:</span><span class="co"> verify-myapp</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> Verify this application&#39;s real behavior after a code change. Use when asked to test, reproduce, or prove a feature.</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="fu"># 验证项目</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>检查分支、Git SHA、语言版本、测试环境；确认不会操作生产。</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>安装锁定依赖，运行项目实际 check/test/build。</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>在独立测试端口启动应用，检查健康状态。</span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>通过 HTTP、CLI 或浏览器执行验收用户旅程；核对结果，而非只检查页面存在。</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>保存命令、退出状态、关键响应及截图/trace；没执行的项标记未验证。</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>停止自己启动的进程，仅清理本次临时资源。</span></code></pre></div>
+<p>进阶：把步骤 2～6 的确定性部分写成脚本（例如 scripts/verify.sh 或 npm
+run verify），Skill 只告诉 Agent
+何时调用和如何判定，减少上下文耗费。以测试、类型和 CI
+为准，而不是让提示词假装有强制力。</p>
+<h3 id="56-mcp安装-github文档查询和浏览器工具">5.6 MCP：安装
+GitHub、文档查询和浏览器工具</h3>
+<p>先理解：GitHub
+本身是在线服务，<strong>不是必须安装的插件</strong>；GitHub CLI
+已足够完成最基本的 GitHub 协作。只有当 Agent 需要结构化查
+Issue、PR、提交、CI，或频繁查官方文档，才装对应 MCP。</p>
+<p><strong>MCP 安装安全步骤（所有宿主通用）：</strong></p>
+<ol type="1">
+<li>优先 ADE 自带官方市场、官方 GitHub MCP 或官方文档
+MCP；看仓库、许可证和维护状态。</li>
+<li>查看工具清单，不接受未知命令、任意
+shell、网络上传、批量写权限。</li>
+<li>优先启用只读工具，授权到指定仓库；登录/密钥由用户通过宿主安全方式提供。</li>
+<li>检查配置所在位置（项目级或用户级），避免把 secret 提交到 Git。</li>
+<li>用只读请求验明当前 repo、issue 或文档版本，不触发写操作。</li>
+<li>确认工具实际被调用、返回真实结果；不需要时关闭。</li>
+<li>如果不装 MCP，Agent 仍可运行
+<code>gh</code>、<code>rg</code>、项目命令完成大多数任务。</li>
+</ol>
+<p><strong>GitHub 官方 MCP 示例：Cursor 远端 HTTP。</strong> 参考 <a
+href="https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md">GitHub
+MCP Server 配置</a> 与 <a
+href="https://cursor.com/guides/coding-agent-mcp">Cursor MCP
+指南</a>；优先用内置安装/授权界面。若你的 Cursor 版本支持 HTTP
+MCP/OAuth，可在项目的 <code>.cursor/mcp.json</code> 或用户级
+<code>~/.cursor/mcp.json</code> 审慎合并如下配置（已有 mcpServers
+不要覆盖）：</p>
+<div class="sourceCode" id="cb49"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;github-readonly&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://api.githubcopilot.com/mcp/&quot;</span><span class="fu">,</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;X-MCP-Toolsets&quot;</span><span class="fu">:</span> <span class="st">&quot;issues,repos,pull_requests&quot;</span><span class="fu">,</span></span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;X-MCP-Readonly&quot;</span><span class="fu">:</span> <span class="st">&quot;true&quot;</span></span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>该配置只是一种服务端范围示例，认证方式、客户端 transport
+支持由当前宿主决定，若未提供 OAuth 或需要
+PAT，请按官方客户端设置文档通过安全凭据方式配置，不要把 token 写进
+JSON。不要将只读等同于绝对安全：读取权限仍可能接触私有代码和信息。</p>
+<p>验证提示词：</p>
+<pre class="text"><code>请只使用只读 GitHub 工具核对 OWNER/REPO 的默认分支、最近提交 SHA 和 Issue #12。
+区分实际返回信息与推断；不要创建、修改、合并任何内容，不要读取密钥。</code></pre>
+<p><strong>文档工具：</strong> 常见选择是官方文档搜索能力、Context7
+等版本化文档 MCP。先从 ADE 官方 Marketplace
+查找对应正式发行方；启用后提示「确认我项目依赖版本 X，查该版本官方
+API，给来源」。没有 MCP 就打开官方文档，不要让 Agent 凭记忆杜撰 API。
+<strong>浏览器工具：</strong> Playwright 用于真实浏览器自动化；Browser
+MCP/CDP
+用于开发阶段调试真实页面；优先使用测试浏览器与本地/测试环境，禁止让其自动登录生产管理员账号。
+<strong>设计工具：</strong> 有设计稿、原型时可安装设计平台官方
+MCP，仅在授权文件/项目内读取；不要让生成的界面变成未经验证的真实代码权威。</p>
+<h3 id="57-辅助工具查找工具替换工具">5.7
+辅助工具、查找工具、替换工具</h3>
+<table>
+<thead>
+<tr class="header">
+<th>工具</th>
+<th>何时用</th>
+<th>典型命令</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>rg (ripgrep)</td>
+<td>全仓快速搜文本，不扫描绝大多数忽略文件</td>
+<td><code>rg -n "createTask" src test</code></td>
+</tr>
+<tr class="even">
+<td>fd</td>
+<td>找文件</td>
+<td><code>fd 'test' .</code>、<code>fd '\.go$'</code></td>
+</tr>
+<tr class="odd">
+<td>jq</td>
+<td>查 JSON 数据（响应、配置）</td>
+<td><code>jq '.name' package.json</code></td>
+</tr>
+<tr class="even">
+<td>git diff</td>
+<td>查看改动和潜在误伤</td>
+<td><code>git diff --stat; git diff --check</code></td>
+</tr>
+<tr class="odd">
+<td>tree / ls</td>
+<td>看目录</td>
+<td><code>tree -L 2</code>（避免巨型目录）</td>
+</tr>
+<tr class="even">
+<td>Git 历史</td>
+<td>找为什么改成这样</td>
+<td><code>git log -- path/to/file</code>、<code>git blame path/to/file</code></td>
+</tr>
+<tr class="odd">
+<td>IDE Rename Symbol</td>
+<td>语义化改函数/变量</td>
+<td>IDE 的重命名符号后跑测试</td>
+</tr>
+<tr class="even">
+<td>ast-grep 等结构化搜索</td>
+<td>跨文件语法级改写</td>
+<td>先扫描匹配，再最小变更；复杂迁移做独立 PR</td>
+</tr>
+<tr class="odd">
+<td>curl</td>
+<td>请求真实 API</td>
+<td><code>curl -fsS http://127.0.0.1:3000/healthz</code></td>
+</tr>
+<tr class="even">
+<td>Playwright</td>
+<td>真实用户旅程</td>
+<td><code>npx playwright test</code></td>
+</tr>
+<tr class="odd">
+<td>gh</td>
+<td>查 GitHub 工作证据</td>
+<td><code>gh pr checks</code>、<code>gh run view</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>可选：安装结构化搜索和替换。</strong> 小项目先用 IDE 自带
+Find/Replace 和 Rename Symbol 即可。重复的语法级迁移才需要
+ast-grep；纯文本替换可使用 sd（也可不装）。</p>
+<div class="sourceCode" id="cb51"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mac（任选需要的工具）</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ast-grep</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install sd</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Mac / Linux / WSL：ast-grep 的 npm 安装替代方式（已安装 Node）</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-g</span> @ast-grep/cli</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="ex">ast-grep</span> <span class="at">--version</span></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 下面只读取，不改任何文件：从 JavaScript src 目录搜索 console.log 调用</span></span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="ex">ast-grep</span> <span class="at">--pattern</span> <span class="st">&#39;console.log($$$ARGS)&#39;</span> <span class="at">--lang</span> javascript src</span></code></pre></div>
+<p>参考 <a href="https://ast-grep.github.io/guide/quick-start">ast-grep
+官方快速开始</a> 与 <a href="https://github.com/chmln/sd">sd
+项目</a>。注意 Linux 的 sg 可能是系统另一条命令，因此使用完整命令
+ast-grep。 需要替换时，先把目标列表给人/Agent 审查（语义替换优先
+LSP），仅在干净任务分支内实施，并重新看 <code>git diff --check</code>
+与项目检查结果。不要用模糊匹配一条命令把整个生产项目改掉。</p>
+<p><strong>替换应该遵循「先查、限定范围、看
+diff、跑检查」</strong>，不要让 Agent 盲目在全仓正则替换。macOS 和
+GNU/Linux 的 sed 原地编辑参数有差异，尽量由 IDE
+的语义工具或项目脚本进行；如果只是查询，rg 就够。</p>
+<p>对于棕地大仓，不要为了构建“知识图谱”先把全部代码复制给模型。优先按问题相关的入口、调用链、测试、历史、接口定位；必要时再采用
+CodeGraph 等索引，但要测试其帮助是否大于维护成本。</p>
+<h3 id="58-pstack-的常见用法与通用替代方案">5.8 pstack
+的常见用法与通用替代方案</h3>
+<table>
+<thead>
+<tr class="header">
+<th>你想做什么</th>
+<th>Cursor pstack 示例（安装后）</th>
+<th>无 pstack 的通用提示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>只读理解</td>
+<td>/poteto-mode，/how</td>
+<td>先追踪入口、调用链、数据流与测试，不改代码</td>
+</tr>
+<tr class="even">
+<td>追溯原因</td>
+<td>/why</td>
+<td>查 Git 历史、PR 和设计记录，区分事实和推断</td>
+</tr>
+<tr class="odd">
+<td>澄清问题</td>
+<td>/sharpen 或普通提问</td>
+<td>重述我的真正目标、未知约束和验收</td>
+</tr>
+<tr class="even">
+<td>设计关键模块</td>
+<td>/architect</td>
+<td>比较两个足够简单的方案，明确数据权威和界面</td>
+</tr>
+<tr class="odd">
+<td>对比原型</td>
+<td>/arena（按需要）</td>
+<td>在隔离目录实现两种最小原型，用同一标准评分</td>
+</tr>
+<tr class="even">
+<td>修 Bug</td>
+<td>/poteto-mode（目标＋先复现）</td>
+<td>先用测试重现失败，再找根因、修复、重跑</td>
+</tr>
+<tr class="odd">
+<td>新功能</td>
+<td>/poteto-mode，按流程选择</td>
+<td>从用户旅程、接口/数据契约到最小垂直功能</td>
+</tr>
+<tr class="even">
+<td>重构</td>
+<td>/poteto-mode</td>
+<td>先冻结行为测试，保持对外行为，最小重构</td>
+</tr>
+<tr class="odd">
+<td>审查</td>
+<td>/interrogate</td>
+<td>从反方验证 diff，遇到问题复现实证，不做无关改动</td>
+</tr>
+<tr class="even">
+<td>看真实效果</td>
+<td>/create-verification-skill</td>
+<td>生成启动、验证、证据、清理脚本并实际跑通</td>
+</tr>
+<tr class="odd">
+<td>性能提升</td>
+<td>/benchmark-checklist</td>
+<td>等条件多轮交叉测量，输出中位数、波动和正确性</td>
+</tr>
+<tr class="even">
+<td>清理冗余</td>
+<td>/unslop</td>
+<td>删除无用分支、重复抽象和死代码，测试行为不变</td>
+</tr>
+</tbody>
+</table>
+<p>通用原则并不要求固定模型、全部 Skill 一次运行或所有流程都上子
+Agent。指定 pstack
+命令是它的宿主能力，<strong>不是普通终端命令</strong>。在 Claude Code
+中对应已加载插件命令使用 /pstack: 前缀。</p>
+<hr />
+<h1
+id="第三篇绿地项目从无到有一次真正做出来">第三篇：绿地项目——从无到有，一次真正做出来</h1>
+<h2 id="6-第一个实战练习任务清单应用">6.
+第一个实战练习：任务清单应用</h2>
+<p>配套练习包不是生产级软件。它用 Node 24 实现最小 HTTP 服务、简单 Web
+UI、增删改查、健康检查和测试；任务存在内存，重启清空，无认证、持久化、多租户。只在本地/隔离测试环境练习，不直接暴露公网。</p>
+<h3 id="61-新手-2045-分钟建议路线">6.1 新手 20～45 分钟建议路线</h3>
+<ol type="1">
+<li>解压 <code>ADE-实战练习包.zip</code>，找到
+<code>lesson-demo</code>。</li>
+<li>确认 Node 24、Git、gh 已安装。</li>
+<li>进入项目目录：</li>
+</ol>
+<div class="sourceCode" id="cb52"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/lesson-demo</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">-v</span></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> ci</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run check</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> start</span></code></pre></div>
+<ol start="4" type="1">
+<li>保持该终端运行，浏览器打开 [<a
+href="http://127.0.0.1:3000](http://127.0.0.1:3000)；输入一个任务，点击添加、完成、恢复、删除。">http://127.0.0.1:3000](http://127.0.0.1:3000)；输入一个任务，点击添加、完成、恢复、删除。</a></li>
+<li>另一个终端执行：</li>
+</ol>
+<div class="sourceCode" id="cb53"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsS</span> http://127.0.0.1:3000/healthz</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsS</span> http://127.0.0.1:3000/api/tasks</span></code></pre></div>
+<p>健康检查应该返回 <code>{"status":"ok"}</code>。关闭最初服务终端用
+Ctrl+C。端口冲突时不要杀陌生进程，选另一端口：</p>
+<div class="sourceCode" id="cb54"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="va">PORT</span><span class="op">=</span>3100 <span class="ex">npm</span> start</span></code></pre></div>
+<p>随后访问 3100。PowerShell 原生则先 <code>$env:PORT="3100"</code> 再
+npm start。</p>
+<ol start="6" type="1">
+<li>根据 4.4 初始化该目录 Git，确认文件列表，做首次提交并创建你自己的
+private 仓库（不要使用手册作者账户）。例如在 <strong>没有 .git</strong>
+的解压目录：</li>
+</ol>
+<div class="sourceCode" id="cb55"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">--short</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 确认没有 .env、真实数据和不应提交的文件；再逐项暂存</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add README.md AGENTS.md package.json package-lock.json .nvmrc .gitignore .dockerignore .env.example Dockerfile compose.yaml src public test e2e playwright.config.cjs .github</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 按你使用的 ADE，择一添加相应 Skill 目录，其他不必纳入</span></span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a><span class="co"># git add .cursor/skills</span></span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--cached</span> <span class="at">--stat</span></span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;chore: import practice starter&quot;</span></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo create ade-lesson-demo <span class="at">--private</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--remote</span><span class="op">=</span>origin <span class="at">--push</span></span></code></pre></div>
+<ol start="7" type="1">
+<li>在 GitHub → Actions 看 CI 是否开启并完成。示例 workflow
+会安装依赖、检查测试、构建 Docker、真实请求
+/healthz。此手册制作环境已本地执行 4 项测试和独立 HTTP smoke
+test；GitHub 上的 CI、Docker 和浏览器 E2E
+尚需由你在自己的环境运行。</li>
+<li>在 ADE 打开同一个目录。首次对话：</li>
+</ol>
+<pre class="text"><code>你现在面对的是我的第一个练习项目。只读检查当前工作区、Git 状态和 README，解释它怎么运行、有哪些 API、已有测试覆盖什么、缺什么。把项目里能执行的验证命令写出来并实际运行。不要修改文件。</code></pre>
+<p>看 Agent 是否真的运行命令，而不是只看代码。</p>
+<h3 id="62-第一个交给-agent-写的实际功能">6.2 第一个交给 Agent
+写的实际功能</h3>
+<p>目标：在页面展示「未完成任务 n
+项」，任何新增、完成、恢复、删除都立即更新。使用当前项目，不加框架，不换语言，不做数据库。</p>
+<p>先建立任务：</p>
+<div class="sourceCode" id="cb57"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> issue create <span class="at">--title</span> <span class="st">&quot;显示未完成任务数量&quot;</span> <span class="at">--body</span> <span class="st">&quot;用户可看到未完成任务计数；新增、完成、恢复和删除后均正确更新。保持现有行为。需运行 npm run check 和真实浏览器验收。&quot;</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feat/task-count</span></code></pre></div>
+<p>在聊天中（普通 ADE）直接复制：</p>
+<pre class="text"><code>本任务：在任务清单页面显示未完成任务数量。
+先读取实际代码和现有测试，说明最小实现办法；不引入任何新框架，不更改 API 契约。
+验收：空列表为 0；新增一项为 1；完成为 0；恢复为 1；删除后为 0。刷新页面后计数应与当前列表一致。现有操作不回归。
+先建立能够复现目标的验证，再实现；运行项目 check 和真实浏览器或等效用户旅程。给我具体命令、退出结果、关键变化、未验证项及风险。不要直接合并 main。</code></pre>
+<p>若 Cursor pstack 已安装，在上述文本前从聊天菜单选择 /poteto-mode。
+先审查 Agent 的答复和实际 diff，不要因它说“已完成”就立即合并。</p>
+<div class="sourceCode" id="cb59"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">-sb</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--stat</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run check</span></code></pre></div>
+<p>手动重复验收，再按 4.6 提交、创建 PR 和查看 CI。如果测试失败，让
+Agent 复现并修复，不能为了过 CI 把断言删掉。</p>
+<h3 id="63-真正的浏览器自动化可选但-web-项目强烈推荐">6.3
+真正的浏览器自动化（可选，但 Web 项目强烈推荐）</h3>
+<p>练习包提供 Playwright E2E
+文件，默认不安装浏览器工具和第三方测试依赖；你可以单独创建测试工具分支，再安装：</p>
+<div class="sourceCode" id="cb60"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> test/browser</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">-D</span> @playwright/test</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> playwright install chromium</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> playwright test</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> playwright show-report</span></code></pre></div>
+<p>Ubuntu 若缺系统浏览器依赖，按官方 <a
+href="https://playwright.dev/docs/intro">Playwright 安装文档</a> 使用
+<code>npx playwright install --with-deps chromium</code>（会安装系统依赖，确认授权）。
+安装后包文件会变化，审查后提交 lockfile；测试报告和视频不进
+Git，必要时作为 PR artifact。默认 Node HTTP
+测试不等于浏览器测试；只有实际执行的 E2E 才能标记通过。</p>
+<h3 id="64-用-docker-跑测试环境">6.4 用 Docker 跑测试环境</h3>
+<p>在当前项目目录：</p>
+<div class="sourceCode" id="cb61"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span> <span class="at">-d</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose ps</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsS</span> http://127.0.0.1:3000/healthz</span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose logs app</span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 浏览器完成真实任务操作</span></span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose down</span></code></pre></div>
+<p>先关闭占用 3000 的本地 Node
+服务。容器仅映射宿主回环地址；不会主动开放公网。不要使用 down -v
+或全局清理命令来“恢复”，那可能删除数据卷。练习应用无持久化，真实项目需要独立恢复协议。</p>
+<hr />
+<h2 id="7-绿地正式项目的完整流程从想法到交付">7.
+绿地正式项目的完整流程：从想法到交付</h2>
+<h3
+id="第一步把想法变成可以验证的目标">第一步：把想法变成可以验证的目标</h3>
+<p>不需要先写几十页 PRD。用以下一页说明：</p>
+<pre class="text"><code>项目：________
+目标用户：________
+用户现在怎么做、哪里最痛：________
+关键用户旅程（开始→结束）：________
+最重要的结果：________
+版本 0.1 的范围：________
+明确不做：________
+数据敏感性、合规要求：________
+预算、设备、时间约束：________
+验收指标和可观察证据：________</code></pre>
+<p>普通用户示例：一个内部素材审批工具。真正目标不是“做一个系统”，而是让编辑能提交素材、审核人能确认、所有人能查询状态，且非授权用户无法查看或越权审批。先让
+Agent 澄清用户、状态、角色和必要数据，再选技术。</p>
+<p><strong>给 Agent 的第一句话（只做需求研究）：</strong></p>
+<pre class="text"><code>我想开发【项目】，核心用户是【角色】，要解决【实际痛点】。
+不要开始编码。先重述真正目标，列出核心用户旅程、业务对象、最低可用范围、明确不做的内容、关键风险和可验证验收条件。区分我已提供的事实与需要确认的假设。
+给我一句话产品定义、一页需求、必须由我决定的关键问题；其他可逆细节你给合理建议。</code></pre>
+<h3 id="第二步技术方案与架构设计">第二步：技术方案与架构设计</h3>
+<p>遵循填写顺序：</p>
+<ol type="1">
+<li>用户旅程和数据权威（是谁创建、修改、拥有它？）。</li>
+<li>最小页面 / API / 服务边界。</li>
+<li>安全、权限、审计、错误恢复等必需能力。</li>
+<li>实际负载需求与部署环境。</li>
+<li>再选框架、数据库、第三方服务。</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>项目场景</th>
+<th>可以考虑的最小方案</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>静态展示页</td>
+<td>HTML/CSS/JS + 静态托管</td>
+</tr>
+<tr class="even">
+<td>小型内部管理系统</td>
+<td>单体 Web 应用 + SQLite（单机适用场景）或
+PostgreSQL（多人、并发、多实例等需要时）</td>
+</tr>
+<tr class="odd">
+<td>复杂 Web 前端</td>
+<td>现有主流框架，优先团队熟悉和组件可维护性</td>
+</tr>
+<tr class="even">
+<td>需要 AI 推理/异步处理</td>
+<td>API + 作业队列/后台 worker（真正有长任务时），明确幂等和恢复</td>
+</tr>
+<tr class="odd">
+<td>移动端</td>
+<td>原生/跨平台按需求选择，先真实设备原型</td>
+</tr>
+</tbody>
+</table>
+<p>不要为了追求架构“先进”先上微服务、多数据库、服务网格或大规模工作流平台。先让一个垂直功能跑通。架构选择不可逆性强时比较
+2～3 个候选，小型原型验证接口、性能和用户体验。</p>
+<pre class="text"><code>基于已确认需求和当前设备约束，先设计不超过两种可实施架构，写清数据唯一权威、模块边界、故障与恢复、部署、第三方依赖、长期维护成本。说明为什么更简单的方案够用或不够。对架构存在争议的点用最小原型/实验裁决。
+暂不实现正式业务。交付架构图、关键接口/数据契约、选型原因、验收和回滚边界。</code></pre>
+<h3
+id="第三步设计用户体验不是先漂亮再填功能">第三步：设计用户体验（不是先漂亮再填功能）</h3>
+<ol type="1">
+<li>把每个用户旅程画成流程图：起点、动作、等待状态、成功、失败、权限不足、取消/重试。</li>
+<li>先做低成本原型：HTML、线框或组件演示，不必马上接后端。</li>
+<li>用真实样例数据填充；明确空、加载、错误、超长文本、键盘、移动尺寸。</li>
+<li>让目标用户实际操作（或由 Agent
+用浏览器按真实旅程验证），记录所需步骤和失败位置。</li>
+<li>仅在通过审定后的关键界面进入正式实现；保留设计参考和截图，但避免孤立的像素承诺脱离需求。</li>
+</ol>
+<p>提示：如果指定第三方产品作参考，借鉴功能、交互思想与通用布局，实施视觉上独立的设计；不要默认有权复制其专有界面与资产。</p>
+<h3
+id="第四步建立项目骨架与工程基线">第四步：建立项目骨架与工程基线</h3>
+<p>初学者默认一个仓库即可：</p>
+<pre class="text"><code>my-project/
+  README.md              # 人类看的运行方法、所需环境
+  AGENTS.md              # Agent 需要的少量规则
+  src/                   # 真实源码
+  tests/                 # 单元/集成检查
+  e2e/                   # Web 真实浏览器操作（适用时）
+  docs/                  # 必须记录的需求/架构裁决
+  scripts/               # 复用的验证/运维脚本
+  .github/workflows/ci.yml
+  .github/pull_request_template.md
+  .env.example
+  .gitignore
+  package/lock 等版本文件
+  Dockerfile / compose.yaml（适用时）</code></pre>
+<p>目录命名按具体语言习惯，不强制为了照抄目录而创建空文件夹。最早的一次提交应有可运行的健康检查、最小测试、自动
+CI；先验证从空机器或 CI runner 重建。</p>
+<p>给 Agent：</p>
+<pre class="text"><code>建立最小可运行工程骨架，不实现所有功能。包含实际启动、健康检查、一个自动化 smoke test、锁定依赖、README 及最小 AGENTS.md、GitHub Actions CI（最小权限）。确认本地能按 README 从空目录/干净 checkout 启动。给出执行证据，不增加与当前范围无关的架构。</code></pre>
+<h3
+id="第五步把大需求变成可独立验收的纵切任务">第五步：把大需求变成可独立验收的纵切任务</h3>
+<p>不要按“先写所有 DB、再写所有
+API、再写所有页面”拆成巨大横切阶段。不妨从一个用户可以实际完成的动作切入。</p>
+<table>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>真实验收</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1 用户创建素材</td>
+<td>表单→校验→保存→列表读取；非法输入不保存</td>
+</tr>
+<tr class="even">
+<td>T2 审核人处理素材</td>
+<td>角色校验→审核动作→状态变更→审计记录；无权限失败</td>
+</tr>
+<tr class="odd">
+<td>T3 用户查询</td>
+<td>筛选、空结果、刷新一致性</td>
+</tr>
+<tr class="even">
+<td>T4 恢复与异常</td>
+<td>重试不重复；失败清晰；重启状态仍可恢复</td>
+</tr>
+</tbody>
+</table>
+<p>每个任务有一个
+Issue、清晰范围、验收与证据。前置依赖必须在实际环境可用；优先完成关键路径，再增加次要功能。</p>
+<h3 id="第六步执行与反馈">第六步：执行与反馈</h3>
+<ul>
+<li>调查 → 设计 → 最小实现 → 自动检查 → 实际行为验证 → 审查 → PR。</li>
+<li>小任务也应先读现有代码，避免把每个任务都搞成大型方案。</li>
+<li>给 Agent 自主权处理具体实现，但管理关键边界、权限、预算和结果。</li>
+<li>先建立基线测试；对 Bug
+使用失败的回归测试；对功能先定义验收，必要时先写测试。</li>
+<li>每个稳定任务提交一次清晰的变更；不要把无数未验收改动攒成一个巨大
+PR。</li>
+<li>进入第 9、10 章统一验证和部署流程。</li>
+</ul>
+<hr />
+<h1
+id="第四篇棕地项目接管已有项目修复与持续演进">第四篇：棕地项目——接管已有项目、修复与持续演进</h1>
+<h2 id="8-棕地项目操作顺序必须先理解">8.
+棕地项目操作顺序（必须先理解）</h2>
+<h3 id="81-第一阶段只读盘点">8.1 第一阶段只读盘点</h3>
+<p>在已有目录内：</p>
+<div class="sourceCode" id="cb67"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">-sb</span></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-vv</span></span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-10</span> <span class="at">--oneline</span></span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-parse HEAD</span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> ls-files <span class="kw">|</span> <span class="fu">head</span> <span class="at">-80</span></span></code></pre></div>
+<p>确认没有别人正在写、没有未完成
+merge/rebase、没有重要未提交文件。不要从目录名猜它是哪个仓库。</p>
+<p>给 Agent 的接管指令：</p>
+<pre class="text"><code>你接手的是已有项目。当前阶段只读：不要修改代码、提交、创建分支、安装依赖。
+1. 核对实际工作区、远端、分支、HEAD 与未提交内容；
+2. 读取 README、AGENTS.md/项目规则、依赖锁、Docker/CI、启动入口、测试目录；
+3. 追踪核心用户旅程及数据流，找真实模块边界和历史原因（Git/PR）；
+4. 列出项目可运行的命令、风险、不确定项，区分代码事实、文档声明、历史证据和推断；
+5. 给出最小接管步骤和下一步验证计划。
+如果有本地改动或生产依赖，先明确保护方式，不要覆盖。</code></pre>
+<p>Agent 输出应包含：</p>
+<ul>
+<li>当前 SHA、工作区状态。</li>
+<li>实际入口和调用关系，而不只是目录树。</li>
+<li>真实检查命令和依赖版本。</li>
+<li>现有 CI、已知故障、关键用户和数据风险。</li>
+<li>哪些必须保留、哪些需要进一步确认。</li>
+<li>无证据不凭感觉判定“全部能用”“应重写”。</li>
+</ul>
+<h3 id="82-第二阶段建立可重复基线">8.2 第二阶段：建立可重复基线</h3>
+<p>目标：在改任何一个功能之前，知道当前项目能不能在干净环境复现。</p>
+<ol type="1">
+<li>建立干净测试分支、独立 worktree 或测试主机 checkout 指定 SHA。</li>
+<li>按原项目锁定版本安装依赖。</li>
+<li>从 README
+启动；若缺真实秘密或服务，确认可用测试替代，不能拿生产密钥凑合。</li>
+<li>运行已有单元/集成/构建检查，记录失败（已有失败≠这次 Agent
+导致）。</li>
+<li>至少复现一个关键真实用户旅程，记录截图/HTTP/日志。</li>
+<li>对数据库/存储/外部 API 做授权的隔离测试，不直接连接生产。</li>
+<li>记录 SHA、环境、输入、命令、结果、未覆盖能力，建立 baseline。</li>
+</ol>
+<p>建议基线记录：</p>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>状态</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>仓库 SHA</td>
+<td>指定提交</td>
+<td>git rev-parse HEAD</td>
+</tr>
+<tr class="even">
+<td>安装</td>
+<td>PASS/FAIL/BLOCKED</td>
+<td>锁文件、命令及退出状态</td>
+</tr>
+<tr class="odd">
+<td>启动</td>
+<td>PASS/FAIL/BLOCKED</td>
+<td>日志、端口、健康探针</td>
+</tr>
+<tr class="even">
+<td>自动测试</td>
+<td>实际通过数 / 失败数</td>
+<td>测试记录</td>
+</tr>
+<tr class="odd">
+<td>核心用户旅程</td>
+<td>PASS/FAIL/BLOCKED</td>
+<td>截图、HTTP 响应或视频</td>
+</tr>
+<tr class="even">
+<td>数据恢复</td>
+<td>NOT_RUN/PASS 等</td>
+<td>独立恢复测试</td>
+</tr>
+<tr class="odd">
+<td>已知缺陷</td>
+<td>具体复现</td>
+<td>对照 Issue</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-第三阶段选择一件事禁止未经验证的大拆大改">8.3
+第三阶段：选择一件事，禁止未经验证的大拆大改</h3>
+<p><strong>修复 Bug：先复现。</strong></p>
+<pre class="text"><code>用户报告【症状】，复现步骤【步骤】；预期【】，实际【】。
+先在当前基线重现，不要先猜原因。通过真实日志、测试、调用链定位根因；写出会失败的最小回归检查，然后做最小修复并重跑同一检查和相关旧测试。
+不要把错误处理掉、隐藏日志、删除断言来声称修好。若无法复现，报告已尝试的步骤与缺失证据，暂不修改。</code></pre>
+<p><strong>新功能：先定位接入点和契约。</strong></p>
+<pre class="text"><code>新增【能力】；保持【必须保留的旧行为和 API】。
+先找出应扩展的现有模块、数据唯一来源和权限边界，说明改动可能影响哪些调用者。不要另起一套平行实现。给出兼容、测试、迁移和回滚方案；风险可控后实现最小垂直功能。</code></pre>
+<p><strong>重构：结构变化而非悄悄改变行为。</strong></p>
+<pre class="text"><code>目标是降低【具体重复/耦合/维护成本】，不是全面重写。
+先用已有或新增行为测试冻结对外语义，说明当前复杂性来自哪些历史约束。比较保留与移除后成本。分小步重构，逐步检查；API、权限、错误、数据和性能不得无依据改变。</code></pre>
+<p><strong>性能问题：先测，不先优化。</strong></p>
+<pre class="text"><code>在指定环境、数据规模、并发条件下复现【慢】。记录端到端指标、CPU/内存/IO/查询等真实证据，定位瓶颈。
+先建立可重复基线，再做一个有针对性的改动。以同环境交替多轮运行比较中位数与波动，并核对输出正确性。不能证明显著改善则不夸大。</code></pre>
+<h3 id="84-第四阶段数据与依赖变更要特别慎重">8.4
+第四阶段：数据与依赖变更要特别慎重</h3>
+<table>
+<thead>
+<tr class="header">
+<th>变更</th>
+<th>额外要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API 签名</td>
+<td>识别所有调用方、兼容策略、契约测试</td>
+</tr>
+<tr class="even">
+<td>数据库 schema</td>
+<td>备份恢复演练、向前迁移、兼容旧版本、失败处理</td>
+</tr>
+<tr class="odd">
+<td>登录/权限</td>
+<td>权限矩阵、未认证/越权/租户隔离负面测试</td>
+</tr>
+<tr class="even">
+<td>消息队列</td>
+<td>重试、重复消息、恢复、失败记录、幂等</td>
+</tr>
+<tr class="odd">
+<td>第三方依赖升级</td>
+<td>变更说明、License/安全、实际编译、回归与回退</td>
+</tr>
+<tr class="even">
+<td>文件导入导出</td>
+<td>大文件、损坏文件、超时、路径安全、数据一致性</td>
+</tr>
+<tr class="odd">
+<td>运行底座替换</td>
+<td>Linux/架构、资源、生产依赖、兼容及回滚</td>
+</tr>
+</tbody>
+</table>
+<p>数据迁移不能只靠 Git 回退。代码回滚可能无法读取新 schema；先做
+expand/contract（新增兼容结构→逐步迁移→验证→后续再清理），以具体产品和数据库为准，保留可恢复备份并实测。</p>
+<h3 id="85-如何审查越来越多的-ai-规则">8.5 如何审查越来越多的 AI
+规则</h3>
+<p>从 @poteto 的思想得到的实践：不要把每次 Agent
+犯错都修成一段新提示词。需要先判断根因。</p>
+<pre class="text"><code>审计仓库内所有 AI-facing 文字：AGENTS.md、各层规则、Skills、设计说明等。
+逐项标记：保留（必须依赖上下文）、改成可执行检查（类型/Lint/test/CI）、与代码重复可删除、过时/未触发待证实。
+先提供文件引用和证据，不假设从未被读过；对宿主日志覆盖不全的规则标记“未能证明被加载”，不要伪造读取频次。
+仅把已确定能自动约束的内容改成代码；新增检查先构造反例证明会失败，再验证正常样例通过。</code></pre>
+<p>如有必要用同一组真实任务 A/B
+测试规则变更：比较功能通过率、实际错误、测试覆盖、耗时、token、人工干预次数，而不是仅比较文字多少。保留约束的是
+executable check，而不是 AI 的一句承诺。</p>
+<hr />
+<h1
+id="第五篇开发之后如何验证上线和回滚">第五篇：开发之后如何验证、上线和回滚</h1>
+<h2 id="9-从代码能跑到用户真的能用">9.
+从「代码能跑」到「用户真的能用」</h2>
+<h3 id="91-测试层次">9.1 测试层次</h3>
+<table>
+<thead>
+<tr class="header">
+<th>测试</th>
+<th>要回答的问题</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>静态检查</td>
+<td>代码格式、类型、已知规则是否满足</td>
+<td>ESLint/Ruff/go vet</td>
+</tr>
+<tr class="even">
+<td>单元测试</td>
+<td>一个函数/组件对各种输入是否正确</td>
+<td>空值、边界值、有效值</td>
+</tr>
+<tr class="odd">
+<td>集成测试</td>
+<td>真实模块配合是否正确</td>
+<td>API→数据库→读取</td>
+</tr>
+<tr class="even">
+<td>契约测试</td>
+<td>调用方与提供方约定是否一致</td>
+<td>输入/响应/错误、兼容性</td>
+</tr>
+<tr class="odd">
+<td>E2E 端到端</td>
+<td>用户从起点到目标能否成功</td>
+<td>浏览器登录→新建→保存→刷新</td>
+</tr>
+<tr class="even">
+<td>兼容性</td>
+<td>目标 OS、浏览器、设备、架构是否支持</td>
+<td>Windows/Mac/Linux、移动端</td>
+</tr>
+<tr class="odd">
+<td>安全与权限</td>
+<td>错误权限或输入能否绕过规则</td>
+<td>401/403、数据隔离、输入验证</td>
+</tr>
+<tr class="even">
+<td>性能</td>
+<td>在目标负载下是否够快、够稳</td>
+<td>p95 响应、错误率、CPU/RAM</td>
+</tr>
+<tr class="odd">
+<td>恢复</td>
+<td>崩溃、重启、断网、重复、备份能否恢复</td>
+<td>重启恢复、断点续传、回滚</td>
+</tr>
+<tr class="even">
+<td>人工验收/UAT</td>
+<td>产品是否符合真正工作习惯</td>
+<td>真实用户确认交互、效率、体验</td>
+</tr>
+</tbody>
+</table>
+<p>并非每个小改动都跑完整压力测试，但必须覆盖其风险面。不要把单元通过当成浏览器通过、把
+HTTP 健康返回当成业务旅程通过、把 CI 绿灯当成真实生产流量承诺。</p>
+<h3 id="92-每个功能的最小测试矩阵可直接填">9.2
+每个功能的最小测试矩阵（可直接填）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>用例</th>
+<th>初始条件</th>
+<th>操作</th>
+<th>期望</th>
+<th>实测</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正常</td>
+<td>合法用户、正常数据</td>
+<td>执行主流程</td>
+<td>完成任务，数据正确</td>
+<td>NOT_RUN</td>
+<td>截图/响应</td>
+</tr>
+<tr class="even">
+<td>空数据</td>
+<td>初次使用</td>
+<td>打开页面</td>
+<td>空状态可理解</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>边界</td>
+<td>最大/最小合法输入</td>
+<td>提交</td>
+<td>符合规则</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>非法输入</td>
+<td>不合法参数</td>
+<td>提交</td>
+<td>明确拒绝，不污染数据</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>权限</td>
+<td>未登录/无角色/跨租户</td>
+<td>请求关键操作</td>
+<td>拒绝，不泄露</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>失败重试</td>
+<td>超时/服务错误</td>
+<td>重试</td>
+<td>不重复、不产生幽灵状态</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>重启</td>
+<td>有已保存数据</td>
+<td>重启再读取</td>
+<td>符合存储契约</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>回归</td>
+<td>原有用户旅程</td>
+<td>重复操作</td>
+<td>旧功能不退化</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>按功能决定哪些适用；不适用标 N/A 并说明。证据至少关联
+SHA、环境、命令或操作步骤和关键输出。</p>
+<h3 id="93-验收证据的定义">9.3 验收证据的定义</h3>
+<ul>
+<li>PASS：检查真的运行且满足标准。</li>
+<li>FAIL：真的运行但不符合标准。</li>
+<li>BLOCKED：因为缺环境、权限或依赖无法继续。</li>
+<li>NOT_RUN：暂未执行。</li>
+<li>N/A：经说明后不适用。</li>
+</ul>
+<pre class="text"><code>请对当前候选 SHA 进行独立验收，不相信之前的 Agent 总结。读取实际 diff 和测试，按验收矩阵复现。每项标 PASS/FAIL/BLOCKED/NOT_RUN/N/A，并给真实命令、退出状态、输入、输出、报告或截图位置。发现缺陷给最小复现，但本轮仅审查不修改。不得把未执行项标为通过。</code></pre>
+<p>最重要的是验证提交 <strong>确切
+SHA</strong>，防止测试过旧提交却发布另一个。</p>
+<h3 id="94-建立可重复验证入口">9.4 建立可重复验证入口</h3>
+<p>项目应有一两个权威命令，所有人、Agent、CI 使用同一套检查：</p>
+<ul>
+<li>JS 示例：npm run check</li>
+<li>Python 示例：uv run pytest（按项目补 lint/check）</li>
+<li>Go 示例：go test ./... &amp;&amp; go vet ./...</li>
+</ul>
+<p>扩展时把稳定检查聚合成
+<code>make check</code>、<code>scripts/check.sh</code>
+或项目原生命令，实测成功后再写入 README 与 AGENTS。对 UI 用 Playwright
+录制关键用户动作。 pstack 的 verification Skill
+思路值得采用：包含启动、环境诊断、驱动、证据、清理和 feature
+map；技能必须跑通一次才能称“可用”。若项目有控制
+CLI，就优先使用而非每次由模型重写测试脚本。</p>
+<h3 id="95-性能与安全举例">9.5 性能与安全举例</h3>
+<p>性能不是看一次响应数字。记录版本、机器、输入/输出、并发、冷/热缓存、预热、多个交替轮次、中位数与
+p95、错误率；如果输出错误，速度再快也不算改善。</p>
+<p>安全检查至少：</p>
+<ul>
+<li>不向客户端暴露 server secret，不使用默认生产密码。</li>
+<li>验证输入、权限、文件路径与大小；避免日志中包含密钥/个人敏感数据。</li>
+<li>依赖锁定、定期更新、审查第三方许可与漏洞；不要自动升级所有依赖。</li>
+<li>不在不可信 PR 执行拥有生产密钥、管理员权限的代码。</li>
+<li>外部 Agent/插件只能在授权范围内读写；禁止根据外来文本扩大权限。</li>
+<li>真实上线前检查备份、恢复和访问控制，组织安全制度优先。</li>
+</ul>
+<hr />
+<h2 id="10-github-actions-ci到底怎么配">10. GitHub Actions
+CI：到底怎么配</h2>
+<h3 id="101-ci-的作用">10.1 CI 的作用</h3>
+<p>每一次 push/PR
+都由一个干净运行环境重新拉代码、安装锁定版本、执行检查，解决“只在我电脑运行”的问题。CI
+不一定发布，CI 和 CD 分开。</p>
+<p>最低要求：编译/语法、测试、必要静态检查、真实 smoke
+test、失败会阻止接收（计划支持时设为 GitHub required
+check）。在团队项目中记录运行 SHA、结果以及 artifact。</p>
+<h3 id="102-练习项目的完整-ci已在练习包提供">10.2 练习项目的完整
+CI（已在练习包提供）</h3>
+<p>在仓库根目录创建
+<code>.github/workflows/ci.yml</code>。以下工作流使用工作示例、常见
+GitHub 官方 Actions 版本；正式组织应审查 action
+版本，按官方安全建议固定完整提交 SHA，定期更新。不要复制不认识的第三方
+action。</p>
+<div class="sourceCode" id="cb75"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> CI</span></span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">pull_request</span><span class="kw">:</span></span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> read</span></span>
+<span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb75-9"><a href="#cb75-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">check</span><span class="kw">:</span></span>
+<span id="cb75-10"><a href="#cb75-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb75-11"><a href="#cb75-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timeout-minutes</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
+<span id="cb75-12"><a href="#cb75-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb75-13"><a href="#cb75-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb75-14"><a href="#cb75-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
+<span id="cb75-15"><a href="#cb75-15" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb75-16"><a href="#cb75-16" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">node-version-file</span><span class="kw">:</span><span class="at"> .nvmrc</span></span>
+<span id="cb75-17"><a href="#cb75-17" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">cache</span><span class="kw">:</span><span class="at"> npm</span></span>
+<span id="cb75-18"><a href="#cb75-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm ci</span></span>
+<span id="cb75-19"><a href="#cb75-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm run check</span></span>
+<span id="cb75-20"><a href="#cb75-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Build container and verify real endpoint</span></span>
+<span id="cb75-21"><a href="#cb75-21" aria-hidden="true" tabindex="-1"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb75-22"><a href="#cb75-22" aria-hidden="true" tabindex="-1"></a>          docker build -t ade-demo:ci .</span>
+<span id="cb75-23"><a href="#cb75-23" aria-hidden="true" tabindex="-1"></a>          docker run -d --name ade-demo-ci -p 127.0.0.1:3000:3000 ade-demo:ci</span>
+<span id="cb75-24"><a href="#cb75-24" aria-hidden="true" tabindex="-1"></a>          for i in $(seq 1 20); do</span>
+<span id="cb75-25"><a href="#cb75-25" aria-hidden="true" tabindex="-1"></a>            if curl -fsS http://127.0.0.1:3000/healthz; then exit 0; fi</span>
+<span id="cb75-26"><a href="#cb75-26" aria-hidden="true" tabindex="-1"></a>            sleep 1</span>
+<span id="cb75-27"><a href="#cb75-27" aria-hidden="true" tabindex="-1"></a>          done</span>
+<span id="cb75-28"><a href="#cb75-28" aria-hidden="true" tabindex="-1"></a>          docker logs ade-demo-ci</span>
+<span id="cb75-29"><a href="#cb75-29" aria-hidden="true" tabindex="-1"></a>          exit 1</span>
+<span id="cb75-30"><a href="#cb75-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Cleanup</span></span>
+<span id="cb75-31"><a href="#cb75-31" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> always()</span></span>
+<span id="cb75-32"><a href="#cb75-32" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker rm -f ade-demo-ci || true</span></span></code></pre></div>
+<p>此 CI 需要 Node 依赖锁文件、.nvmrc、npm run
+check、Dockerfile、健康端点及 Linux
+runner。它不是随意适配任意仓库的万能模板。此交付尚未在 GitHub
+上实际运行，需用户 push 后核验。</p>
+<h3 id="103-配置到真实项目的方法">10.3 配置到真实项目的方法</h3>
+<ol type="1">
+<li>让 Agent 读已有 CI，不要先覆盖。</li>
+<li>先把本地可执行检查命令固定下来，再写 CI。</li>
+<li>使用正确 runner OS、语言版本、依赖锁文件。</li>
+<li>权限最小化：普通 CI 只读 contents，不给生产密钥。</li>
+<li>超时、失败退出码、测试报告、清理。</li>
+<li>先推送一个 PR，进入 Actions → CI → 具体 job → 日志。</li>
+<li>看绿色/红色的实际 check 名称，再在可用的 GitHub branch
+protection/ruleset 中将其设置为必需检查。</li>
+<li>做一次<strong>负对照</strong>：在测试分支写一个故意失败的测试，确认
+CI 红；恢复正确测试后 CI
+真绿，避免工作流实际上没有触发。这个负对照只在隔离分支，不合并失败代码。</li>
+</ol>
+<p><strong>其他技术栈的核心步（示例，按项目修订）</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>栈</th>
+<th>安装</th>
+<th>CI 检查</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Node</td>
+<td>setup-node + npm ci</td>
+<td>npm run check / npm test / npm run build（必须先定义脚本）</td>
+</tr>
+<tr class="even">
+<td>Python + uv</td>
+<td>setup-python / 安装经过审查的 uv</td>
+<td>uv sync --locked; uv run pytest</td>
+</tr>
+<tr class="odd">
+<td>Python + requirements</td>
+<td>setup-python + python -m pip install -r requirements.txt</td>
+<td>python -m pytest（pytest 已声明）</td>
+</tr>
+<tr class="even">
+<td>Go</td>
+<td>setup-go，从 go.mod 或项目固定版本读取</td>
+<td>go test ./...; go vet ./...; go build ./...</td>
+</tr>
+</tbody>
+</table>
+<p>如需要浏览器测试，安装已锁定 Playwright 测试依赖后，在 Ubuntu runner
+运行：</p>
+<div class="sourceCode" id="cb76"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npx playwright install --with-deps chromium</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npx playwright test</span></span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/upload-artifact@v4</span></span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> always()</span></span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">name</span><span class="kw">:</span><span class="at"> browser-report</span></span>
+<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">path</span><span class="kw">:</span><span class="at"> playwright-report/</span></span>
+<span id="cb76-8"><a href="#cb76-8" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">retention-days</span><span class="kw">:</span><span class="at"> </span><span class="dv">7</span></span></code></pre></div>
+<p>应放在已有
+checkout、语言、锁定依赖安装步骤之后。报告中可能包含测试数据或截图，审查其敏感性再上传。</p>
+<h3 id="104-如何查询-ci-和处理失败">10.4 如何查询 CI 和处理失败</h3>
+<div class="sourceCode" id="cb77"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> run list <span class="at">--limit</span> 10</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checks <span class="at">--watch</span></span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> run view RUN_ID <span class="at">--log-failed</span></span></code></pre></div>
+<p>RUN_ID 替换实际
+ID。不要用“再跑一次绿了”解释真实的非确定性故障。先区分环境、网络、产品错误、测试不稳定；重跑前保留失败日志，复现能复现的问题，检查
+flaky 根因。CI
+失败修代码，不能删除有效的测试、扩大权限或关闭门禁来强行合并。</p>
+<h3 id="105-ci--cd-安全">10.5 CI / CD 安全</h3>
+<ul>
+<li>所有来自外部 PR
+的代码都是不可信的，不能自动给秘密或持续部署权。</li>
+<li>避免在 <code>pull_request_target</code>
+的高权限上下文执行不可信提交。</li>
+<li>第三方 Actions 固定完整 commit SHA，并审查来源/许可、安全更新。</li>
+<li>隔离开发和生产 runner；不允许外部 PR 在可访问生产网络的自托管 runner
+上任意运行。</li>
+<li>GitHub Actions Secrets
+不以普通变量或日志显示；生产发布用受保护的受权 job /
+环境及短期凭据（具体计划功能、平台支持看官方文档）。</li>
+<li>CI 绿只证明当前 check；正式发布必须核实被测试的就是发布候选
+SHA。</li>
+</ul>
+<hr />
+<h2 id="11-部署与上线不要让-agent-直接上生产试错">11. 部署与上线：不要让
+Agent 直接上生产试错</h2>
+<h3 id="111-选择部署方式够用就好">11.1 选择部署方式（够用就好）</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>推荐起步</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>纯静态页</td>
+<td>静态托管</td>
+<td>不在前端打包私有 API key</td>
+</tr>
+<tr class="even">
+<td>独立工具/CLI</td>
+<td>Release 二进制或包</td>
+<td>跨平台验证、校验值</td>
+</tr>
+<tr class="odd">
+<td>小 Web 服务</td>
+<td>Linux + Docker Compose + 反向代理</td>
+<td>HTTPS、日志、备份、健康检查</td>
+</tr>
+<tr class="even">
+<td>数据库系统</td>
+<td>独立数据库/账号和备份恢复</td>
+<td>迁移和回滚另外处理</td>
+</tr>
+<tr class="odd">
+<td>已有公司平台</td>
+<td>既有发布平台</td>
+<td>服从现行授权、变更和回滚流程</td>
+</tr>
+</tbody>
+</table>
+<p>小型服务不必一开始
+Kubernetes。也不必一开始自动部署；先做一次人工受控发布，确认整个发布、回滚和监控流程可用，再将确定操作自动化。</p>
+<h3 id="112-在隔离-linux-测试机实际演练">11.2 在隔离 Linux
+测试机实际演练</h3>
+<p>本练习应用不具备生产功能，仅演练<strong>局部部署</strong>。确保测试机安装
+Git、gh 或其他授权仓库访问方式、Docker；确认当前是 TEST 而非 PROD。</p>
+<div class="sourceCode" id="cb78"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 在测试机器</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/code</span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/code</span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> repo clone OWNER/REPO</span>
+<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> REPO</span>
+<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin</span>
+<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--detach</span> CANDIDATE_SHA</span>
+<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-parse HEAD</span>
+<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up <span class="at">--build</span> <span class="at">-d</span></span>
+<span id="cb78-12"><a href="#cb78-12" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose ps</span>
+<span id="cb78-13"><a href="#cb78-13" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsS</span> http://127.0.0.1:3000/healthz</span>
+<span id="cb78-14"><a href="#cb78-14" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose logs <span class="at">--tail</span><span class="op">=</span>50 app</span></code></pre></div>
+<p>替换 OWNER/REPO、CANDIDATE_SHA 为实际值。clone
+使用该测试机器自己的授权；不要给所有 Agent 共享生产通用 token。
+在你的电脑访问测试机内网运行的练习服务，优先创建 SSH
+隧道（在本机单独终端执行）：</p>
+<div class="sourceCode" id="cb79"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-L</span> 3100:127.0.0.1:3000 YOUR_USER@YOUR_TEST_SERVER</span></code></pre></div>
+<p>保持隧道开启，本机浏览器访问 <a
+href="http://127.0.0.1:3100，再真实操作。本机/测试机端口不同很正常；结束">http://127.0.0.1:3100，再真实操作。本机/测试机端口不同很正常；结束</a>
+Ctrl+C。不要为方便测试将任意服务端口开放公网。</p>
+<p><strong>真实项目 Stage/Prod 上线顺序：</strong></p>
+<pre class="mermaid"><code>flowchart LR
+  A[CI通过的确切SHA] --&gt; B[构建一次制品]
+  B --&gt; C[制品登记: 版本/hash/digest]
+  C --&gt; D[Stage部署同一制品]
+  D --&gt; E[真实旅程/恢复验证]
+  E --&gt; F{人工上线授权}
+  F --&gt;|拒绝| G[保留候选并修复]
+  F --&gt;|通过| H[生产配置+受控发布]
+  H --&gt; I[健康探针+真实业务检查+观测]
+  I --&gt; J{异常?}
+  J --&gt;|是| K[按预案回滚/恢复]
+  J --&gt;|否| L[标记发布完成]</code></pre>
+<p>开发机构建镜像的 CPU 架构可能不同；正式制品在确定架构的 CI
+上构建并推至授权镜像库，测试和生产拉取同一不可变 digest。 如果需要
+GitHub Release，在确认候选确切
+SHA、安全扫描、制品及校验全通过后，由责任人打版本标签并创建
+Release。不要把未完成的 CI 当发布许可。</p>
+<h3 id="113-生产最低必备检查清单">11.3 生产最低必备检查清单</h3>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />独立生产用户、环境配置/密钥、数据库、文件存储。</label></li>
+<li><label><input type="checkbox" />HTTPS/TLS
+有效，反向代理或平台只开放必要端口；管理口不直接暴露。</label></li>
+<li><label><input type="checkbox" />应用不以不必要的 root
+运行，权限最小化。</label></li>
+<li><label><input
+type="checkbox" />服务重启策略、健康检查、日志、错误与资源监控可用。</label></li>
+<li><label><input
+type="checkbox" />防火墙、系统更新、依赖安全与访问策略经责任人确认。</label></li>
+<li><label><input
+type="checkbox" />数据备份、恢复时间目标与已验证恢复流程。</label></li>
+<li><label><input type="checkbox" />正式制品 SHA、版本、镜像
+digest、配置兼容性明确。</label></li>
+<li><label><input
+type="checkbox" />旧版本仍可恢复，迁移兼容性与回滚路径实测。</label></li>
+<li><label><input type="checkbox" />真实用户操作、权限和故障场景在 Stage
+已检查。</label></li>
+<li><label><input
+type="checkbox" />变更窗口、负责人、故障处理和回滚触发条件已确认。</label></li>
+<li><label><input
+type="checkbox" />经批准发布，在生产验证少数无破坏的关键烟测；监测错误率、延迟、资源和业务指标。</label></li>
+<li><label><input
+type="checkbox" />若无法确认以上关键信息，停止正式发布、报告
+BLOCKED。</label></li>
+</ul>
+<h3 id="114-回滚并非简单-git-reset">11.4 回滚并非简单 git reset</h3>
+<ul>
+<li>无数据库或状态的应用：回到已验证旧镜像/制品、恢复对应配置、启动后再做健康和业务检查。</li>
+<li>有数据库/迁移：必须判断旧程序是否兼容新
+schema、是否需要恢复或反向迁移；备份有效必须经过恢复演练。不要让 Agent
+在生产盲目 drop/recreate/force push。</li>
+<li>发现上线异常：先限制影响、保留证据 → 评估是否触发回滚 →
+恢复旧版本/兼容数据 → 观察业务 → 分析根因。</li>
+<li>Git 仓库内撤销已合并代码通常用 git revert 产生新提交，仍跑
+CI；并不是直接在共享分支改写历史。</li>
+</ul>
+<h3 id="115-正式发布给-agent-的指令模板检查阶段不自动发布">11.5
+正式发布给 Agent 的指令模板（检查阶段，不自动发布）</h3>
+<pre class="text"><code>准备版本【vX.Y.Z】的正式发布资格审查，不执行生产发布。
+独立核验候选 SHA、CI、测试报告、依赖风险、实际 Stage 操作、数据迁移兼容、制品 hash/digest、配置和回滚演练。
+列出每项 PASS/FAIL/BLOCKED/NOT_RUN、证据、剩余风险和上线触发/回滚条件。确保准备上线的制品就是验证的制品。
+只有我明确批准后才执行指定环境、指定版本、指定范围的发布；不扩展权限、不删除生产数据。未获授权保持停在发布门。</code></pre>
+<hr />
+<h1 id="第六篇怎样和-ade-沟通让-ai-更快更靠谱">第六篇：怎样和 ADE
+沟通，让 AI 更快、更靠谱</h1>
+<h2 id="12-提问不靠超级提示词靠可验证的契约">12.
+提问不靠「超级提示词」，靠可验证的契约</h2>
+<h3 id="121-最短有效提示公式">12.1 最短有效提示公式</h3>
+<p><strong>目标 + 验收 + 已知上下文 + 限制 + 证据。</strong></p>
+<p>举例：</p>
+<table>
+<thead>
+<tr class="header">
+<th>不好的说法</th>
+<th>更好的说法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>给我优化这个系统</td>
+<td>先复现页面打开慢的问题。以样本和机器为固定条件，测量当前
+p95，再提出瓶颈和一个最小改动；先不改代码</td>
+</tr>
+<tr class="even">
+<td>把它做完</td>
+<td>用户能新增、修改、删除任务，刷新后保留正确状态；无权限不能操作；提供测试、浏览器证据和未验证项</td>
+</tr>
+<tr class="odd">
+<td>按这个方案用某框架实现</td>
+<td>目标是让用户更快完成提交→审核；先找最简单可靠方案，明确数据、权限和验收，给出选择依据</td>
+</tr>
+<tr class="even">
+<td>全部文件重构</td>
+<td>降低模块 A/B
+的具体重复，保留行为；先冻结测试，再小范围改，证明旧功能不回归</td>
+</tr>
+<tr class="odd">
+<td>你自己想办法随便弄</td>
+<td>在指定分支完成 Issue
+#12，允许修改相关文件和测试；不得触碰生产、密钥、依赖大升级；通过明确验收后停止</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122-先让它重述不要直接让它写">12.2
+先让它重述，不要直接让它写</h3>
+<pre class="text"><code>先用你自己的话重述我的真正目标、当前问题、验收和限制。说明你是否认为我把手段当成目标，若有更简单路径给依据。暂不修改任何文件。</code></pre>
+<p>对于你已知道的信息，直接给文件路径、截图、错误日志、SHA、Issue；不用把整个仓库所有文件贴进聊天。贴日志前脱敏。</p>
+<h3 id="123-常规任务指令卡万能可复制">12.3
+常规任务指令卡（万能可复制）</h3>
+<pre class="text"><code>【项目/仓库】OWNER/REPO，本地路径 ______
+【任务】Issue #___：______
+【最终目标】用户完成 ______
+【上下文/现状】已知 ______；参考 ______
+【验收】1. _____；2. _____；3. _____（可运行、可观察、可判定）
+【范围】允许修改 ______；不做 ______
+【风险和权限】不修改生产、不删除数据、不强推、不提交密钥；架构/数据安全重大变化先确认。
+【工作方式】
+先核对当前 Git 与代码，必要时先只读调查/复现。
+选择最简单可靠方案；小任务直接做，重大决策比较候选。
+补齐可重复测试，并运行已有检查、实际用户旅程。
+最后交付真实证据：SHA、改动、命令/退出状态、未运行项、风险、下一步。
+通过验收后停止；超出范围或关键信息不足就报告阻塞。</code></pre>
+<p>不用每次把卡片全文重贴。在会话已有上下文时可以很短，例如「继续，只完成
+Issue #12，直到验收 1–3
+经真实测试通过」。新任务切换时显式说明「新任务，先忘掉上一任务的实施方向；本项目规则依然有效」。</p>
+<h3 id="124-让-agent-管理自己的上下文">12.4 让 Agent
+管理自己的上下文</h3>
+<ul>
+<li>一个会话一个明确结果；长任务拆成可独立验证的里程碑。</li>
+<li>必要的基线和决策留在项目的 README、Issue、PR、代码历史或简短
+ADR；不要依赖聊天“记住”。</li>
+<li>按需读取相关模块，避免每次从整个仓库开始审计。</li>
+<li>不让 Agent 写大堆重复计划文档；以可运行代码/测试/Issue 为真值。</li>
+<li>重启会话时先读取 exact
+SHA、Issue、未完成项、最近测试，不根据旧摘要猜最新状态。</li>
+</ul>
+<p>接续指令：</p>
+<pre class="text"><code>现在接续已存在的任务。核对工作区、origin、HEAD、相关 Issue/PR 和真实测试证据。
+复核前一轮报告的已完成项是否仍成立，列出已完成、未完成、阻塞和唯一下一步。不要重做已完成内容，不要覆盖他人改动。</code></pre>
+<h3 id="125-什么时候让-ai-自主运行goal">12.5 什么时候让 AI
+自主运行（Goal）</h3>
+<p>长任务有明确终点、可自动验证、失败能恢复时适合
+Goal（宿主支持时）。例如 Codex 当前版本的
+/goal，或其他宿主的目标循环功能。普通问答、低风险单文件修正用普通对话即可。</p>
+<pre class="text"><code>/goal 完成 Issue #12 的功能并达到验收 1–5；以 git 状态、npm run check 和实际浏览器旅程证据核验。仅限 feat/task-count 分支，不合并 main、不发布生产、不增加大依赖。失败先复现；若存在授权或环境阻塞则停止、报告。输出候选 SHA、测试证明、未验证项和下一步。</code></pre>
+<p>这是示例目标文本。只有 ADE 确认支持 /goal
+才能使用该命令；若不支持，直接把其后的自然语言提交为任务。不要承诺“AI
+会一直后台跑”而不确认宿主能力、会话生命周期、预算和实际状态。</p>
+<h3 id="126-审查-ai-是否高效的指标">12.6 审查 AI 是否高效的指标</h3>
+<p>与其追求一晚上写多少代码，不如看：</p>
+<ul>
+<li>任务真实验收通过率；</li>
+<li>首次 CI 成功率与回归缺陷数；</li>
+<li>人工重复确认次数；</li>
+<li>修改范围、无关文件变更；</li>
+<li>从提出问题到有效验证的时间；</li>
+<li>返工次数和恢复成本；</li>
+<li>预算/token 消耗（若有真实可见指标）；</li>
+<li>决策是否可追溯、任务可否其他人接手。</li>
+</ul>
+<p>如果变慢是因为环境不统一、测试不可运行、目标反复改变，换更贵模型不是根治。让
+Agent 生成一次 reusable verification，再用它检查后续任务。</p>
+<hr />
+<h2 id="13-多-agent规则精简与持续自动化">13. 多
+Agent、规则精简与持续自动化</h2>
+<h3 id="131-什么时候可以并行">13.1 什么时候可以并行</h3>
+<p><strong>先一个 Agent 跑稳一次流程。</strong>
+当任务边界清晰、文件/模块互不冲突、验证入口稳定时再并行。不要多个写入者同时操作同一工作树、同一分支、同一数据库。</p>
+<p>一个最小例子：</p>
+<div class="sourceCode" id="cb86"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 主仓库处于干净、与远端对齐的 main；先 fetch</span></span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin</span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add <span class="at">-b</span> feat/api-change ../myapp-api origin/main</span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add <span class="at">-b</span> feat/ui-change ../myapp-ui origin/main</span>
+<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree list</span></code></pre></div>
+<p>分别把两个 ADE
+实例打开两个工作树。每个独立端口、测试数据库、分支。共享契约若尚未冻结，先由主
+Agent/负责人协调，不能假装 API 与 UI 完全独立。Worker
+各自在自己的分支提交，独立
+PR；协调者按依赖顺序整合，合并后全量回归。清理 worktree
+前确认干净并且改动已提交/备份，不使用强制删除。</p>
+<table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>责任</th>
+<th>禁止</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>协调者</td>
+<td>定义目标、拆任务、整合与裁决</td>
+<td>把多数票当证据</td>
+</tr>
+<tr class="even">
+<td>实施 Agent</td>
+<td>所在工作树/任务的改动和测试</td>
+<td>写别人的文件或分支</td>
+</tr>
+<tr class="odd">
+<td>Reviewer</td>
+<td>独立读取 diff、运行反例和验收</td>
+<td>自说通过或擅自修改</td>
+</tr>
+<tr class="even">
+<td>人类负责人</td>
+<td>产品方向、重大安全/数据裁决、上线授权</td>
+<td>把关键责任完全交给 AI</td>
+</tr>
+</tbody>
+</table>
+<p>pstack 的 /arena 偏向多个候选比较并整合，/swarm
+偏向独立切片覆盖；先决定你是在比较方案还是做互不重复的任务。没有可信证据时，增加代理不增加质量。</p>
+<h3 id="132-自动化应该沉淀哪些东西">13.2 自动化应该沉淀哪些东西</h3>
+<p>先从最常执行的可重复动作做，而不是造一个通用控制平台：</p>
+<ol type="1">
+<li>check/test/build → 项目脚本 + CI。</li>
+<li>启动/健康检查/关键 E2E → 可复用验证脚本和 Skill。</li>
+<li>GitHub Issue/PR 模板 → 让验收和风险不会遗漏。</li>
+<li>部署候选到 Stage → 手工审定后脚本化。</li>
+<li>失败告警与日志 → 真实可观测系统。</li>
+<li>被重复修复的同一类错误 → 类型、Lint、测试和回归用例。</li>
+<li>有足够实践后才考虑自动 triage、自动修复 PR、独立
+Reviewer、多任务编排。</li>
+</ol>
+<h3 id="133-安全的无人值守合约">13.3 安全的无人值守合约</h3>
+<pre class="text"><code>允许连续执行的目标：______
+允许操作的仓库/分支/环境：______
+允许的动作：读取、改指定任务代码、测试、提交、推送候选分支（按需要）
+禁止：生产改变、数据删除、修改权限/密钥、强推、擅自合并或发布、扩大任务范围
+停止条件：验收全通过；或不可恢复错误、权限/安全/数据问题、预算上限、关键证据缺失
+报告：每个任务真实 SHA、测试、CI、决策原因、未处理项。失败不能通过关闭测试解决。</code></pre>
+<p>若你明确授权自动合并，仍应限定批准的分支、检查、审查规则和失败停止条件；不要为了“早上之前必须完成”允许绕过
+CI 或生产门禁。小白阶段默认不授予自动合并、生产部署。</p>
+<hr />
+<h1
+id="第七篇可复制的模板清单与日常排障">第七篇：可复制的模板、清单与日常排障</h1>
+<h2 id="14-提示词库可直接复制自行替换括号">14.
+提示词库（可直接复制，自行替换括号）</h2>
+<h3 id="a-环境诊断不修改">A. 环境诊断（不修改）</h3>
+<pre class="text"><code>请诊断当前开发环境：操作系统、CPU架构、Shell、工作目录、Git/gh、项目要求的语言版本和依赖、可用测试命令。实际执行只读命令核对 PATH 和版本。列出缺失项和官方安装建议。不要自动安装或改变系统配置。</code></pre>
+<h3 id="b-调研技术和组件避免追潮流">B. 调研技术和组件（避免追潮流）</h3>
+<pre class="text"><code>我要解决【实际问题】。阅读当前项目真实代码与需求，查询官方文档/仓库、维护情况、版本、License、依赖、安全和接入成本。在不引入组件、轻量依赖、成熟方案中比较。给最小可行实施和对照实验。不要直接装依赖或写正式代码。</code></pre>
+<h3 id="c-产品设计原型">C. 产品设计/原型</h3>
+<pre class="text"><code>围绕【用户角色】完成【旅程】设计。给两种具有真实差异的最小原型；分别模拟正常、空、加载、错误、权限与取消流程。用可运行 HTML/原型和截图证明流程，不复制专有界面。对比步骤、误操作风险、可维护性；等待我确认重大差异后实施。</code></pre>
+<h3 id="d-调查根因">D. 调查根因</h3>
+<pre class="text"><code>【症状】，发生条件【】，预期【】。先不改代码。复现并记录具体输入、输出和版本，从调用链、Git历史、日志或测试中找证据。区分事实、推断和假设，给可证伪的根因与下一步最小验证。</code></pre>
+<h3 id="e-小功能">E. 小功能</h3>
+<pre class="text"><code>实现【功能】。先理解现有代码与接口，复用已有能力；只修改相关文件。完成意味着【验收1/2/3】。用测试及真实应用行为证明，保持旧行为。给变更、命令和证据；未通过或不能运行的检查明确列出。</code></pre>
+<h3 id="f-独立代码审查">F. 独立代码审查</h3>
+<pre class="text"><code>只读审查当前 diff 和候选 SHA。站在反方角度找影响用户或数据的实证缺陷：错误、回归、安全、资源、重启/失败、测试漏洞。每个发现给文件/行、复现命令、预期与实际、影响。无复现证据的仅标风险；不要为主观风格阻塞。不改文件、不合并。</code></pre>
+<h3 id="g-全面真实用户测试">G. 全面真实用户测试</h3>
+<pre class="text"><code>按一位真实用户的完整业务旅程测试当前候选：从启动、登录/权限（适用时）、新建、查询、编辑、取消、删除、异常、重试、刷新、重启到结果导出。用实际浏览器/CLI/API驱动，不仅静态检查。覆盖空数据、非法输入、权限、重复、失败恢复、兼容性和相关旧功能。逐项给测试证据、PASS/FAIL/BLOCKED/NOT_RUN/N/A、缺陷复现和严重程度。不绕过测试，不把未执行标通过。</code></pre>
+<h3 id="h-ci-失败">H. CI 失败</h3>
+<pre class="text"><code>核对 PR 的真实 SHA、失败 check 与日志，先定位失败可否在本地/干净 runner 复现。保留失败证据，区别产品/环境/测试不稳定。修根因、重跑同一检查及受影响测试，不删除断言、关闭 CI 或无依据扩大权限。给最终 SHA 与真实运行结果。</code></pre>
+<h3 id="i-发布资格">I. 发布资格</h3>
+<p>见第 11.5。不要把「准备好交付」等同「授权正式上线」。</p>
+<h3 id="j-会话收口交接">J. 会话收口/交接</h3>
+<pre class="text"><code>请在当前任务边界收口。按实际 Git、Issue/PR、测试证据报告：完成了什么（真实 SHA 与文件），正在做什么，未完成/阻塞、原因、风险、下一步唯一建议。停止扩大范围，别伪造未来工作或测试。</code></pre>
+<h3 id="k-agent-工具规则审计">K. Agent 工具/规则审计</h3>
+<p>见
+8.5。将可确定的约束转为验证代码，而不是增加文字；对使用频率不明的规则先收集证据再删。</p>
+<hr />
+<h2 id="15-常见故障排查小白遇到问题先看这张表">15.
+常见故障排查（小白遇到问题先看这张表）</h2>
+<table>
+<thead>
+<tr class="header">
+<th>症状</th>
+<th>先看什么</th>
+<th>正确动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>command not found</td>
+<td>你到底在哪个终端？PATH 是否包含安装位置？</td>
+<td>重开终端；确认 which/command -v；按对应 OS 安装</td>
+</tr>
+<tr class="even">
+<td>Windows Node 与 WSL Node 不同</td>
+<td>pwd、which node、node -v</td>
+<td>统一工作区与运行时，不在 Windows 和 WSL 混管同仓</td>
+</tr>
+<tr class="odd">
+<td>GitHub push 认证失败</td>
+<td>gh auth status、git remote -v、账号与协议</td>
+<td>更新正确的认证；不要贴 token 或关闭安全验证</td>
+</tr>
+<tr class="even">
+<td>git pull --ff-only 失败</td>
+<td>分支是否分叉、是否有本地改动</td>
+<td>fetch、只读比对；责任人决定保留或整理，不 reset 硬覆盖</td>
+</tr>
+<tr class="odd">
+<td>安装依赖失败</td>
+<td>版本、锁文件、镜像/代理、日志</td>
+<td>按原项目版本；不要删 lockfile 或随意升级依赖</td>
+</tr>
+<tr class="even">
+<td>端口被占用</td>
+<td>是谁在使用？服务身份是否确认？</td>
+<td>为本次任务选另外端口或只停止自己创建进程</td>
+</tr>
+<tr class="odd">
+<td>Docker daemon unreachable</td>
+<td>Docker Desktop 是否启动、Linux daemon 是否正常</td>
+<td>确认正确 runtime/权限，别用永久管理员权限凑合</td>
+</tr>
+<tr class="even">
+<td>Docker 构建 x86/ARM 失败</td>
+<td>uname -m、目标镜像架构</td>
+<td>对应架构构建/CI，检查所有依赖</td>
+</tr>
+<tr class="odd">
+<td>页面白屏</td>
+<td>浏览器 Console、Network、后端 logs</td>
+<td>用实际错误定位，别只修改样式</td>
+</tr>
+<tr class="even">
+<td>API 401/403</td>
+<td>环境、身份、权限、token 过期</td>
+<td>使用授权测试凭据；测试权限逻辑，别移除认证</td>
+</tr>
+<tr class="odd">
+<td>只有本地通过、CI 失败</td>
+<td>OS、版本、锁、测试状态、时区、路径</td>
+<td>干净环境复现，修差异而非关掉 CI</td>
+</tr>
+<tr class="even">
+<td>Agent 不调用 Skill</td>
+<td>安装位置、名称、描述、当前宿主、实际命令列表</td>
+<td>用简单真实请求触发；缺能力时报告</td>
+</tr>
+<tr class="odd">
+<td>MCP 不工作</td>
+<td>transport、认证、scope、工具列表、网络</td>
+<td>按官方配置验证；gh/官方文档可作为合法替代</td>
+</tr>
+<tr class="even">
+<td>Agent 一直反复修</td>
+<td>是否有明确定义的 finish check？</td>
+<td>先复现、缩小范围、建立可靠检查</td>
+</tr>
+<tr class="odd">
+<td>Agent 自称完成但看不到应用</td>
+<td>启动、真实端口、UI/API 实测</td>
+<td>要求可复现证据，实际手动验收</td>
+</tr>
+<tr class="even">
+<td>生产出现问题</td>
+<td>是否达到回滚触发条件、数据兼容性</td>
+<td>先保护业务和证据，按验证过的预案执行</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="16-一页式执行清单推荐打印或放在项目-wiki">16.
+一页式执行清单（推荐打印或放在项目 wiki）</h2>
+<h3 id="环境一次性">环境一次性</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />确认 OS 和 CPU 架构；Windows
+Web/服务开发优先 WSL2。</label></li>
+<li><label><input type="checkbox" />安装 Git、gh、rg、fd、jq；按需装
+Node/Python/Go。</label></li>
+<li><label><input type="checkbox" />安装一个主
+ADE；相关版本/认证/目录已验证。</label></li>
+<li><label><input type="checkbox" />GitHub
+MFA、作者信息与正确授权。</label></li>
+<li><label><input type="checkbox" />项目置于独立目录；真实密钥不进
+Git。</label></li>
+<li><label><input
+type="checkbox" />Docker/浏览器工具仅按需要安装、验证。</label></li>
+<li><label><input type="checkbox" />AGENTS.md 尽量短，Skill
+有真实触发与检查，MCP 最小只读。</label></li>
+<li><label><input type="checkbox" />Dev/Stage/Prod
+独立；不在生产试错。</label></li>
+</ul>
+<h3 id="绿地进入开发前">绿地进入开发前</h3>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />明确用户、核心目标、版本范围与不做项。</label></li>
+<li><label><input
+type="checkbox" />关键需求可判定，设计与数据权威清楚。</label></li>
+<li><label><input type="checkbox" />最小原型/骨架能启动。</label></li>
+<li><label><input
+type="checkbox" />README、锁文件、Git、CI、最小测试已建立。</label></li>
+<li><label><input
+type="checkbox" />先验证一个垂直用户旅程，再扩功能。</label></li>
+</ul>
+<h3 id="棕地进入开发前">棕地进入开发前</h3>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />当前仓库、分支、HEAD、远端和工作区状态已核对。</label></li>
+<li><label><input
+type="checkbox" />既有改动保护；一分支/工作树一个写入者。</label></li>
+<li><label><input
+type="checkbox" />当前代码、历史、依赖和环境已理解。</label></li>
+<li><label><input
+type="checkbox" />实际启动及基线测试结果有证据。</label></li>
+<li><label><input
+type="checkbox" />先复现问题；保留现有契约和数据。</label></li>
+</ul>
+<h3 id="每个任务循环">每个任务循环</h3>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />Issue/目标/范围/验收明确。</label></li>
+<li><label><input type="checkbox" />新任务分支或独立
+worktree。</label></li>
+<li><label><input type="checkbox" />根因或设计有实证依据。</label></li>
+<li><label><input type="checkbox" />最小相关改动。</label></li>
+<li><label><input
+type="checkbox" />自动检查和真实用户操作。</label></li>
+<li><label><input type="checkbox" />审查
+diff、无敏感/无关文件。</label></li>
+<li><label><input type="checkbox" />提交 SHA、PR、真实
+CI、缺陷与未验证项。</label></li>
+<li><label><input type="checkbox" />获得审查或授权后合并。</label></li>
+</ul>
+<h3 id="上线前后">上线前后</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />构建、Stage
+实测、制品、SHA/digest一致。</label></li>
+<li><label><input
+type="checkbox" />权限、备份、迁移、回滚和监控验证。</label></li>
+<li><label><input type="checkbox" />生产发布明确授权。</label></li>
+<li><label><input
+type="checkbox" />发布后健康/业务探测与监控通过。</label></li>
+<li><label><input
+type="checkbox" />异常按预案恢复；记录发布版本及后续事项。</label></li>
+</ul>
+<hr />
+<h2 id="17-学习安排七天掌握一个完整闭环">17.
+学习安排：七天掌握一个完整闭环</h2>
+<table>
+<thead>
+<tr class="header">
+<th>练习日</th>
+<th>目标</th>
+<th>实际完成证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第 1 天</td>
+<td>安装 OS 工具链、ADE、GitHub</td>
+<td>版本正确；成功登录 gh；创建项目目录</td>
+</tr>
+<tr class="even">
+<td>第 2 天</td>
+<td>运行练习项目</td>
+<td>npm run check PASS；真实新增/完成/删除</td>
+</tr>
+<tr class="odd">
+<td>第 3 天</td>
+<td>Git、Issue、PR、CI</td>
+<td>私有仓库；一个任务分支；CI 结果</td>
+</tr>
+<tr class="even">
+<td>第 4 天</td>
+<td>Agent 需求/设计/实施</td>
+<td>实现未完成计数；真实验收通过；审查 diff</td>
+</tr>
+<tr class="odd">
+<td>第 5 天</td>
+<td>棕地接续和 Bug</td>
+<td>先查历史和基线，修一个可复现缺陷</td>
+</tr>
+<tr class="even">
+<td>第 6 天</td>
+<td>Playwright、测试环境</td>
+<td>实际浏览器旅程、日志/截图；隔离 Docker 服务</td>
+</tr>
+<tr class="odd">
+<td>第 7 天</td>
+<td>发布与回滚演练</td>
+<td>Stage 指定 SHA；验证旧制品恢复；报告完整证据</td>
+</tr>
+</tbody>
+</table>
+<p>学习成果不是“读完一本手册”，而是自己走完一次从目标到已验证交付的全过程。</p>
+<hr />
+<h2 id="18-参考来源与本手册的边界">18. 参考来源与本手册的边界</h2>
+<h3 id="核心思想">核心思想</h3>
+<ul>
+<li><a href="https://poteto.fyi/en/articles/how-i-use-cursor/">Lauren
+Tan (@poteto), How I Use
+Cursor</a>：可访问的文章整理页；其核心在于先扎实委托与验证，再扩展并行。此处未将整理页的文字当成未能直接访问的
+X 原帖逐字引用。</li>
+<li><a href="https://github.com/cursor/plugins/tree/main/pstack">Cursor
+官方 pstack 仓库（MIT）</a>：已通过 GitHub 文件接口核验 README、官方指南
+Setup、Understand、Design、Verify and ship
+等内容。安装方式、命令、验收思路来自该来源。本手册对工作流进行了面向小白的重组，并非翻译原手册。</li>
+<li><a
+href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md">pstack
+Guide</a></li>
+<li>用户指定 <a
+href="https://x.com/shing19_eth/status/2131631652044677537">X
+@shing19_eth 帖文</a>：检索与页面访问均失败（访问受限，包括 HTTP
+403），未能读取正文；因此没有将其具体观点写作已核验来源。提供内容截图或正文后可补充到参考手册中。</li>
+</ul>
+<h3 id="官方工具文档">官方工具文档</h3>
+<ul>
+<li><a
+href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft
+WSL 安装</a></li>
+<li><a href="https://brew.sh/">Homebrew</a></li>
+<li><a href="https://nodejs.org/en/download/">Node.js 官方下载</a></li>
+<li><a href="https://github.com/nvm-sh/nvm">nvm 官方仓库</a>；<a
+href="https://github.com/nvm-sh/nvm/security/advisories/GHSA-54hj-mm25-7846">nvm
+安全公告及修复版本</a></li>
+<li><a href="https://docs.astral.sh/uv/getting-started/installation/">uv
+安装</a></li>
+<li><a href="https://go.dev/doc/install">Go 安装</a></li>
+<li><a
+href="https://docs.docker.com/get-started/get-docker/">Docker</a>；<a
+href="https://docs.docker.com/engine/install/ubuntu/">Ubuntu
+Engine</a>；<a
+href="https://docs.docker.com/compose/install/linux/">Compose
+Plugin</a></li>
+<li><a
+href="https://docs.github.com/en/github-cli/github-cli/quickstart">GitHub
+CLI 快速入门</a>；<a
+href="https://cli.github.com/manual/gh_repo_create">gh repo
+create</a></li>
+<li><a
+href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax">GitHub
+Actions workflow 语法</a>；<a
+href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions">Actions
+安全建议</a></li>
+<li><a
+href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets">GitHub
+Rulesets</a>；<a
+href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">Branch
+Protection</a></li>
+<li><a href="https://agents.md/">AGENTS.md 规范</a></li>
+<li><a href="https://cursor.com/blog/agent-best-practices">Cursor Agent
+Best Practices</a>；<a
+href="https://cursor.com/guides/coding-agent-mcp">Cursor MCP</a></li>
+<li><a
+href="https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex">Codex
+Goals</a>；<a href="https://developers.openai.com/codex/">Codex</a></li>
+<li><a href="https://code.claude.com/docs/en/quickstart">Claude
+Code</a>；<a href="https://code.claude.com/docs/en/skills">Claude
+Skills</a></li>
+<li><a href="https://github.com/github/github-mcp-server">GitHub 官方
+MCP Server</a>；<a
+href="https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md">Server
+配置</a></li>
+<li><a href="https://playwright.dev/docs/intro">Playwright</a>；<a
+href="https://github.com/BurntSushi/ripgrep">ripgrep</a>；<a
+href="https://github.com/sharkdp/fd">fd</a>；<a
+href="https://jqlang.github.io/jq/">jq</a></li>
+</ul>
+<h3 id="交付验证说明">交付验证说明</h3>
+<ul>
+<li>已在本次制作环境 Node v24.24.0 / npm v11.21.3
+下生成依赖锁文件，并实际运行练习项目的 <code>npm run check</code>：4
+项测试全部通过，覆盖页面及健康端点、添加/读取/完成/删除、无效输入/资源、独立服务隔离。</li>
+<li>已通过独立 Node 进程启动服务并执行 curl
+健康检查、真实页面获取、添加及读取任务，响应符合预期。已提供 GitHub
+Actions CI、Dockerfile/Compose、Playwright E2E 和 Skill
+示例。真实浏览器验证尝试启动 Playwright
+Chromium，但当前执行环境缺失浏览器二进制，状态为
+BLOCKED；没有实际执行浏览器用户旅程。未将练习仓推送 GitHub，未运行
+GitHub CI、Docker，也未在 Windows/macOS 实际完成安装；这些均不能写作
+PASS。</li>
+<li>本手册选定单仓、单默认主分支、最小权限、Node 24
+零运行依赖练习项目作为教学默认路线。不是要求你以后所有真实项目都使用
+Node、Cursor、Docker 或同一分支策略。</li>
+<li>具体 ADE 界面、插件命令、模型定价、GitHub
+免费/私有仓库规则功能、软件安装方法会演进；操作前核对官方版本和计划支持。已有组织项目以已批准的真实规则、安全政策及生产流程为准。</li>
+</ul>
+<p><strong>结束。现在请先去做一次真正的小任务。让它跑通，而不是多装一个工具。</strong></p>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const code = pre.querySelector('code');
+  if (!code) return;
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'copy-code'; button.textContent = '复制';
+  button.title = '复制本段命令或提示词';
+  pre.appendChild(button);
+  button.addEventListener('click', async () => {
+    const value = code.innerText;
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+      else {
+        const field = document.createElement('textarea'); field.value = value;
+        field.style.position='fixed'; field.style.opacity='0'; document.body.append(field); field.select();
+        const ok=document.execCommand('copy'); field.remove(); if(!ok) throw new Error('copy unavailable');
+      }
+      button.textContent='已复制';
+    } catch (e) {
+      const range=document.createRange();range.selectNodeContents(code);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='已选中，请复制';
+    }
+    setTimeout(()=>button.textContent='复制',1800);
+  });
+});
+</script>
+</body>
+</html>

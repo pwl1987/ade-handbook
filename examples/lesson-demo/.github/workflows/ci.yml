@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Build container and verify real endpoint
+        run: |
+          docker build -t ade-demo:ci .
+          docker run -d --name ade-demo-ci -p 127.0.0.1:3000:3000 ade-demo:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3000/healthz; then exit 0; fi
+            sleep 1
+          done
+          docker logs ade-demo-ci
+          exit 1
+      - name: Cleanup
+        if: always()
+        run: docker rm -f ade-demo-ci || true
