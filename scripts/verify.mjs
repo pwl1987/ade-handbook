@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildAllOutputs, loadSources } from './build.mjs';
+import { loadModeCapabilities } from './mode-capabilities.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -14,6 +15,14 @@ function assert(cond, msg) {
 
 const sources = loadSources(ROOT);
 const expected = buildAllOutputs(ROOT);
+const modeCapabilities = loadModeCapabilities();
+assert(modeCapabilities.modes.length === 4, 'Mode capability rules must cover four modes');
+assert(modeCapabilities.capabilities.length === 9, 'Mode capability rules must cover nine capability rows');
+assert(
+  modeCapabilities.capabilities.every((row) =>
+    Object.values(row.cells).every((cell) => cell.level === 'unspecified')),
+  'Mode capability levels must remain unspecified',
+);
 
 // 1. 单一真源 4 个生成物逐字节一致性校验
 for (const [relPath, expectedContent] of Object.entries(expected)) {

@@ -1,0 +1,37 @@
+PASS data-shape: 4 modes, 9 rows, 36 cells and 3 inheritance links
+PASS data-levels-unchanged: every cell remains unspecified
+PASS basic: always available without AI or GitHub
+PASS ai: available only with connection and explicit consent
+PASS ai: connected alone is insufficient and truthy non-booleans do not count
+PASS github: available only with connection and read authorisation
+PASS smart: requires all four independent conditions and falls back on any missing one
+PASS unknown-mode: falls back to basic with explicit reason
+PASS disabled-reasons: every unmet condition has a unique code and message
+PASS all-modes: evaluation is independent and reports each mode request
+PASS failure-fallback: every declared runtime failure returns to basic and preserves state
+PASS failure-unknown: unknown failure is normalised, not echoed as trusted code
+PASS failure-basic: already-basic request stays available while report remains basic
+PASS failure-negative: blank failure code and non-object runtime are rejected
+PASS cell-read: prototype-facing read API returns all 36 cells without changing levels
+PASS routing-default: no explicit complexity or signals goes to prompt-only simple
+PASS routing-explicit: all three explicit routes override signals
+PASS routing-signals: every signal maps to its declared route
+PASS routing-priority: complex wins over specialized; specialized beats default
+PASS routing-negative: malformed complexity/signals are rejected rather than guessed
+PASS determinism: outputs are stable and inputs are not mutated
+PASS validation-negative[missing-mode]: invalid rule data is rejected
+PASS validation-negative[changed-mode-label]: invalid rule data is rejected
+PASS validation-negative[changed-level-from-unspecified]: invalid rule data is rejected
+PASS validation-negative[empty-description]: invalid rule data is rejected
+PASS validation-negative[inheritance-on-non-plainSkill]: invalid rule data is rejected
+PASS validation-negative[inheritance-without-同左]: invalid rule data is rejected
+PASS validation-negative[missing-ai-consent-requirement]: invalid rule data is rejected
+PASS validation-negative[changed-smart-requirements]: invalid rule data is rejected
+PASS validation-negative[duplicate-disabled-code]: invalid rule data is rejected
+PASS validation-negative[fallback-not-basic]: invalid rule data is rejected
+PASS validation-negative[missing-preserved-state-key]: invalid rule data is rejected
+PASS validation-negative[unknown-rule-signal]: invalid rule data is rejected
+PASS validation-negative[mixed-routing-rule]: invalid rule data is rejected
+PASS validation-negative[invalid-signal-route]: invalid rule data is rejected
+SUMMARY 35 PASS / 0 FAIL
+VERDICT PASS

@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "mode-capabilities-rules",
+  "description": "ADE V5.4 R3.1 四模式能力矩阵与确定性规则增量数据；只读规则，不联网、不调用模型、不安装 Skill。",
+  "source": {
+    "designCandidate": "V5.4 R3.1",
+    "spec": "docs/ui-ux-v5.4-r3.1/设计规范.md#2-能力矩阵",
+    "designSchema": "docs/ui-ux-v5.4-r3.1/R3.1-data-contract.schema.json#modeCapabilities",
+    "baselineSHA": "fefdd64deb64e4159ce8f46987962ac32c62dd69"
+  },
+  "modes": [
+    {
+      "id": "basic",
+      "label": "基础"
+    },
+    {
+      "id": "ai",
+      "label": "AI"
+    },
+    {
+      "id": "github",
+      "label": "GitHub"
+    },
+    {
+      "id": "smart",
+      "label": "综合"
+    }
+  ],
+  "levelEnum": [
+    "available",
+    "degraded",
+    "disabled",
+    "manual",
+    "not-applicable",
+    "mixed",
+    "unspecified"
+  ],
+  "capabilities": [
+    {
+      "id": "requirementDiscovery",
+      "label": "需求发现",
+      "cells": {
+        "basic": {
+          "description": "选项/确定性规则",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "加语义追问，用户确认",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "规则+已授权已读取事实",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "综合",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "goal",
+      "label": "Goal",
+      "cells": {
+        "basic": {
+          "description": "同一 schema 确定性生成",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "AI 建议不可删字段",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "可引用固定 SHA",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "AI建议+可追溯事实",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "diagnosis",
+      "label": "诊断",
+      "cells": {
+        "basic": {
+          "description": "自查/生成指令，无代码事实",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "仅用户提供材料",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "只读快照与事实",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "事实+明确标记推断",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "recommendation",
+      "label": "推荐",
+      "cells": {
+        "basic": {
+          "description": "规则条件",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "语义候选+理由",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "事实与规则",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "综合且证据可核对",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "agentFeedback",
+      "label": "Agent反馈",
+      "cells": {
+        "basic": {
+          "description": "生成核验指令",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "解释用户材料",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "核对已获取证据",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "交叉核验",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "practiceKnowledge",
+      "label": "实践知识",
+      "cells": {
+        "basic": {
+          "description": "已核准版本",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "可选语义匹配",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "按项目信息匹配",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "综合",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "acceptance",
+      "label": "验收",
+      "cells": {
+        "basic": {
+          "description": "用户/外部 Agent 提供实际证据",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "辅助判断",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "核对 SHA/CI 不代签",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "辅助核查不代签",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "disconnectedFailure",
+      "label": "未连接/失败",
+      "cells": {
+        "basic": {
+          "description": "无依赖",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "禁用实际模型调用、可回规则",
+          "level": "unspecified"
+        },
+        "github": {
+          "description": "无读取权限提示未知/复制指令",
+          "level": "unspecified"
+        },
+        "smart": {
+          "description": "独立降级，不清空目标",
+          "level": "unspecified"
+        }
+      }
+    },
+    {
+      "id": "plainSkill",
+      "label": "普通/Skill",
+      "cells": {
+        "basic": {
+          "description": "普通不依赖 Skill；Skill 可选需核验",
+          "level": "unspecified"
+        },
+        "ai": {
+          "description": "同左",
+          "level": "unspecified",
+          "inherits": "basic"
+        },
+        "github": {
+          "description": "同左",
+          "level": "unspecified",
+          "inherits": "basic"
+        },
+        "smart": {
+          "description": "同左",
+          "level": "unspecified",
+          "inherits": "basic"
+        }
+      }
+    }
+  ],
+  "modeDecisionRules": {
+    "requestedModeField": "requestedMode",
+    "availability": {
+      "basic": {
+        "alwaysAvailable": true,
+        "requires": []
+      },
+      "ai": {
+        "alwaysAvailable": false,
+        "requires": [
+          "ai.connected",
+          "ai.consent"
+        ]
+      },
+      "github": {
+        "alwaysAvailable": false,
+        "requires": [
+          "github.connected",
+          "github.readAllowed"
+        ]
+      },
+      "smart": {
+        "alwaysAvailable": false,
+        "requires": [
+          "ai.connected",
+          "ai.consent",
+          "github.connected",
+          "github.readAllowed"
+        ]
+      }
+    },
+    "disabledReasons": {
+      "ai.connected": {
+        "code": "AI_NOT_CONNECTED",
+        "message": "AI 尚未连接：禁用模型调用，保留规则与普通指令。"
+      },
+      "ai.consent": {
+        "code": "AI_CONSENT_REQUIRED",
+        "message": "尚未明确同意向预览目的地发送材料：不调用 AI。"
+      },
+      "github.connected": {
+        "code": "GITHUB_NOT_CONNECTED",
+        "message": "GitHub 尚未连接：不读取仓库，未知项保持未知。"
+      },
+      "github.readAllowed": {
+        "code": "GITHUB_READ_NOT_AUTHORIZED",
+        "message": "尚未授权只读范围：不读取仓库。"
+      }
+    },
+    "unmetRequirements": {
+      "code": "MODE_REQUIREMENTS_UNMET",
+      "message": "请求模式所需条件未全部满足：回基础规则，不宣称已连接。"
+    },
+    "unknownMode": {
+      "code": "UNKNOWN_MODE",
+      "message": "未知模式：回基础规则，不猜测或升级能力。"
+    },
+    "failureFallback": {
+      "to": "basic",
+      "reasonCode": "RUNTIME_FAILURE_FALLBACK",
+      "triggers": [
+        "NETWORK_ERROR",
+        "TIMEOUT",
+        "UNAUTHORIZED",
+        "RATE_LIMITED",
+        "SERVER_ERROR",
+        "INVALID_RESPONSE",
+        "REVOKED"
+      ],
+      "onUnknownFailure": "RUNTIME_FAILURE",
+      "preserve": [
+        "goal",
+        "scope",
+        "nonGoals",
+        "confirmedSelections",
+        "unknowns",
+        "nextActions"
+      ],
+      "message": "非基础模式失效或被撤销时回基础规则；不清空目标、已确认选择或未知项，不伪造成功。"
+    }
+  },
+  "complexityRouting": {
+    "explicitField": "complexity",
+    "allowedExplicit": [
+      "simple",
+      "specialized",
+      "complex"
+    ],
+    "priority": [
+      "complex",
+      "specialized",
+      "simple"
+    ],
+    "defaultRoute": "simple",
+    "routes": [
+      {
+        "id": "simple",
+        "label": "简单直达",
+        "goalProfile": "prompt-only",
+        "requiresFullGoal": false,
+        "skillsRequired": false,
+        "description": "单一、低风险、无需持续合同的普通问题：直接给普通指令；不强迫进入完整 Goal 或安装 Skill。"
+      },
+      {
+        "id": "specialized",
+        "label": "专项按需",
+        "goalProfile": "lightweight",
+        "requiresFullGoal": false,
+        "skillsRequired": false,
+        "description": "边界明确的专项任务：按需进入对应解法或轻量 Goal，能局部验收即停。"
+      },
+      {
+        "id": "complex",
+        "label": "复杂完整",
+        "goalProfile": "complete",
+        "requiresFullGoal": true,
+        "skillsRequired": false,
+        "description": "多步骤、多验收、长时或需独立复核：组装完整 Goal；缺少授权或证据时仍如实标 DRAFT/未知。"
+      }
+    ],
+    "signals": [
+      {
+        "code": "unclearRequirements",
+        "label": "目标或验收仍不清",
+        "route": "complex"
+      },
+      {
+        "code": "multipleFeatures",
+        "label": "多个功能或多个验收 AC",
+        "route": "complex"
+      },
+      {
+        "code": "longRunning",
+        "label": "长时、接续或跨会话执行",
+        "route": "complex"
+      },
+      {
+        "code": "independentReview",
+        "label": "需要独立复核或人工验收门",
+        "route": "complex"
+      },
+      {
+        "code": "highRiskAuthorization",
+        "label": "涉及权限、外发、生产或高影响变更",
+        "route": "complex"
+      },
+      {
+        "code": "singleSpecializedTask",
+        "label": "边界明确的单一专项任务",
+        "route": "specialized"
+      },
+      {
+        "code": "environmentSetup",
+        "label": "环境、数据库或宿主配置",
+        "route": "specialized"
+      },
+      {
+        "code": "uiOrArchitecture",
+        "label": "UI/UX 或架构专项决策",
+        "route": "specialized"
+      },
+      {
+        "code": "testOrRelease",
+        "label": "测试、验收或发布回滚专项",
+        "route": "specialized"
+      }
+    ],
+    "rules": [
+      {
+        "id": "complex-signals",
+        "whenAnySignals": [
+          "unclearRequirements",
+          "multipleFeatures",
+          "longRunning",
+          "independentReview",
+          "highRiskAuthorization"
+        ],
+        "route": "complex"
+      },
+      {
+        "id": "specialized-signals",
+        "whenAnySignals": [
+          "singleSpecializedTask",
+          "environmentSetup",
+          "uiOrArchitecture",
+          "testOrRelease"
+        ],
+        "route": "specialized"
+      }
+    ]
+  }
+}
