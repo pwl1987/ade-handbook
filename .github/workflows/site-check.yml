@@ -17,5 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run 6-layer single-source and template verification
+      - name: Run 7-layer single-source and template verification
         run: node scripts/verify.mjs
+      - name: Run greenfield & brownfield example test suites
+        run: |
+          (cd examples/greenfield-taskboard && npm run check)
+          (cd examples/brownfield-legacy-api && npm run check)

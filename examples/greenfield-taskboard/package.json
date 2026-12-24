@@ -1,0 +1,14 @@
+{
+  "name": "ade-greenfield-taskboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check public/app.js && node --test test/*.test.js",
+    "test": "node --test test/*.test.js"
+  }
+}

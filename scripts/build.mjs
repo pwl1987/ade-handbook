@@ -17,6 +17,7 @@ export function loadSources(rootDir = DEFAULT_ROOT) {
   const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(rootDir, rel), 'utf8'));
   return {
     meta: readJson('content/meta.json'),
+    chapters: readJson('content/chapters.json'),
     solutions: readJson('content/solutions.json'),
     glossary: readJson('content/glossary.json')
   };
@@ -73,7 +74,7 @@ export function generateGlossaryMd({ meta, glossary, solutions }) {
   return lines.join('\n');
 }
 
-export function generateHandbookMd({ meta, solutions, glossary }) {
+export function generateHandbookMd({ meta, chapters = [], solutions, glossary }) {
   const solMap = new Map(solutions.map((s) => [s.id, s]));
   const lines = [
     `# ${meta.title}（v${meta.version}）`,
@@ -82,9 +83,34 @@ export function generateHandbookMd({ meta, solutions, glossary }) {
     `> **使用模式**：${meta.primaryUser}`,
     `> **核验日期**：${meta.lastReviewed} · **许可**：代码与模板 MIT，文字内容 CC BY 4.0（见 \`LICENSE\` 与 \`ATTRIBUTIONS.md\`）`,
     '',
-    '## 一、6 大场景一键路由包（按遇到的事按顺序复制）',
+    '## 零、26 章完整百科全书（Diátaxis 四象限 × 绿地/棕地双路线）',
     ''
   ];
+
+  for (const ch of chapters) {
+    const ptLabel = ch.projectType === 'greenfield' ? '绿地路线' : ch.projectType === 'brownfield' ? '棕地路线' : '绿地/棕地通用';
+    lines.push(`### [第 ${ch.topicNum} 章] ${ch.title}`);
+    lines.push(`> 象限：**${ch.quadrantLabel}** · 路线：**${ptLabel}** · 阶段：**${ch.phaseLabel}** · 核验：**${ch.reviewedAt}** · 状态：**${ch.testedStatus}**`);
+    lines.push('');
+    lines.push(`- **是什么**：${ch.what}`);
+    lines.push(`- **为什么需要**：${ch.why}`);
+    lines.push(`- **适用情况**：${ch.whenToUse}`);
+    lines.push(`- **不适用情况**：${ch.whenNotToUse}`);
+    lines.push(`- **工具选择**：${ch.toolChoice}`);
+    lines.push(`- **官方来源**：${ch.officialSources.join(' , ')}`);
+    lines.push('- **实际操作步骤**：');
+    ch.steps.forEach((st, i) => lines.push(`  ${i + 1}. ${st}`));
+    lines.push('- **可复制命令与指令**：');
+    lines.push('```bash');
+    lines.push(ch.commands);
+    lines.push('```');
+    lines.push(`- **预期结果**：${ch.expectedResult}`);
+    lines.push(`- **验证方法**：${ch.verification}`);
+    lines.push(`- **常见错误**：${ch.commonErrors.join('；')}`);
+    lines.push(`- **替代方案**：${ch.alternatives}`, '');
+  }
+
+  lines.push('---', '', '## 一、6 大场景一键路由包（按遇到的事按顺序复制）', '');
 
   for (const sc of meta.scenarios) {
     lines.push(`### ${sc.title}`);
@@ -150,9 +176,48 @@ export function generateHandbookMd({ meta, solutions, glossary }) {
   return lines.join('\n');
 }
 
-export function generateIndexHtml({ meta, solutions, glossary }) {
+export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) {
   const solMap = new Map(solutions.map((s) => [s.id, s]));
   const termMap = new Map(glossary.map((g) => [g.id, g]));
+
+  const chaptersHtml = chapters
+    .map((ch) => {
+      const ptLabel = ch.projectType === 'greenfield' ? '绿地项目' : ch.projectType === 'brownfield' ? '棕地项目' : '绿地/棕地通用';
+      const stepsHtml = ch.steps.map((st) => `<li>${escHtml(st)}</li>`).join('');
+      const errsHtml = ch.commonErrors.map((er) => `<li>${escHtml(er)}</li>`).join('');
+      const srcHtml = ch.officialSources.map((u) => `<code>${escHtml(u)}</code>`).join(' · ');
+      return `<article class="sol-card chapter-card" id="ch-${escHtml(ch.id)}" data-quadrant="${escHtml(ch.quadrant)}" data-ptype="${escHtml(ch.projectType)}" data-phase="${escHtml(ch.phase)}">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 ${ch.topicNum} 章</span>
+            <h3>${escHtml(ch.title)}</h3>
+            <span class="tier-badge">${escHtml(ch.quadrantLabel)}</span>
+            <span class="tier-badge">${escHtml(ptLabel)}</span>
+            <span class="tier-badge">${escHtml(ch.phaseLabel)}</span>
+            <span class="status-badge pending">${escHtml(ch.testedStatus)} · ${escHtml(ch.reviewedAt)}</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>${escHtml(ch.what)}　<strong>为什么需要：</strong>${escHtml(ch.why)}</p>
+          <p><strong>适用：</strong>${escHtml(ch.whenToUse)}　<strong>不适用：</strong>${escHtml(ch.whenNotToUse)}</p>
+          <p><strong>工具选择：</strong>${escHtml(ch.toolChoice)}　<strong>官方来源：</strong>${srcHtml}</p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol>${stepsHtml}</ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul>${errsHtml}</ul>
+            </div>
+          </div>
+          <pre><code>${escHtml(ch.commands)}</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>${escHtml(ch.expectedResult)} ｜ <strong>验证方法：</strong>${escHtml(ch.verification)} ｜ <strong>替代方案：</strong>${escHtml(ch.alternatives)}</p>
+        </div>
+      </article>`;
+    })
+    .join('\n');
 
   const scenariosHtml = meta.scenarios
     .map((sc) => {
@@ -283,6 +348,14 @@ export function generateIndexHtml({ meta, solutions, glossary }) {
     .join('\n');
 
   const searchIndexData = [
+    ...chapters.map((ch) => ({
+      type: `百科 第${ch.topicNum}章 · ${ch.quadrantLabel}`,
+      title: ch.title,
+      sub: ch.what,
+      targetId: `ch-${ch.id}`,
+      copyValue: ch.commands,
+      search: `${ch.id} 第${ch.topicNum}章 ${ch.title} ${ch.quadrantLabel} ${ch.phaseLabel} ${ch.what} ${ch.toolChoice} ${ch.commands}`.toLowerCase()
+    })),
     ...meta.scenarios.map((sc) => ({
       type: '场景包',
       title: sc.title,
@@ -513,12 +586,19 @@ export function generateIndexHtml({ meta, solutions, glossary }) {
     .cmd-empty { padding: 26px; text-align: center; font-size: 13.5px; color: var(--text-muted); }
     .cmd-footer { padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface-subtle); font-size: 11.5px; color: var(--text-faint); display: flex; justify-content: space-between; }
 
+      .chapter-card.is-hidden { display: none; }
+      .ch-body { padding: 14px 16px; font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); }
+      .ch-body p { margin: 0 0 8px; }
+      .ch-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 10px 0; }
+      .ch-cols ol, .ch-cols ul { margin: 4px 0 0; padding-left: 18px; }
+      .ch-body pre { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-subtle); border: 1px solid var(--border); overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; }
+      .ch-meta-row { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
     @media (max-width: 980px) {
       .shell { grid-template-columns: 1fr; padding: 16px 14px 72px; }
       .menu-btn { display: inline-flex; }
       .sidebar { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; max-height: none; background: var(--surface); z-index: 35; padding: 18px 20px 40px; }
       .sidebar.open { display: block; }
-      .scenario-grid, .sol-grid, .glossary-grid { grid-template-columns: 1fr; }
+      .scenario-grid, .sol-grid, .glossary-grid, .ch-cols { grid-template-columns: 1fr; }
       .sol-block.deliverable { border-right: none; border-bottom: 1px solid var(--border); }
       .cmd-trigger { min-width: auto; }
       .cmd-trigger span:first-child { display: none; }
@@ -549,6 +629,11 @@ export function generateIndexHtml({ meta, solutions, glossary }) {
 
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="工作台导航">
+      <div class="toc-group-label">百科全书与实战</div>
+      <ul class="toc-list">
+        <li><a href="#sec-encyclopedia"><span>00A. 26 章系统百科</span><span class="toc-badge">${chapters.length}</span></a></li>
+        <li><a href="#sec-examples"><span>00B. 绿地与棕地实战案例</span><span class="toc-badge">2</span></a></li>
+      </ul>
       <div class="toc-group-label">快速入口</div>
       <ul class="toc-list">
         <li><a href="#sec-scenarios"><span>00. 6 大场景一键包</span><span class="toc-badge">6</span></a></li>
@@ -567,6 +652,7 @@ export function generateIndexHtml({ meta, solutions, glossary }) {
         <strong>整套拿走 · 模板与离线版</strong>
         单一真源构建，无手工漂移：
         <div class="sidebar-links">
+          <a href="downloads/ade-starter-kit.zip" download>下载绿地/棕地实战练习包 (.zip)</a>
           <a href="downloads/ADE-AI协同开发小白实战手册.md" download>下载完整离线 Markdown 手册</a>
           <a href="templates/提示词卡片.md" download>下载 ${solutions.length} 条解法指令集</a>
           <a href="templates/黑话速查表.md" download>下载 ${glossary.length} 词术语速查表</a>
@@ -582,6 +668,56 @@ export function generateIndexHtml({ meta, solutions, glossary }) {
         <p class="workbench-sub">${escHtml(meta.subtitle)}（核验日期：${escHtml(meta.lastReviewed)}）</p>
         <div class="scenario-grid">
           ${scenariosHtml}
+        </div>
+      </section>
+
+      <section id="sec-encyclopedia" data-section>
+        <div class="sec-head">
+          <span class="sec-num">00A</span>
+          <h2>中文 AI 协同开发百科全书（Diátaxis 四象限 × 绿地/棕地双路线）</h2>
+          <span class="count-badge">${chapters.length} 章</span>
+        </div>
+        <p class="sec-summary">人工策划审定，禁止动态采集自动覆盖。支持按「教程 / 操作指南 / 技术参考 / 原理解释」与「绿地 / 棕地路线」筛选。</p>
+        <div class="filter-bar" id="chapterQuadBar" aria-label="Diátaxis 四象限筛选">
+          <button class="filter-pill active" type="button" data-qfilter="all">全部象限 (${chapters.length})</button>
+          <button class="filter-pill" type="button" data-qfilter="tutorial">教程 (Tutorial)</button>
+          <button class="filter-pill" type="button" data-qfilter="howto">操作指南 (How-to)</button>
+          <button class="filter-pill" type="button" data-qfilter="reference">技术参考 (Reference)</button>
+          <button class="filter-pill" type="button" data-qfilter="explanation">原理解释 (Explanation)</button>
+        </div>
+        <div class="filter-bar" id="chapterRouteBar" aria-label="项目起点路线筛选">
+          <button class="filter-pill active" type="button" data-rfilter="all">全部路线</button>
+          <button class="filter-pill" type="button" data-rfilter="greenfield">绿地项目路线 (从 0 到 1)</button>
+          <button class="filter-pill" type="button" data-rfilter="brownfield">棕地项目路线 (接管与演进)</button>
+        </div>
+        <div id="chaptersContainer">
+          ${chaptersHtml}
+        </div>
+      </section>
+
+      <section id="sec-examples" data-section>
+        <div class="sec-head">
+          <span class="sec-num">00B</span>
+          <h2>可运行绿地与棕地实战案例</h2>
+          <span class="count-badge">2 套已实测</span>
+        </div>
+        <div class="scenario-grid">
+          <article class="scenario-card">
+            <div class="scenario-head">
+              <h3>绿地案例：任务清单全栈应用</h3>
+              <span class="status-badge pending">已实测 (4 tests pass)</span>
+            </div>
+            <p class="scenario-when">目录：<code>examples/greenfield-taskboard/</code>（含 Node.js 零依赖服务端、前端 UI、4 组集成测试、Dockerfile、compose.yaml、GitHub Actions CI、AGENTS.md 与验收说明）。</p>
+            <div class="scenario-steps"><a class="step-link" href="examples/greenfield-taskboard/README.md">查看绿地验收说明</a></div>
+          </article>
+          <article class="scenario-card">
+            <div class="scenario-head">
+              <h3>棕地案例：遗留计费模块安全接管</h3>
+              <span class="status-badge pending">已实测 (3 tests pass)</span>
+            </div>
+            <p class="scenario-when">目录：<code>examples/brownfield-legacy-api/</code>（含特征测试锁行为、浮点精度与负折扣漏洞修复、回归测试、AGENTS.md、CI 与故障恢复演练）。</p>
+            <div class="scenario-steps"><a class="step-link" href="examples/brownfield-legacy-api/README.md">查看棕地验收说明</a></div>
+          </article>
         </div>
       </section>
 
@@ -754,6 +890,35 @@ export function generateIndexHtml({ meta, solutions, glossary }) {
           gBox?.querySelectorAll('.term-item').forEach((el) => {
             el.classList.toggle('is-hidden', f !== 'all' && el.dataset.gcat !== f);
           });
+        });
+      } catch (_) {}
+
+      /* 3B. Encyclopedia Quadrant & Route Filter */
+      try {
+        let qf = 'all', rf = 'all';
+        const qBar = document.getElementById('chapterQuadBar');
+        const rBar = document.getElementById('chapterRouteBar');
+        const cBox = document.getElementById('chaptersContainer');
+        const applyChFilter = () => {
+          cBox?.querySelectorAll('.chapter-card').forEach((el) => {
+            const matchQ = qf === 'all' || el.dataset.quadrant === qf;
+            const matchR = rf === 'all' || el.dataset.ptype === rf || el.dataset.ptype === 'both';
+            el.classList.toggle('is-hidden', !(matchQ && matchR));
+          });
+        };
+        qBar?.addEventListener('click', (e) => {
+          const pill = e.target.closest('.filter-pill');
+          if (!pill) return;
+          qf = pill.dataset.qfilter;
+          qBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === pill));
+          applyChFilter();
+        });
+        rBar?.addEventListener('click', (e) => {
+          const pill = e.target.closest('.filter-pill');
+          if (!pill) return;
+          rf = pill.dataset.rfilter;
+          rBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === pill));
+          applyChFilter();
         });
       } catch (_) {}
 

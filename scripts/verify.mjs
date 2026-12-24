@@ -28,9 +28,25 @@ for (const s of sources.solutions) {
   assert(!s.prompt.includes('【') && !s.prompt.includes('】'), `Solution ${s.id} prompt still contains 【】 placeholder`);
 }
 
+// 2B. 26 主题百科全书完整性与 11 要素结构门禁
+assert(Array.isArray(sources.chapters) && sources.chapters.length >= 26, 'Expected at least 26 encyclopedia chapters');
+for (const ch of sources.chapters) {
+  for (const field of ['what', 'why', 'whenToUse', 'whenNotToUse', 'toolChoice', 'commands', 'expectedResult', 'verification', 'alternatives']) {
+    assert(typeof ch[field] === 'string' && ch[field].trim().length > 0, `Chapter ${ch.id} missing ${field}`);
+  }
+  assert(Array.isArray(ch.officialSources) && ch.officialSources.length > 0, `Chapter ${ch.id} missing officialSources`);
+  assert(Array.isArray(ch.steps) && ch.steps.length > 0, `Chapter ${ch.id} missing steps`);
+  assert(Array.isArray(ch.commonErrors) && ch.commonErrors.length > 0, `Chapter ${ch.id} missing commonErrors`);
+}
+assert(fs.existsSync(path.join(ROOT, 'downloads/ade-starter-kit.zip')), 'Missing downloads/ade-starter-kit.zip');
+
 // 3. 无 JS 静态可读性校验
 const html = expected['index.html'];
 const htmlWithoutScripts = html.replace(/<script>[\s\S]*?<\/script>/g, '');
+for (const ch of sources.chapters) {
+  assert(htmlWithoutScripts.includes(`id="ch-${ch.id}"`), `Chapter ch-${ch.id} missing from static HTML`);
+  assert(expected['downloads/ADE-AI协同开发小白实战手册.md'].includes(ch.title), `Chapter ${ch.id} missing from offline Markdown`);
+}
 for (const s of sources.solutions) {
   assert(htmlWithoutScripts.includes(`id="sol-${s.id}"`), `Solution sol-${s.id} missing from static HTML`);
   assert(expected['downloads/ADE-AI协同开发小白实战手册.md'].includes(s.title), `Solution ${s.id} missing from offline Markdown`);

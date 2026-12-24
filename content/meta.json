@@ -1,9 +1,9 @@
 {
-  "version": "4.0.0",
+  "version": "5.0.0",
   "lastReviewed": "2026-12-24",
-  "title": "ADE 问题 → 快速解法工作台",
-  "subtitle": "四宿主（ZCode / mCode / DeepSeek Harness / pi）通用：遇到症状直接复制，0 改写粘贴，缺的信息由 Agent 先追问。",
-  "primaryUser": "自用高效开发工作台（覆盖日常开发高频、Agent 自身故障、四宿主配置与质量交付）",
+  "title": "ADE 中文 AI 协同开发百科全书",
+  "subtitle": "面向人的中文 AI 协同开发百科全书（Diátaxis 四象限 · 绿地/棕地双路线 · 26 主题全覆盖 · 四宿主零占位符速查 · 可运行实战案例）。人工策划审定，禁止未经审核的动态知识自动覆盖。",
+  "primaryUser": "从零入门的小白开发者到高阶 AI 协同工程师（按任务、工具、开发阶段与项目起点查阅，复制即用）",
   "hosts": [
     {
       "id": "zcode",

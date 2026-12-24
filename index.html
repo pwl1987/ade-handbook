@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADE 问题 → 快速解法工作台 · v4.0.0</title>
-  <meta name="description" content="四宿主（ZCode / mCode / DeepSeek Harness / pi）通用：遇到症状直接复制，0 改写粘贴，缺的信息由 Agent 先追问。" />
+  <title>ADE 中文 AI 协同开发百科全书 · v5.0.0</title>
+  <meta name="description" content="面向人的中文 AI 协同开发百科全书（Diátaxis 四象限 · 绿地/棕地双路线 · 26 主题全覆盖 · 四宿主零占位符速查 · 可运行实战案例）。人工策划审定，禁止未经审核的动态知识自动覆盖。" />
   <style>
     :root {
       --bg: #fafafa;
@@ -194,12 +194,19 @@
     .cmd-empty { padding: 26px; text-align: center; font-size: 13.5px; color: var(--text-muted); }
     .cmd-footer { padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface-subtle); font-size: 11.5px; color: var(--text-faint); display: flex; justify-content: space-between; }
 
+      .chapter-card.is-hidden { display: none; }
+      .ch-body { padding: 14px 16px; font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); }
+      .ch-body p { margin: 0 0 8px; }
+      .ch-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 10px 0; }
+      .ch-cols ol, .ch-cols ul { margin: 4px 0 0; padding-left: 18px; }
+      .ch-body pre { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: var(--surface-subtle); border: 1px solid var(--border); overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; }
+      .ch-meta-row { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
     @media (max-width: 980px) {
       .shell { grid-template-columns: 1fr; padding: 16px 14px 72px; }
       .menu-btn { display: inline-flex; }
       .sidebar { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; max-height: none; background: var(--surface); z-index: 35; padding: 18px 20px 40px; }
       .sidebar.open { display: block; }
-      .scenario-grid, .sol-grid, .glossary-grid { grid-template-columns: 1fr; }
+      .scenario-grid, .sol-grid, .glossary-grid, .ch-cols { grid-template-columns: 1fr; }
       .sol-block.deliverable { border-right: none; border-bottom: 1px solid var(--border); }
       .cmd-trigger { min-width: auto; }
       .cmd-trigger span:first-child { display: none; }
@@ -215,8 +222,8 @@
     <div class="topbar-left">
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidebar">目录</button>
       <div class="brand">
-        <span>ADE 问题 → 快速解法工作台</span>
-        <span class="version-tag">v4.0.0 · ZCode / mCode / dsh / pi</span>
+        <span>ADE 中文 AI 协同开发百科全书</span>
+        <span class="version-tag">v5.0.0 · ZCode / mCode / dsh / pi</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -230,6 +237,11 @@
 
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="工作台导航">
+      <div class="toc-group-label">百科全书与实战</div>
+      <ul class="toc-list">
+        <li><a href="#sec-encyclopedia"><span>00A. 26 章系统百科</span><span class="toc-badge">26</span></a></li>
+        <li><a href="#sec-examples"><span>00B. 绿地与棕地实战案例</span><span class="toc-badge">2</span></a></li>
+      </ul>
       <div class="toc-group-label">快速入口</div>
       <ul class="toc-list">
         <li><a href="#sec-scenarios"><span>00. 6 大场景一键包</span><span class="toc-badge">6</span></a></li>
@@ -248,6 +260,7 @@
         <strong>整套拿走 · 模板与离线版</strong>
         单一真源构建，无手工漂移：
         <div class="sidebar-links">
+          <a href="downloads/ade-starter-kit.zip" download>下载绿地/棕地实战练习包 (.zip)</a>
           <a href="downloads/ADE-AI协同开发小白实战手册.md" download>下载完整离线 Markdown 手册</a>
           <a href="templates/提示词卡片.md" download>下载 28 条解法指令集</a>
           <a href="templates/黑话速查表.md" download>下载 24 词术语速查表</a>
@@ -259,8 +272,8 @@
 
     <main class="main">
       <section class="workbench-header" id="sec-scenarios" data-section>
-        <h1>ADE 问题 → 快速解法工作台</h1>
-        <p class="workbench-sub">四宿主（ZCode / mCode / DeepSeek Harness / pi）通用：遇到症状直接复制，0 改写粘贴，缺的信息由 Agent 先追问。（核验日期：2026-12-24）</p>
+        <h1>ADE 中文 AI 协同开发百科全书</h1>
+        <p class="workbench-sub">面向人的中文 AI 协同开发百科全书（Diátaxis 四象限 · 绿地/棕地双路线 · 26 主题全覆盖 · 四宿主零占位符速查 · 可运行实战案例）。人工策划审定，禁止未经审核的动态知识自动覆盖。（核验日期：2026-12-24）</p>
         <div class="scenario-grid">
           <article class="scenario-card" id="sc-new">
         <div class="scenario-head">
@@ -472,6 +485,872 @@
         <p class="scenario-when">上下文太长交接、线上紧急回滚止血或配隔离测试/CI。</p>
         <div class="scenario-steps"><a class="step-link" href="#sol-agent-07">agent-07 跨会话无损交接（Ralph 无状态循环）</a><a class="step-link" href="#sol-setup-04">setup-04 搭建隔离测试/预发环境与 `.env` 密钥边界</a><a class="step-link" href="#sol-ops-03">ops-03 紧急线上救火（Hotfix）与回滚止血</a><a class="step-link" href="#sol-ops-05">ops-05 并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）</a></div>
       </article>
+        </div>
+      </section>
+
+      <section id="sec-encyclopedia" data-section>
+        <div class="sec-head">
+          <span class="sec-num">00A</span>
+          <h2>中文 AI 协同开发百科全书（Diátaxis 四象限 × 绿地/棕地双路线）</h2>
+          <span class="count-badge">26 章</span>
+        </div>
+        <p class="sec-summary">人工策划审定，禁止动态采集自动覆盖。支持按「教程 / 操作指南 / 技术参考 / 原理解释」与「绿地 / 棕地路线」筛选。</p>
+        <div class="filter-bar" id="chapterQuadBar" aria-label="Diátaxis 四象限筛选">
+          <button class="filter-pill active" type="button" data-qfilter="all">全部象限 (26)</button>
+          <button class="filter-pill" type="button" data-qfilter="tutorial">教程 (Tutorial)</button>
+          <button class="filter-pill" type="button" data-qfilter="howto">操作指南 (How-to)</button>
+          <button class="filter-pill" type="button" data-qfilter="reference">技术参考 (Reference)</button>
+          <button class="filter-pill" type="button" data-qfilter="explanation">原理解释 (Explanation)</button>
+        </div>
+        <div class="filter-bar" id="chapterRouteBar" aria-label="项目起点路线筛选">
+          <button class="filter-pill active" type="button" data-rfilter="all">全部路线</button>
+          <button class="filter-pill" type="button" data-rfilter="greenfield">绿地项目路线 (从 0 到 1)</button>
+          <button class="filter-pill" type="button" data-rfilter="brownfield">棕地项目路线 (接管与演进)</button>
+        </div>
+        <div id="chaptersContainer">
+          <article class="sol-card chapter-card" id="ch-ch-01" data-quadrant="tutorial" data-ptype="both" data-phase="onboarding">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 1 章</span>
+            <h3>AI 协同开发入门：从零认识 Agent、Harness 与双路线</h3>
+            <span class="tier-badge">教程</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">入门认知</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>AI 协同开发（ADE）是指工程师通过规范、上下文、工具链（Harness）和确定性验证门禁，与 Coding Agent 共同完成需求拆解、编码、测试与交付的工程方法。　<strong>为什么需要：</strong>只靠“随口聊天写代码”在项目超过 300 行后必然失控（幻觉、改坏旧功能、假通过）。把规则和验证交给工程工具，才能稳定提效。</p>
+          <p><strong>适用：</strong>任何从零学习 AI 编程的新手、个人开发者或团队接手研发任务。　<strong>不适用：</strong>一次性 10 行临时脚本（直接写更快，无需建仓库和规范）。</p>
+          <p><strong>工具选择：</strong>图形界面优先 VS Code / Cursor / Antigravity；终端与自动化推荐 ZCode / mCode / Claude Code / Codex / DeepSeek Harness (`dsh`) / pi。　<strong>官方来源：</strong><code>https://diataxis.fr/</code> · <code>https://agentskills.io/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>先判断项目起点：空白目录走「绿地路线」，已有代码走「棕地路线」。</li><li>准备最小三件套：Git + GitHub 账号 + 1 个主力 AI 编码宿主。</li><li>用 10 分钟跑通一个带测试的迷你仓库（参考 examples/greenfield-taskboard）。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>同时安装 5 个以上 Agent 工具导致配置冲突。</li><li>不建 Git 仓库直接让 AI 改代码，改乱后无法回退。</li></ul>
+            </div>
+          </div>
+          <pre><code>git --version &amp;&amp; node -v &amp;&amp; gh auth status</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>输出 Git、Node.js 版本号及 GitHub 已登录状态。 ｜ <strong>验证方法：</strong>能在本地克隆或新建仓库，并成功运行一次自动化测试。 ｜ <strong>替代方案：</strong>若无本地安装权限，可先使用 GitHub Codespaces 或云端沙箱。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-02" data-quadrant="howto" data-ptype="both" data-phase="environment">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 2 章</span>
+            <h3>操作系统环境：Linux、Windows、macOS 与 WSL 配置</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">环境准备</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>统一开发机底层 Shell 与路径规范，确保终端工具、包管理器与容器能稳定运行。　<strong>为什么需要：</strong>绝大多数 AI Agent 的工具调用依赖 POSIX Shell（bash/zsh）；Windows 原生 PowerShell 路径与权限差异大，易导致脚本失败。</p>
+          <p><strong>适用：</strong>新装开发机或首次配置本地 AI 研发环境。　<strong>不适用：</strong>纯云端浏览器 IDE 开发。</p>
+          <p><strong>工具选择：</strong>macOS（Homebrew + zsh）、Ubuntu 24.04 LTS（apt）、Windows 11（WSL2 Ubuntu 24.04）。　<strong>官方来源：</strong><code>https://learn.microsoft.com/windows/wsl/install</code> · <code>https://brew.sh/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>macOS 安装 Homebrew 与 Xcode Command Line Tools。</li><li>Windows 以管理员运行 wsl --install -d Ubuntu-24.04，后续所有代码放在 WSL Linux 文件系统（~/code）而非 /mnt/c。</li><li>Linux 更新系统包并安装 curl、git、build-essential。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>在 WSL 中把代码放在 /mnt/c/Users/... 导致文件 IO 极慢且权限异常。</li><li>路径包含空格或特殊字符导致脚本未加引号时报错。</li></ul>
+            </div>
+          </div>
+          <pre><code># Windows PowerShell (管理员)
+wsl --install -d Ubuntu-24.04
+
+# macOS
+xcode-select --install
+
+# Ubuntu / WSL2
+sudo apt update &amp;&amp; sudo apt install -y git curl build-essential ripgrep jq</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>终端可执行 git、curl、rg、jq，路径无中文或空格问题。 ｜ <strong>验证方法：</strong>uname -a &amp;&amp; echo $SHELL &amp;&amp; which git rg ｜ <strong>替代方案：</strong>Windows 若无法开启 WSL2，可使用 Git Bash + 容器开发（Dev Containers）。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-03" data-quadrant="howto" data-ptype="both" data-phase="environment">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 3 章</span>
+            <h3>版本控制与协作：Git、GitHub、SSH 与 gh CLI</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">环境准备</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>使用 Git 进行本地版本快照与分支隔离，用 GitHub 与 gh CLI 完成远端托管、PR 协作与安全鉴权。　<strong>为什么需要：</strong>Git 是 AI 失控时唯一可靠的“后悔药”；gh CLI 让 Agent 和人都能用统一、可审计的方式管理仓库、Issue 与 PR。</p>
+          <p><strong>适用：</strong>所有个人与团队项目（必须项）。　<strong>不适用：</strong>无。</p>
+          <p><strong>工具选择：</strong>Git + GitHub CLI (`gh auth login` HTTPS OAuth 为新手首选；进阶可选 Ed25519 SSH Key)。　<strong>官方来源：</strong><code>https://cli.github.com/manual/</code> · <code>https://docs.github.com/authentication</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>配置全局 Git 用户名与邮箱。</li><li>运行 gh auth login 通过浏览器完成授权登录。</li><li>新建工作分支再让 Agent 改代码，禁止直接在 main 裸奔。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>把 .env 或密钥文件 git add -A 一起提交到公开仓库。</li><li>在别人未同步的分支上使用 git push --force 覆盖历史。</li></ul>
+            </div>
+          </div>
+          <pre><code>git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;
+gh auth login
+
+# 每次新任务先开分支
+git checkout -b feat/my-task</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>gh auth status 显示 Logged in，当前处于独立 feat/ 分支。 ｜ <strong>验证方法：</strong>gh auth status &amp;&amp; git branch --show-current ｜ <strong>替代方案：</strong>企业内网可使用 Gitea / GitLab 及对应 glab CLI。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-04" data-quadrant="reference" data-ptype="both" data-phase="environment">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 4 章</span>
+            <h3>基础运行环境：Node.js、Python 与 Go 按需安装</h3>
+            <span class="tier-badge">技术参考</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">环境准备</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>为不同技术栈安装独立、版本可控的语言运行时与包管理器。　<strong>为什么需要：</strong>全局混装版本会导致“我本机能跑、CI 报错”；按项目隔离依赖是可复现构建的前提。</p>
+          <p><strong>适用：</strong>项目确实使用对应语言时按需安装，不必全部安装。　<strong>不适用：</strong>纯静态文档或非该语言项目。</p>
+          <p><strong>工具选择：</strong>Node.js（fnm/nvm + pnpm/npm）、Python（uv + venv）、Go（官方 tarball / brew）。　<strong>官方来源：</strong><code>https://nodejs.org/</code> · <code>https://docs.astral.sh/uv/</code> · <code>https://go.dev/doc/install</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>Node 项目固定 .nvmrc（如 22），使用 npm ci 或 pnpm install --frozen-lockfile。</li><li>Python 项目使用 uv venv 创建虚拟环境并锁定依赖。</li><li>Go 项目核对 go.mod 版本并运行 go test ./...。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>使用 sudo pip install 污染系统 Python。</li><li>Agent 编造不存在的 npm/PyPI 包名（Slopsquatting 幻觉包）。</li></ul>
+            </div>
+          </div>
+          <pre><code># Node.js 版本检查
+node -v &amp;&amp; npm -v
+
+# Python (uv)
+uv venv &amp;&amp; source .venv/bin/activate
+
+# Go
+go version &amp;&amp; go test ./...</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>项目依赖安装到隔离目录，锁文件无意外漂移。 ｜ <strong>验证方法：</strong>运行项目自带测试脚本（npm test / pytest / go test ./...）全部通过。 ｜ <strong>替代方案：</strong>使用 Docker Dev Container 直接复用团队统一镜像。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-05" data-quadrant="howto" data-ptype="both" data-phase="environment">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 5 章</span>
+            <h3>Docker、容器化与远程开发环境</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">环境准备</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>利用 Dockerfile 与 compose.yaml 封装运行环境，隔离 Agent 执行边界并消除环境差异。　<strong>为什么需要：</strong>当项目包含数据库、缓存或需要高危操作沙箱时，容器能提供可销毁、可复现的测试环境。</p>
+          <p><strong>适用：</strong>需要数据库/中间件联调、跨平台部署或运行不可信代码沙箱。　<strong>不适用：</strong>简单纯 CLI 或单文件 Node/Python 工具开发（本地直接跑更快）。</p>
+          <p><strong>工具选择：</strong>Docker Desktop / Docker Engine + Compose v2 + VS Code Dev Containers。　<strong>官方来源：</strong><code>https://docs.docker.com/compose/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>编写精简 Dockerfile（参考 examples/greenfield-taskboard/Dockerfile）与 .dockerignore。</li><li>用 compose.yaml 编排应用与依赖服务。</li><li>通过 docker compose up --build 验证容器内健康检查。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>忘记写 .dockerignore 把 node_modules 和 .git 打进镜像导致构建极慢。</li><li>在 Dockerfile 中硬编码 .env 密钥。</li></ul>
+            </div>
+          </div>
+          <pre><code>docker --version &amp;&amp; docker compose version
+docker compose up --build -d
+docker compose logs --tail=50</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>容器正常启动，健康检查端口返回 200 OK。 ｜ <strong>验证方法：</strong>curl -fsS http://127.0.0.1:3000/healthz ｜ <strong>替代方案：</strong>macOS 轻量替代可选 OrbStack 或 Colima。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-06" data-quadrant="reference" data-ptype="both" data-phase="tooling">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 6 章</span>
+            <h3>宿主工具：ZCode、mCode、Pi 与 Pi-Web</h3>
+            <span class="tier-badge">技术参考</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">工具体系</span>
+            <span class="status-badge pending">参考公开资料 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>四款主流高性价比中文/开源生态 Coding Agent 宿主的路径、扩展机制与使用边界。　<strong>为什么需要：</strong>不同宿主读取规则文件、Skills 和 MCP 的路径不同，明确对照表可避免配置写了却不生效。</p>
+          <p><strong>适用：</strong>配置多宿主协同或切换主力编码客户端。　<strong>不适用：</strong>仅使用单一内置云端网页版工具时。</p>
+          <p><strong>工具选择：</strong>ZCode（桌面端+$技能）、mCode（多端协同+MCode Stack）、Pi（极简 4 工具核心+TS 扩展）、Pi-Web（Web 工作台）。　<strong>官方来源：</strong><code>https://github.com/mariozechner/pi-coding-agent</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>在项目根目录统一放置精简 AGENTS.md（30～100 行）。</li><li>按宿主路径挂载 Skills（如 ~/.pi/agent/skills/ 或 .zcode/skills/）。</li><li>在 Pi 中通过 TypeScript Extension 挂载安全拦截（参考 templates/pi-safety-hook.ts）。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>把规则写进错误目录导致宿主静默忽略。</li><li>AGENTS.md 超过 300 行引发注意力稀释。</li></ul>
+            </div>
+          </div>
+          <pre><code># Pi 安装扩展示例
+pi install npm:@ly-aios/deepstack</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>宿主启动后正确识别项目规则与扩展工具。 ｜ <strong>验证方法：</strong>让 Agent 复述项目 AGENTS.md 中的一条核心约束，确认已加载。 ｜ <strong>替代方案：</strong>遵循 agentskills.io 标准将技能同时软链或放在 .agents/skills/。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-07" data-quadrant="reference" data-ptype="both" data-phase="tooling">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 7 章</span>
+            <h3>DeepSeek Harness (`dsh`) 架构与事件中间件实战</h3>
+            <span class="tier-badge">技术参考</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">工具体系</span>
+            <span class="status-badge pending">参考公开资料 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>DeepSeek 开源的基于 Cordis 事件插件架构的 Agent Harness，支持 Append-only 轨迹回放、分支探索与安全拦截。　<strong>为什么需要：</strong>模型只是大脑，Harness 决定执行边界、上下文压缩与可控性（Agent = Model + Harness）。</p>
+          <p><strong>适用：</strong>需要可审计轨迹回放、自定义 Cordis 中间件或接入 dsh-design-flow 项目大脑插件。　<strong>不适用：</strong>仅需轻量本地单次问答。</p>
+          <p><strong>工具选择：</strong>@deepseek-ai/dsh（MIT 开源）。　<strong>官方来源：</strong><code>https://github.com/deepseek-ai/deepseek-harness</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>使用 npx @deepseek-ai/dsh web 启动 Web UI（默认端口 3080）。</li><li>根据任务复杂度选择 Standard / PTC / Minimal / Creation 模式。</li><li>挂载权限守卫与上下文压缩中间件，避免长日志撑爆窗口。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>未挂拦截中间件直接放开危险 shell 执行权限。</li><li>把超长构建日志直接回传给模型而非落盘截尾。</li></ul>
+            </div>
+          </div>
+          <pre><code>npx @deepseek-ai/dsh web</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>本地 Web 工作台在 http://127.0.0.1:3080 启动。 ｜ <strong>验证方法：</strong>在界面发送只读探查指令，确认 Trajectory 轨迹正常记录。 ｜ <strong>替代方案：</strong>Pi、Claude Code 或 Codex CLI。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-08" data-quadrant="reference" data-ptype="both" data-phase="tooling">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 8 章</span>
+            <h3>Codex、Claude Code 与 Antigravity 宿主使用指南</h3>
+            <span class="tier-badge">技术参考</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">工具体系</span>
+            <span class="status-badge pending">参考公开资料 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>主流国际 Coding Agent 宿主的插件规范、规则文件优先级与协同模式。　<strong>为什么需要：</strong>跨宿主团队协作时，利用通用 AGENTS.md 与开放插件清单（plugin.json / SKILL.md）可避免重复维护。</p>
+          <p><strong>适用：</strong>使用 Codex CLI、Claude Code 或 Antigravity 执行日常研发与 Goal 任务。　<strong>不适用：</strong>无。</p>
+          <p><strong>工具选择：</strong>Claude Code（CLAUDE.md + .claude/skills）、Codex（AGENTS.md + codex plugin）、Antigravity（内置浏览器/子 Agent/Worktree/Goal）。　<strong>官方来源：</strong><code>https://github.com/openai/codex</code> · <code>https://github.com/anthropics/claude-plugins-official</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>以根目录 AGENTS.md 作为跨宿主唯一规则入口，必要时软链 CLAUDE.md。</li><li>高复杂长任务在 Antigravity 中使用 /plan 与 /goal 模式先对齐后执行。</li><li>涉及网页视觉交互时交给内置浏览器子 Agent 验证真实 DOM。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>在 AGENTS.md 和 CLAUDE.md 中写两套互相矛盾的规则。</li></ul>
+            </div>
+          </div>
+          <pre><code># 跨宿主共享技能目录建议
+mkdir -p .agents/skills</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>不同宿主的开发者打开同一仓库均可获得一致工程约束。 ｜ <strong>验证方法：</strong>在目标宿主执行一次只读检查与单元测试，确认规则生效。 ｜ <strong>替代方案：</strong>使用 DeepStack 跨宿主适配包统一分发。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-09" data-quadrant="explanation" data-ptype="both" data-phase="tooling">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 9 章</span>
+            <h3>扩展体系：Skills、MCP、Plugins 与 Hooks 设计边界</h3>
+            <span class="tier-badge">原理解释</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">工具体系</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>厘清四大扩展原语的本质分工：Skills（按需方法论）、MCP（外部只读/受控工具协议）、Plugins（打包分发单元）、Hooks（确定性生命周期拦截器）。　<strong>为什么需要：</strong>把能写成 Hook/测试的硬约束塞进 Prompt，Agent 依然会忘；把一次性指令写成常驻 MCP 会浪费大量上下文 Token。</p>
+          <p><strong>适用：</strong>设计项目自动化约束或封装团队可复用研发能力时。　<strong>不适用：</strong>项目初期尚未跑通基础构建时不要过早编写复杂插件。</p>
+          <p><strong>工具选择：</strong>遵循 agentskills.io 规范编写 SKILL.md；高危命令拦截用 Hook；文档/Issue 查询用只读 MCP。　<strong>官方来源：</strong><code>https://agentskills.io/</code> · <code>https://modelcontextprotocol.io/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>先问：这是“确定性硬规则”还是“启发式流程”？硬规则写进 Hook/Linter，流程写进 SKILL.md。</li><li>确保 SKILL.md 的 name 与 description 简短精准（仅占 ~50-100 tokens），支持渐进式披露。</li><li>MCP 默认配置最小只读权限（参考 templates/mcp-readonly-example.json）。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>挂载 10+ 个写权限 MCP 导致工具选择混乱且存在安全风险。</li><li>把所有代码规范写进 AGENTS.md 而不配 pre-commit / CI 检查。</li></ul>
+            </div>
+          </div>
+          <pre><code># 校验 Skill 目录结构
+ls -la templates/skills/verify-before-merge/SKILL.md</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>规则不膨胀、启动上下文轻量、高危操作被确定性拦截。 ｜ <strong>验证方法：</strong>检查项目启动时注入的上下文大小，确保无冗余全量文档。 ｜ <strong>替代方案：</strong>简单项目可先用轻量 CLI 脚本代替自定义 MCP Server。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-10" data-quadrant="howto" data-ptype="brownfield" data-phase="development">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 10 章</span>
+            <h3>代码搜索与结构化重构：`rg`、`fd` 与 `ast-grep`</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">棕地项目</span>
+            <span class="tier-badge">开发实施</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>使用 ripgrep (`rg`)、fd 与 ast-grep (`sg`) 进行毫秒级文本与 AST 语法树级检索与安全替换。　<strong>为什么需要：</strong>正则替换容易误伤注释、字符串和相似变量名；AST 级搜索与替换能精准定位函数调用并防止上下文被整文件读取撑爆。</p>
+          <p><strong>适用：</strong>接手老项目盘点调用链、批量迁移废弃 API 或精准定位符号。　<strong>不适用：</strong>只有一两个文件的小型 Demo。</p>
+          <p><strong>工具选择：</strong>rg（文本）、fd（文件）、ast-grep / sg（AST 结构化搜索替换）。　<strong>官方来源：</strong><code>https://github.com/BurntSushi/ripgrep</code> · <code>https://ast-grep.github.io/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>先用 fd 列出项目真实目录结构（自动忽略 .gitignore）。</li><li>用 rg -n 定位目标符号行号，再只读取相关 50-150 行。</li><li>跨文件批量替换 API 时先用 ast-grep --pattern 验证匹配，再加 --rewrite。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>直接让 Agent 用 cat 读取几千行大文件导致 Context Rot。</li><li>未排除 node_modules 或 dist 目录导致搜索卡死。</li></ul>
+            </div>
+          </div>
+          <pre><code>rg -n &quot;createApp&quot; examples/
+npx @ast-grep/cli --pattern 'console.log($$$)' examples/</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>秒级返回精确的文件路径、行号与语法节点。 ｜ <strong>验证方法：</strong>替换后执行 git diff 检查每一处变更并运行全量测试。 ｜ <strong>替代方案：</strong>中小型 JS/TS 项目也可使用 TypeScript Language Server 重命名符号。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-11" data-quadrant="howto" data-ptype="both" data-phase="tooling">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 11 章</span>
+            <h3>文档检索、真实浏览器验证与辅助工具</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">工具体系</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>使用版本感知的文档检索（如 Context7）、真实浏览器自动化（Playwright / 内置 Browser Agent）与链接检查器（Lychee）消除幻觉。　<strong>为什么需要：</strong>模型训练数据会过期，新版框架 API 极易写错；前端 UI 改动只靠单元测试无法发现布局遮挡与 JS 运行时报错。</p>
+          <p><strong>适用：</strong>使用快速演进的第三方库、验收 Web 页面交互或发布文档站点前。　<strong>不适用：</strong>纯离线内网且无浏览器界面要求的服务。</p>
+          <p><strong>工具选择：</strong>Context7 MCP（查新版文档）、Playwright / Browser Subagent（真实 UI 验收）、jq（JSON 处理）。　<strong>官方来源：</strong><code>https://github.com/upstash/context7</code> · <code>https://playwright.dev/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>调用 Context7 或官方最新文档核对 API 参数，禁止凭记忆编造。</li><li>Web 改动后启动本地服务，用真实浏览器验证点击、表单提交、控制台零报错及移动端适配。</li><li>发布静态站点前检查所有内部锚点与外链。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>只用 curl 返回 200 就宣称前端页面“功能正常”。</li></ul>
+            </div>
+          </div>
+          <pre><code># 快速验证 JSON 语法
+jq empty content/meta.json &amp;&amp; echo &quot;JSON OK&quot;</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>API 写法与当前 lockfile 版本一致，页面真实交互无报错。 ｜ <strong>验证方法：</strong>保留真实 HTTP/DOM 检查日志或截图作为验收证据。 ｜ <strong>替代方案：</strong>无 Context7 时直接阅读 node_modules 中对应包的 d.ts 类型定义。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-12" data-quadrant="tutorial" data-ptype="greenfield" data-phase="development">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 12 章</span>
+            <h3>绿地项目全生命周期独立路线（从 0 到上线）</h3>
+            <span class="tier-badge">教程</span>
+            <span class="tier-badge">绿地项目</span>
+            <span class="tier-badge">绿地路线</span>
+            <span class="status-badge pending">已实测（examples/greenfield-taskboard） · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>从空白目录开始，经过立项规格、骨架搭建、TDD 纵切开发、CI 门禁到容器化发布与运维回滚的完整路径。　<strong>为什么需要：</strong>绿地项目最怕“第一天写爽了，第三天结构崩了”。先立契约与测试基线，后续每步才可叠加。</p>
+          <p><strong>适用：</strong>全新想法验证、新建微服务、新建工具或独立前端应用。　<strong>不适用：</strong>已有历史代码和线上用户的仓库（请走第 13 章棕地路线）。</p>
+          <p><strong>工具选择：</strong>spec.md + todo.md + AGENTS.md + node:test/pytest + GitHub Actions。　<strong>官方来源：</strong><code>examples/greenfield-taskboard/README.md</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>阶段 1：写 1 页 spec.md（目标、非目标、验收标准）并初始化 Git + .gitignore + .env.example。</li><li>阶段 2：搭最小可运行骨架（含 /healthz 与第 1 个集成测试）。</li><li>阶段 3：按垂直切片（每次只做 1 个端到端小功能）走 Red → Green → Refactor。</li><li>阶段 4：配置 GitHub Actions CI（lint + test），合并 PR 前强制通过。</li><li>阶段 5：容器化打包、配置健康检查与回滚 Tag 后发布。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>一上来让 AI 生成 20 个页面和假数据而不写任何测试。</li><li>未设置 .gitignore 就提交，泄露本地配置或依赖包。</li></ul>
+            </div>
+          </div>
+          <pre><code>cd examples/greenfield-taskboard &amp;&amp; npm run check</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>4 组测试全通过，具备独立运行、容器化与 CI 能力。 ｜ <strong>验证方法：</strong>运行 npm run check 并启动服务验证 http://127.0.0.1:3000。 ｜ <strong>替代方案：</strong>极早期原型可先做单文件验证，确认可行后再补齐工程骨架。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-13" data-quadrant="tutorial" data-ptype="brownfield" data-phase="development">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 13 章</span>
+            <h3>棕地项目全生命周期独立路线（接管、修复与演进）</h3>
+            <span class="tier-badge">教程</span>
+            <span class="tier-badge">棕地项目</span>
+            <span class="tier-badge">棕地路线</span>
+            <span class="status-badge pending">已实测（examples/brownfield-legacy-api） · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>接手已有历史债务、缺少文档或缺少测试的存量仓库，在不破坏现有业务的前提下安全修复与演进。　<strong>为什么需要：</strong>Agent 在棕地项目最容易犯的错是“未理解全局就自作主张大规模重构”，导致隐性业务契约被破坏。</p>
+          <p><strong>适用：</strong>接手他人遗留代码、开源项目二次开发、老系统修 Bug。　<strong>不适用：</strong>全新空白目录（请走第 12 章绿地路线）。</p>
+          <p><strong>工具选择：</strong>只读盘点（rg/git log）+ 特征测试（Characterization Test）+ 最小补丁。　<strong>官方来源：</strong><code>examples/brownfield-legacy-api/README.md</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>阶段 1（只读盘点）：禁止改文件，先读 README、入口、包清单与近期 git log，画出核心数据流。</li><li>阶段 2（锁定基线）：对要改动的模块先补「特征测试」锁住现有真实输出。</li><li>阶段 3（最小改动）：修 Bug 先写复现失败测试，再做最小补丁；禁止顺手重命名全库文件。</li><li>阶段 4（渐进重构）：在 CI 门禁保护下小步拆分，每步提交可独立回滚。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>未经测试保护直接让 AI “优化重构整个目录”。</li><li>随意升级主依赖大版本引发连锁破坏。</li></ul>
+            </div>
+          </div>
+          <pre><code>cd examples/brownfield-legacy-api &amp;&amp; npm run check</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>特征测试与回归测试全通过，既有接口契约零破坏。 ｜ <strong>验证方法：</strong>运行 npm run check 观察 characterization 与 regression 用例全绿。 ｜ <strong>替代方案：</strong>若老系统彻底无法测试，先在外部加装黑盒端到端契约测试再动内部代码。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-14" data-quadrant="explanation" data-ptype="both" data-phase="design">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 14 章</span>
+            <h3>产品、架构与 UI/UX 设计：先想清楚再动手</h3>
+            <span class="tier-badge">原理解释</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">产品与架构</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>在编码前明确核心问题、非目标（Non-goals）、数据流边界、交互层级与 Design Tokens。　<strong>为什么需要：</strong>需求模糊时代码生成越快，返工越惨重。架构设计的核心是定义“模块边界与数据权威”，而非画漂亮 PPT。</p>
+          <p><strong>适用：</strong>新项目立项、大模块重构或界面体验改版前。　<strong>不适用：</strong>单行文案修改或明确的 typo 修复。</p>
+          <p><strong>工具选择：</strong>Design Flow（项目大脑与《顶层设计书》）/ Mermaid 架构图 / templates/spec.md。　<strong>官方来源：</strong><code>https://github.com/pwl1987/dsh-design-flow</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>写出明确的一句话问题定义与 3 条“本期不做（Non-goals）”。</li><li>至少对比 2 个备选架构方案，写出各自“最可能怎么死”与回滚成本。</li><li>UI 设计先确定信息层级、主次操作、空状态/错误态与响应式断点，再调视觉细节。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>用“做一个高大上的后台”代替具体用户流程描述。</li><li>只画正常状态界面，忽略加载中、空数据、报错和移动端。</li></ul>
+            </div>
+          </div>
+          <pre><code># 复制项目规格模板
+cp templates/spec.md ./spec.md</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>形成可核验的 spec.md 或设计档案，消除重大歧义。 ｜ <strong>验证方法：</strong>让 Agent 反向提问 3 个边界问题，确认都能在规格中找到答案。 ｜ <strong>替代方案：</strong>复杂系统先做 1 小时一次性原型验证核心假设，再定正式架构。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-15" data-quadrant="howto" data-ptype="both" data-phase="collaboration">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 15 章</span>
+            <h3>如何与 Agent 高效沟通：契约式指令与零歧义表达</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">人机协同</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>用「目标 + 约束边界 + 验收标准 + 允许先只读确认」的四段式结构向 Agent 下达任务。　<strong>为什么需要：</strong>模糊指令会诱发 Agent 猜测你的意图并擅自修改无关文件；明确验收标准才能让 Agent 自检闭环。</p>
+          <p><strong>适用：</strong>日常下发任何编码、排查或文档任务。　<strong>不适用：</strong>简单概念问答。</p>
+          <p><strong>工具选择：</strong>直接使用本手册提供的 28 条零占位符指令卡片。　<strong>官方来源：</strong><code>templates/提示词卡片.md</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>指明只读阶段：复杂任务先要求“先只读检查，不要直接改文件”。</li><li>给出明确禁止项：如“禁止删减现有测试断言”、“禁止引入新依赖”。</li><li>要求交付真实证据：如“跑完测试并贴出真实输出”。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>一次性在一条消息里塞入 8 个不相关的需求。</li><li>只说“帮我修好它”，不贴报错日志与复现步骤。</li></ul>
+            </div>
+          </div>
+          <pre><code># 查看 28 条零占位符指令
+cat templates/提示词卡片.md | head -n 40</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>Agent 一次做对，返工率大幅下降。 ｜ <strong>验证方法：</strong>检查 Agent 回复中是否包含明确的文件变更清单与实测命令输出。 ｜ <strong>替代方案：</strong>使用语音输入快速口述背景，再让 Agent 整理成结构化清单确认。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-16" data-quadrant="howto" data-ptype="both" data-phase="collaboration">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 16 章</span>
+            <h3>如何提问、质询与反思（Interrogate &amp; Reflect）</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">人机协同</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>要求 Agent 在动工前反向追问歧义、在出方案时进行反方质询、在任务结束后沉淀经验教训。　<strong>为什么需要：</strong>AI 默认倾向“讨好用户”并强行补全缺失信息，反方质询能提前暴露隐藏假设与死角。</p>
+          <p><strong>适用：</strong>重大架构决策、需求不完整、或连续两次修 Bug 失败时。　<strong>不适用：</strong>低风险机械性小改动。</p>
+          <p><strong>工具选择：</strong>DeepStack `interrogate` / `reflect` 技能或对话式质询指令。　<strong>官方来源：</strong><code>https://github.com/LY-AIOS/deepstack</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>动工前指令：“先用你自己的话复述需求，并向我反问 3-5 个关键边界问题。”</li><li>方案评审指令：“假设这个方案上线一个月后出事故，最可能死在哪 3 个地方？”</li><li>收尾反思指令：“总结本次踩坑根因，判断哪些应沉淀为测试或脚本检查。”</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>把 Agent 的迎合式赞美（“这是一个非常棒的设计！”）当成专业评审。</li></ul>
+            </div>
+          </div>
+          <pre><code># 质询模板示例（可直接粘贴给 Agent）
+请先不要写代码。用你自己的话复述我的目标，列出你发现的 3 个隐含假设和潜在风险，等我确认后再执行。</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>在零代码成本阶段拦截需求漏洞与架构隐患。 ｜ <strong>验证方法：</strong>确认所有高风险假设均已转化为明确决策或低成本验证实验。 ｜ <strong>替代方案：</strong>使用独立会话或不同模型做对抗性 Review。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-17" data-quadrant="howto" data-ptype="both" data-phase="collaboration">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 17 章</span>
+            <h3>如何设计 Goal 与长程自主研发任务</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">人机协同</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>将跨小时或跨阶段的复杂项目封装为具备明确范围、阶段里程碑、授权边界、停止条件与客观验收门禁的 Goal 研发合同。　<strong>为什么需要：</strong>没有授权边界与停止条件的自主循环极易越权、死循环烧 Token 或伪造完成报告。</p>
+          <p><strong>适用：</strong>需要 Agent 自主推进多阶段研发、重构或专项评测任务（如 /goal 模式）。　<strong>不适用：</strong>5 分钟就能完成的单文件小修补。</p>
+          <p><strong>工具选择：</strong>Antigravity `/goal`、Design Flow Goal 合同、DeepStack `goal` 协议。　<strong>官方来源：</strong><code>https://github.com/pwl1987/dsh-design-flow</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>定义终态交付物清单与客观 PASS/FAIL/BLOCKED 判定标准。</li><li>写清“必须暂停向人请示的红线”（如公开私有数据、产生费用、不可逆删除、改他人主线）。</li><li>规定局部受阻时的降级策略：跳过阻塞项继续推进独立任务，绝不编造结果。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>Goal 只写“把项目做好”，没有任何可量化验收门槛。</li></ul>
+            </div>
+          </div>
+          <pre><code># 启动检查清单
+cat templates/项目执行清单.md</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>Agent 在安全围栏内高自治推进，产出可核验的阶段产物与证据。 ｜ <strong>验证方法：</strong>对照 Goal 合同逐项核验 Git SHA、CI 状态与真实测试输出。 ｜ <strong>替代方案：</strong>拆分为多个人工验收的小 PR 逐步推进。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-18" data-quadrant="explanation" data-ptype="both" data-phase="collaboration">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 18 章</span>
+            <h3>单 Agent 与多 Agent（Worktree / Swarm）协作边界</h3>
+            <span class="tier-badge">原理解释</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">人机协同</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>理解何时用单 Agent 串行深耕，何时用 Subagent 隔离上下文，何时用 Git Worktree 并行多写手。　<strong>为什么需要：</strong>盲目并发多 Agent 修改同一目录必然导致文件覆盖与 Git 状态损坏；并行只适合边界完全正交的任务。</p>
+          <p><strong>适用：</strong>上下文隔离调查（Subagent）或前后端/独立模块并行开发（Git Worktree）。　<strong>不适用：</strong>紧密耦合的同一模块连续修改（单 Agent 更快更稳）。</p>
+          <p><strong>工具选择：</strong>Git Worktree (`git worktree add`) + Writer 租约互斥 + 独立只读审查 Subagent。　<strong>官方来源：</strong><code>https://git-scm.com/docs/git-worktree</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>只读调研或对抗审查：启动只读 Subagent，不污染主会话上下文。</li><li>需要并行修改代码：为每个写手分配独立 git worktree 与明确文件所有权。</li><li>合并前由主控者统一合入分支并跑全量集成测试。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>两个 Agent 同时在同一个工作目录执行 git checkout 或 npm install。</li></ul>
+            </div>
+          </div>
+          <pre><code>git worktree add ../wt-feature-a -b feat/a
+git worktree list</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>多任务互不踩踏，审查视角独立，主干构建始终绿色。 ｜ <strong>验证方法：</strong>合并后执行 git worktree remove 清理临时工作区并运行全量测试。 ｜ <strong>替代方案：</strong>单 Agent 按阶段依次执行 + 及时 /compact 或新建会话接续。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-19" data-quadrant="howto" data-ptype="both" data-phase="collaboration">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 19 章</span>
+            <h3>上下文工程与无损会话接续（Context Engineering &amp; Handoff）</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">人机协同</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>通过渐进式披露、日志截尾、外部状态落盘（todo/handoff/Git SHA）对抗 Context Rot（上下文腐烂）并实现跨会话接续。　<strong>为什么需要：</strong>上下文越长，模型注意力越分散，越容易忘记早期约束并开始重复犯错。</p>
+          <p><strong>适用：</strong>会话变长、切换模型/宿主、或阶段性任务暂停与恢复时。　<strong>不适用：</strong>短平快 3 轮内结束的对话。</p>
+          <p><strong>工具选择：</strong>templates/handoff.md + templates/todo.md + rg 精准读取。　<strong>官方来源：</strong><code>https://agentskills.io/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>禁止把整库文档或万行日志贴进对话，只读定位到的关键函数（&lt;150 行）。</li><li>发现 Agent 开始反复犯低级错误时，立即停下输出 handoff.md（记录当前 SHA、已完成、未完成、阻塞点与下一步）。</li><li>新开干净会话，仅喂给它 handoff.md 与目标文件继续执行。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>在已经严重跑偏的 200 轮超长对话里继续硬聊纠偏。</li></ul>
+            </div>
+          </div>
+          <pre><code>cp templates/handoff.md ./HANDOFF.md &amp;&amp; git rev-parse HEAD</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>新会话 10 秒内无损接管上下文，恢复高效执行。 ｜ <strong>验证方法：</strong>新会话能准确说出当前分支、最新 SHA 与下一个待办动作。 ｜ <strong>替代方案：</strong>使用宿主自带的 /compact 压缩历史，但关键工程状态仍需落盘。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-20" data-quadrant="howto" data-ptype="both" data-phase="delivery">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 20 章</span>
+            <h3>GitHub Issues、Projects 与 PR 标准化协作</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">协作与交付</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>用轻量 Issue 追踪真实需求与缺陷，用小步 PR + 模板承载变更说明与验证证据。　<strong>为什么需要：</strong>不为治理而治理，但没有 Issue 和 PR 留痕，三个月后无人知道某段怪异代码当初为什么要这么写。</p>
+          <p><strong>适用：</strong>多人协作或需要长期演进的正式项目。　<strong>不适用：</strong>个人一次性实验脚本。</p>
+          <p><strong>工具选择：</strong>GitHub Issues + Labels + templates/pull_request_template.md + gh pr create。　<strong>官方来源：</strong><code>https://docs.github.com/issues</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>复制 templates/pull_request_template.md 到 .github/pull_request_template.md。</li><li>每个 PR 控制在单一职责（建议改动 &lt; 400 行），关联对应 Issue。</li><li>PR 描述必须附带实测命令与结果，禁止空口写“已测试”。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>一个 PR 混杂重构、新功能和格式格式化，导致无法 Review 和回滚。</li></ul>
+            </div>
+          </div>
+          <pre><code>gh issue list --state open
+gh pr create --title &quot;feat: add filter&quot; --body-file .github/pull_request_template.md</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>变更可追溯、评审聚焦、主干历史清晰。 ｜ <strong>验证方法：</strong>在 GitHub 网页或 gh pr view 查看 Checks 全绿后再合并。 ｜ <strong>替代方案：</strong>单人极早期开发可先用分支 + 本地 todo.md，稳定后再启用 PR 保护。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-21" data-quadrant="howto" data-ptype="both" data-phase="delivery">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 21 章</span>
+            <h3>开发、测试、预发与生产环境隔离及密钥边界</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">协作与交付</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>严格隔离 dev / test / staging / prod 四套环境的配置、数据库与密钥，防止 Agent 在测试时误伤生产。　<strong>为什么需要：</strong>将真实生产数据库密钥放在本地 .env 中并交给 Agent 运行脚本，是最高危的数据事故来源。</p>
+          <p><strong>适用：</strong>任何连接外部 API、数据库或部署到服务器的项目。　<strong>不适用：</strong>无外部状态与密钥的纯本地计算工具。</p>
+          <p><strong>工具选择：</strong>.env.example（入库模板）+ .env（永不入库）+ GitHub Secrets + 环境变量注入。　<strong>官方来源：</strong><code>templates/env-example-starter.txt</code> · <code>templates/gitignore-starter.txt</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>确保 .gitignore 包含 .env、.env.*（排除 .env.example）及各类密钥后缀。</li><li>本地测试一律连接本地内存库、SQLite 临时文件或 Docker 隔离库。</li><li>生产密钥仅存放在 CI/CD Secrets 或服务器受控环境变量中。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>把测试密钥和生产密钥共用同一个账号。</li><li>日志打印完整请求头导致 Bearer Token 落盘。</li></ul>
+            </div>
+          </div>
+          <pre><code>git check-ignore -v .env || echo &quot;警告：.env 未被 gitignore 忽略！&quot;</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>.env 处于忽略状态，仓库历史零真实密钥。 ｜ <strong>验证方法：</strong>用 rg 搜索 sk-、ghp_、gho_、PRIVATE KEY 确认仓库无泄漏。 ｜ <strong>替代方案：</strong>使用 1Password CLI / Doppler / GitHub Environments 管理分级密钥。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-22" data-quadrant="howto" data-ptype="both" data-phase="delivery">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 22 章</span>
+            <h3>CI/CD 持续集成与自动化工作流（GitHub Actions）</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">协作与交付</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>通过 GitHub Actions 在每次 Push 与 PR 时自动运行语法检查、单元测试、构建与安全门禁。　<strong>为什么需要：</strong>机器门禁不会偷懒、不会因为赶时间而跳过测试，是防止“我本机是好的”与假通过的最后防线。</p>
+          <p><strong>适用：</strong>所有托管在 GitHub 的正式项目。　<strong>不适用：</strong>无（最小 CI 只需 15 行 YAML，收益极高）。</p>
+          <p><strong>工具选择：</strong>GitHub Actions（参考 templates/ci-node-starter.yml / ci-python-starter.yml / ci-go-starter.yml）。　<strong>官方来源：</strong><code>https://docs.github.com/actions</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>复制对应语言的 starter workflow 到 .github/workflows/ci.yml。</li><li>配置最小权限 permissions: contents: read 与 timeout-minutes。</li><li>严禁在 run: 脚本块中直接拼接不可信的 ${{ github.event.* }} 或 ${{ inputs.* }} 字符串以防命令注入。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>在 workflow 中直接插值 PR 标题或用户输入导致命令注入漏洞。</li><li>CI 忘记设 timeout 导致卡死耗尽免费额度。</li></ul>
+            </div>
+          </div>
+          <pre><code>gh run list -L 5</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>每次推送自动触发检查并在 1～3 分钟内给出绿灯或明确失败日志。 ｜ <strong>验证方法：</strong>在 GitHub Actions 核对最新 commit SHA 对应的 Run 状态为 success。 ｜ <strong>替代方案：</strong>私有内网可使用 GitLab CI、Drone 或自托管 Runner。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-23" data-quadrant="howto" data-ptype="both" data-phase="testing">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 23 章</span>
+            <h3>单元、集成与端到端（E2E）分层测试</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">质量验证</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>建立金字塔分层测试：快速单元测试验证纯逻辑、集成测试验证真实 HTTP/数据库契约、E2E 测试验证真实浏览器路径。　<strong>为什么需要：</strong>AI 写测试最常见的作弊是“把被测函数全 Mock 掉，断言永远为 true”。真实分层测试才能拦截假通过。</p>
+          <p><strong>适用：</strong>所有交付代码（至少具备核心逻辑单测与关键路径集成测试）。　<strong>不适用：</strong>无。</p>
+          <p><strong>工具选择：</strong>Node.js 内置 node:test + assert/strict、Python pytest、Web E2E 用 Playwright。　<strong>官方来源：</strong><code>https://nodejs.org/api/test.html</code> · <code>https://playwright.dev/</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>优先用真实本地 HTTP Server 或内存隔离实例写集成测试（参考 examples/greenfield-taskboard/test/server.test.js）。</li><li>检查 diff 中是否有被删掉的旧断言、被 skip 的用例或硬编码假返回值。</li><li>区分 PASS / FAIL / BLOCKED / NOT_RUN，未运行的环境诚实标注。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>为了凑通过率让 Agent 修改测试预期值去迁就错误代码。</li></ul>
+            </div>
+          </div>
+          <pre><code>node --test test/*.test.js</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>所有测试基于真实逻辑执行，包含正常流与异常/边界反例。 ｜ <strong>验证方法：</strong>故意改坏一行业务逻辑，确认测试能真实变红失败（Mutation Sanity Check）。 ｜ <strong>替代方案：</strong>无浏览器环境时用无头 HTTP + DOM 解析验证静态降级与接口响应。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-24" data-quadrant="howto" data-ptype="both" data-phase="testing">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 24 章</span>
+            <h3>真实用户操作、模糊测试与异常场景验证</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">质量验证</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>模拟真实用户的乱序点击、超长文本、网络断连、并发提交与畸形数据输入，验证系统韧性。　<strong>为什么需要：</strong>常规单元测试只测“好人按顺序点按钮”，真实线上故障 80% 来自空值、并发竞争、超时和异常输入。</p>
+          <p><strong>适用：</strong>功能合入主干前或发布候选验收阶段。　<strong>不适用：</strong>纯内部静态展示页面。</p>
+          <p><strong>工具选择：</strong>边界输入矩阵 + 故障注入夹具（Mock 500/超时/截断 JSON）+ 浏览器无障碍/移动端视口检查。　<strong>官方来源：</strong><code>templates/skills/verify-before-merge/SKILL.md</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>测试空字符串、超长字符串、特殊 Unicode/XSS 字符（如 &lt;script&gt;）。</li><li>测试快速连点两次提交按钮（幂等性）与断网/500 错误降级提示。</li><li>检查移动端 375px 视口是否出现横向滚动条或按钮遮挡。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>只测 Happy Path（正常流程），上线后第一个空表单就把服务打挂。</li></ul>
+            </div>
+          </div>
+          <pre><code># 示例：向接口发送超长与畸形 JSON 验证 400 拦截
+curl -i -X POST http://127.0.0.1:3000/api/tasks -d 'invalid-json'</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>服务返回清晰的 4xx 错误码而非 500 崩溃，页面不白屏。 ｜ <strong>验证方法：</strong>保留异常用例在自动化测试集中长期回归。 ｜ <strong>替代方案：</strong>引入专业模糊测试工具或混沌工程脚本。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-25" data-quadrant="howto" data-ptype="both" data-phase="delivery">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 25 章</span>
+            <h3>发布、监控、备份与一键回滚策略</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">协作与交付</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>建立基于不可变构建物、版本 Tag、健康探针与独立回滚通道的安全发布流程。　<strong>为什么需要：</strong>没有经过演练的回滚方案在故障发生时等于没有；发布后没有健康检查就无法第一时间发现静默失败。</p>
+          <p><strong>适用：</strong>任何对外服务或自动化流水线部署前。　<strong>不适用：</strong>纯本地单机脚本。</p>
+          <p><strong>工具选择：</strong>Git Tag + 不可变镜像摘要 + /healthz 探针 + templates/ci-self-hosted-cd.yml。　<strong>官方来源：</strong><code>templates/ci-self-hosted-cd.yml</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>每次正式发布打带语义化版本号的 Annotated Git Tag（如 v1.0.0）。</li><li>发布流程包含：构建制品 → 部署新版本 → 验证 /healthz → 失败则自动切回上一已知良好版本。</li><li>定期备份状态数据，并在独立环境中验证备份文件确实可恢复。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>直接覆盖 latest 标签且不保留历史镜像，出事后无处可退。</li></ul>
+            </div>
+          </div>
+          <pre><code>git tag -a v1.0.0 -m &quot;release v1.0.0&quot;
+git push origin v1.0.0</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>发布可追踪、出问题可在分钟级切回上一稳定版本。 ｜ <strong>验证方法：</strong>核对回滚分支/workflow 参数可独立触发且无需重新编译未知源码。 ｜ <strong>替代方案：</strong>静态站点可直接使用 GitHub Pages + git revert 快速回滚。</p>
+        </div>
+      </article>
+<article class="sol-card chapter-card" id="ch-ch-26" data-quadrant="howto" data-ptype="both" data-phase="recovery">
+        <div class="sol-head">
+          <div class="sol-title-wrap">
+            <span class="sol-id">第 26 章</span>
+            <h3>Agent 失控与工程故障恢复（止损、重置与独立复核）</h3>
+            <span class="tier-badge">操作指南</span>
+            <span class="tier-badge">绿地/棕地通用</span>
+            <span class="tier-badge">故障恢复</span>
+            <span class="status-badge pending">已审定 · 2026-12-24</span>
+          </div>
+          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+        </div>
+        <div class="ch-body">
+          <p><strong>是什么：</strong>当 Agent 陷入死循环、误删代码、引入大量垃圾封装（Slop）或工作区被改乱时的标准止血与恢复操作。　<strong>为什么需要：</strong>在失控状态下继续让 Agent “自己修自己”往往会把雪球越滚越大；果断止损回退比补丁更省时间。</p>
+          <p><strong>适用：</strong>连续 2 次修复失败、git status 出现大量无关文件改动、或发现测试被篡改时。　<strong>不适用：</strong>普通单次编译报错。</p>
+          <p><strong>工具选择：</strong>git status / git diff / git restore / git reflog + 独立对抗性审查。　<strong>官方来源：</strong><code>templates/skills/adversarial-review/SKILL.md</code></p>
+          <div class="ch-cols">
+            <div>
+              <strong>实际操作步骤：</strong>
+              <ol><li>第一步（立即刹车）：停止当前生成，运行 git status 与 git diff --stat 评估破坏范围。</li><li>第二步（安全隔离）：若部分改动有用，先 git stash -u 暂存；若完全跑偏，用 git restore 恢复工作区（谨慎清理未跟踪文件前先 git clean -n 预览）。</li><li>第三步（清理与复核）：对复杂改动启用 /unslop 清理过度封装，并换用独立会话做对抗性审查。</li></ol>
+            </div>
+            <div>
+              <strong>常见错误：</strong>
+              <ul><li>不预览直接运行 git reset --hard 或 git clean -fd 丢失未提交的心血代码。</li></ul>
+            </div>
+          </div>
+          <pre><code>git status -sb
+git diff --stat
+# 仅预览将被清理的未跟踪文件（安全只读）
+git clean -nd</code></pre>
+          <p class="ch-meta-row"><strong>预期结果：</strong>工作区恢复到已知干净基线，问题拆小后重新出发。 ｜ <strong>验证方法：</strong>恢复后运行基线测试确认一切重回绿色。 ｜ <strong>替代方案：</strong>若已误删提交，立即使用 git reflog 找回历史 commit SHA。</p>
+        </div>
+      </article>
+        </div>
+      </section>
+
+      <section id="sec-examples" data-section>
+        <div class="sec-head">
+          <span class="sec-num">00B</span>
+          <h2>可运行绿地与棕地实战案例</h2>
+          <span class="count-badge">2 套已实测</span>
+        </div>
+        <div class="scenario-grid">
+          <article class="scenario-card">
+            <div class="scenario-head">
+              <h3>绿地案例：任务清单全栈应用</h3>
+              <span class="status-badge pending">已实测 (4 tests pass)</span>
+            </div>
+            <p class="scenario-when">目录：<code>examples/greenfield-taskboard/</code>（含 Node.js 零依赖服务端、前端 UI、4 组集成测试、Dockerfile、compose.yaml、GitHub Actions CI、AGENTS.md 与验收说明）。</p>
+            <div class="scenario-steps"><a class="step-link" href="examples/greenfield-taskboard/README.md">查看绿地验收说明</a></div>
+          </article>
+          <article class="scenario-card">
+            <div class="scenario-head">
+              <h3>棕地案例：遗留计费模块安全接管</h3>
+              <span class="status-badge pending">已实测 (3 tests pass)</span>
+            </div>
+            <p class="scenario-when">目录：<code>examples/brownfield-legacy-api/</code>（含特征测试锁行为、浮点精度与负折扣漏洞修复、回归测试、AGENTS.md、CI 与故障恢复演练）。</p>
+            <div class="scenario-steps"><a class="step-link" href="examples/brownfield-legacy-api/README.md">查看棕地验收说明</a></div>
+          </article>
         </div>
       </section>
 
@@ -1841,7 +2720,7 @@
       </div>
       <div class="cmd-results" id="cmdResults"></div>
       <div class="cmd-footer">
-        <span>已索引场景包、28 条解法、四宿主与 24 条术语（共 62 条）</span>
+        <span>已索引场景包、28 条解法、四宿主与 24 条术语（共 88 条）</span>
         <span>点击跳转 · 右侧直接复制 · ESC 关闭</span>
       </div>
     </div>
@@ -1851,7 +2730,7 @@
     (function () {
       'use strict';
 
-      const SEARCH_INDEX = [{"type":"场景包","title":"新项目启动","sub":"从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。","targetId":"sc-new","copyValue":"","search":"新项目启动 从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。 setup-01 dev-05 setup-02 dev-06"},{"type":"场景包","title":"接手老项目","sub":"刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。","targetId":"sc-brown","copyValue":"","search":"接手老项目 刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。 dev-03 dev-08 agent-06"},{"type":"场景包","title":"修 Bug 与看日志","sub":"功能报错、测试失败或线上日志异常，需要快速复现并根治。","targetId":"sc-bug","copyValue":"","search":"修 bug 与看日志 功能报错、测试失败或线上日志异常，需要快速复现并根治。 dev-10 dev-01 agent-03 dev-02"},{"type":"场景包","title":"写功能与改 UI","sub":"日常开发新需求、前后端联调或打磨界面手感。","targetId":"sc-feat","copyValue":"","search":"写功能与改 ui 日常开发新需求、前后端联调或打磨界面手感。 dev-06 dev-11 dev-07 dev-02"},{"type":"场景包","title":"补测试与对抗审查","sub":"合 PR 前防假通过、补齐边界与乱序/类人测试并做安全审计。","targetId":"sc-test","copyValue":"","search":"补测试与对抗审查 合 pr 前防假通过、补齐边界与乱序/类人测试并做安全审计。 dev-04 ops-01 ops-02 agent-08"},{"type":"场景包","title":"发版、救火与交接","sub":"上下文太长交接、线上紧急回滚止血或配隔离测试/CI。","targetId":"sc-ops","copyValue":"","search":"发版、救火与交接 上下文太长交接、线上紧急回滚止血或配隔离测试/ci。 agent-07 setup-04 ops-03 ops-05"},{"type":"解法 dev-01 · 日常开发高频","title":"报错了帮我定位根因并修复","sub":"运行命令、接口或页面报红错，只看到一堆报错栈，不知道从哪改起。","targetId":"sol-dev-01","copyValue":"先不要改任何业务代码。请针对当前遇到的问题执行根因排查：\n1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。\n2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。\n3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。\n4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。","search":"dev-01 报错了帮我定位根因并修复 运行命令、接口或页面报红错，只看到一堆报错栈，不知道从哪改起。 报错 修bug 根因 复现 回归 先不要改任何业务代码。请针对当前遇到的问题执行根因排查：\n1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。\n2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。\n3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。\n4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。"},{"type":"解法 dev-02 · 日常开发高频","title":"写 Commit 信息与 PR 描述","sub":"代码改完验证好了，准备提交分支或开 PR，懒得手写提交说明和改动清单。","targetId":"sol-dev-02","copyValue":"请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：\n1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。\n2. 按 Conventional Commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。\n3. 生成可直接粘进 PR 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。\n4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。","search":"dev-02 写 commit 信息与 pr 描述 代码改完验证好了，准备提交分支或开 pr，懒得手写提交说明和改动清单。 commit pr git 提交 规范 请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：\n1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。\n2. 按 conventional commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。\n3. 生成可直接粘进 pr 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。\n4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。"},{"type":"解法 dev-03 · 日常开发高频","title":"只读解释代码与调用链（接手陌生代码）","sub":"刚打开一个陌生仓库或复杂模块，看不懂入口在哪、数据怎么流、为什么这么写。","targetId":"sol-dev-03","copyValue":"严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：\n1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `AGENTS.md`/`README.md`。\n2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。\n3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。","search":"dev-03 只读解释代码与调用链（接手陌生代码） 刚打开一个陌生仓库或复杂模块，看不懂入口在哪、数据怎么流、为什么这么写。 读代码 调用链 接盘 棕地 考古 严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：\n1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `agents.md`/`readme.md`。\n2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。\n3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。"},{"type":"解法 dev-04 · 日常开发高频","title":"给指定函数或模块补齐测试","sub":"写完或接手了一个函数/模块，没有测试保护，不敢重构也不确定边界对不对。","targetId":"sol-dev-04","copyValue":"请为当前改动或我指定的函数/模块补齐可重复的自动化测试：\n1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。\n2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 Mock 掉来凑绿灯。\n3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。","search":"dev-04 给指定函数或模块补齐测试 写完或接手了一个函数/模块，没有测试保护，不敢重构也不确定边界对不对。 测试 单测 边界 覆盖 防回归 请为当前改动或我指定的函数/模块补齐可重复的自动化测试：\n1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。\n2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 mock 掉来凑绿灯。\n3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。"},{"type":"解法 dev-05 · 日常开发高频","title":"新项目立项与规格对齐（第一性原理 + 质询）","sub":"脑子里有个新想法，准备从 0 开始做，怕一上来让 AI 写出一堆偏离意图的代码。","targetId":"sol-dev-05","copyValue":"先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：\n1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。\n2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。\n3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 A/B 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。","search":"dev-05 新项目立项与规格对齐（第一性原理 + 质询） 脑子里有个新想法，准备从 0 开始做，怕一上来让 ai 写出一堆偏离意图的代码。 立项 spec 需求分析 第一性原理 绿地 先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：\n1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。\n2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。\n3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 a/b 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。"},{"type":"解法 dev-06 · 日常开发高频","title":"加小功能（访谈式 TDD 垂直切片）","sub":"要在现有项目里加一个明确的小功能，希望 AI 一次改到位、不碰无关文件、有真实测试。","targetId":"sol-dev-06","copyValue":"我要在当前项目新增一个小功能。先不要改文件：\n1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。\n2. 对齐后采用 TDD 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。\n3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。","search":"dev-06 加小功能（访谈式 tdd 垂直切片） 要在现有项目里加一个明确的小功能，希望 ai 一次改到位、不碰无关文件、有真实测试。 新功能 tdd 垂直切片 契约 我要在当前项目新增一个小功能。先不要改文件：\n1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。\n2. 对齐后采用 tdd 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。\n3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。"},{"type":"解法 dev-07 · 日常开发高频","title":"改 UI / 修手感与 Design Tokens 升级","sub":"界面看起来简陋、卡顿、操作手感怪、选项太复杂，或局部报错拖垮整个页面。","targetId":"sol-dev-07","copyValue":"请帮我优化当前页面或组件的视觉与交互体验：\n1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。\n2. 先统一或检查 Design Tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。\n3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（CLS）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。\n4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。","search":"dev-07 改 ui / 修手感与 design tokens 升级 界面看起来简陋、卡顿、操作手感怪、选项太复杂，或局部报错拖垮整个页面。 ui ux 卡顿 手感 设计 tokens 请帮我优化当前页面或组件的视觉与交互体验：\n1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。\n2. 先统一或检查 design tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。\n3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（cls）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。\n4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。"},{"type":"解法 dev-08 · 日常开发高频","title":"无测试老代码安全重构（特征测试锁行为）","sub":"老代码又长又乱但没有测试保护，想重构又怕把现有线上行为改坏。","targetId":"sol-dev-08","copyValue":"我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：\n第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（Characterization Tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。\n第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。","search":"dev-08 无测试老代码安全重构（特征测试锁行为） 老代码又长又乱但没有测试保护，想重构又怕把现有线上行为改坏。 重构 特征测试 老代码 棕地 我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：\n第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（characterization tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。\n第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。"},{"type":"解法 dev-09 · 日常开发高频","title":"升级依赖与排查供应链漏洞","sub":"依赖版本过旧、安全扫描报高危漏洞，或不确定升级后会破坏哪些接口。","targetId":"sol-dev-09","copyValue":"请帮我检查并安全升级项目依赖（禁止盲目全量 `upgrade`）：\n1. 先运行当前包管理器的漏洞与过期检查命令（如 `npm audit` / `pip-audit` / `govulncheck`），列出高危漏洞与需要升级的包。\n2. 核对每个待升级包的真实官方仓库、维护状态与破坏性变更说明（严防幻觉包名或拼写劫持 Slopsquatting）。\n3. 按最小范围逐个更新锁文件并重跑全量测试与构建，贴出升级前后对比及真实测试结果。","search":"dev-09 升级依赖与排查供应链漏洞 依赖版本过旧、安全扫描报高危漏洞，或不确定升级后会破坏哪些接口。 依赖 升级 漏洞 安全 audit 请帮我检查并安全升级项目依赖（禁止盲目全量 `upgrade`）：\n1. 先运行当前包管理器的漏洞与过期检查命令（如 `npm audit` / `pip-audit` / `govulncheck`），列出高危漏洞与需要升级的包。\n2. 核对每个待升级包的真实官方仓库、维护状态与破坏性变更说明（严防幻觉包名或拼写劫持 slopsquatting）。\n3. 按最小范围逐个更新锁文件并重跑全量测试与构建，贴出升级前后对比及真实测试结果。"},{"type":"解法 dev-10 · 日常开发高频","title":"看报错日志定位异常（不刷爆上下文）","sub":"终端、容器或 CI 吐出几百上千行日志，眼睛看花了也找不到真正出错的那一行。","targetId":"sol-dev-10","copyValue":"请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：\n1. 若我还没给日志路径或 CI 编号，先问我是本地日志文件路径、Docker 容器名还是 GitHub Actions PR 编号。\n2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。\n3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。","search":"dev-10 看报错日志定位异常（不刷爆上下文） 终端、容器或 ci 吐出几百上千行日志，眼睛看花了也找不到真正出错的那一行。 日志 ci失败 排查 rg docker 请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：\n1. 若我还没给日志路径或 ci 编号，先问我是本地日志文件路径、docker 容器名还是 github actions pr 编号。\n2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。\n3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。"},{"type":"解法 dev-11 · 日常开发高频","title":"前后端接口契约对齐与真实联调","sub":"前端写完假数据、后端写完接口，一联调就字段名对不上、报错结构不统一或页面死等。","targetId":"sol-dev-11","copyValue":"请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：\n1. 先输出并锁定唯一接口契约：URL、Method、请求校验规则、正常 JSON 结构、4xx/5xx 错误体与空列表返回格式。\n2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。\n3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。","search":"dev-11 前后端接口契约对齐与真实联调 前端写完假数据、后端写完接口，一联调就字段名对不上、报错结构不统一或页面死等。 联调 api 接口 前后端 契约 请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：\n1. 先输出并锁定唯一接口契约：url、method、请求校验规则、正常 json 结构、4xx/5xx 错误体与空列表返回格式。\n2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。\n3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。"},{"type":"解法 agent-01 · Agent 自身出问题","title":"上下文爆了 / 串味 / 越聊越笨（Context Rot）","sub":"同一个会话聊了十几轮，AI 开始忘记前面约定、重复犯同一个错、响应变慢甚至改坏无关代码。","targetId":"sol-agent-01","copyValue":"立即停止继续写新功能，当前会话上下文已出现膨胀或退化信号。请执行紧急收口：\n1. 运行 `git status` 与 `git diff --stat`，确认当前工作区哪些改动已验证通过、哪些是半成品。\n2. 将当前进度、已排除的错误方向、核心文件行号与唯一建议起点写入根目录 `handoff.md`（并更新 `todo.md`）。\n3. 完成后提示我“可以安全新开干净会话并读取 `handoff.md` 继续”，不要在本会话强行硬撑。","search":"agent-01 上下文爆了 / 串味 / 越聊越笨（context rot） 同一个会话聊了十几轮，ai 开始忘记前面约定、重复犯同一个错、响应变慢甚至改坏无关代码。 上下文 context rot 串味 变笨 压缩 立即停止继续写新功能，当前会话上下文已出现膨胀或退化信号。请执行紧急收口：\n1. 运行 `git status` 与 `git diff --stat`，确认当前工作区哪些改动已验证通过、哪些是半成品。\n2. 将当前进度、已排除的错误方向、核心文件行号与唯一建议起点写入根目录 `handoff.md`（并更新 `todo.md`）。\n3. 完成后提示我“可以安全新开干净会话并读取 `handoff.md` 继续”，不要在本会话强行硬撑。"},{"type":"解法 agent-02 · Agent 自身出问题","title":"Agent 跑偏 / 死循环不停试错（刹车止损）","sub":"AI 连续修改 2～3 次还是同一个报错，越改越偏、开始乱改无关文件或反复加奇葩兼容补丁。","targetId":"sol-agent-02","copyValue":"立刻停手，禁止再尝试第 3 种猜测性修改！请执行故障刹车：\n1. 列出你刚才尝试过的方法、每次改了什么、以及为什么还是失败。\n2. 检查是否因为前置假设错了（例如环境版本不对、看错了配置文件、或没读到真正入口）。\n3. 询问我是否用 `git checkout --` 回退刚才失控的改动，只保留已证实的事实，等我确认新方向后再继续。","search":"agent-02 agent 跑偏 / 死循环不停试错（刹车止损） ai 连续修改 2～3 次还是同一个报错，越改越偏、开始乱改无关文件或反复加奇葩兼容补丁。 死循环 跑偏 止损 刹车 连续失败 立刻停手，禁止再尝试第 3 种猜测性修改！请执行故障刹车：\n1. 列出你刚才尝试过的方法、每次改了什么、以及为什么还是失败。\n2. 检查是否因为前置假设错了（例如环境版本不对、看错了配置文件、或没读到真正入口）。\n3. 询问我是否用 `git checkout --` 回退刚才失控的改动，只保留已证实的事实，等我确认新方向后再继续。"},{"type":"解法 agent-03 · Agent 自身出问题","title":"怀疑测试“假通过”（Mock 造假 / 删断言）","sub":"AI 信誓旦旦说测试全绿了，但你一亲自运行还是报错，或者怀疑它把测试改水了。","targetId":"sol-agent-03","copyValue":"只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：\n1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 Mock 掉了，或者写死了假返回值。\n2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。\n3. 脱离测试框架，用真实输入启动程序或跑一次真实 HTTP/CLI 请求，贴出原始命令与实际输出证明核心路径真能跑通。","search":"agent-03 怀疑测试“假通过”（mock 造假 / 删断言） ai 信誓旦旦说测试全绿了，但你一亲自运行还是报错，或者怀疑它把测试改水了。 假通过 mock 断言 测试造假 验证 只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：\n1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 mock 掉了，或者写死了假返回值。\n2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。\n3. 脱离测试框架，用真实输入启动程序或跑一次真实 http/cli 请求，贴出原始命令与实际输出证明核心路径真能跑通。"},{"type":"解法 agent-04 · Agent 自身出问题","title":"怀疑 AI 编造了假包名或幻觉 API（Slopsquatting）","sub":"AI 推荐安装某个冷门第三方包，或者写了某个库“不存在的参数/方法”，运行报找不到模块。","targetId":"sol-agent-04","copyValue":"先不要执行任何 `install` 命令。请核验你刚才提到的第三方包或 API：\n1. 列出每个新增依赖的精确包名、用途，以及是否可以用语言标准库或项目现有依赖替代。\n2. 检查本机已有 `node_modules` / `.venv` / 锁文件里的真实类型定义或源码，证实你调用的方法名和参数在当前版本里确实存在。\n3. 若确需引入新包，先等我核对官方仓库与维护情况确认后再安装。","search":"agent-04 怀疑 ai 编造了假包名或幻觉 api（slopsquatting） ai 推荐安装某个冷门第三方包，或者写了某个库“不存在的参数/方法”，运行报找不到模块。 幻觉 假包 依赖 slopsquatting api不存在 先不要执行任何 `install` 命令。请核验你刚才提到的第三方包或 api：\n1. 列出每个新增依赖的精确包名、用途，以及是否可以用语言标准库或项目现有依赖替代。\n2. 检查本机已有 `node_modules` / `.venv` / 锁文件里的真实类型定义或源码，证实你调用的方法名和参数在当前版本里确实存在。\n3. 若确需引入新包，先等我核对官方仓库与维护情况确认后再安装。"},{"type":"解法 agent-05 · Agent 自身出问题","title":"Agent 误删代码或把工作区改乱了（安全恢复）","sub":"Agent 在没有备份的情况下删掉了有用代码、覆盖了手写改动或把整个目录改得面目全非。","targetId":"sol-agent-05","copyValue":"禁止再修改任何代码文件！请只读帮我抢救和恢复现场：\n1. 立即执行 `git status` 和 `git diff --stat`，列出所有被修改、被删除和新增未跟踪的文件。\n2. 区分哪些是我想保留的改动、哪些是失控改动。\n3. 给出精准的局部恢复命令（如针对单个失控文件使用 `git checkout -- <file>`，或先 `git stash push -u` 备份现场），等我逐项确认后再执行恢复。","search":"agent-05 agent 误删代码或把工作区改乱了（安全恢复） agent 在没有备份的情况下删掉了有用代码、覆盖了手写改动或把整个目录改得面目全非。 误删 回退 恢复 git 改乱 禁止再修改任何代码文件！请只读帮我抢救和恢复现场：\n1. 立即执行 `git status` 和 `git diff --stat`，列出所有被修改、被删除和新增未跟踪的文件。\n2. 区分哪些是我想保留的改动、哪些是失控改动。\n3. 给出精准的局部恢复命令（如针对单个失控文件使用 `git checkout -- <file>`，或先 `git stash push -u` 备份现场），等我逐项确认后再执行恢复。"},{"type":"解法 agent-06 · Agent 自身出问题","title":"规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）","sub":"项目里的 `AGENTS.md` / 规则越写越长，但 AI 依然经常无视其中的某几条规范。","targetId":"sol-agent-06","copyValue":"只读审计当前仓库的 `AGENTS.md`、Rules 和 Skills 文件：\n1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。\n2. 指出哪些格式/语法条款应该移交给 Linter/Formatter/Hook 强制执行，而不是占着文字上下文。\n3. 按「渐进式披露」给出瘦身方案：根目录 `AGENTS.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。","search":"agent-06 规则文件膨胀或 agent 不听 `agents.md`（瘦身治理） 项目里的 `agents.md` / 规则越写越长，但 ai 依然经常无视其中的某几条规范。 agents.md 规则 瘦身 不生效 渐进式披露 只读审计当前仓库的 `agents.md`、rules 和 skills 文件：\n1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。\n2. 指出哪些格式/语法条款应该移交给 linter/formatter/hook 强制执行，而不是占着文字上下文。\n3. 按「渐进式披露」给出瘦身方案：根目录 `agents.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。"},{"type":"解法 agent-07 · Agent 自身出问题","title":"跨会话无损交接（Ralph 无状态循环）","sub":"大任务没做完要下班、切换设备，或准备按 Ralph 循环开启下一个干净会话继续干。","targetId":"sol-agent-07","copyValue":"请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：\n1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit SHA 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。\n2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。\n3. 给出下一个干净会话启动时唯一推荐的起步指令。","search":"agent-07 跨会话无损交接（ralph 无状态循环） 大任务没做完要下班、切换设备，或准备按 ralph 循环开启下一个干净会话继续干。 交接 handoff ralph 跨会话 todo 请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：\n1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit sha 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。\n2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。\n3. 给出下一个干净会话启动时唯一推荐的起步指令。"},{"type":"解法 agent-08 · Agent 自身出问题","title":"清理 AI 垃圾封装与过度设计（`/unslop`）","sub":"功能是能跑，但 AI 写了一堆只用一次的包装函数、死代码、多余 try/catch 和废话注释。","targetId":"sol-agent-08","copyValue":"请对当前分支改动或我指定的目录执行一次只去冗余的清理（Unslop）：\n1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。\n2. 严禁顺手改变任何对外接口或业务逻辑行为。\n3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。","search":"agent-08 清理 ai 垃圾封装与过度设计（`/unslop`） 功能是能跑，但 ai 写了一堆只用一次的包装函数、死代码、多余 try/catch 和废话注释。 unslop slop 清理 冗余 过度封装 请对当前分支改动或我指定的目录执行一次只去冗余的清理（unslop）：\n1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。\n2. 严禁顺手改变任何对外接口或业务逻辑行为。\n3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。"},{"type":"解法 setup-01 · 上手与宿主配置","title":"刚装好 Agent：诊断并配齐本机开发环境","sub":"刚装完 ZCode / mCode / dsh / pi，不确定电脑里缺什么基础工具或运行时版本。","targetId":"sol-setup-01","copyValue":"请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：\n第一步（只读诊断）：检查我的操作系统、CPU 架构、Shell、是否已有 WSL2（如在 Windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 Node `fnm` / Python `uv` / Go），先向我确认技术栈并输出“已有 vs 缺失”清单。\n第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。","search":"setup-01 刚装好 agent：诊断并配齐本机开发环境 刚装完 zcode / mcode / dsh / pi，不确定电脑里缺什么基础工具或运行时版本。 环境 安装 wsl2 brew 诊断 请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：\n第一步（只读诊断）：检查我的操作系统、cpu 架构、shell、是否已有 wsl2（如在 windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 node `fnm` / python `uv` / go），先向我确认技术栈并输出“已有 vs 缺失”清单。\n第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。"},{"type":"解法 setup-02 · 上手与宿主配置","title":"接入 GitHub 并初始化精简规则（默认单人模式）","sub":"新项目或本地目录还没连上 GitHub，也没放 `AGENTS.md`、`.gitignore` 和 PR 模板。","targetId":"sol-setup-02","copyValue":"请按默认「单人 + Agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：\n1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。\n2. 生成 30～100 行精简版根目录 `AGENTS.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。\n3. 给出日常短分支开发与 Squash Merge 的最小命令说明。","search":"setup-02 接入 github 并初始化精简规则（默认单人模式） 新项目或本地目录还没连上 github，也没放 `agents.md`、`.gitignore` 和 pr 模板。 github agents.md gitignore 初始化 单人 请按默认「单人 + agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：\n1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。\n2. 生成 30～100 行精简版根目录 `agents.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。\n3. 给出日常短分支开发与 squash merge 的最小命令说明。"},{"type":"解法 setup-03 · 上手与宿主配置","title":"配置 Hooks（自动检查）、Skills 与最小只读 MCP","sub":"希望 Agent 改完代码自动跑格式/测试、拦截危险命令，或需要安全接入浏览器/数据库工具。","targetId":"sol-setup-03","copyValue":"请根据我当前使用的宿主（先问我是 ZCode、mCode、DeepSeek Harness 还是 pi）帮我配置最精简的自动化与工具扩展：\n1. Hooks / 防护：为我配置高危命令拦截（如拦截 `rm -rf`、强推 `main`）和编辑结束自动跑 lint/单测的机制（如 `pi` 使用 `.pi/extensions/` TypeScript Hook）。\n2. Skills：把项目高频验收流程沉淀成按需加载的 `SKILL.md` 放到对应宿主目录。\n3. MCP：遵循 CLI 优先原则，仅在确有必要时帮我生成最小只读权限的 MCP 配置，并检查无明文密钥写入仓库。","search":"setup-03 配置 hooks（自动检查）、skills 与最小只读 mcp 希望 agent 改完代码自动跑格式/测试、拦截危险命令，或需要安全接入浏览器/数据库工具。 hooks mcp skills 沙箱 权限 请根据我当前使用的宿主（先问我是 zcode、mcode、deepseek harness 还是 pi）帮我配置最精简的自动化与工具扩展：\n1. hooks / 防护：为我配置高危命令拦截（如拦截 `rm -rf`、强推 `main`）和编辑结束自动跑 lint/单测的机制（如 `pi` 使用 `.pi/extensions/` typescript hook）。\n2. skills：把项目高频验收流程沉淀成按需加载的 `skill.md` 放到对应宿主目录。\n3. mcp：遵循 cli 优先原则，仅在确有必要时帮我生成最小只读权限的 mcp 配置，并检查无明文密钥写入仓库。"},{"type":"解法 setup-04 · 上手与宿主配置","title":"搭建隔离测试/预发环境与 `.env` 密钥边界","sub":"本地开发和测试混用同一份数据，或担心 `.env` 里的真实密钥被 AI 读到甚至传上 GitHub。","targetId":"sol-setup-04","copyValue":"请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：\n1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。\n2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 HEALTHCHECK、端口仅绑定 `127.0.0.1`）。\n3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。","search":"setup-04 搭建隔离测试/预发环境与 `.env` 密钥边界 本地开发和测试混用同一份数据，或担心 `.env` 里的真实密钥被 ai 读到甚至传上 github。 测试环境 env 密钥 docker 隔离 请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：\n1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。\n2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 healthcheck、端口仅绑定 `127.0.0.1`）。\n3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。"},{"type":"解法 ops-01 · 质量交付与进阶包","title":"独立对抗性审查 + 安全与提示注入审计","sub":"功能写完准备合并，需要像严苛的资深同事一样把代码、权限和安全隐患全过一遍。","targetId":"sol-ops-01","copyValue":"请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：\n1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 Mock 导致的假通过。\n2. 猎杀安全与 Agentic 风险：硬编码密钥、SQL 拼接、未转义 `innerHTML`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 Shell/提示词引发的命令注入或提示注入（Prompt Injection）。\n3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（P0/P1/P2），主观风格偏好不阻塞合并。","search":"ops-01 独立对抗性审查 + 安全与提示注入审计 功能写完准备合并，需要像严苛的资深同事一样把代码、权限和安全隐患全过一遍。 review 安全 提示注入 越权 审计 请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：\n1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 mock 导致的假通过。\n2. 猎杀安全与 agentic 风险：硬编码密钥、sql 拼接、未转义 `innerhtml`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 shell/提示词引发的命令注入或提示注入（prompt injection）。\n3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（p0/p1/p2），主观风格偏好不阻塞合并。"},{"type":"解法 ops-02 · 质量交付与进阶包","title":"乱序 / 模糊 / 真实 UI / 类人探索性测试","sub":"单测全绿但心里没底，想抓出状态污染、界面错位以及小白乱点才会触发的隐藏 Bug。","targetId":"sol-ops-02","copyValue":"请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：\n1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、Emoji 与重复提交边界用例。\n2. 真实 UI 与类人探索性测试：用 Playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 Tab 修改同条数据。\n3. 如实汇报通过项、发现的 P0/P1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。","search":"ops-02 乱序 / 模糊 / 真实 ui / 类人探索性测试 单测全绿但心里没底，想抓出状态污染、界面错位以及小白乱点才会触发的隐藏 bug。 乱序测试 模糊测试 playwright ui测试 类人测试 请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：\n1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、emoji 与重复提交边界用例。\n2. 真实 ui 与类人探索性测试：用 playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 tab 修改同条数据。\n3. 如实汇报通过项、发现的 p0/p1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。"},{"type":"解法 ops-03 · 质量交付与进阶包","title":"紧急线上救火（Hotfix）与回滚止血","sub":"线上出故障了，急需先保住业务、再查原因并安全上线最小补丁。","targetId":"sol-ops-03","copyValue":"进入紧急救火模式（严禁直接在生产环境试错）：\n1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。\n2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。\n3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。","search":"ops-03 紧急线上救火（hotfix）与回滚止血 线上出故障了，急需先保住业务、再查原因并安全上线最小补丁。 救火 hotfix 回滚 故障 生产 进入紧急救火模式（严禁直接在生产环境试错）：\n1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。\n2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。\n3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。"},{"type":"解法 ops-04 · 质量交付与进阶包","title":"多 Agent Git Worktree 并行开发与无冲突合并（进阶）","sub":"大需求拆给多个 Agent 并行写，怕它们在同一个文件夹里互相覆盖文件和索引。","targetId":"sol-ops-04","copyValue":"我准备把当前大任务拆给多个 Agent（或 Subagents）并行实施。请先做任务正交拆解，不要直接写业务代码：\n1. 先问我当前需求范围与是否已有共享接口变动；若涉及共享契约，先单独合入契约分支。\n2. 将剩余工作拆成 2～4 个互不修改同一文件的独立子任务，明确每个子任务的文件边界与独立验收命令。\n3. 给出在仓库外层同级目录创建隔离 worktree 的命令（如 `git worktree add ../repo-wt-a -b feat/a main`）、串行合并顺序、全量回归命令以及 `git worktree prune` 清理命令。","search":"ops-04 多 agent git worktree 并行开发与无冲突合并（进阶） 大需求拆给多个 agent 并行写，怕它们在同一个文件夹里互相覆盖文件和索引。 worktree 并行 多agent subagent 合并 我准备把当前大任务拆给多个 agent（或 subagents）并行实施。请先做任务正交拆解，不要直接写业务代码：\n1. 先问我当前需求范围与是否已有共享接口变动；若涉及共享契约，先单独合入契约分支。\n2. 将剩余工作拆成 2～4 个互不修改同一文件的独立子任务，明确每个子任务的文件边界与独立验收命令。\n3. 给出在仓库外层同级目录创建隔离 worktree 的命令（如 `git worktree add ../repo-wt-a -b feat/a main`）、串行合并顺序、全量回归命令以及 `git worktree prune` 清理命令。"},{"type":"解法 ops-05 · 质量交付与进阶包","title":"并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）","sub":"串行 CI 太慢、需要私有库自托管部署、想做功能开关 A/B 灰度，或要压测接口性能。","targetId":"sol-ops-05","copyValue":"请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 CI / 私有库自托管 CD / A/B 灰度开关 / 性能基准压测）：\n1. 若配 CI/CD：将独立检查拆成并行 Job 并固定 Action SHA、外部输入经 `env` 传递；自托管 CD 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 PR、且回滚路径不得依赖被跳过的构建 Job。\n2. 若做 A/B 灰度：设计稳定分桶与一键切回旧版的 Feature Flag，并补正反双路径测试。\n3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/P95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。","search":"ops-05 并行 ci/cd、自托管回滚、a/b 灰度与性能基准（进阶） 串行 ci 太慢、需要私有库自托管部署、想做功能开关 a/b 灰度，或要压测接口性能。 ci cd 并行 自托管 ab测试 性能 benchmark 请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 ci / 私有库自托管 cd / a/b 灰度开关 / 性能基准压测）：\n1. 若配 ci/cd：将独立检查拆成并行 job 并固定 action sha、外部输入经 `env` 传递；自托管 cd 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 pr、且回滚路径不得依赖被跳过的构建 job。\n2. 若做 a/b 灰度：设计稳定分桶与一键切回旧版的 feature flag，并补正反双路径测试。\n3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/p95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。"},{"type":"宿主对照","title":"ZCode（智谱 Z.ai）","sub":"根目录 AGENTS.md · 全局 ~/.zcode/skills/ · 项目 .zcode/skills/","targetId":"host-zcode","copyValue":"","search":"zcode（智谱 z.ai） 根目录 agents.md 全局 ~/.zcode/skills/ · 项目 .zcode/skills/ 桌面端工作区生命周期与内置规则 ~/.zcode/cli/config.json · 项目 .zcode/config.json $技能名（如 $verify-before-merge）"},{"type":"宿主对照","title":"mCode（MiniMax Code）","sub":"根目录 AGENTS.md（兼容项目指令） · MCode Stack 技能生态与工作区目录","targetId":"host-mcode","copyValue":"","search":"mcode（minimax code） 根目录 agents.md（兼容项目指令） mcode stack 技能生态与工作区目录 桌面端 / cli / 移动端多端进度协同 客户端设置或工作区 mcp 配置 /status · /provider"},{"type":"宿主对照","title":"DeepSeek Harness（dsh）","sub":"根目录 AGENTS.md / 插件上下文注入 · Cordis 插件与动态工具过滤列表","targetId":"host-dsh","copyValue":"","search":"deepseek harness（dsh） 根目录 agents.md / 插件上下文注入 cordis 插件与动态工具过滤列表 基于 cordis 的事件中间件（权限守卫 / 上下文压缩 / 沙箱） 动态工具注册插件与 mcp 适配器 web ui (:3080) · standard / ptc / minimal / creation 模式"},{"type":"宿主对照","title":"pi（@mariozechner/pi-coding-agent）","sub":"根目录 AGENTS.md（兼容 CLAUDE.md / AGENTS.override.md） · 全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/）","targetId":"host-pi","copyValue":"","search":"pi（@mariozechner/pi-coding-agent） 根目录 agents.md（兼容 claude.md / agents.override.md） 全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/） typescript extensions（~/.pi/agent/extensions/ · .pi/agent/extensions/），监听 tool_call / onbeforeturn / ontoolresult 通过 pi-mcp-adapter 接入：~/.pi/agent/mcp.json · 项目 .pi/mcp.json pi install npm:<pkg> 安装扩展与预设"},{"type":"术语 · 引擎与起点","title":"绿地项目 (Greenfield)","sub":"从零开始建新项目；最怕需求没对齐就堆烂代码。","targetId":"term-0","copyValue":"先用第一性原理做立项访谈，对齐 spec.md 再建文件。","search":"绿地项目 (greenfield) 引擎与起点 从零开始建新项目；最怕需求没对齐就堆烂代码。 先用第一性原理做立项访谈，对齐 spec.md 再建文件。"},{"type":"术语 · 引擎与起点","title":"棕地项目 (Brownfield)","sub":"接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。","targetId":"term-1","copyValue":"先只读摸清调用链并跑通基线测试，再做最小改动。","search":"棕地项目 (brownfield) 引擎与起点 接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。 先只读摸清调用链并跑通基线测试，再做最小改动。"},{"type":"术语 · 引擎与起点","title":"ADE / Harness","sub":"包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 AI 能不能写出稳定代码。","targetId":"term-2","copyValue":"把 lint、单测和冒烟封装成统一退出码命令，给 Harness 稳定反馈。","search":"ade / harness 引擎与起点 包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 ai 能不能写出稳定代码。 把 lint、单测和冒烟封装成统一退出码命令，给 harness 稳定反馈。"},{"type":"术语 · 引擎与起点","title":"MCP (Model Context Protocol)","sub":"给 AI 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 CLI，MCP 默认只开最小只读权限。","targetId":"term-3","copyValue":"先检查哪些能力用本地 CLI 就能完成，仅在必要时配置只读 MCP。","search":"mcp (model context protocol) 引擎与起点 给 ai 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 cli，mcp 默认只开最小只读权限。 先检查哪些能力用本地 cli 就能完成，仅在必要时配置只读 mcp。"},{"type":"术语 · 引擎与起点","title":"Hooks / Extensions","sub":"在工具执行前后自动触发的脚本或插件（如 pi 的 TypeScript Extension），用于拦截危险命令或自动跑测试。","targetId":"term-4","copyValue":"配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。","search":"hooks / extensions 引擎与起点 在工具执行前后自动触发的脚本或插件（如 pi 的 typescript extension），用于拦截危险命令或自动跑测试。 配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。"},{"type":"术语 · 引擎与起点","title":"Skill (SKILL.md)","sub":"把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。","targetId":"term-5","copyValue":"把这个验收或审查流程沉淀成 SKILL.md，按需加载调用。","search":"skill (skill.md) 引擎与起点 把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。 把这个验收或审查流程沉淀成 skill.md，按需加载调用。"},{"type":"术语 · 规则与沟通","title":"Context Engineering","sub":"上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。","targetId":"term-6","copyValue":"把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。","search":"context engineering 规则与沟通 上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。 把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。"},{"type":"术语 · 规则与沟通","title":"Context Rot (上下文腐烂)","sub":"单次对话聊太长、报错太多导致 AI 注意力涣散、开始忽略规则或胡乱改代码。","targetId":"term-7","copyValue":"停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。","search":"context rot (上下文腐烂) 规则与沟通 单次对话聊太长、报错太多导致 ai 注意力涣散、开始忽略规则或胡乱改代码。 停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。"},{"type":"术语 · 规则与沟通","title":"Progressive Disclosure","sub":"渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。","targetId":"term-8","copyValue":"根目录 AGENTS.md 控在 30～100 行，长细节拆成按需读取指针。","search":"progressive disclosure 规则与沟通 渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。 根目录 agents.md 控在 30～100 行，长细节拆成按需读取指针。"},{"type":"术语 · 规则与沟通","title":"Reflect & Reverse","sub":"重述与反问：逼 AI 在写第一行代码前先复述目标并追问所有歧义点。","targetId":"term-9","copyValue":"先别写代码，用你的话重述我的目标并向我反问模糊处。","search":"reflect & reverse 规则与沟通 重述与反问：逼 ai 在写第一行代码前先复述目标并追问所有歧义点。 先别写代码，用你的话重述我的目标并向我反问模糊处。"},{"type":"术语 · 规则与沟通","title":"SDD (规格驱动开发)","sub":"spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。","targetId":"term-10","copyValue":"先对齐 spec.md 和状态流转表，确认后再开始编码。","search":"sdd (规格驱动开发) 规则与沟通 spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。 先对齐 spec.md 和状态流转表，确认后再开始编码。"},{"type":"术语 · 规则与沟通","title":"Ralph Loop","sub":"无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。","targetId":"term-11","copyValue":"只完成 todo.md 下一项，测试全绿后提交并更新交接状态。","search":"ralph loop 规则与沟通 无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。 只完成 todo.md 下一项，测试全绿后提交并更新交接状态。"},{"type":"术语 · 协作与CI","title":"Git Worktree (工作树)","sub":"同一仓库检出多个外层独立目录，让多个 Agent 并行开发互不覆盖文件。","targetId":"term-12","copyValue":"在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。","search":"git worktree (工作树) 协作与ci 同一仓库检出多个外层独立目录，让多个 agent 并行开发互不覆盖文件。 在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。"},{"type":"术语 · 协作与CI","title":"Parallel Matrix CI","sub":"把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。","targetId":"term-13","copyValue":"把互不依赖的检查拆成并行 Job 与分片矩阵，全部通过后再构建。","search":"parallel matrix ci 协作与ci 把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。 把互不依赖的检查拆成并行 job 与分片矩阵，全部通过后再构建。"},{"type":"术语 · 协作与CI","title":"Self-Hosted Runner","sub":"用自己服务器跑 CI/CD（可连内网/复用缓存），严禁绑定公开仓库跑外部 PR。","targetId":"term-14","copyValue":"配置私有库自托管 CD，通过镜像仓库传递不可变 digest 并支持独立回滚。","search":"self-hosted runner 协作与ci 用自己服务器跑 ci/cd（可连内网/复用缓存），严禁绑定公开仓库跑外部 pr。 配置私有库自托管 cd，通过镜像仓库传递不可变 digest 并支持独立回滚。"},{"type":"术语 · 测试与质量","title":"Slop / Unslop","sub":"Slop 指 AI 堆砌的冗余封装与死代码；Unslop 即在不改行为的前提下精简瘦身。","targetId":"term-15","copyValue":"做一次 Unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。","search":"slop / unslop 测试与质量 slop 指 ai 堆砌的冗余封装与死代码；unslop 即在不改行为的前提下精简瘦身。 做一次 unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。"},{"type":"术语 · 测试与质量","title":"特征测试 (Characterization)","sub":"改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。","targetId":"term-16","copyValue":"先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。","search":"特征测试 (characterization) 测试与质量 改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。 先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。"},{"type":"术语 · 测试与质量","title":"假通过 (Fake Pass)","sub":"测试看着全绿，其实是 AI 把核心逻辑 Mock 掉了或偷偷删了失败断言。","targetId":"term-17","copyValue":"只读核查测试代码，排查是否存在过度 Mock、写死返回值或删减断言。","search":"假通过 (fake pass) 测试与质量 测试看着全绿，其实是 ai 把核心逻辑 mock 掉了或偷偷删了失败断言。 只读核查测试代码，排查是否存在过度 mock、写死返回值或删减断言。"},{"type":"术语 · 测试与质量","title":"乱序与模糊测试","sub":"随机打乱测试顺序抓状态污染，用空值/Emoji/超长脏数据探测边界崩溃。","targetId":"term-18","copyValue":"开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。","search":"乱序与模糊测试 测试与质量 随机打乱测试顺序抓状态污染，用空值/emoji/超长脏数据探测边界崩溃。 开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。"},{"type":"术语 · 测试与质量","title":"类人探索性测试","sub":"模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。","targetId":"term-19","copyValue":"模拟真实用户的非常规操作做探索性测试，按 P0/P1/P2 报告缺陷。","search":"类人探索性测试 测试与质量 模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。 模拟真实用户的非常规操作做探索性测试，按 p0/p1/p2 报告缺陷。"},{"type":"术语 · 交互与安全","title":"Design Tokens & CLS","sub":"用统一 CSS 变量管颜色/字号/间距；CLS 指切换或加载时不乱跳的布局稳定性。","targetId":"term-20","copyValue":"先提取统一 Design Tokens，补齐五态界面并消除切换时的布局抖动。","search":"design tokens & cls 交互与安全 用统一 css 变量管颜色/字号/间距；cls 指切换或加载时不乱跳的布局稳定性。 先提取统一 design tokens，补齐五态界面并消除切换时的布局抖动。"},{"type":"术语 · 交互与安全","title":"Optimistic UI (乐观反馈)","sub":"点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。","targetId":"term-21","copyValue":"给提交、复制和切换操作加上即时状态反馈与防重复提交保护。","search":"optimistic ui (乐观反馈) 交互与安全 点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。 给提交、复制和切换操作加上即时状态反馈与防重复提交保护。"},{"type":"术语 · 交互与安全","title":"Error Boundary (故障隔离)","sub":"局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。","targetId":"term-22","copyValue":"为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。","search":"error boundary (故障隔离) 交互与安全 局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。 为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。"},{"type":"术语 · 交互与安全","title":"Slopsquatting (幻觉依赖投毒)","sub":"攻击者抢注 AI 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。","targetId":"term-23","copyValue":"装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。","search":"slopsquatting (幻觉依赖投毒) 交互与安全 攻击者抢注 ai 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。 装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。"}];
+      const SEARCH_INDEX = [{"type":"百科 第1章 · 教程","title":"AI 协同开发入门：从零认识 Agent、Harness 与双路线","sub":"AI 协同开发（ADE）是指工程师通过规范、上下文、工具链（Harness）和确定性验证门禁，与 Coding Agent 共同完成需求拆解、编码、测试与交付的工程方法。","targetId":"ch-ch-01","copyValue":"git --version && node -v && gh auth status","search":"ch-01 第1章 ai 协同开发入门：从零认识 agent、harness 与双路线 教程 入门认知 ai 协同开发（ade）是指工程师通过规范、上下文、工具链（harness）和确定性验证门禁，与 coding agent 共同完成需求拆解、编码、测试与交付的工程方法。 图形界面优先 vs code / cursor / antigravity；终端与自动化推荐 zcode / mcode / claude code / codex / deepseek harness (`dsh`) / pi。 git --version && node -v && gh auth status"},{"type":"百科 第2章 · 操作指南","title":"操作系统环境：Linux、Windows、macOS 与 WSL 配置","sub":"统一开发机底层 Shell 与路径规范，确保终端工具、包管理器与容器能稳定运行。","targetId":"ch-ch-02","copyValue":"# Windows PowerShell (管理员)\nwsl --install -d Ubuntu-24.04\n\n# macOS\nxcode-select --install\n\n# Ubuntu / WSL2\nsudo apt update && sudo apt install -y git curl build-essential ripgrep jq","search":"ch-02 第2章 操作系统环境：linux、windows、macos 与 wsl 配置 操作指南 环境准备 统一开发机底层 shell 与路径规范，确保终端工具、包管理器与容器能稳定运行。 macos（homebrew + zsh）、ubuntu 24.04 lts（apt）、windows 11（wsl2 ubuntu 24.04）。 # windows powershell (管理员)\nwsl --install -d ubuntu-24.04\n\n# macos\nxcode-select --install\n\n# ubuntu / wsl2\nsudo apt update && sudo apt install -y git curl build-essential ripgrep jq"},{"type":"百科 第3章 · 操作指南","title":"版本控制与协作：Git、GitHub、SSH 与 gh CLI","sub":"使用 Git 进行本地版本快照与分支隔离，用 GitHub 与 gh CLI 完成远端托管、PR 协作与安全鉴权。","targetId":"ch-ch-03","copyValue":"git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngh auth login\n\n# 每次新任务先开分支\ngit checkout -b feat/my-task","search":"ch-03 第3章 版本控制与协作：git、github、ssh 与 gh cli 操作指南 环境准备 使用 git 进行本地版本快照与分支隔离，用 github 与 gh cli 完成远端托管、pr 协作与安全鉴权。 git + github cli (`gh auth login` https oauth 为新手首选；进阶可选 ed25519 ssh key)。 git config --global user.name \"your name\"\ngit config --global user.email \"you@example.com\"\ngh auth login\n\n# 每次新任务先开分支\ngit checkout -b feat/my-task"},{"type":"百科 第4章 · 技术参考","title":"基础运行环境：Node.js、Python 与 Go 按需安装","sub":"为不同技术栈安装独立、版本可控的语言运行时与包管理器。","targetId":"ch-ch-04","copyValue":"# Node.js 版本检查\nnode -v && npm -v\n\n# Python (uv)\nuv venv && source .venv/bin/activate\n\n# Go\ngo version && go test ./...","search":"ch-04 第4章 基础运行环境：node.js、python 与 go 按需安装 技术参考 环境准备 为不同技术栈安装独立、版本可控的语言运行时与包管理器。 node.js（fnm/nvm + pnpm/npm）、python（uv + venv）、go（官方 tarball / brew）。 # node.js 版本检查\nnode -v && npm -v\n\n# python (uv)\nuv venv && source .venv/bin/activate\n\n# go\ngo version && go test ./..."},{"type":"百科 第5章 · 操作指南","title":"Docker、容器化与远程开发环境","sub":"利用 Dockerfile 与 compose.yaml 封装运行环境，隔离 Agent 执行边界并消除环境差异。","targetId":"ch-ch-05","copyValue":"docker --version && docker compose version\ndocker compose up --build -d\ndocker compose logs --tail=50","search":"ch-05 第5章 docker、容器化与远程开发环境 操作指南 环境准备 利用 dockerfile 与 compose.yaml 封装运行环境，隔离 agent 执行边界并消除环境差异。 docker desktop / docker engine + compose v2 + vs code dev containers。 docker --version && docker compose version\ndocker compose up --build -d\ndocker compose logs --tail=50"},{"type":"百科 第6章 · 技术参考","title":"宿主工具：ZCode、mCode、Pi 与 Pi-Web","sub":"四款主流高性价比中文/开源生态 Coding Agent 宿主的路径、扩展机制与使用边界。","targetId":"ch-ch-06","copyValue":"# Pi 安装扩展示例\npi install npm:@ly-aios/deepstack","search":"ch-06 第6章 宿主工具：zcode、mcode、pi 与 pi-web 技术参考 工具体系 四款主流高性价比中文/开源生态 coding agent 宿主的路径、扩展机制与使用边界。 zcode（桌面端+$技能）、mcode（多端协同+mcode stack）、pi（极简 4 工具核心+ts 扩展）、pi-web（web 工作台）。 # pi 安装扩展示例\npi install npm:@ly-aios/deepstack"},{"type":"百科 第7章 · 技术参考","title":"DeepSeek Harness (`dsh`) 架构与事件中间件实战","sub":"DeepSeek 开源的基于 Cordis 事件插件架构的 Agent Harness，支持 Append-only 轨迹回放、分支探索与安全拦截。","targetId":"ch-ch-07","copyValue":"npx @deepseek-ai/dsh web","search":"ch-07 第7章 deepseek harness (`dsh`) 架构与事件中间件实战 技术参考 工具体系 deepseek 开源的基于 cordis 事件插件架构的 agent harness，支持 append-only 轨迹回放、分支探索与安全拦截。 @deepseek-ai/dsh（mit 开源）。 npx @deepseek-ai/dsh web"},{"type":"百科 第8章 · 技术参考","title":"Codex、Claude Code 与 Antigravity 宿主使用指南","sub":"主流国际 Coding Agent 宿主的插件规范、规则文件优先级与协同模式。","targetId":"ch-ch-08","copyValue":"# 跨宿主共享技能目录建议\nmkdir -p .agents/skills","search":"ch-08 第8章 codex、claude code 与 antigravity 宿主使用指南 技术参考 工具体系 主流国际 coding agent 宿主的插件规范、规则文件优先级与协同模式。 claude code（claude.md + .claude/skills）、codex（agents.md + codex plugin）、antigravity（内置浏览器/子 agent/worktree/goal）。 # 跨宿主共享技能目录建议\nmkdir -p .agents/skills"},{"type":"百科 第9章 · 原理解释","title":"扩展体系：Skills、MCP、Plugins 与 Hooks 设计边界","sub":"厘清四大扩展原语的本质分工：Skills（按需方法论）、MCP（外部只读/受控工具协议）、Plugins（打包分发单元）、Hooks（确定性生命周期拦截器）。","targetId":"ch-ch-09","copyValue":"# 校验 Skill 目录结构\nls -la templates/skills/verify-before-merge/SKILL.md","search":"ch-09 第9章 扩展体系：skills、mcp、plugins 与 hooks 设计边界 原理解释 工具体系 厘清四大扩展原语的本质分工：skills（按需方法论）、mcp（外部只读/受控工具协议）、plugins（打包分发单元）、hooks（确定性生命周期拦截器）。 遵循 agentskills.io 规范编写 skill.md；高危命令拦截用 hook；文档/issue 查询用只读 mcp。 # 校验 skill 目录结构\nls -la templates/skills/verify-before-merge/skill.md"},{"type":"百科 第10章 · 操作指南","title":"代码搜索与结构化重构：`rg`、`fd` 与 `ast-grep`","sub":"使用 ripgrep (`rg`)、fd 与 ast-grep (`sg`) 进行毫秒级文本与 AST 语法树级检索与安全替换。","targetId":"ch-ch-10","copyValue":"rg -n \"createApp\" examples/\nnpx @ast-grep/cli --pattern 'console.log($$$)' examples/","search":"ch-10 第10章 代码搜索与结构化重构：`rg`、`fd` 与 `ast-grep` 操作指南 开发实施 使用 ripgrep (`rg`)、fd 与 ast-grep (`sg`) 进行毫秒级文本与 ast 语法树级检索与安全替换。 rg（文本）、fd（文件）、ast-grep / sg（ast 结构化搜索替换）。 rg -n \"createapp\" examples/\nnpx @ast-grep/cli --pattern 'console.log($$$)' examples/"},{"type":"百科 第11章 · 操作指南","title":"文档检索、真实浏览器验证与辅助工具","sub":"使用版本感知的文档检索（如 Context7）、真实浏览器自动化（Playwright / 内置 Browser Agent）与链接检查器（Lychee）消除幻觉。","targetId":"ch-ch-11","copyValue":"# 快速验证 JSON 语法\njq empty content/meta.json && echo \"JSON OK\"","search":"ch-11 第11章 文档检索、真实浏览器验证与辅助工具 操作指南 工具体系 使用版本感知的文档检索（如 context7）、真实浏览器自动化（playwright / 内置 browser agent）与链接检查器（lychee）消除幻觉。 context7 mcp（查新版文档）、playwright / browser subagent（真实 ui 验收）、jq（json 处理）。 # 快速验证 json 语法\njq empty content/meta.json && echo \"json ok\""},{"type":"百科 第12章 · 教程","title":"绿地项目全生命周期独立路线（从 0 到上线）","sub":"从空白目录开始，经过立项规格、骨架搭建、TDD 纵切开发、CI 门禁到容器化发布与运维回滚的完整路径。","targetId":"ch-ch-12","copyValue":"cd examples/greenfield-taskboard && npm run check","search":"ch-12 第12章 绿地项目全生命周期独立路线（从 0 到上线） 教程 绿地路线 从空白目录开始，经过立项规格、骨架搭建、tdd 纵切开发、ci 门禁到容器化发布与运维回滚的完整路径。 spec.md + todo.md + agents.md + node:test/pytest + github actions。 cd examples/greenfield-taskboard && npm run check"},{"type":"百科 第13章 · 教程","title":"棕地项目全生命周期独立路线（接管、修复与演进）","sub":"接手已有历史债务、缺少文档或缺少测试的存量仓库，在不破坏现有业务的前提下安全修复与演进。","targetId":"ch-ch-13","copyValue":"cd examples/brownfield-legacy-api && npm run check","search":"ch-13 第13章 棕地项目全生命周期独立路线（接管、修复与演进） 教程 棕地路线 接手已有历史债务、缺少文档或缺少测试的存量仓库，在不破坏现有业务的前提下安全修复与演进。 只读盘点（rg/git log）+ 特征测试（characterization test）+ 最小补丁。 cd examples/brownfield-legacy-api && npm run check"},{"type":"百科 第14章 · 原理解释","title":"产品、架构与 UI/UX 设计：先想清楚再动手","sub":"在编码前明确核心问题、非目标（Non-goals）、数据流边界、交互层级与 Design Tokens。","targetId":"ch-ch-14","copyValue":"# 复制项目规格模板\ncp templates/spec.md ./spec.md","search":"ch-14 第14章 产品、架构与 ui/ux 设计：先想清楚再动手 原理解释 产品与架构 在编码前明确核心问题、非目标（non-goals）、数据流边界、交互层级与 design tokens。 design flow（项目大脑与《顶层设计书》）/ mermaid 架构图 / templates/spec.md。 # 复制项目规格模板\ncp templates/spec.md ./spec.md"},{"type":"百科 第15章 · 操作指南","title":"如何与 Agent 高效沟通：契约式指令与零歧义表达","sub":"用「目标 + 约束边界 + 验收标准 + 允许先只读确认」的四段式结构向 Agent 下达任务。","targetId":"ch-ch-15","copyValue":"# 查看 28 条零占位符指令\ncat templates/提示词卡片.md | head -n 40","search":"ch-15 第15章 如何与 agent 高效沟通：契约式指令与零歧义表达 操作指南 人机协同 用「目标 + 约束边界 + 验收标准 + 允许先只读确认」的四段式结构向 agent 下达任务。 直接使用本手册提供的 28 条零占位符指令卡片。 # 查看 28 条零占位符指令\ncat templates/提示词卡片.md | head -n 40"},{"type":"百科 第16章 · 操作指南","title":"如何提问、质询与反思（Interrogate & Reflect）","sub":"要求 Agent 在动工前反向追问歧义、在出方案时进行反方质询、在任务结束后沉淀经验教训。","targetId":"ch-ch-16","copyValue":"# 质询模板示例（可直接粘贴给 Agent）\n请先不要写代码。用你自己的话复述我的目标，列出你发现的 3 个隐含假设和潜在风险，等我确认后再执行。","search":"ch-16 第16章 如何提问、质询与反思（interrogate & reflect） 操作指南 人机协同 要求 agent 在动工前反向追问歧义、在出方案时进行反方质询、在任务结束后沉淀经验教训。 deepstack `interrogate` / `reflect` 技能或对话式质询指令。 # 质询模板示例（可直接粘贴给 agent）\n请先不要写代码。用你自己的话复述我的目标，列出你发现的 3 个隐含假设和潜在风险，等我确认后再执行。"},{"type":"百科 第17章 · 操作指南","title":"如何设计 Goal 与长程自主研发任务","sub":"将跨小时或跨阶段的复杂项目封装为具备明确范围、阶段里程碑、授权边界、停止条件与客观验收门禁的 Goal 研发合同。","targetId":"ch-ch-17","copyValue":"# 启动检查清单\ncat templates/项目执行清单.md","search":"ch-17 第17章 如何设计 goal 与长程自主研发任务 操作指南 人机协同 将跨小时或跨阶段的复杂项目封装为具备明确范围、阶段里程碑、授权边界、停止条件与客观验收门禁的 goal 研发合同。 antigravity `/goal`、design flow goal 合同、deepstack `goal` 协议。 # 启动检查清单\ncat templates/项目执行清单.md"},{"type":"百科 第18章 · 原理解释","title":"单 Agent 与多 Agent（Worktree / Swarm）协作边界","sub":"理解何时用单 Agent 串行深耕，何时用 Subagent 隔离上下文，何时用 Git Worktree 并行多写手。","targetId":"ch-ch-18","copyValue":"git worktree add ../wt-feature-a -b feat/a\ngit worktree list","search":"ch-18 第18章 单 agent 与多 agent（worktree / swarm）协作边界 原理解释 人机协同 理解何时用单 agent 串行深耕，何时用 subagent 隔离上下文，何时用 git worktree 并行多写手。 git worktree (`git worktree add`) + writer 租约互斥 + 独立只读审查 subagent。 git worktree add ../wt-feature-a -b feat/a\ngit worktree list"},{"type":"百科 第19章 · 操作指南","title":"上下文工程与无损会话接续（Context Engineering & Handoff）","sub":"通过渐进式披露、日志截尾、外部状态落盘（todo/handoff/Git SHA）对抗 Context Rot（上下文腐烂）并实现跨会话接续。","targetId":"ch-ch-19","copyValue":"cp templates/handoff.md ./HANDOFF.md && git rev-parse HEAD","search":"ch-19 第19章 上下文工程与无损会话接续（context engineering & handoff） 操作指南 人机协同 通过渐进式披露、日志截尾、外部状态落盘（todo/handoff/git sha）对抗 context rot（上下文腐烂）并实现跨会话接续。 templates/handoff.md + templates/todo.md + rg 精准读取。 cp templates/handoff.md ./handoff.md && git rev-parse head"},{"type":"百科 第20章 · 操作指南","title":"GitHub Issues、Projects 与 PR 标准化协作","sub":"用轻量 Issue 追踪真实需求与缺陷，用小步 PR + 模板承载变更说明与验证证据。","targetId":"ch-ch-20","copyValue":"gh issue list --state open\ngh pr create --title \"feat: add filter\" --body-file .github/pull_request_template.md","search":"ch-20 第20章 github issues、projects 与 pr 标准化协作 操作指南 协作与交付 用轻量 issue 追踪真实需求与缺陷，用小步 pr + 模板承载变更说明与验证证据。 github issues + labels + templates/pull_request_template.md + gh pr create。 gh issue list --state open\ngh pr create --title \"feat: add filter\" --body-file .github/pull_request_template.md"},{"type":"百科 第21章 · 操作指南","title":"开发、测试、预发与生产环境隔离及密钥边界","sub":"严格隔离 dev / test / staging / prod 四套环境的配置、数据库与密钥，防止 Agent 在测试时误伤生产。","targetId":"ch-ch-21","copyValue":"git check-ignore -v .env || echo \"警告：.env 未被 gitignore 忽略！\"","search":"ch-21 第21章 开发、测试、预发与生产环境隔离及密钥边界 操作指南 协作与交付 严格隔离 dev / test / staging / prod 四套环境的配置、数据库与密钥，防止 agent 在测试时误伤生产。 .env.example（入库模板）+ .env（永不入库）+ github secrets + 环境变量注入。 git check-ignore -v .env || echo \"警告：.env 未被 gitignore 忽略！\""},{"type":"百科 第22章 · 操作指南","title":"CI/CD 持续集成与自动化工作流（GitHub Actions）","sub":"通过 GitHub Actions 在每次 Push 与 PR 时自动运行语法检查、单元测试、构建与安全门禁。","targetId":"ch-ch-22","copyValue":"gh run list -L 5","search":"ch-22 第22章 ci/cd 持续集成与自动化工作流（github actions） 操作指南 协作与交付 通过 github actions 在每次 push 与 pr 时自动运行语法检查、单元测试、构建与安全门禁。 github actions（参考 templates/ci-node-starter.yml / ci-python-starter.yml / ci-go-starter.yml）。 gh run list -l 5"},{"type":"百科 第23章 · 操作指南","title":"单元、集成与端到端（E2E）分层测试","sub":"建立金字塔分层测试：快速单元测试验证纯逻辑、集成测试验证真实 HTTP/数据库契约、E2E 测试验证真实浏览器路径。","targetId":"ch-ch-23","copyValue":"node --test test/*.test.js","search":"ch-23 第23章 单元、集成与端到端（e2e）分层测试 操作指南 质量验证 建立金字塔分层测试：快速单元测试验证纯逻辑、集成测试验证真实 http/数据库契约、e2e 测试验证真实浏览器路径。 node.js 内置 node:test + assert/strict、python pytest、web e2e 用 playwright。 node --test test/*.test.js"},{"type":"百科 第24章 · 操作指南","title":"真实用户操作、模糊测试与异常场景验证","sub":"模拟真实用户的乱序点击、超长文本、网络断连、并发提交与畸形数据输入，验证系统韧性。","targetId":"ch-ch-24","copyValue":"# 示例：向接口发送超长与畸形 JSON 验证 400 拦截\ncurl -i -X POST http://127.0.0.1:3000/api/tasks -d 'invalid-json'","search":"ch-24 第24章 真实用户操作、模糊测试与异常场景验证 操作指南 质量验证 模拟真实用户的乱序点击、超长文本、网络断连、并发提交与畸形数据输入，验证系统韧性。 边界输入矩阵 + 故障注入夹具（mock 500/超时/截断 json）+ 浏览器无障碍/移动端视口检查。 # 示例：向接口发送超长与畸形 json 验证 400 拦截\ncurl -i -x post http://127.0.0.1:3000/api/tasks -d 'invalid-json'"},{"type":"百科 第25章 · 操作指南","title":"发布、监控、备份与一键回滚策略","sub":"建立基于不可变构建物、版本 Tag、健康探针与独立回滚通道的安全发布流程。","targetId":"ch-ch-25","copyValue":"git tag -a v1.0.0 -m \"release v1.0.0\"\ngit push origin v1.0.0","search":"ch-25 第25章 发布、监控、备份与一键回滚策略 操作指南 协作与交付 建立基于不可变构建物、版本 tag、健康探针与独立回滚通道的安全发布流程。 git tag + 不可变镜像摘要 + /healthz 探针 + templates/ci-self-hosted-cd.yml。 git tag -a v1.0.0 -m \"release v1.0.0\"\ngit push origin v1.0.0"},{"type":"百科 第26章 · 操作指南","title":"Agent 失控与工程故障恢复（止损、重置与独立复核）","sub":"当 Agent 陷入死循环、误删代码、引入大量垃圾封装（Slop）或工作区被改乱时的标准止血与恢复操作。","targetId":"ch-ch-26","copyValue":"git status -sb\ngit diff --stat\n# 仅预览将被清理的未跟踪文件（安全只读）\ngit clean -nd","search":"ch-26 第26章 agent 失控与工程故障恢复（止损、重置与独立复核） 操作指南 故障恢复 当 agent 陷入死循环、误删代码、引入大量垃圾封装（slop）或工作区被改乱时的标准止血与恢复操作。 git status / git diff / git restore / git reflog + 独立对抗性审查。 git status -sb\ngit diff --stat\n# 仅预览将被清理的未跟踪文件（安全只读）\ngit clean -nd"},{"type":"场景包","title":"新项目启动","sub":"从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。","targetId":"sc-new","copyValue":"","search":"新项目启动 从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。 setup-01 dev-05 setup-02 dev-06"},{"type":"场景包","title":"接手老项目","sub":"刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。","targetId":"sc-brown","copyValue":"","search":"接手老项目 刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。 dev-03 dev-08 agent-06"},{"type":"场景包","title":"修 Bug 与看日志","sub":"功能报错、测试失败或线上日志异常，需要快速复现并根治。","targetId":"sc-bug","copyValue":"","search":"修 bug 与看日志 功能报错、测试失败或线上日志异常，需要快速复现并根治。 dev-10 dev-01 agent-03 dev-02"},{"type":"场景包","title":"写功能与改 UI","sub":"日常开发新需求、前后端联调或打磨界面手感。","targetId":"sc-feat","copyValue":"","search":"写功能与改 ui 日常开发新需求、前后端联调或打磨界面手感。 dev-06 dev-11 dev-07 dev-02"},{"type":"场景包","title":"补测试与对抗审查","sub":"合 PR 前防假通过、补齐边界与乱序/类人测试并做安全审计。","targetId":"sc-test","copyValue":"","search":"补测试与对抗审查 合 pr 前防假通过、补齐边界与乱序/类人测试并做安全审计。 dev-04 ops-01 ops-02 agent-08"},{"type":"场景包","title":"发版、救火与交接","sub":"上下文太长交接、线上紧急回滚止血或配隔离测试/CI。","targetId":"sc-ops","copyValue":"","search":"发版、救火与交接 上下文太长交接、线上紧急回滚止血或配隔离测试/ci。 agent-07 setup-04 ops-03 ops-05"},{"type":"解法 dev-01 · 日常开发高频","title":"报错了帮我定位根因并修复","sub":"运行命令、接口或页面报红错，只看到一堆报错栈，不知道从哪改起。","targetId":"sol-dev-01","copyValue":"先不要改任何业务代码。请针对当前遇到的问题执行根因排查：\n1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。\n2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。\n3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。\n4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。","search":"dev-01 报错了帮我定位根因并修复 运行命令、接口或页面报红错，只看到一堆报错栈，不知道从哪改起。 报错 修bug 根因 复现 回归 先不要改任何业务代码。请针对当前遇到的问题执行根因排查：\n1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。\n2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。\n3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。\n4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。"},{"type":"解法 dev-02 · 日常开发高频","title":"写 Commit 信息与 PR 描述","sub":"代码改完验证好了，准备提交分支或开 PR，懒得手写提交说明和改动清单。","targetId":"sol-dev-02","copyValue":"请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：\n1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。\n2. 按 Conventional Commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。\n3. 生成可直接粘进 PR 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。\n4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。","search":"dev-02 写 commit 信息与 pr 描述 代码改完验证好了，准备提交分支或开 pr，懒得手写提交说明和改动清单。 commit pr git 提交 规范 请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：\n1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。\n2. 按 conventional commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。\n3. 生成可直接粘进 pr 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。\n4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。"},{"type":"解法 dev-03 · 日常开发高频","title":"只读解释代码与调用链（接手陌生代码）","sub":"刚打开一个陌生仓库或复杂模块，看不懂入口在哪、数据怎么流、为什么这么写。","targetId":"sol-dev-03","copyValue":"严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：\n1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `AGENTS.md`/`README.md`。\n2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。\n3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。","search":"dev-03 只读解释代码与调用链（接手陌生代码） 刚打开一个陌生仓库或复杂模块，看不懂入口在哪、数据怎么流、为什么这么写。 读代码 调用链 接盘 棕地 考古 严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：\n1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `agents.md`/`readme.md`。\n2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。\n3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。"},{"type":"解法 dev-04 · 日常开发高频","title":"给指定函数或模块补齐测试","sub":"写完或接手了一个函数/模块，没有测试保护，不敢重构也不确定边界对不对。","targetId":"sol-dev-04","copyValue":"请为当前改动或我指定的函数/模块补齐可重复的自动化测试：\n1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。\n2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 Mock 掉来凑绿灯。\n3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。","search":"dev-04 给指定函数或模块补齐测试 写完或接手了一个函数/模块，没有测试保护，不敢重构也不确定边界对不对。 测试 单测 边界 覆盖 防回归 请为当前改动或我指定的函数/模块补齐可重复的自动化测试：\n1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。\n2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 mock 掉来凑绿灯。\n3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。"},{"type":"解法 dev-05 · 日常开发高频","title":"新项目立项与规格对齐（第一性原理 + 质询）","sub":"脑子里有个新想法，准备从 0 开始做，怕一上来让 AI 写出一堆偏离意图的代码。","targetId":"sol-dev-05","copyValue":"先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：\n1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。\n2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。\n3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 A/B 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。","search":"dev-05 新项目立项与规格对齐（第一性原理 + 质询） 脑子里有个新想法，准备从 0 开始做，怕一上来让 ai 写出一堆偏离意图的代码。 立项 spec 需求分析 第一性原理 绿地 先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：\n1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。\n2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。\n3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 a/b 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。"},{"type":"解法 dev-06 · 日常开发高频","title":"加小功能（访谈式 TDD 垂直切片）","sub":"要在现有项目里加一个明确的小功能，希望 AI 一次改到位、不碰无关文件、有真实测试。","targetId":"sol-dev-06","copyValue":"我要在当前项目新增一个小功能。先不要改文件：\n1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。\n2. 对齐后采用 TDD 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。\n3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。","search":"dev-06 加小功能（访谈式 tdd 垂直切片） 要在现有项目里加一个明确的小功能，希望 ai 一次改到位、不碰无关文件、有真实测试。 新功能 tdd 垂直切片 契约 我要在当前项目新增一个小功能。先不要改文件：\n1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。\n2. 对齐后采用 tdd 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。\n3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。"},{"type":"解法 dev-07 · 日常开发高频","title":"改 UI / 修手感与 Design Tokens 升级","sub":"界面看起来简陋、卡顿、操作手感怪、选项太复杂，或局部报错拖垮整个页面。","targetId":"sol-dev-07","copyValue":"请帮我优化当前页面或组件的视觉与交互体验：\n1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。\n2. 先统一或检查 Design Tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。\n3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（CLS）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。\n4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。","search":"dev-07 改 ui / 修手感与 design tokens 升级 界面看起来简陋、卡顿、操作手感怪、选项太复杂，或局部报错拖垮整个页面。 ui ux 卡顿 手感 设计 tokens 请帮我优化当前页面或组件的视觉与交互体验：\n1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。\n2. 先统一或检查 design tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。\n3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（cls）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。\n4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。"},{"type":"解法 dev-08 · 日常开发高频","title":"无测试老代码安全重构（特征测试锁行为）","sub":"老代码又长又乱但没有测试保护，想重构又怕把现有线上行为改坏。","targetId":"sol-dev-08","copyValue":"我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：\n第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（Characterization Tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。\n第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。","search":"dev-08 无测试老代码安全重构（特征测试锁行为） 老代码又长又乱但没有测试保护，想重构又怕把现有线上行为改坏。 重构 特征测试 老代码 棕地 我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：\n第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（characterization tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。\n第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。"},{"type":"解法 dev-09 · 日常开发高频","title":"升级依赖与排查供应链漏洞","sub":"依赖版本过旧、安全扫描报高危漏洞，或不确定升级后会破坏哪些接口。","targetId":"sol-dev-09","copyValue":"请帮我检查并安全升级项目依赖（禁止盲目全量 `upgrade`）：\n1. 先运行当前包管理器的漏洞与过期检查命令（如 `npm audit` / `pip-audit` / `govulncheck`），列出高危漏洞与需要升级的包。\n2. 核对每个待升级包的真实官方仓库、维护状态与破坏性变更说明（严防幻觉包名或拼写劫持 Slopsquatting）。\n3. 按最小范围逐个更新锁文件并重跑全量测试与构建，贴出升级前后对比及真实测试结果。","search":"dev-09 升级依赖与排查供应链漏洞 依赖版本过旧、安全扫描报高危漏洞，或不确定升级后会破坏哪些接口。 依赖 升级 漏洞 安全 audit 请帮我检查并安全升级项目依赖（禁止盲目全量 `upgrade`）：\n1. 先运行当前包管理器的漏洞与过期检查命令（如 `npm audit` / `pip-audit` / `govulncheck`），列出高危漏洞与需要升级的包。\n2. 核对每个待升级包的真实官方仓库、维护状态与破坏性变更说明（严防幻觉包名或拼写劫持 slopsquatting）。\n3. 按最小范围逐个更新锁文件并重跑全量测试与构建，贴出升级前后对比及真实测试结果。"},{"type":"解法 dev-10 · 日常开发高频","title":"看报错日志定位异常（不刷爆上下文）","sub":"终端、容器或 CI 吐出几百上千行日志，眼睛看花了也找不到真正出错的那一行。","targetId":"sol-dev-10","copyValue":"请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：\n1. 若我还没给日志路径或 CI 编号，先问我是本地日志文件路径、Docker 容器名还是 GitHub Actions PR 编号。\n2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。\n3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。","search":"dev-10 看报错日志定位异常（不刷爆上下文） 终端、容器或 ci 吐出几百上千行日志，眼睛看花了也找不到真正出错的那一行。 日志 ci失败 排查 rg docker 请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：\n1. 若我还没给日志路径或 ci 编号，先问我是本地日志文件路径、docker 容器名还是 github actions pr 编号。\n2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。\n3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。"},{"type":"解法 dev-11 · 日常开发高频","title":"前后端接口契约对齐与真实联调","sub":"前端写完假数据、后端写完接口，一联调就字段名对不上、报错结构不统一或页面死等。","targetId":"sol-dev-11","copyValue":"请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：\n1. 先输出并锁定唯一接口契约：URL、Method、请求校验规则、正常 JSON 结构、4xx/5xx 错误体与空列表返回格式。\n2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。\n3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。","search":"dev-11 前后端接口契约对齐与真实联调 前端写完假数据、后端写完接口，一联调就字段名对不上、报错结构不统一或页面死等。 联调 api 接口 前后端 契约 请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：\n1. 先输出并锁定唯一接口契约：url、method、请求校验规则、正常 json 结构、4xx/5xx 错误体与空列表返回格式。\n2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。\n3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。"},{"type":"解法 agent-01 · Agent 自身出问题","title":"上下文爆了 / 串味 / 越聊越笨（Context Rot）","sub":"同一个会话聊了十几轮，AI 开始忘记前面约定、重复犯同一个错、响应变慢甚至改坏无关代码。","targetId":"sol-agent-01","copyValue":"立即停止继续写新功能，当前会话上下文已出现膨胀或退化信号。请执行紧急收口：\n1. 运行 `git status` 与 `git diff --stat`，确认当前工作区哪些改动已验证通过、哪些是半成品。\n2. 将当前进度、已排除的错误方向、核心文件行号与唯一建议起点写入根目录 `handoff.md`（并更新 `todo.md`）。\n3. 完成后提示我“可以安全新开干净会话并读取 `handoff.md` 继续”，不要在本会话强行硬撑。","search":"agent-01 上下文爆了 / 串味 / 越聊越笨（context rot） 同一个会话聊了十几轮，ai 开始忘记前面约定、重复犯同一个错、响应变慢甚至改坏无关代码。 上下文 context rot 串味 变笨 压缩 立即停止继续写新功能，当前会话上下文已出现膨胀或退化信号。请执行紧急收口：\n1. 运行 `git status` 与 `git diff --stat`，确认当前工作区哪些改动已验证通过、哪些是半成品。\n2. 将当前进度、已排除的错误方向、核心文件行号与唯一建议起点写入根目录 `handoff.md`（并更新 `todo.md`）。\n3. 完成后提示我“可以安全新开干净会话并读取 `handoff.md` 继续”，不要在本会话强行硬撑。"},{"type":"解法 agent-02 · Agent 自身出问题","title":"Agent 跑偏 / 死循环不停试错（刹车止损）","sub":"AI 连续修改 2～3 次还是同一个报错，越改越偏、开始乱改无关文件或反复加奇葩兼容补丁。","targetId":"sol-agent-02","copyValue":"立刻停手，禁止再尝试第 3 种猜测性修改！请执行故障刹车：\n1. 列出你刚才尝试过的方法、每次改了什么、以及为什么还是失败。\n2. 检查是否因为前置假设错了（例如环境版本不对、看错了配置文件、或没读到真正入口）。\n3. 询问我是否用 `git checkout --` 回退刚才失控的改动，只保留已证实的事实，等我确认新方向后再继续。","search":"agent-02 agent 跑偏 / 死循环不停试错（刹车止损） ai 连续修改 2～3 次还是同一个报错，越改越偏、开始乱改无关文件或反复加奇葩兼容补丁。 死循环 跑偏 止损 刹车 连续失败 立刻停手，禁止再尝试第 3 种猜测性修改！请执行故障刹车：\n1. 列出你刚才尝试过的方法、每次改了什么、以及为什么还是失败。\n2. 检查是否因为前置假设错了（例如环境版本不对、看错了配置文件、或没读到真正入口）。\n3. 询问我是否用 `git checkout --` 回退刚才失控的改动，只保留已证实的事实，等我确认新方向后再继续。"},{"type":"解法 agent-03 · Agent 自身出问题","title":"怀疑测试“假通过”（Mock 造假 / 删断言）","sub":"AI 信誓旦旦说测试全绿了，但你一亲自运行还是报错，或者怀疑它把测试改水了。","targetId":"sol-agent-03","copyValue":"只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：\n1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 Mock 掉了，或者写死了假返回值。\n2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。\n3. 脱离测试框架，用真实输入启动程序或跑一次真实 HTTP/CLI 请求，贴出原始命令与实际输出证明核心路径真能跑通。","search":"agent-03 怀疑测试“假通过”（mock 造假 / 删断言） ai 信誓旦旦说测试全绿了，但你一亲自运行还是报错，或者怀疑它把测试改水了。 假通过 mock 断言 测试造假 验证 只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：\n1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 mock 掉了，或者写死了假返回值。\n2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。\n3. 脱离测试框架，用真实输入启动程序或跑一次真实 http/cli 请求，贴出原始命令与实际输出证明核心路径真能跑通。"},{"type":"解法 agent-04 · Agent 自身出问题","title":"怀疑 AI 编造了假包名或幻觉 API（Slopsquatting）","sub":"AI 推荐安装某个冷门第三方包，或者写了某个库“不存在的参数/方法”，运行报找不到模块。","targetId":"sol-agent-04","copyValue":"先不要执行任何 `install` 命令。请核验你刚才提到的第三方包或 API：\n1. 列出每个新增依赖的精确包名、用途，以及是否可以用语言标准库或项目现有依赖替代。\n2. 检查本机已有 `node_modules` / `.venv` / 锁文件里的真实类型定义或源码，证实你调用的方法名和参数在当前版本里确实存在。\n3. 若确需引入新包，先等我核对官方仓库与维护情况确认后再安装。","search":"agent-04 怀疑 ai 编造了假包名或幻觉 api（slopsquatting） ai 推荐安装某个冷门第三方包，或者写了某个库“不存在的参数/方法”，运行报找不到模块。 幻觉 假包 依赖 slopsquatting api不存在 先不要执行任何 `install` 命令。请核验你刚才提到的第三方包或 api：\n1. 列出每个新增依赖的精确包名、用途，以及是否可以用语言标准库或项目现有依赖替代。\n2. 检查本机已有 `node_modules` / `.venv` / 锁文件里的真实类型定义或源码，证实你调用的方法名和参数在当前版本里确实存在。\n3. 若确需引入新包，先等我核对官方仓库与维护情况确认后再安装。"},{"type":"解法 agent-05 · Agent 自身出问题","title":"Agent 误删代码或把工作区改乱了（安全恢复）","sub":"Agent 在没有备份的情况下删掉了有用代码、覆盖了手写改动或把整个目录改得面目全非。","targetId":"sol-agent-05","copyValue":"禁止再修改任何代码文件！请只读帮我抢救和恢复现场：\n1. 立即执行 `git status` 和 `git diff --stat`，列出所有被修改、被删除和新增未跟踪的文件。\n2. 区分哪些是我想保留的改动、哪些是失控改动。\n3. 给出精准的局部恢复命令（如针对单个失控文件使用 `git checkout -- <file>`，或先 `git stash push -u` 备份现场），等我逐项确认后再执行恢复。","search":"agent-05 agent 误删代码或把工作区改乱了（安全恢复） agent 在没有备份的情况下删掉了有用代码、覆盖了手写改动或把整个目录改得面目全非。 误删 回退 恢复 git 改乱 禁止再修改任何代码文件！请只读帮我抢救和恢复现场：\n1. 立即执行 `git status` 和 `git diff --stat`，列出所有被修改、被删除和新增未跟踪的文件。\n2. 区分哪些是我想保留的改动、哪些是失控改动。\n3. 给出精准的局部恢复命令（如针对单个失控文件使用 `git checkout -- <file>`，或先 `git stash push -u` 备份现场），等我逐项确认后再执行恢复。"},{"type":"解法 agent-06 · Agent 自身出问题","title":"规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）","sub":"项目里的 `AGENTS.md` / 规则越写越长，但 AI 依然经常无视其中的某几条规范。","targetId":"sol-agent-06","copyValue":"只读审计当前仓库的 `AGENTS.md`、Rules 和 Skills 文件：\n1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。\n2. 指出哪些格式/语法条款应该移交给 Linter/Formatter/Hook 强制执行，而不是占着文字上下文。\n3. 按「渐进式披露」给出瘦身方案：根目录 `AGENTS.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。","search":"agent-06 规则文件膨胀或 agent 不听 `agents.md`（瘦身治理） 项目里的 `agents.md` / 规则越写越长，但 ai 依然经常无视其中的某几条规范。 agents.md 规则 瘦身 不生效 渐进式披露 只读审计当前仓库的 `agents.md`、rules 和 skills 文件：\n1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。\n2. 指出哪些格式/语法条款应该移交给 linter/formatter/hook 强制执行，而不是占着文字上下文。\n3. 按「渐进式披露」给出瘦身方案：根目录 `agents.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。"},{"type":"解法 agent-07 · Agent 自身出问题","title":"跨会话无损交接（Ralph 无状态循环）","sub":"大任务没做完要下班、切换设备，或准备按 Ralph 循环开启下一个干净会话继续干。","targetId":"sol-agent-07","copyValue":"请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：\n1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit SHA 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。\n2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。\n3. 给出下一个干净会话启动时唯一推荐的起步指令。","search":"agent-07 跨会话无损交接（ralph 无状态循环） 大任务没做完要下班、切换设备，或准备按 ralph 循环开启下一个干净会话继续干。 交接 handoff ralph 跨会话 todo 请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：\n1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit sha 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。\n2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。\n3. 给出下一个干净会话启动时唯一推荐的起步指令。"},{"type":"解法 agent-08 · Agent 自身出问题","title":"清理 AI 垃圾封装与过度设计（`/unslop`）","sub":"功能是能跑，但 AI 写了一堆只用一次的包装函数、死代码、多余 try/catch 和废话注释。","targetId":"sol-agent-08","copyValue":"请对当前分支改动或我指定的目录执行一次只去冗余的清理（Unslop）：\n1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。\n2. 严禁顺手改变任何对外接口或业务逻辑行为。\n3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。","search":"agent-08 清理 ai 垃圾封装与过度设计（`/unslop`） 功能是能跑，但 ai 写了一堆只用一次的包装函数、死代码、多余 try/catch 和废话注释。 unslop slop 清理 冗余 过度封装 请对当前分支改动或我指定的目录执行一次只去冗余的清理（unslop）：\n1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。\n2. 严禁顺手改变任何对外接口或业务逻辑行为。\n3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。"},{"type":"解法 setup-01 · 上手与宿主配置","title":"刚装好 Agent：诊断并配齐本机开发环境","sub":"刚装完 ZCode / mCode / dsh / pi，不确定电脑里缺什么基础工具或运行时版本。","targetId":"sol-setup-01","copyValue":"请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：\n第一步（只读诊断）：检查我的操作系统、CPU 架构、Shell、是否已有 WSL2（如在 Windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 Node `fnm` / Python `uv` / Go），先向我确认技术栈并输出“已有 vs 缺失”清单。\n第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。","search":"setup-01 刚装好 agent：诊断并配齐本机开发环境 刚装完 zcode / mcode / dsh / pi，不确定电脑里缺什么基础工具或运行时版本。 环境 安装 wsl2 brew 诊断 请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：\n第一步（只读诊断）：检查我的操作系统、cpu 架构、shell、是否已有 wsl2（如在 windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 node `fnm` / python `uv` / go），先向我确认技术栈并输出“已有 vs 缺失”清单。\n第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。"},{"type":"解法 setup-02 · 上手与宿主配置","title":"接入 GitHub 并初始化精简规则（默认单人模式）","sub":"新项目或本地目录还没连上 GitHub，也没放 `AGENTS.md`、`.gitignore` 和 PR 模板。","targetId":"sol-setup-02","copyValue":"请按默认「单人 + Agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：\n1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。\n2. 生成 30～100 行精简版根目录 `AGENTS.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。\n3. 给出日常短分支开发与 Squash Merge 的最小命令说明。","search":"setup-02 接入 github 并初始化精简规则（默认单人模式） 新项目或本地目录还没连上 github，也没放 `agents.md`、`.gitignore` 和 pr 模板。 github agents.md gitignore 初始化 单人 请按默认「单人 + agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：\n1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。\n2. 生成 30～100 行精简版根目录 `agents.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。\n3. 给出日常短分支开发与 squash merge 的最小命令说明。"},{"type":"解法 setup-03 · 上手与宿主配置","title":"配置 Hooks（自动检查）、Skills 与最小只读 MCP","sub":"希望 Agent 改完代码自动跑格式/测试、拦截危险命令，或需要安全接入浏览器/数据库工具。","targetId":"sol-setup-03","copyValue":"请根据我当前使用的宿主（先问我是 ZCode、mCode、DeepSeek Harness 还是 pi）帮我配置最精简的自动化与工具扩展：\n1. Hooks / 防护：为我配置高危命令拦截（如拦截 `rm -rf`、强推 `main`）和编辑结束自动跑 lint/单测的机制（如 `pi` 使用 `.pi/extensions/` TypeScript Hook）。\n2. Skills：把项目高频验收流程沉淀成按需加载的 `SKILL.md` 放到对应宿主目录。\n3. MCP：遵循 CLI 优先原则，仅在确有必要时帮我生成最小只读权限的 MCP 配置，并检查无明文密钥写入仓库。","search":"setup-03 配置 hooks（自动检查）、skills 与最小只读 mcp 希望 agent 改完代码自动跑格式/测试、拦截危险命令，或需要安全接入浏览器/数据库工具。 hooks mcp skills 沙箱 权限 请根据我当前使用的宿主（先问我是 zcode、mcode、deepseek harness 还是 pi）帮我配置最精简的自动化与工具扩展：\n1. hooks / 防护：为我配置高危命令拦截（如拦截 `rm -rf`、强推 `main`）和编辑结束自动跑 lint/单测的机制（如 `pi` 使用 `.pi/extensions/` typescript hook）。\n2. skills：把项目高频验收流程沉淀成按需加载的 `skill.md` 放到对应宿主目录。\n3. mcp：遵循 cli 优先原则，仅在确有必要时帮我生成最小只读权限的 mcp 配置，并检查无明文密钥写入仓库。"},{"type":"解法 setup-04 · 上手与宿主配置","title":"搭建隔离测试/预发环境与 `.env` 密钥边界","sub":"本地开发和测试混用同一份数据，或担心 `.env` 里的真实密钥被 AI 读到甚至传上 GitHub。","targetId":"sol-setup-04","copyValue":"请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：\n1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。\n2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 HEALTHCHECK、端口仅绑定 `127.0.0.1`）。\n3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。","search":"setup-04 搭建隔离测试/预发环境与 `.env` 密钥边界 本地开发和测试混用同一份数据，或担心 `.env` 里的真实密钥被 ai 读到甚至传上 github。 测试环境 env 密钥 docker 隔离 请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：\n1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。\n2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 healthcheck、端口仅绑定 `127.0.0.1`）。\n3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。"},{"type":"解法 ops-01 · 质量交付与进阶包","title":"独立对抗性审查 + 安全与提示注入审计","sub":"功能写完准备合并，需要像严苛的资深同事一样把代码、权限和安全隐患全过一遍。","targetId":"sol-ops-01","copyValue":"请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：\n1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 Mock 导致的假通过。\n2. 猎杀安全与 Agentic 风险：硬编码密钥、SQL 拼接、未转义 `innerHTML`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 Shell/提示词引发的命令注入或提示注入（Prompt Injection）。\n3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（P0/P1/P2），主观风格偏好不阻塞合并。","search":"ops-01 独立对抗性审查 + 安全与提示注入审计 功能写完准备合并，需要像严苛的资深同事一样把代码、权限和安全隐患全过一遍。 review 安全 提示注入 越权 审计 请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：\n1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 mock 导致的假通过。\n2. 猎杀安全与 agentic 风险：硬编码密钥、sql 拼接、未转义 `innerhtml`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 shell/提示词引发的命令注入或提示注入（prompt injection）。\n3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（p0/p1/p2），主观风格偏好不阻塞合并。"},{"type":"解法 ops-02 · 质量交付与进阶包","title":"乱序 / 模糊 / 真实 UI / 类人探索性测试","sub":"单测全绿但心里没底，想抓出状态污染、界面错位以及小白乱点才会触发的隐藏 Bug。","targetId":"sol-ops-02","copyValue":"请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：\n1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、Emoji 与重复提交边界用例。\n2. 真实 UI 与类人探索性测试：用 Playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 Tab 修改同条数据。\n3. 如实汇报通过项、发现的 P0/P1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。","search":"ops-02 乱序 / 模糊 / 真实 ui / 类人探索性测试 单测全绿但心里没底，想抓出状态污染、界面错位以及小白乱点才会触发的隐藏 bug。 乱序测试 模糊测试 playwright ui测试 类人测试 请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：\n1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、emoji 与重复提交边界用例。\n2. 真实 ui 与类人探索性测试：用 playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 tab 修改同条数据。\n3. 如实汇报通过项、发现的 p0/p1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。"},{"type":"解法 ops-03 · 质量交付与进阶包","title":"紧急线上救火（Hotfix）与回滚止血","sub":"线上出故障了，急需先保住业务、再查原因并安全上线最小补丁。","targetId":"sol-ops-03","copyValue":"进入紧急救火模式（严禁直接在生产环境试错）：\n1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。\n2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。\n3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。","search":"ops-03 紧急线上救火（hotfix）与回滚止血 线上出故障了，急需先保住业务、再查原因并安全上线最小补丁。 救火 hotfix 回滚 故障 生产 进入紧急救火模式（严禁直接在生产环境试错）：\n1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。\n2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。\n3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。"},{"type":"解法 ops-04 · 质量交付与进阶包","title":"多 Agent Git Worktree 并行开发与无冲突合并（进阶）","sub":"大需求拆给多个 Agent 并行写，怕它们在同一个文件夹里互相覆盖文件和索引。","targetId":"sol-ops-04","copyValue":"我准备把当前大任务拆给多个 Agent（或 Subagents）并行实施。请先做任务正交拆解，不要直接写业务代码：\n1. 先问我当前需求范围与是否已有共享接口变动；若涉及共享契约，先单独合入契约分支。\n2. 将剩余工作拆成 2～4 个互不修改同一文件的独立子任务，明确每个子任务的文件边界与独立验收命令。\n3. 给出在仓库外层同级目录创建隔离 worktree 的命令（如 `git worktree add ../repo-wt-a -b feat/a main`）、串行合并顺序、全量回归命令以及 `git worktree prune` 清理命令。","search":"ops-04 多 agent git worktree 并行开发与无冲突合并（进阶） 大需求拆给多个 agent 并行写，怕它们在同一个文件夹里互相覆盖文件和索引。 worktree 并行 多agent subagent 合并 我准备把当前大任务拆给多个 agent（或 subagents）并行实施。请先做任务正交拆解，不要直接写业务代码：\n1. 先问我当前需求范围与是否已有共享接口变动；若涉及共享契约，先单独合入契约分支。\n2. 将剩余工作拆成 2～4 个互不修改同一文件的独立子任务，明确每个子任务的文件边界与独立验收命令。\n3. 给出在仓库外层同级目录创建隔离 worktree 的命令（如 `git worktree add ../repo-wt-a -b feat/a main`）、串行合并顺序、全量回归命令以及 `git worktree prune` 清理命令。"},{"type":"解法 ops-05 · 质量交付与进阶包","title":"并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）","sub":"串行 CI 太慢、需要私有库自托管部署、想做功能开关 A/B 灰度，或要压测接口性能。","targetId":"sol-ops-05","copyValue":"请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 CI / 私有库自托管 CD / A/B 灰度开关 / 性能基准压测）：\n1. 若配 CI/CD：将独立检查拆成并行 Job 并固定 Action SHA、外部输入经 `env` 传递；自托管 CD 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 PR、且回滚路径不得依赖被跳过的构建 Job。\n2. 若做 A/B 灰度：设计稳定分桶与一键切回旧版的 Feature Flag，并补正反双路径测试。\n3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/P95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。","search":"ops-05 并行 ci/cd、自托管回滚、a/b 灰度与性能基准（进阶） 串行 ci 太慢、需要私有库自托管部署、想做功能开关 a/b 灰度，或要压测接口性能。 ci cd 并行 自托管 ab测试 性能 benchmark 请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 ci / 私有库自托管 cd / a/b 灰度开关 / 性能基准压测）：\n1. 若配 ci/cd：将独立检查拆成并行 job 并固定 action sha、外部输入经 `env` 传递；自托管 cd 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 pr、且回滚路径不得依赖被跳过的构建 job。\n2. 若做 a/b 灰度：设计稳定分桶与一键切回旧版的 feature flag，并补正反双路径测试。\n3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/p95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。"},{"type":"宿主对照","title":"ZCode（智谱 Z.ai）","sub":"根目录 AGENTS.md · 全局 ~/.zcode/skills/ · 项目 .zcode/skills/","targetId":"host-zcode","copyValue":"","search":"zcode（智谱 z.ai） 根目录 agents.md 全局 ~/.zcode/skills/ · 项目 .zcode/skills/ 桌面端工作区生命周期与内置规则 ~/.zcode/cli/config.json · 项目 .zcode/config.json $技能名（如 $verify-before-merge）"},{"type":"宿主对照","title":"mCode（MiniMax Code）","sub":"根目录 AGENTS.md（兼容项目指令） · MCode Stack 技能生态与工作区目录","targetId":"host-mcode","copyValue":"","search":"mcode（minimax code） 根目录 agents.md（兼容项目指令） mcode stack 技能生态与工作区目录 桌面端 / cli / 移动端多端进度协同 客户端设置或工作区 mcp 配置 /status · /provider"},{"type":"宿主对照","title":"DeepSeek Harness（dsh）","sub":"根目录 AGENTS.md / 插件上下文注入 · Cordis 插件与动态工具过滤列表","targetId":"host-dsh","copyValue":"","search":"deepseek harness（dsh） 根目录 agents.md / 插件上下文注入 cordis 插件与动态工具过滤列表 基于 cordis 的事件中间件（权限守卫 / 上下文压缩 / 沙箱） 动态工具注册插件与 mcp 适配器 web ui (:3080) · standard / ptc / minimal / creation 模式"},{"type":"宿主对照","title":"pi（@mariozechner/pi-coding-agent）","sub":"根目录 AGENTS.md（兼容 CLAUDE.md / AGENTS.override.md） · 全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/）","targetId":"host-pi","copyValue":"","search":"pi（@mariozechner/pi-coding-agent） 根目录 agents.md（兼容 claude.md / agents.override.md） 全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/） typescript extensions（~/.pi/agent/extensions/ · .pi/agent/extensions/），监听 tool_call / onbeforeturn / ontoolresult 通过 pi-mcp-adapter 接入：~/.pi/agent/mcp.json · 项目 .pi/mcp.json pi install npm:<pkg> 安装扩展与预设"},{"type":"术语 · 引擎与起点","title":"绿地项目 (Greenfield)","sub":"从零开始建新项目；最怕需求没对齐就堆烂代码。","targetId":"term-0","copyValue":"先用第一性原理做立项访谈，对齐 spec.md 再建文件。","search":"绿地项目 (greenfield) 引擎与起点 从零开始建新项目；最怕需求没对齐就堆烂代码。 先用第一性原理做立项访谈，对齐 spec.md 再建文件。"},{"type":"术语 · 引擎与起点","title":"棕地项目 (Brownfield)","sub":"接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。","targetId":"term-1","copyValue":"先只读摸清调用链并跑通基线测试，再做最小改动。","search":"棕地项目 (brownfield) 引擎与起点 接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。 先只读摸清调用链并跑通基线测试，再做最小改动。"},{"type":"术语 · 引擎与起点","title":"ADE / Harness","sub":"包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 AI 能不能写出稳定代码。","targetId":"term-2","copyValue":"把 lint、单测和冒烟封装成统一退出码命令，给 Harness 稳定反馈。","search":"ade / harness 引擎与起点 包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 ai 能不能写出稳定代码。 把 lint、单测和冒烟封装成统一退出码命令，给 harness 稳定反馈。"},{"type":"术语 · 引擎与起点","title":"MCP (Model Context Protocol)","sub":"给 AI 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 CLI，MCP 默认只开最小只读权限。","targetId":"term-3","copyValue":"先检查哪些能力用本地 CLI 就能完成，仅在必要时配置只读 MCP。","search":"mcp (model context protocol) 引擎与起点 给 ai 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 cli，mcp 默认只开最小只读权限。 先检查哪些能力用本地 cli 就能完成，仅在必要时配置只读 mcp。"},{"type":"术语 · 引擎与起点","title":"Hooks / Extensions","sub":"在工具执行前后自动触发的脚本或插件（如 pi 的 TypeScript Extension），用于拦截危险命令或自动跑测试。","targetId":"term-4","copyValue":"配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。","search":"hooks / extensions 引擎与起点 在工具执行前后自动触发的脚本或插件（如 pi 的 typescript extension），用于拦截危险命令或自动跑测试。 配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。"},{"type":"术语 · 引擎与起点","title":"Skill (SKILL.md)","sub":"把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。","targetId":"term-5","copyValue":"把这个验收或审查流程沉淀成 SKILL.md，按需加载调用。","search":"skill (skill.md) 引擎与起点 把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。 把这个验收或审查流程沉淀成 skill.md，按需加载调用。"},{"type":"术语 · 规则与沟通","title":"Context Engineering","sub":"上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。","targetId":"term-6","copyValue":"把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。","search":"context engineering 规则与沟通 上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。 把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。"},{"type":"术语 · 规则与沟通","title":"Context Rot (上下文腐烂)","sub":"单次对话聊太长、报错太多导致 AI 注意力涣散、开始忽略规则或胡乱改代码。","targetId":"term-7","copyValue":"停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。","search":"context rot (上下文腐烂) 规则与沟通 单次对话聊太长、报错太多导致 ai 注意力涣散、开始忽略规则或胡乱改代码。 停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。"},{"type":"术语 · 规则与沟通","title":"Progressive Disclosure","sub":"渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。","targetId":"term-8","copyValue":"根目录 AGENTS.md 控在 30～100 行，长细节拆成按需读取指针。","search":"progressive disclosure 规则与沟通 渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。 根目录 agents.md 控在 30～100 行，长细节拆成按需读取指针。"},{"type":"术语 · 规则与沟通","title":"Reflect & Reverse","sub":"重述与反问：逼 AI 在写第一行代码前先复述目标并追问所有歧义点。","targetId":"term-9","copyValue":"先别写代码，用你的话重述我的目标并向我反问模糊处。","search":"reflect & reverse 规则与沟通 重述与反问：逼 ai 在写第一行代码前先复述目标并追问所有歧义点。 先别写代码，用你的话重述我的目标并向我反问模糊处。"},{"type":"术语 · 规则与沟通","title":"SDD (规格驱动开发)","sub":"spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。","targetId":"term-10","copyValue":"先对齐 spec.md 和状态流转表，确认后再开始编码。","search":"sdd (规格驱动开发) 规则与沟通 spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。 先对齐 spec.md 和状态流转表，确认后再开始编码。"},{"type":"术语 · 规则与沟通","title":"Ralph Loop","sub":"无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。","targetId":"term-11","copyValue":"只完成 todo.md 下一项，测试全绿后提交并更新交接状态。","search":"ralph loop 规则与沟通 无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。 只完成 todo.md 下一项，测试全绿后提交并更新交接状态。"},{"type":"术语 · 协作与CI","title":"Git Worktree (工作树)","sub":"同一仓库检出多个外层独立目录，让多个 Agent 并行开发互不覆盖文件。","targetId":"term-12","copyValue":"在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。","search":"git worktree (工作树) 协作与ci 同一仓库检出多个外层独立目录，让多个 agent 并行开发互不覆盖文件。 在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。"},{"type":"术语 · 协作与CI","title":"Parallel Matrix CI","sub":"把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。","targetId":"term-13","copyValue":"把互不依赖的检查拆成并行 Job 与分片矩阵，全部通过后再构建。","search":"parallel matrix ci 协作与ci 把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。 把互不依赖的检查拆成并行 job 与分片矩阵，全部通过后再构建。"},{"type":"术语 · 协作与CI","title":"Self-Hosted Runner","sub":"用自己服务器跑 CI/CD（可连内网/复用缓存），严禁绑定公开仓库跑外部 PR。","targetId":"term-14","copyValue":"配置私有库自托管 CD，通过镜像仓库传递不可变 digest 并支持独立回滚。","search":"self-hosted runner 协作与ci 用自己服务器跑 ci/cd（可连内网/复用缓存），严禁绑定公开仓库跑外部 pr。 配置私有库自托管 cd，通过镜像仓库传递不可变 digest 并支持独立回滚。"},{"type":"术语 · 测试与质量","title":"Slop / Unslop","sub":"Slop 指 AI 堆砌的冗余封装与死代码；Unslop 即在不改行为的前提下精简瘦身。","targetId":"term-15","copyValue":"做一次 Unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。","search":"slop / unslop 测试与质量 slop 指 ai 堆砌的冗余封装与死代码；unslop 即在不改行为的前提下精简瘦身。 做一次 unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。"},{"type":"术语 · 测试与质量","title":"特征测试 (Characterization)","sub":"改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。","targetId":"term-16","copyValue":"先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。","search":"特征测试 (characterization) 测试与质量 改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。 先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。"},{"type":"术语 · 测试与质量","title":"假通过 (Fake Pass)","sub":"测试看着全绿，其实是 AI 把核心逻辑 Mock 掉了或偷偷删了失败断言。","targetId":"term-17","copyValue":"只读核查测试代码，排查是否存在过度 Mock、写死返回值或删减断言。","search":"假通过 (fake pass) 测试与质量 测试看着全绿，其实是 ai 把核心逻辑 mock 掉了或偷偷删了失败断言。 只读核查测试代码，排查是否存在过度 mock、写死返回值或删减断言。"},{"type":"术语 · 测试与质量","title":"乱序与模糊测试","sub":"随机打乱测试顺序抓状态污染，用空值/Emoji/超长脏数据探测边界崩溃。","targetId":"term-18","copyValue":"开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。","search":"乱序与模糊测试 测试与质量 随机打乱测试顺序抓状态污染，用空值/emoji/超长脏数据探测边界崩溃。 开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。"},{"type":"术语 · 测试与质量","title":"类人探索性测试","sub":"模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。","targetId":"term-19","copyValue":"模拟真实用户的非常规操作做探索性测试，按 P0/P1/P2 报告缺陷。","search":"类人探索性测试 测试与质量 模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。 模拟真实用户的非常规操作做探索性测试，按 p0/p1/p2 报告缺陷。"},{"type":"术语 · 交互与安全","title":"Design Tokens & CLS","sub":"用统一 CSS 变量管颜色/字号/间距；CLS 指切换或加载时不乱跳的布局稳定性。","targetId":"term-20","copyValue":"先提取统一 Design Tokens，补齐五态界面并消除切换时的布局抖动。","search":"design tokens & cls 交互与安全 用统一 css 变量管颜色/字号/间距；cls 指切换或加载时不乱跳的布局稳定性。 先提取统一 design tokens，补齐五态界面并消除切换时的布局抖动。"},{"type":"术语 · 交互与安全","title":"Optimistic UI (乐观反馈)","sub":"点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。","targetId":"term-21","copyValue":"给提交、复制和切换操作加上即时状态反馈与防重复提交保护。","search":"optimistic ui (乐观反馈) 交互与安全 点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。 给提交、复制和切换操作加上即时状态反馈与防重复提交保护。"},{"type":"术语 · 交互与安全","title":"Error Boundary (故障隔离)","sub":"局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。","targetId":"term-22","copyValue":"为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。","search":"error boundary (故障隔离) 交互与安全 局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。 为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。"},{"type":"术语 · 交互与安全","title":"Slopsquatting (幻觉依赖投毒)","sub":"攻击者抢注 AI 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。","targetId":"term-23","copyValue":"装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。","search":"slopsquatting (幻觉依赖投毒) 交互与安全 攻击者抢注 ai 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。 装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。"}];
       let storageAvailable = true;
       const store = {
         get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (_) { storageAvailable = false; return fb; } },
@@ -1926,6 +2805,35 @@
           gBox?.querySelectorAll('.term-item').forEach((el) => {
             el.classList.toggle('is-hidden', f !== 'all' && el.dataset.gcat !== f);
           });
+        });
+      } catch (_) {}
+
+      /* 3B. Encyclopedia Quadrant & Route Filter */
+      try {
+        let qf = 'all', rf = 'all';
+        const qBar = document.getElementById('chapterQuadBar');
+        const rBar = document.getElementById('chapterRouteBar');
+        const cBox = document.getElementById('chaptersContainer');
+        const applyChFilter = () => {
+          cBox?.querySelectorAll('.chapter-card').forEach((el) => {
+            const matchQ = qf === 'all' || el.dataset.quadrant === qf;
+            const matchR = rf === 'all' || el.dataset.ptype === rf || el.dataset.ptype === 'both';
+            el.classList.toggle('is-hidden', !(matchQ && matchR));
+          });
+        };
+        qBar?.addEventListener('click', (e) => {
+          const pill = e.target.closest('.filter-pill');
+          if (!pill) return;
+          qf = pill.dataset.qfilter;
+          qBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === pill));
+          applyChFilter();
+        });
+        rBar?.addEventListener('click', (e) => {
+          const pill = e.target.closest('.filter-pill');
+          if (!pill) return;
+          rf = pill.dataset.rfilter;
+          rBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === pill));
+          applyChFilter();
         });
       } catch (_) {}
 
