@@ -110,11 +110,23 @@ for (const [relPath, content] of Object.entries(expected)) {
 }
 
 // 7. CI/CD 模板安全与回滚路径校验
-const cdYml = fs.readFileSync(path.join(ROOT, 'templates/ci-self-hosted-cd.yml'), 'utf8');
-const runBlocks = [...cdYml.matchAll(/run:\s*\|([\s\S]*?)(?=\n\s*[a-zA-Z0-9_-]+:|\n*$)/g)].map((m) => m[1]);
-for (const rb of runBlocks) {
-  assert(!rb.includes('${{ inputs.'), 'Unsafe direct ${{ inputs.* }} interpolation inside run: block');
+const workflowFiles = [
+  ...fs.readdirSync(path.join(ROOT, '.github/workflows')).filter((f) => f.endsWith('.yml')).map((f) => path.join(ROOT, '.github/workflows', f)),
+  ...fs.readdirSync(path.join(ROOT, 'templates')).filter((f) => f.startsWith('ci-') && f.endsWith('.yml')).map((f) => path.join(ROOT, 'templates', f))
+];
+for (const wfPath of workflowFiles) {
+  const yml = fs.readFileSync(wfPath, 'utf8');
+  for (const line of yml.split(/\r?\n/)) {
+    if (/^\s*run:\s*[^|]/.test(line)) {
+      assert(!line.includes('${{'), `Unsafe inline \${{ }} interpolation in single-line run: ${path.relative(ROOT, wfPath)}`);
+    }
+  }
+  const runBlocks = [...yml.matchAll(/run:\s*\|([\s\S]*?)(?=\n\s*[a-zA-Z0-9_-]+:|\n*$)/g)].map((m) => m[1]);
+  for (const rb of runBlocks) {
+    assert(!/\$\{\{\s*(inputs|github\.event)\./.test(rb), `Unsafe \${{ inputs.* / github.event.* }} interpolation inside run: block in ${path.relative(ROOT, wfPath)}`);
+  }
 }
+const cdYml = fs.readFileSync(path.join(ROOT, 'templates/ci-self-hosted-cd.yml'), 'utf8');
 assert(cdYml.includes('docker push'), 'Self-hosted CD template missing docker push');
 assert(cdYml.includes('docker pull'), 'Self-hosted CD template missing docker pull');
 assert(cdYml.includes("inputs.rollback_ref != ''"), 'Self-hosted CD template missing independent rollback condition');

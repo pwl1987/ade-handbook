@@ -1,6 +1,6 @@
-# ADE 问题 → 快速解法工作台（V4.0 · 四宿主通用）
+# ADE 中文 AI 协同开发百科全书（V5.0）
 
-> **定位**：面向 **ZCode / mCode / DeepSeek Harness (`dsh`) / pi** 四家宿主的自用快速检索工作台。按「遇到什么症状 → 复制零占位符指令 → 拿到什么证据 → 怎么回退」组织，复制即用，无需现场改写。
+> **定位**：面向人的中文 AI 协同开发百科全书（Diátaxis 四象限 · 绿地/棕地双路线 · 26 主题全覆盖 · 四宿主零占位符速查 · 可运行实战案例）。人工策划审定，禁止未经审核的动态知识自动覆盖。
 
 ## 在线工作台
 
@@ -14,9 +14,14 @@ node scripts/verify.mjs   # 运行 7 层门禁校验（真源一致、零【】�
 ```
 
 - **真源目录（只改这里）**：
-  - [content/meta.json](content/meta.json) —— v4.0.0 元数据、6 大场景路由包、四宿主差异对照表与实测状态
+  - [content/meta.json](content/meta.json) —— v5.0.0 元数据、6 大场景路由包、四宿主差异对照表与实测状态
+  - [content/chapters.json](content/chapters.json) —— 26 章系统百科全书（Diátaxis 四象限 × 绿地/棕地双路线 × 11 要素）
   - [content/solutions.json](content/solutions.json) —— 28 条零占位符四段式解法（日常开发 11 · Agent 自身问题 8 · 上手配置 4 · 质量与进阶 5）
   - [content/glossary.json](content/glossary.json) —— 24 条双向互链术语词典
+- **可运行实战案例与练习包**：
+  - [examples/greenfield-taskboard/](examples/greenfield-taskboard/README.md) —— 绿地全栈任务清单案例（4 组测试实测通过）
+  - [examples/brownfield-legacy-api/](examples/brownfield-legacy-api/README.md) —— 棕地遗留计费改造案例（3 组特征与回归测试实测通过）
+  - [downloads/ade-starter-kit.zip](downloads/ade-starter-kit.zip) —— 实战案例与模板离线打包
 - **自动生成产物（请勿手工修改）**：
   - [index.html](index.html) · [downloads/ADE-AI协同开发小白实战手册.md](downloads/ADE-AI协同开发小白实战手册.md) · [templates/提示词卡片.md](templates/提示词卡片.md) · [templates/黑话速查表.md](templates/黑话速查表.md)
 

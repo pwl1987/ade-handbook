@@ -815,7 +815,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
     (function () {
       'use strict';
 
-      const SEARCH_INDEX = ${JSON.stringify(searchIndexData)};
+      const SEARCH_INDEX = ${JSON.stringify(searchIndexData).replace(/</g, '\\u003c')};
       let storageAvailable = true;
       const store = {
         get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (_) { storageAvailable = false; return fb; } },
