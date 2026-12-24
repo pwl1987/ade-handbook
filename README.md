@@ -1,10 +1,12 @@
-# ADE 中文 AI 协同开发百科全书（V5.0）
+# ADE 中文 AI 协同开发百科全书（V5.1）
 
-> **定位**：面向人的中文 AI 协同开发百科全书（Diátaxis 四象限 · 绿地/棕地双路线 · 26 主题全覆盖 · 四宿主零占位符速查 · 可运行实战案例）。人工策划审定，禁止未经审核的动态知识自动覆盖。
+> **定位**：面向人的中文 AI 协同开发百科全书（Diátaxis 四象限 · 绿地/棕地双路线 · 34 章 · 60 条通用指令（不要求安装 Skill） · 可运行实战案例）。人工策划审定，禁止未经审核的动态知识自动覆盖。
 
 ## 在线工作台
 
-**[打开 GitHub Pages 工作台](https://pwl1987.github.io/ade-handbook/)**（支持 6 大场景包一键复制整套、无 JS 静态完整阅读、`⌘K` / `/` 全局检索、双向互链术语词典与明暗主题切换）。
+**[打开 GitHub Pages 工作台](https://pwl1987.github.io/ade-handbook/)**（支持 10 条场景路线与按需复制、三档阅读字号、无 JS 静态完整阅读、`⌘K` / `/` 全局检索、双向互链术语词典与明暗主题切换）。
+
+普通对话可直接使用指令；无须安装任何 Skill。路线只提供候选步骤，不扩大授权。
 
 ## 单一真源流水线（`content/` → 产物）
 
@@ -14,9 +16,9 @@ node scripts/verify.mjs   # 运行 7 层门禁校验（真源一致、零【】�
 ```
 
 - **真源目录（只改这里）**：
-  - [content/meta.json](content/meta.json) —— v5.0.0 元数据、6 大场景路由包、四宿主差异对照表与实测状态
-  - [content/chapters.json](content/chapters.json) —— 26 章系统百科全书（Diátaxis 四象限 × 绿地/棕地双路线 × 11 要素）
-  - [content/solutions.json](content/solutions.json) —— 28 条零占位符四段式解法（日常开发 11 · Agent 自身问题 8 · 上手配置 4 · 质量与进阶 5）
+  - [content/meta.json](content/meta.json) —— v5.1.0 元数据、10 条场景路线、四宿主差异对照表与实测状态
+  - [content/chapters.json](content/chapters.json) —— 34 章系统百科全书（Diátaxis 四象限 × 绿地/棕地双路线 × 操作与验证要素）
+  - [content/solutions.json](content/solutions.json) —— 60 条可复制通用指令：覆盖技术选型、UI/UX、功能测试、规则与文档治理、项目整理、重构和部署；未逐宿主实测
   - [content/glossary.json](content/glossary.json) —— 24 条双向互链术语词典
 - **可运行实战案例与练习包**：
   - [examples/greenfield-taskboard/](examples/greenfield-taskboard/README.md) —— 绿地全栈任务清单案例（4 组测试实测通过）

@@ -24,11 +24,16 @@ for (const [relPath, expectedContent] of Object.entries(expected)) {
 }
 
 // 2. 零【】占位符强制门禁
+for (const [label, entries] of [['solutions', sources.solutions], ['chapters', sources.chapters], ['glossary', sources.glossary], ['scenarios', sources.meta.scenarios]]) {
+  assert(entries.every(e => (typeof e.id === 'string' || Number.isInteger(e.id)) && /^[a-z0-9-]+$/.test(String(e.id))), `Invalid ID in ${label}`);
+  assert(new Set(entries.map(e => e.id)).size === entries.length, `Duplicate ID in ${label}`);
+}
 for (const s of sources.solutions) {
+  assert(typeof s.prompt === 'string' && s.prompt.trim().length > 0, `Missing prompt: ${s.id}`);
   assert(!s.prompt.includes('【') && !s.prompt.includes('】'), `Solution ${s.id} prompt still contains 【】 placeholder`);
 }
 
-// 2B. 26 主题百科全书完整性与 11 要素结构门禁
+// 2B. 百科全书完整性与 11 要素结构门禁
 assert(Array.isArray(sources.chapters) && sources.chapters.length >= 26, 'Expected at least 26 encyclopedia chapters');
 for (const ch of sources.chapters) {
   for (const field of ['what', 'why', 'whenToUse', 'whenNotToUse', 'toolChoice', 'commands', 'expectedResult', 'verification', 'alternatives']) {

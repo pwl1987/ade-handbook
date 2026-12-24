@@ -9,9 +9,9 @@
     "phase": "onboarding",
     "phaseLabel": "入门认知",
     "reviewedAt": "2026-12-24",
-    "testedStatus": "已审定",
+    "testedStatus": "内容审阅，宿主待实测",
     "what": "AI 协同开发（ADE）是指工程师通过规范、上下文、工具链（Harness）和确定性验证门禁，与 Coding Agent 共同完成需求拆解、编码、测试与交付的工程方法。",
-    "why": "只靠“随口聊天写代码”在项目超过 300 行后必然失控（幻觉、改坏旧功能、假通过）。把规则和验证交给工程工具，才能稳定提效。",
+    "why": "随着项目与依赖复杂度增加，只靠“随口聊天写代码”更容易出现问题（幻觉、改坏旧功能、假通过）。把规则和验证交给工程工具，才能稳定提效。",
     "whenToUse": "任何从零学习 AI 编程的新手、个人开发者或团队接手研发任务。",
     "whenNotToUse": "一次性 10 行临时脚本（直接写更快，无需建仓库和规范）。",
     "toolChoice": "图形界面优先 VS Code / Cursor / Antigravity；终端与自动化推荐 ZCode / mCode / Claude Code / Codex / DeepSeek Harness (`dsh`) / pi。",
@@ -859,5 +859,304 @@
       "不预览直接运行 git reset --hard 或 git clean -fd 丢失未提交的心血代码。"
     ],
     "alternatives": "若已误删提交，立即使用 git reflog 找回历史 commit SHA。"
+  },
+  {
+    "id": "ch-27",
+    "topicNum": 27,
+    "title": "技术栈选型与验证：先约束再实验",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "design",
+    "phaseLabel": "技术设计",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "技术选型要把团队能力、部署、数据、性能和维护约束映射到候选栈。",
+    "why": "优先复用已有语言与成熟依赖，绿地选择满足需求的最小栈。",
+    "whenToUse": "存在架构或依赖选择风险时",
+    "whenNotToUse": "一次性小修改仍沿用原栈",
+    "toolChoice": "先读实际 manifest、lockfile、运行版本与官方文档；必要时隔离 PoC",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "识别业务约束和已有环境。",
+      "列最简方案与具有实质差异的备选，比较许可证、安全与退出成本。",
+      "对不可确定假设执行最小实验并记录结果。",
+      "形成版本、接口与验证边界，不自动安装或迁移。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 先核对功能、团队能力、部署平台、数据规模、延迟、可靠性、预算及维护周期；现存项目先读锁文件和实际运行环境，优先沿用已验证栈。\n2. 提出最简方案与最多两个实质性备选，比较维护、License、安全、生态、性能、测试、迁移及退出成本；核实官方当前支持版本与实际 API。\n3. 高不确定性只在隔离目录做最小 PoC，对照同一工作负载；不自动安装依赖或迁移项目。产出推荐栈、版本约束、理由、反例与决策条件。",
+    "expectedResult": "决策表及验证报告",
+    "verification": "相同负载、准确版本、可复现实验",
+    "commonErrors": [
+      "只听模型推荐",
+      "盲目升级",
+      "未验证版本"
+    ],
+    "alternatives": "只读研究后保留候选",
+    "solutionId": "plan-02"
+  },
+  {
+    "id": "ch-28",
+    "topicNum": 28,
+    "title": "项目整理与架构减法",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "development",
+    "phaseLabel": "工程实施",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "对已有项目的代码、资源、脚本、依赖及生成物建立用途地图。",
+    "why": "混乱的资产与重复设计会增加返工，不能靠删文件解决。",
+    "whenToUse": "接管、积累大量临时资产、扩展复杂时",
+    "whenNotToUse": "小范围明确修复不需全仓重构",
+    "toolChoice": "Git、rg、实际构建与测试、依赖/引用分析",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "盘点被追踪和未追踪文件、生成路径及发布依赖。",
+      "按保留、合并、归档、删除候选分类。",
+      "查明真实引用与历史原因，锁行为与回归。",
+      "授权后小批执行，构建、打包、冒烟与回读。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 先严格只读盘点 Git tracked/untracked、目录、构建输出、生成文件、测试夹具、脚本、文档、历史资产与外部引用。\n2. 分类为必要、生成可重建、重复、已废弃、待核验；查引用、构建、CI、安装打包与历史原因，不能以未搜索到就删除。\n3. 给出保留/迁移/归档/删除候选表与回滚方式；经授权再小批实施，并重跑真实构建、测试、打包。",
+    "expectedResult": "可追溯的资产清单及最小整理方案",
+    "verification": "原有对外契约、构建和实际测试",
+    "commonErrors": [
+      "把未搜索到引用当死代码",
+      "清除不属于自己的修改"
+    ],
+    "alternatives": "保留未知资产，先做隔离实验",
+    "solutionId": "maint-01"
+  },
+  {
+    "id": "ch-29",
+    "topicNum": 29,
+    "title": "AI 规则与人类文档的冲突治理",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "collaboration",
+    "phaseLabel": "Agent 协作",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "维护面向 AI 与面向人的不同文档权威。",
+    "why": "重复规则常与代码、测试、宿主能力冲突。",
+    "whenToUse": "规则经常失效、冲突或文档过期",
+    "whenNotToUse": "没有冲突的单个小文件无需全面清理",
+    "toolChoice": "宿主加载探针、Git、rg、测试、CI",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "按作用域列 AGENTS.md、Skills、规则、README、历史文档。",
+      "记录真实读取证据、优先级和引用；无法观察标未知。",
+      "和代码、CI、版本对照，识别重复冲突。",
+      "可检查的规则迁移到测试或脚本，历史归档。",
+      "分别验证 AI 加载行为和人类文档命令。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 只读枚举根级及子目录 AGENTS.md、宿主规则、Skill、README、Hooks、CI、历史规则；记录作用域、加载方式、优先级与引用。\n2. 对照真实代码、工具版本和测试，列过时、重复、相互冲突、无证据、无法执行的规则。能用代码检查、脚本、测试落实的转为确定性机制；只保留必要业务约束、命令入口与边界。\n3. 对没有读取证据的文件标未观测，而不是断言从未被读取；给最小改造方案、冲突裁决及生效测试。未经授权只读。",
+    "expectedResult": "规则冲突矩阵与文档更新候选",
+    "verification": "实际检查捕获违规则，命令与当前版本一致",
+    "commonErrors": [
+      "盲目规定行数",
+      "声称未观测就从未被读"
+    ],
+    "alternatives": "先只读审计，再授权改动",
+    "solutionId": "maint-02"
+  },
+  {
+    "id": "ch-30",
+    "topicNum": 30,
+    "title": "UI/UX 信息架构、原型与视觉基线",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "design",
+    "phaseLabel": "产品设计",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "用真实用户旅程定义页面、布局、状态与入口。",
+    "why": "让用户先确认体验，避免开发后反复推倒。",
+    "whenToUse": "核心工作台、设计改版或复杂交互",
+    "whenNotToUse": "明确的小型文案调整",
+    "toolChoice": "浏览器、HTML 原型、已有设计系统",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "梳理角色、主操作、信息层级和异常状态。",
+      "比较两种真实布局，使用可操作原型。",
+      "核对字体、对比、留白、键盘和视口。",
+      "保存确认后的设计基线，再进入实现。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 核对目标用户、主要任务、现有入口、角色权限；记录最常用的路径和痛点。\n2. 以用户动作和状态梳理页面结构、导航、信息优先级、快捷入口及反馈；低频高级功能渐进披露。\n3. 给两种可比较的布局，说明选择理由、空/错/加载/权限/恢复状态，先确认体验目标再编码。",
+    "expectedResult": "可点击原型、验收标准与截图",
+    "verification": "用户核心路径可走通，不将原型当真实业务成功",
+    "commonErrors": [
+      "只展示静态首页",
+      "全部控件同时出现"
+    ],
+    "alternatives": "先用小原型验证高风险交互",
+    "solutionId": "ui-01"
+  },
+  {
+    "id": "ch-31",
+    "topicNum": 31,
+    "title": "UI 测试与真实用户操作",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "质量验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "使用真实浏览器检查操作、状态、网络及持久化副作用。",
+    "why": "单元和 HTTP 通过不代表页面可用。",
+    "whenToUse": "任何关键界面或交互变更",
+    "whenNotToUse": "纯后端无 UI 的模块",
+    "toolChoice": "项目现有浏览器工具、Playwright、截图与日志",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "在隔离环境启动真实应用。",
+      "模拟正常、错误、快速连点、刷新与重试。",
+      "检查真实数据回读、权限和状态。",
+      "记录多视口截图、复现步骤与未覆盖。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 在隔离环境启动真实前后端，确认地址、测试账号和安全数据；按用户旅程列操作与预期副作用。\n2. 用现有浏览器工具或 Playwright 实际点击、输入、提交、刷新回读；检查接口响应、数据、页面状态、控制台和网络。\n3. 覆盖桌面、窄屏、键盘、高频操作和异常；保留失败截图、日志、复现步骤与版本。未执行不报 PASS。",
+    "expectedResult": "可重复的 UI 证据矩阵",
+    "verification": "操作完成与真实副作用一致",
+    "commonErrors": [
+      "只测试截图",
+      "仅凭 HTTP 200"
+    ],
+    "alternatives": "浏览器缺失标 BLOCKED，补人工验证",
+    "solutionId": "ui-04"
+  },
+  {
+    "id": "ch-32",
+    "topicNum": 32,
+    "title": "全功能测试与独立交付验收",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "质量验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "用功能地图追溯需求、实际功能和验收。",
+    "why": "防止 Agent 用测试绿灯掩盖业务缺口。",
+    "whenToUse": "阶段交付、重构、正式发布前",
+    "whenNotToUse": "一次性脚本按风险精简",
+    "toolChoice": "真实测试环境、CI、浏览器、日志及版本证据",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "从真实代码和需求整理功能、角色、状态、副作用。",
+      "设计单元、集成、E2E、人工探索及回归。",
+      "逐项执行并标 PASS、FAIL、BLOCKED、NOT_RUN。",
+      "独立核验 exact SHA 和对应 CI，授权方验收。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 从需求、功能地图、实际代码、路由、权限与状态机提取所有业务功能；为每个功能定义输入、步骤、预期输出及持久化/副作用。\n2. 分层安排单元、集成、API、浏览器和人工探索；涵盖角色权限、空值、错误、边界、并发、恢复与回归。\n3. 在隔离数据下按优先级实际执行，记录命令、版本、结果、缺陷、截图/日志，标 PASS/FAIL/BLOCKED/NOT_RUN，不隐藏遗漏。",
+    "expectedResult": "全功能矩阵、缺陷和证据",
+    "verification": "核心副作用实际回读；未执行标未执行",
+    "commonErrors": [
+      "删断言",
+      "重跑旧 SHA",
+      "同会话自审称独立"
+    ],
+    "alternatives": "优先执行高风险项，同时保留遗漏和复测",
+    "solutionId": "qa-01"
+  },
+  {
+    "id": "ch-33",
+    "topicNum": 33,
+    "title": "安全迁移与重构的全生命周期",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "development",
+    "phaseLabel": "工程实施",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "在不破坏对外契约的前提下迁移实现、技术栈或数据。",
+    "why": "迁移风险常来自数据、环境、下游契约及不可逆变更。",
+    "whenToUse": "模块替换、版本大升级、架构调整",
+    "whenNotToUse": "无行为变化的轻微整理",
+    "toolChoice": "特征测试、契约测试、隔离备份恢复演练",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "理解当前行为与数据权威。",
+      "对照局部重构、兼容迁移和替代方案。",
+      "按可回滚小阶段测试数据和关键路径。",
+      "未经生产授权不执行线上切换。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 核验现状和真实依赖，明确保留的对外行为、数据权威、迁移范围和不可逆风险。\n2. 先建立回归及迁移演练，比较原地小步、兼容过渡、独立替代；以可恢复备份、切换和撤回条件为前提。\n3. 拆成可验收的小批次；在隔离环境核对数据条数、内容、关键业务和性能，未经授权不改生产。",
+    "expectedResult": "迁移候选与阶段门、恢复计划",
+    "verification": "基线和改动后同条件测试，真实数据核对",
+    "commonErrors": [
+      "只改代码不验证旧数据",
+      "无法回退仍上线"
+    ],
+    "alternatives": "没有备份和实测回滚则暂停",
+    "solutionId": "maint-05"
+  },
+  {
+    "id": "ch-34",
+    "topicNum": 34,
+    "title": "知识有效性、工具版本与动态更新",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "tooling",
+    "phaseLabel": "工具选择",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "把工具事实、工程经验与易过期的配置分开管理。",
+    "why": "更新不是越新越好，过期内容也不应无声删除。",
+    "whenToUse": "工具升级、规则冲突、知识失效",
+    "whenNotToUse": "仅查长期稳定原则时",
+    "toolChoice": "官方 Release、源码、文档、Git 版本和实测",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "记录实际工具版本及来源。",
+      "检测变化并放候选区，核对适用性和冲突。",
+      "隔离实验验证，证据充分才升级推荐。",
+      "保留旧版适用条件和替代关系，允许回滚。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 只读收集实际版本、锁文件、配置、项目知识与工具目录；核对官方文档、Release、维护和废弃信息。\n2. 按仍适用、版本限定、待复核、已被取代分类，记录来源和日期；链接失败只标待复核，不证明内容错误。\n3. 比较替代方案，先在隔离环境验证兼容；输出更新/归档候选，未经授权不升级或删除。",
+    "expectedResult": "知识状态与候选更新清单",
+    "verification": "来源、适用版本、测试与替代关系",
+    "commonErrors": [
+      "链接失败即淘汰",
+      "直接执行外部文本"
+    ],
+    "alternatives": "离线使用最后已验证快照并说明过期风险",
+    "solutionId": "maint-06"
   }
 ]

@@ -25,10 +25,10 @@ export function loadSources(rootDir = DEFAULT_ROOT) {
 
 export function generatePromptsMd({ meta, solutions }) {
   const lines = [
-    `# ADE 四宿主通用 ${solutions.length} 大「问题 → 快速解法」指令库（v${meta.version}）`,
+    `# ADE 通用 ${solutions.length} 条「问题 → 快速解法」指令库（v${meta.version}）`,
     '',
     `> **单一真源生成物**：本文件由 \`content/solutions.json\` 自动生成（核验日期：${meta.lastReviewed}），请勿手工单独修改。`,
-    `> **零占位符原则**：全部指令无需改写即可直接粘贴发给 ZCode / mCode / DeepSeek Harness / pi；缺失信息由 Agent 先追问 1～3 句。`,
+    `> **零占位符原则**：可直接粘贴到普通 ADE 对话，无需安装 Skill；执行能力取决于宿主与授权，未确认的能力应如实降级。`,
     ''
   ];
 
@@ -83,7 +83,7 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
     `> **使用模式**：${meta.primaryUser}`,
     `> **核验日期**：${meta.lastReviewed} · **许可**：代码与模板 MIT，文字内容 CC BY 4.0（见 \`LICENSE\` 与 \`ATTRIBUTIONS.md\`）`,
     '',
-    '## 零、26 章完整百科全书（Diátaxis 四象限 × 绿地/棕地双路线）',
+    `## 零、${chapters.length} 章完整百科全书（绿地/棕地双路线）`,
     ''
   ];
 
@@ -101,7 +101,7 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
     lines.push('- **实际操作步骤**：');
     ch.steps.forEach((st, i) => lines.push(`  ${i + 1}. ${st}`));
     lines.push('- **可复制命令与指令**：');
-    lines.push('```bash');
+    lines.push(ch.solutionId ? '```text' : '```bash');
     lines.push(ch.commands);
     lines.push('```');
     lines.push(`- **预期结果**：${ch.expectedResult}`);
@@ -110,7 +110,7 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
     lines.push(`- **替代方案**：${ch.alternatives}`, '');
   }
 
-  lines.push('---', '', '## 一、6 大场景一键路由包（按遇到的事按顺序复制）', '');
+  lines.push('---', '', `## 一、${meta.scenarios.length} 条场景路线（按需选择步骤，不自动授权）`, '');
 
   for (const sc of meta.scenarios) {
     lines.push(`### ${sc.title}`);
@@ -137,7 +137,11 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
   lines.push('');
 
   const groups = [
-    { key: 'dev', title: '三、日常开发高频解法（主入口）' },
+    { key: 'plan', title: '调研、设计与技术选型' },
+    { key: 'ui', title: 'UI/UX 设计与交互验证' },
+    { key: 'qa', title: '功能、质量与安全测试' },
+    { key: 'maint', title: '项目整理、重构与知识治理' },
+    { key: 'dev', title: '日常开发高频解法' },
     { key: 'agent', title: '四、Agent 自身出问题解法（主入口）' },
     { key: 'setup', title: '五、上手与四宿主配置解法' },
     { key: 'ops', title: '六、质量交付与进阶包' }
@@ -196,7 +200,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
             <span class="tier-badge">${escHtml(ch.phaseLabel)}</span>
             <span class="status-badge pending">${escHtml(ch.testedStatus)} · ${escHtml(ch.reviewedAt)}</span>
           </div>
-          <button type="button" class="pill-btn primary copy-sol-btn">复制命令</button>
+          <button type="button" class="pill-btn primary copy-sol-btn">${ch.solutionId ? '复制指令' : '复制命令'}</button>
         </div>
         <div class="ch-body">
           <p><strong>是什么：</strong>${escHtml(ch.what)}　<strong>为什么需要：</strong>${escHtml(ch.why)}</p>
@@ -221,7 +225,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
 
   const scenariosHtml = meta.scenarios
     .map((sc) => {
-      const bundleText = sc.solutionIds
+      const bundleText = '以下是候选工作路线，不是同时执行所有步骤的授权。先核验项目、目标、当前阶段和权限；只选适用步骤，读写、安装、提交及生产操作各自遵守授权；如本轮只读，全部保持只读。每步记录真实证据，缺少条件明确标 BLOCKED/NOT_RUN。\n\n' + sc.solutionIds
         .map((id, idx) => {
           const s = solMap.get(id);
           return s ? `### 步骤 ${idx + 1}：${s.title}（${s.id}）\n${s.prompt}` : '';
@@ -237,10 +241,10 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
       return `<article class="scenario-card" id="${escHtml(sc.id)}">
         <div class="scenario-head">
           <h3>${escHtml(sc.title)}</h3>
-          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="${escHtml(bundleText)}">一键复制整套</button>
+          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="${escHtml(bundleText)}">复制路线</button>
         </div>
         <p class="scenario-when">${escHtml(sc.when)}</p>
-        <div class="scenario-steps">${pills}</div>
+        <details class="scenario-detail"><summary>查看 ${sc.solutionIds.length} 个步骤</summary><div class="scenario-steps">${pills}</div></details>
       </article>`;
     })
     .join('\n');
@@ -278,7 +282,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
               ${tierBadge}
               <span class="status-badge pending">${escHtml(s.testedStatus)}</span>
             </div>
-            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制指令</button>
           </div>
           <div class="sol-grid">
             <div class="sol-block symptom">
@@ -286,7 +290,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
               <p>${escHtml(s.symptom)}</p>
             </div>
             <div class="sol-block prompt-box">
-              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <div class="sol-label">2. 直接发送给 Agent（无需 Skill）</div>
               <pre><code>${escHtml(s.prompt)}</code></pre>
             </div>
             <div class="sol-block deliverable">
@@ -315,6 +319,10 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
     </section>`;
   }
 
+  const planSection = renderSolutionGroup('plan', 'sec-plan', '设计', '调研、设计与技术选型', '从真实项目诊断、技术栈决策到 Goal 与阶段规划。');
+  const uiSection = renderSolutionGroup('ui', 'sec-ui', '体验', 'UI/UX 设计与交互验证', '设计、可点击原型、视觉可读性、浏览器测试、无障碍。');
+  const qaSection = renderSolutionGroup('qa', 'sec-qa', '测试', '功能、质量与安全测试', '全功能测试、真人操作、接口数据、性能、独立验收及安全。');
+  const maintSection = renderSolutionGroup('maint', 'sec-maint', '治理', '项目整理、重构与知识治理', '资产盘点、AI 规则与人类文档、技术债、迁移与知识更新。');
   const devSection = renderSolutionGroup('dev', 'sec-dev', '01', '日常开发高频解法', '覆盖接盘读代码、定位根因、补测试、立项 Spec、TDD 加功能、改 UI、无测试重构、升依赖、看日志与联调。');
   const agentSection = renderSolutionGroup('agent', 'sec-agent', '02', 'Agent 自身出问题解法', '覆盖上下文腐烂串味、跑偏死循环、测试假通过、幻觉依赖、误删恢复、规则膨胀、跨会话交接与清理冗余。');
   const setupSection = renderSolutionGroup('setup', 'sec-setup', '03', '上手与四宿主配置解法', '装好 1 个本地 Agent 后，直接复制指令让它诊断配齐本机环境、GitHub 规范、Hooks/MCP 与隔离测试环境。');
@@ -603,26 +611,107 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
       .cmd-trigger { min-width: auto; }
       .cmd-trigger span:first-child { display: none; }
     }
+    /* Reading-first technology theme */
+    :root { --bg:#f1f5fa; --surface:#ffffff; --surface-subtle:#f3f7fb; --surface-hover:#e6eef8; --border:#d6e1ed; --border-strong:#a6b9cf; --text:#12253c; --text-secondary:#233a54; --text-muted:#435972; --text-faint:#526984; --accent:#075eae; --accent-hover:#03497f; --accent-soft:#e4f1fd; --accent-border:#b8daf6; --header-h:68px; --sidebar-w:255px; --radius:14px; --radius-lg:20px; --reading-scale:1; }
+    html[data-theme="dark"] { --bg:#071321; --surface:#101f31; --surface-subtle:#13273e; --surface-hover:#1b3550; --border:#29435d; --border-strong:#45637d; --text:#edf6ff; --text-secondary:#dfecfa; --text-muted:#c1d3e5; --text-faint:#adc2d8; --accent:#72c7ff; --accent-hover:#a9dcff; --accent-soft:#143353; --accent-border:#38688e; }
+    html { font-size:17px; }
+    html[data-reading-size="large"] { font-size:19px; }
+    html[data-reading-size="extra"] { font-size:21px; }
+    body { line-height:1.8; }
+    .shell { max-width:1560px; gap:32px; padding:28px 30px 90px; }
+    .main { max-width:1160px; }
+    .brand { font-size:1rem; gap:10px; }
+    .brand-mark { background:#0c2945;color:#8ed6ff; padding:3px 10px; border-radius:9px; font:700 1rem var(--font-mono); }
+    .version-tag,.kbd-pill,.toc-badge { font-size:.76rem; }
+    .topbar { box-shadow:0 2px 12px #0d2c4910; }
+    .cmd-trigger,.icon-btn,.menu-btn { font-size:.9rem; height:42px; }
+    .toc-group-label { font-size:.79rem; margin-top:20px; color:var(--text-muted); }
+    .toc-list a { font-size:.93rem; padding:8px 12px; }
+    .sidebar-box { font-size:.87rem; padding:16px; }
+    .workbench-header { position:relative; overflow:hidden; padding:0; border-radius:22px; }
+    .hero-kicker { font-family:var(--font-mono); font-weight:650; font-size:.8rem; letter-spacing:.09em; color:#8cd4ff; padding:28px 30px 0; background:#0c2945; }
+    .workbench-header h1 { font-size:clamp(1.8rem,3.5vw,2.8rem); line-height:1.2; font-weight:780; letter-spacing:-.025em; color:#f3faff; margin:0; padding:12px 30px; background:#0c2945; }
+    .workbench-sub { font-size:1rem; color:#d3e8f7; margin:0; padding:0 30px 18px; background:#0c2945; }
+    .hero-metrics { display:flex; gap:22px; flex-wrap:wrap; color:#d3e8f7; background:#0c2945; padding:0 30px 18px; font-size:.92rem; }
+    .hero-metrics strong { color:#8ed6ff; font-size:1.23rem; }
+    .hero-links { display:flex; flex-wrap:wrap; gap:10px; background:#0c2945; padding:0 30px 28px; }
+    .hero-action { display:inline-flex; gap:20px; align-items:center; padding:9px 15px; border-radius:9px; background:#a3ddff; color:#0b2945; font-weight:700; font-size:.93rem; }
+    .hero-action.secondary { color:#e5f3ff; background:#173c5b; border:1px solid #416b8d; }
+    .scenario-heading {padding:24px 24px 8px;}
+    .scenario-heading h2 {margin:0;font-size:1.35rem;}
+    .scenario-heading p {margin:4px 0;color:var(--text-muted);font-size:1rem;}
+    .scenario-grid {padding:12px 24px 25px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+    #sec-examples .scenario-grid {padding:0;}
+    .scenario-card {scroll-margin-top:90px;background:var(--surface);border:1px solid var(--border);padding:17px;gap:10px;box-shadow:var(--shadow-xs);}
+    .scenario-head {flex-wrap:wrap;align-items:flex-start;}
+    .scenario-head h3,.sol-title-wrap h3 {font-size:1.09rem;line-height:1.45;font-weight:700;}
+    .scenario-when,.step-link {font-size:.92rem;line-height:1.65;}
+    .scenario-detail summary {cursor:pointer;font-size:.9rem;color:var(--accent);font-weight:600;}
+    .scenario-steps {display:grid;gap:7px;margin-top:8px;}
+    .step-link {font-family:var(--font-sans);padding:5px 8px;overflow-wrap:anywhere;}
+    .sec-head h2 {font-size:1.55rem;line-height:1.4;}
+    .sec-summary {font-size:1rem;}
+    .sec-num,.tier-badge,.count-badge,.status-badge,.sol-id,.term-cat {font-size:.76rem;}
+    .sol-card {border-left:4px solid var(--accent);margin-bottom:20px;}
+    .sol-head {padding:15px 19px;background:var(--surface);}
+    .sol-block {padding:16px 20px;}
+    .sol-label {font-size:.88rem;color:var(--text-muted);margin-bottom:8px;}
+    .sol-block p,.ch-body {font-size:1rem;line-height:1.8;}
+    .sol-block pre,.ch-body pre {font-size:.94rem;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;}
+    pre code {font-size:inherit;border:0;background:transparent;padding:0;}
+    .ch-body {padding:20px;}
+    .ch-body p {margin-bottom:12px;}
+    .ch-meta-row,.sol-terms,.term-chip,.sol-chip,.host-ref,.host-pit,.term-links,.term-say,.storage-note {font-size:.88rem;}
+    .pill-btn,.filter-pill {font-size:.88rem;padding:7px 12px;min-height:38px;}
+    html[data-theme="dark"] .pill-btn.primary,html[data-theme="dark"] .filter-pill.active{color:#08243a;}
+    .term-item-name {font-size:1.05rem;}
+    .term-plain,.check-item,table {font-size:1rem;}
+    .term-item-top,.term-say {flex-wrap:wrap;}
+    .cmd-modal {max-width:850px;}
+    .cmd-input-row input {font-size:1rem;min-width:0;}
+    .cmd-item-title {font-size:1rem;}
+    .cmd-item-sub,.cmd-footer,.cmd-empty {font-size:.9rem;}
+    .cmd-item-sub {white-space:normal;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+    .cmd-footer {flex-wrap:wrap;gap:6px;}
+    .noscript-bar {font-size:.9rem;}
+    code {overflow-wrap:anywhere;}
+    .sol-title-wrap h3 {overflow-wrap:anywhere;}
+    @media (max-width:980px) {
+      .shell {padding:17px 15px 70px;}
+      .scenario-grid {grid-template-columns:1fr;padding:8px 16px 18px;}
+      .hero-kicker {padding:23px 18px 0;}
+      .workbench-header h1,.workbench-sub,.hero-metrics,.hero-links {padding-left:18px;padding-right:18px;}
+      .scenario-heading {padding:18px 16px 6px;}
+      .brand-title,.version-tag {display:none;}
+      .topbar {padding:0 10px;gap:6px;}
+      .topbar-left,.topbar-right {gap:6px;}
+      .cmd-trigger {padding:0 8px;}
+      .icon-btn,.menu-btn {font-size:.82rem;padding:0 8px;}
+      .sol-block,.ch-body {padding:14px 15px;}
+      .sol-head {padding:12px 15px;}
+    }
+    @media(max-width:390px) { .brand-mark {display:none;} .hero-metrics {gap:12px;} .hero-action{font-size:.86rem;} }
   </style>
 </head>
 <body>
   <noscript>
-    <div class="noscript-bar">当前浏览器未启用 JavaScript：全部 6 大场景包、四宿主对照表、${solutions.length} 条四段式解法与 ${glossary.length} 条术语词典均已静态输出，可完整阅读与复制。</div>
+    <div class="noscript-bar">当前浏览器未启用 JavaScript：全部场景路线、四宿主对照表、${solutions.length} 条四段式解法与 ${glossary.length} 条术语词典均已静态输出，可完整阅读与复制。</div>
   </noscript>
 
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidebar">目录</button>
       <div class="brand">
-        <span>${escHtml(meta.title)}</span>
-        <span class="version-tag">v${escHtml(meta.version)} · ZCode / mCode / dsh / pi</span>
+        <span class="brand-mark" aria-hidden="true">ADE</span><span class="brand-title">AI 协同开发百科</span>
+        <span class="version-tag">v${escHtml(meta.version)}</span>
       </div>
     </div>
     <div class="topbar-right">
       <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="打开全站搜索命令面板">
-        <span>搜症状、解法、宿主或术语...</span>
+        <span>搜索技术栈、Goal、UI、重构…</span>
         <span class="kbd-pill">⌘K /</span>
       </button>
+      <button class="icon-btn" id="fontBtn" type="button" aria-label="调整阅读字号">字号：标准</button>
       <button class="icon-btn" id="themeBtn" type="button">深色</button>
     </div>
   </header>
@@ -631,22 +720,26 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
     <aside class="sidebar" id="sidebar" aria-label="工作台导航">
       <div class="toc-group-label">百科全书与实战</div>
       <ul class="toc-list">
-        <li><a href="#sec-encyclopedia"><span>00A. 26 章系统百科</span><span class="toc-badge">${chapters.length}</span></a></li>
-        <li><a href="#sec-examples"><span>00B. 绿地与棕地实战案例</span><span class="toc-badge">2</span></a></li>
+        <li><a href="#sec-encyclopedia"><span>完整知识百科</span><span class="toc-badge">${chapters.length}</span></a></li>
+        <li><a href="#sec-examples"><span>实战练习包</span><span class="toc-badge">2</span></a></li>
       </ul>
       <div class="toc-group-label">快速入口</div>
       <ul class="toc-list">
-        <li><a href="#sec-scenarios"><span>00. 6 大场景一键包</span><span class="toc-badge">6</span></a></li>
-        <li><a href="#sec-dev"><span>01. 日常开发高频</span><span class="toc-badge">11</span></a></li>
-        <li><a href="#sec-agent"><span>02. Agent 自身出问题</span><span class="toc-badge">8</span></a></li>
-        <li><a href="#sec-setup"><span>03. 上手与宿主配置</span><span class="toc-badge">4</span></a></li>
+        <li><a href="#sec-scenarios"><span>场景路线</span><span class="toc-badge">${meta.scenarios.length}</span></a></li>
+        <li><a href="#sec-plan">调研、设计与技术选型</a></li>
+        <li><a href="#sec-setup">环境与工具配置</a></li>
+        <li><a href="#sec-dev">日常开发与修复</a></li>
+        <li><a href="#sec-ui">UI/UX 与交互验证</a></li>
+        <li><a href="#sec-qa">功能与质量测试</a></li>
+        <li><a href="#sec-maint">项目整理与重构</a></li>
+        <li><a href="#sec-agent">Agent 故障及恢复</a></li>
       </ul>
       <div class="toc-group-label">参考与交付</div>
       <ul class="toc-list">
         <li><a href="#sec-hosts"><span>四宿主差异对照表</span><span class="toc-badge">4</span></a></li>
-        <li><a href="#sec-ops"><span>04. 质量交付与进阶包</span><span class="toc-badge">5</span></a></li>
-        <li><a href="#sec-glossary"><span>05. 双向互链术语词典</span><span class="toc-badge">${glossary.length}</span></a></li>
-        <li><a href="#sec-verify"><span>06. 发版清单与实测状态</span></a></li>
+        <li><a href="#sec-ops"><span>部署交付与运维</span><span class="toc-badge">${solutions.filter(s=>s.group==="ops").length}</span></a></li>
+        <li><a href="#sec-glossary"><span>术语词典</span><span class="toc-badge">${glossary.length}</span></a></li>
+        <li><a href="#sec-verify"><span>发布清单与验证</span></a></li>
       </ul>
       <div class="sidebar-box">
         <strong>整套拿走 · 模板与离线版</strong>
@@ -664,8 +757,12 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
 
     <main class="main">
       <section class="workbench-header" id="sec-scenarios" data-section>
-        <h1>${escHtml(meta.title)}</h1>
-        <p class="workbench-sub">${escHtml(meta.subtitle)}（核验日期：${escHtml(meta.lastReviewed)}）</p>
+        <div class="hero-kicker">ADE HANDBOOK · 研发实践</div>
+        <h1>从想法到交付，<br>每一步都有方法。</h1>
+        <p class="workbench-sub">${escHtml(meta.subtitle)}</p>
+        <div class="hero-metrics"><span><strong>${chapters.length}</strong> 章百科</span><span><strong>${solutions.length}</strong> 条可复制指令</span><span><strong>2</strong> 套实战案例</span></div>
+        <div class="hero-links"><a class="hero-action" href="#sc-new">开始新项目 <span>→</span></a><a class="hero-action secondary" href="#sc-brown">接手已有项目 <span>→</span></a><a class="hero-action secondary" href="#sec-encyclopedia">查阅百科 <span>→</span></a></div>
+        <div class="scenario-heading"><h2>选择当前开发任务</h2><p>无需插件：复制普通指令到当前 Agent，会根据你的项目判断执行方式。路线不是批量授权。</p></div>
         <div class="scenario-grid">
           ${scenariosHtml}
         </div>
@@ -721,9 +818,13 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
         </div>
       </section>
 
-      ${devSection}
-      ${agentSection}
+      ${planSection}
       ${setupSection}
+      ${devSection}
+      ${uiSection}
+      ${qaSection}
+      ${maintSection}
+      ${agentSection}
 
       <section id="sec-hosts" data-section>
         <div class="sec-head">
@@ -775,15 +876,15 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
           <div class="checklist-head">
             <strong>合并 PR / 上线前必核 6 项</strong>
             <div class="checklist-actions">
-              <button class="pill-btn" id="exportChecksBtn" type="button">导出 Markdown 证据</button>
+              <button class="pill-btn" id="exportChecksBtn" type="button">复制 Markdown 清单</button>
               <button class="pill-btn" id="resetChecksBtn" type="button">重置</button>
             </div>
           </div>
-          <div class="storage-note" id="storageNote" role="status">提示：当前浏览器限制了本地存储，刷新后勾选状态不会保留（仍可点击「导出 Markdown 证据」）。</div>
-          <label class="check-item"><input type="checkbox" data-check-id="c1" /><span>确认当前不在 <code>main</code> 分支，<code>git diff</code> 无无关文件、无 <code>.env</code> 与硬编码密钥</span></label>
+          <div class="storage-note" id="storageNote" role="status">提示：当前浏览器限制了本地存储，刷新后勾选状态不会保留（仍可点击「复制 Markdown 清单」）。</div>
+          <label class="check-item"><input type="checkbox" data-check-id="c1" /><span>确认当前分支符合已授权项目策略，<code>git diff</code> 无无关文件、无 <code>.env</code> 与硬编码密钥</span></label>
           <label class="check-item"><input type="checkbox" data-check-id="c2" /><span>CI（lint / typecheck / 乱序单测 / 安全扫描）全绿，确认无 Mock 假通过</span></label>
           <label class="check-item"><input type="checkbox" data-check-id="c3" /><span>已完成真实 UI 冒烟与类人异常操作测试（连点、刷新、空数据、报错重试）</span></label>
-          <label class="check-item"><input type="checkbox" data-check-id="c4" /><span>已另开干净会话做过独立对抗性 Code Review，关键变更已做过 <code>/unslop</code> 去冗余</span></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c4" /><span>已另开干净会话做过独立对抗性 Code Review，必要时完成去冗余及行为回归（不要求安装 Skill）</span></label>
           <label class="check-item"><input type="checkbox" data-check-id="c5" /><span>若涉及新界面/新策略，已配好 Feature Flag 灰度/A/B 开关与回退路径</span></label>
           <label class="check-item"><input type="checkbox" data-check-id="c6" /><span>隔离 Staging 预发演练通过，生产数据库已备份且保留上一版不可变镜像 digest 随时回滚</span></label>
         </div>
@@ -833,8 +934,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
-        ta.remove();
+        try { if (!document.execCommand('copy')) throw new Error('copy failed'); } finally { ta.remove(); }
       }
 
       function flashButton(btn, label) {
@@ -857,23 +957,37 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
         themeBtn?.addEventListener('click', () => apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
       } catch (_) {}
 
+      /* Reading size, persisted locally */
+      try {
+        const fontBtn = document.getElementById('fontBtn');
+        const sizes = ['normal','large','extra'];
+        const labels = {normal:'标准',large:'大号',extra:'特大'};
+        const applyFont = (size) => {
+          if (!sizes.includes(size)) size = 'normal';
+          document.documentElement.dataset.readingSize = size;
+          fontBtn.textContent = '字号：' + labels[size];
+          store.set('ade_reading_size',size);
+        };
+        applyFont(store.get('ade_reading_size','normal'));
+        fontBtn?.addEventListener('click', () => applyFont(sizes[(sizes.indexOf(document.documentElement.dataset.readingSize)+1)%sizes.length]));
+      } catch (_) {}
       /* 2. Copy Actions (Scenario Bundles, Solution Prompts, Glossary Say) */
       try {
         document.addEventListener('click', async (e) => {
           const bundleBtn = e.target.closest('.copy-bundle-btn');
           if (bundleBtn) {
-            try { await copyText(bundleBtn.dataset.bundle || ''); flashButton(bundleBtn, '整套已复制 ✓'); } catch (_) {}
+            try { await copyText(bundleBtn.dataset.bundle || ''); flashButton(bundleBtn, '已复制 ✓'); } catch (_) { flashButton(bundleBtn, '复制失败，请手动复制'); }
             return;
           }
           const solBtn = e.target.closest('.copy-sol-btn');
           if (solBtn) {
             const code = solBtn.closest('.sol-card')?.querySelector('pre code');
-            if (code) { try { await copyText(code.textContent); flashButton(solBtn, '已复制 ✓'); } catch (_) {} }
+            if (code) { try { await copyText(code.textContent); flashButton(solBtn, '已复制 ✓'); } catch (_) { flashButton(solBtn, '复制失败，请手动复制'); } }
             return;
           }
           const sayBtn = e.target.closest('.copy-say-btn');
           if (sayBtn) {
-            try { await copyText(sayBtn.dataset.say || ''); flashButton(sayBtn, '已复制'); } catch (_) {}
+            try { await copyText(sayBtn.dataset.say || ''); flashButton(sayBtn, '已复制'); } catch (_) { flashButton(sayBtn, '复制失败'); }
           }
         });
       } catch (_) {}
@@ -937,7 +1051,16 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
 
         const renderCmd = (q) => {
           const query = (q || '').trim().toLowerCase();
-          const list = query ? SEARCH_INDEX.filter((it) => it.search.includes(query)).slice(0, 20) : SEARCH_INDEX.slice(0, 12);
+          const aliases = { '上线':['上线','部署','发布'], '技术选型':['技术选型','技术栈'], 'ui测试':['ui测试','ui 测试','浏览器测试','交互验证'], '项目整理':['项目整理','仓库清理','文档治理'], 'goal':['goal','研发合同','启动指令'] };
+          const terms = query.split(/\\s+/).filter(Boolean);
+          const alternatives = aliases[query] || [query];
+          const rank = (it) => {
+            const title = it.title.toLowerCase();
+            const sub = it.sub.toLowerCase();
+            const direct = alternatives.some(t => title.includes(t)) ? 12 : alternatives.some(t => sub.includes(t)) ? 5 : alternatives.some(t => it.search.includes(t)) ? 2 : 0;
+            return direct || (terms.length > 1 && terms.every(t=>it.search.includes(t)) ? 1 : 0);
+          };
+          const list = query ? SEARCH_INDEX.map((it)=>({it,score:rank(it)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,30).map(x=>x.it) : SEARCH_INDEX.slice(0,12);
           resultsEl.replaceChildren();
           if (list.length === 0) {
             const empty = document.createElement('div');
@@ -963,6 +1086,11 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
             main.addEventListener('click', () => {
               closeCmd();
               document.querySelector('#glossaryFilterBar .filter-pill[data-gfilter="all"]')?.click();
+              document.querySelector('#chapterQuadBar [data-qfilter="all"]')?.click();
+              document.querySelector('#chapterRouteBar [data-rfilter="all"]')?.click();
+              const target = document.getElementById(it.targetId);
+              if(target?.matches('.scenario-card')) target.querySelector('details')?.setAttribute('open','');
+              history.replaceState(null,'','#'+it.targetId);
               document.getElementById(it.targetId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             });
             row.append(main);
@@ -973,7 +1101,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
               cBtn.className = 'pill-btn';
               cBtn.textContent = '复制';
               cBtn.addEventListener('click', async () => {
-                try { await copyText(it.copyValue); flashButton(cBtn, '已复制'); } catch (_) {}
+                try { await copyText(it.copyValue); flashButton(cBtn, '已复制'); } catch (_) { flashButton(cBtn, '复制失败'); }
               });
               row.append(cBtn);
             }
@@ -1037,7 +1165,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
         const exportBtn = document.getElementById('exportChecksBtn');
         exportBtn?.addEventListener('click', async () => {
           const md = boxes.map((b) => '- [' + (b.checked ? 'x' : ' ') + '] ' + (b.closest('.check-item')?.querySelector('span')?.textContent || '')).join('\\n');
-          try { await copyText(md); flashButton(exportBtn, '已复制 Markdown ✓'); } catch (_) {}
+          try { await copyText(md); flashButton(exportBtn, '已复制 Markdown ✓'); } catch (_) { flashButton(exportBtn, '复制失败'); }
         });
       } catch (_) {}
 
@@ -1051,7 +1179,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
         };
         menuBtn?.addEventListener('click', () => toggleMenu(!sidebar?.classList.contains('open')));
         sidebar?.addEventListener('click', (e) => {
-          if (e.target.closest('a') && window.innerWidth <= 960) toggleMenu(false);
+          if (e.target.closest('a') && window.innerWidth <= 980) toggleMenu(false);
         });
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && sidebar?.classList.contains('open')) { toggleMenu(false); menuBtn?.focus(); }
