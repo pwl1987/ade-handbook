@@ -1,0 +1,40 @@
+PASS policy validates, remains simulation-only, and module imports no network API
+PASS fresh state starts empty with only safe preferences and no secrets
+PASS GitHub public read connection grants only minimal requested scopes and is simulated
+PASS invalid targets/scopes/secret fields are rejected; public scope never widens beyond listed scopes
+PASS private gateway is blocked separately and a public connection cannot authorize it
+PASS model connection is only simulated and live compatibility test remains BLOCKED
+PASS read accepts only allowlisted GET paths; POST and traversal never start a request
+PASS simulated 200 stores one SHA/ETag snapshot without retaining credentials
+PASS 401 expires authorization, disconnects only that provider, and purges its snapshot/consent
+PASS 429 preserves connection and previous snapshot, marks retryable, discards partial data
+PASS 503 preserves connection/snapshot as degraded; next 200 replaces snapshot and restores health
+PASS cancelling an in-flight request discards a late response and stores nothing
+PASS outbound consent is denied by default and cannot be granted from the GitHub connection
+PASS outbound simulation needs its own consent, exact destination/model/data range/bytes, and never sends
+PASS revoking outbound consent keeps the connection and read access but blocks sending
+PASS disconnect revokes all connection resources/pending requests, preserves other providers and preferences
+PASS disconnectAll clears every grant/snapshot/consent and keeps non-sensitive preferences
+PASS sanitized audit and summary contain no snapshot payloads or secrets
+
+R31-07 read-only connection simulation: 18 passed, 0 failed
+{
+  "root": "docs/ui-ux-v5.4-r3.1/tests",
+  "simulationOnly": true,
+  "providers": 4,
+  "blockedProviders": [
+    "private-gateway"
+  ],
+  "independentConsents": 4,
+  "simulatedStatusesCovered": [
+    200,
+    401,
+    429,
+    503,
+    499
+  ],
+  "negotiatedLiveSurfaces": [
+    "private-gateway",
+    "model-compatibility-live-test"
+  ]
+}

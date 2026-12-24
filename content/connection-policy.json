@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "ade-readonly-connection-policy",
+  "status": "simulation-only",
+  "providers": [
+    {
+      "id": "github-public",
+      "label": "GitHub 公开仓库只读",
+      "transport": "public-get",
+      "visibility": "public",
+      "methods": ["GET"],
+      "defaultScopes": ["repo:metadata:read"],
+      "allowedScopes": ["repo:metadata:read", "repo:contents:read", "issues:read", "pull_requests:read", "actions:read", "checks:read", "statuses:read"],
+      "pathPrefixes": ["/repos/"],
+      "requires": ["connection"],
+      "liveSecrets": false
+    },
+    {
+      "id": "fxembed-public",
+      "label": "公开来源元数据只读",
+      "transport": "public-get",
+      "visibility": "public",
+      "methods": ["GET"],
+      "defaultScopes": ["public:source:read"],
+      "allowedScopes": ["public:source:read"],
+      "pathPrefixes": ["/2/"],
+      "requires": ["connection"],
+      "liveSecrets": false
+    },
+    {
+      "id": "model-compat-gateway",
+      "label": "模型兼容受控网关",
+      "transport": "controlled-gateway",
+      "visibility": "private-service",
+      "methods": ["GET"],
+      "defaultScopes": ["models:list"],
+      "allowedScopes": ["models:list"],
+      "pathPrefixes": ["/models"],
+      "requires": ["connection", "outbound-consent-for-user-data"],
+      "liveSecrets": false,
+      "compatibilityLiveTest": "separately-authorized-and-not-run"
+    },
+    {
+      "id": "private-gateway",
+      "label": "私库受控网关",
+      "transport": "controlled-gateway",
+      "visibility": "private",
+      "methods": ["GET"],
+      "defaultScopes": [],
+      "allowedScopes": ["repo:metadata:read", "repo:contents:read", "issues:read", "pull_requests:read", "actions:read", "checks:read", "statuses:read"],
+      "pathPrefixes": ["/repos/"],
+      "requires": ["connection", "private-gateway-approval"],
+      "liveSecrets": false,
+      "available": false
+    }
+  ],
+  "consents": [
+    {
+      "id": "connection",
+      "independent": true,
+      "scope": "single-provider-read-only-minimal-scope",
+      "revocable": true
+    },
+    {
+      "id": "outbound",
+      "independent": true,
+      "default": "denied",
+      "scope": "project+model-endpoint+data-range",
+      "requiredFields": ["connectionId", "destination", "modelId", "dataRange", "estimatedBytes", "approvedByUser"],
+      "revocable": true,
+      "secretAllowed": false
+    },
+    {
+      "id": "compatibility-live-test",
+      "independent": true,
+      "scope": "provider+endpoint+model+test-payload",
+      "status": "not-granted-this-round"
+    },
+    {
+      "id": "private-gateway-approval",
+      "independent": true,
+      "scope": "single-owner-or-org+single-repo+minimal-read-permissions",
+      "status": "not-granted-this-round"
+    }
+  ],
+  "failureHandling": {
+    "401": {
+      "code": "AUTH_EXPIRED",
+      "classification": "authentication-invalid",
+      "disconnect": true,
+      "clearSnapshots": true,
+      "clearOutboundConsents": true,
+      "preservePreferences": true,
+      "retryableWithoutNewAuthorization": false
+    },
+    "429": {
+      "code": "RATE_LIMITED",
+      "classification": "rate-limited",
+      "disconnect": false,
+      "preserveConnection": true,
+      "preserveSnapshots": true,
+      "discardPartial": true,
+      "retryable": true
+    },
+    "503": {
+      "code": "UPSTREAM_UNAVAILABLE",
+      "classification": "upstream-unavailable",
+      "disconnect": false,
+      "preserveConnection": true,
+      "preserveSnapshots": true,
+      "discardPartial": true,
+      "retryable": true
+    }
+  },
+  "boundaries": {
+    "simulationOnly": true,
+    "networkCalls": false,
+    "realSecrets": false,
+    "privateRepositoryAccess": false,
+    "chargeableModelCalls": false,
+    "liveCompatibilityTest": false,
+    "destructiveActions": false
+  }
+}
