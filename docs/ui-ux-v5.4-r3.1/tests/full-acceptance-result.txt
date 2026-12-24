@@ -1,0 +1,22 @@
+REAL_BROWSER Chrome/159.0.8154.113 / @d5259508ce2741a8a95a777bc5322901f84ffbf2
+LIMITS: one installed engine; six viewport reflows; no physical device; no real service authorization.
+PASS six viewports x all 20 prototype routes: content rendered, no page overflow, no undefined
+NOTE: 720px viewport is a responsive equivalent, not an OS/browser zoom gesture or WCAG/AA audit.
+PASS 720px equivalent reflow for 200% zoom: all 20 routes render without page overflow
+KEYBOARD_FOCUS {"active":true,"rect":{"x":26,"y":558.296875,"width":197,"height":44,"top":558.296875,"right":223,"bottom":602.296875,"left":26},"text":"AI：未连接"}
+KEYBOARD_AFTER_ENTER route=settings active=<main id="main" tabindex="-1"><div class="crumb">ADE / 连接与安全设置</div><div class="page-head"
+KEYBOARD_TARGETS 26
+PASS real CDP keyboard Tab/Enter reaches visible buttons and Enter opens settings
+PASS storage access denied: theme and favorite still work in-session and report no persistence
+DOWNLOADED ADE-选择配置.json bytes=1033
+LIMITS: only non-sensitive selection config, not complete state or crash recovery.
+PASS export selection config produces a real downloaded JSON file; non-sensitive config round-trips in document
+LIMITS: APIs forced to fail in page; real OS clipboard permission and successful clipboard write are not verified.
+PASS copy failure path is visible and does not claim success (forced denial of both copy APIs)
+NO_JS_PROTOTYPE {"chars":98,"headings":0}
+NO_JS_PRODUCTION {"chars":106680,"headings":275,"links":876}
+PASS no-JS observations are recorded, not promoted into a prototype PASS
+RUNTIME_ERRORS_TO_DATE 0
+PASS blocked network: no external HTTP(S) request emitted by the reviewed prototype interactions
+SUMMARY 8 PASS / 0 FAIL
+VERDICT PASS
