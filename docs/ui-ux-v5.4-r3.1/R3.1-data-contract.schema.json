@@ -1,0 +1,285 @@
+{
+  "contractVersion": "1.0",
+  "modeCapabilities": {
+    "modes": [
+      {"id": "basic", "label": "基础"},
+      {"id": "ai", "label": "AI"},
+      {"id": "github", "label": "GitHub"},
+      {"id": "smart", "label": "综合"}
+    ],
+    "levelEnum": [
+      "available",
+      "degraded",
+      "disabled",
+      "manual",
+      "not-applicable",
+      "mixed",
+      "unspecified"
+    ],
+    "capabilities": [
+      {
+        "id": "requirementDiscovery",
+        "label": "需求发现",
+        "cells": {
+          "basic": {"description": "选项/确定性规则", "level": "unspecified"},
+          "ai": {"description": "加语义追问，用户确认", "level": "unspecified"},
+          "github": {"description": "规则+已授权已读取事实", "level": "unspecified"},
+          "smart": {"description": "综合", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "goal",
+        "label": "Goal",
+        "cells": {
+          "basic": {"description": "同一 schema 确定性生成", "level": "unspecified"},
+          "ai": {"description": "AI 建议不可删字段", "level": "unspecified"},
+          "github": {"description": "可引用固定 SHA", "level": "unspecified"},
+          "smart": {"description": "AI建议+可追溯事实", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "diagnosis",
+        "label": "诊断",
+        "cells": {
+          "basic": {"description": "自查/生成指令，无代码事实", "level": "unspecified"},
+          "ai": {"description": "仅用户提供材料", "level": "unspecified"},
+          "github": {"description": "只读快照与事实", "level": "unspecified"},
+          "smart": {"description": "事实+明确标记推断", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "recommendation",
+        "label": "推荐",
+        "cells": {
+          "basic": {"description": "规则条件", "level": "unspecified"},
+          "ai": {"description": "语义候选+理由", "level": "unspecified"},
+          "github": {"description": "事实与规则", "level": "unspecified"},
+          "smart": {"description": "综合且证据可核对", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "agentFeedback",
+        "label": "Agent反馈",
+        "cells": {
+          "basic": {"description": "生成核验指令", "level": "unspecified"},
+          "ai": {"description": "解释用户材料", "level": "unspecified"},
+          "github": {"description": "核对已获取证据", "level": "unspecified"},
+          "smart": {"description": "交叉核验", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "practiceKnowledge",
+        "label": "实践知识",
+        "cells": {
+          "basic": {"description": "已核准版本", "level": "unspecified"},
+          "ai": {"description": "可选语义匹配", "level": "unspecified"},
+          "github": {"description": "按项目信息匹配", "level": "unspecified"},
+          "smart": {"description": "综合", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "acceptance",
+        "label": "验收",
+        "cells": {
+          "basic": {"description": "用户/外部 Agent 提供实际证据", "level": "unspecified"},
+          "ai": {"description": "辅助判断", "level": "unspecified"},
+          "github": {"description": "核对 SHA/CI 不代签", "level": "unspecified"},
+          "smart": {"description": "辅助核查不代签", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "disconnectedFailure",
+        "label": "未连接/失败",
+        "cells": {
+          "basic": {"description": "无依赖", "level": "unspecified"},
+          "ai": {"description": "禁用实际模型调用、可回规则", "level": "unspecified"},
+          "github": {"description": "无读取权限提示未知/复制指令", "level": "unspecified"},
+          "smart": {"description": "独立降级，不清空目标", "level": "unspecified"}
+        }
+      },
+      {
+        "id": "plainSkill",
+        "label": "普通/Skill",
+        "cells": {
+          "basic": {"description": "普通不依赖 Skill；Skill 可选需核验", "level": "unspecified"},
+          "ai": {"description": "同左", "level": "unspecified", "inherits": "basic"},
+          "github": {"description": "同左", "level": "unspecified", "inherits": "basic"},
+          "smart": {"description": "同左", "level": "unspecified", "inherits": "basic"}
+        }
+      }
+    ]
+  },
+  "diagnosis": {
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "fact", "source"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "fact": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "sha": {"type": "string", "minLength": 1},
+          "date": {"type": "string", "minLength": 1},
+          "coverage": {"type": "string", "minLength": 1},
+          "status": {"enum": ["已证实", "部分证实", "未知", "存在冲突"]}
+        }
+      }
+    },
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "inference", "rule", "evidenceIds"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "inference": {"type": "string", "minLength": 1},
+          "rule": {"type": "string", "minLength": 1},
+          "evidenceIds": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1},
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "confidence": {"type": "number"}
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "unknown", "reason"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "unknown": {"type": "string", "minLength": 1},
+          "reason": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "recommendation"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "recommendation": {"type": "string", "minLength": 1},
+          "solutionId": {"type": "string", "minLength": 1},
+          "evidenceIds": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1},
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  },
+  "objectTypes": {
+    "chapter": {
+      "purpose": "解释可独立阅读、适用/不适用与可核验步骤的知识单元",
+      "granularity": "按主题成章；稳定 ID（现有 ch-01…ch-46）",
+      "executable": false,
+      "typicalFields": [
+        "id",
+        "title",
+        "quadrant",
+        "quadrantLabel",
+        "projectType",
+        "phase",
+        "phaseLabel",
+        "testedStatus",
+        "what",
+        "why",
+        "whenToUse",
+        "whenNotToUse",
+        "toolChoice",
+        "steps",
+        "commands",
+        "expectedResult",
+        "verification",
+        "commonErrors",
+        "alternatives",
+        "officialSources"
+      ],
+      "navigationRole": "知识百科、主题深链接与章节内容；不直接执行"
+    },
+    "solution": {
+      "purpose": "给出解决问题的方法/工作流、可复制指令与交付物",
+      "granularity": "按单条问题或任务组织；稳定 ID（现有 95 条），可关联术语与宿主",
+      "executable": false,
+      "typicalFields": [
+        "id",
+        "group",
+        "groupLabel",
+        "tier",
+        "title",
+        "symptom",
+        "tags",
+        "hosts",
+        "testedStatus",
+        "prompt",
+        "deliverable",
+        "fallback",
+        "relatedTerms"
+      ],
+      "navigationRole": "指令库、工作台推荐与解法详情；由用户或外部 Agent 使用，不自动执行"
+    },
+    "skill": {
+      "purpose": "宿主可加载的工程能力，以实际支持、安装和加载使用为准",
+      "granularity": "按单个可加载能力候选组织；现有 pstackSkills 只是候选映射清单",
+      "executable": true,
+      "typicalFields": [
+        "name",
+        "purpose",
+        "solutionId",
+        "host",
+        "testedStatus"
+      ],
+      "navigationRole": "工具与安装教程、宿主适配入口；仅作能力候选，不自动安装，不假定已加载"
+    },
+    "tool": {
+      "purpose": "外部软件或服务，作为可选手段供核验与安装参考",
+      "granularity": "按单个外部工具/服务或宿主工具条目组织；现有 toolkit 条目含名称、来源、用途、安装说明与关联指令",
+      "executable": false,
+      "typicalFields": [
+        "name",
+        "url",
+        "purpose",
+        "setup",
+        "ids"
+      ],
+      "navigationRole": "工具与安装教程、工程图谱；仅参考和复制核验指令，不实际安装或执行"
+    },
+    "source": {
+      "purpose": "引用与证据来源，支持追溯、适用边界和时效判断",
+      "granularity": "按单条引用或来源组织；现有来源无稳定 ID，SRC-01…18 仅为候选映射",
+      "executable": false,
+      "typicalFields": [
+        "id",
+        "title",
+        "url",
+        "author",
+        "date",
+        "verifiedAt",
+        "evidenceLevel",
+        "license",
+        "applicability",
+        "contentVersion"
+      ],
+      "navigationRole": "来源与证据追溯入口；不自动进入推荐，不自动修改已签合同或核心规则"
+    }
+  },
+  "statusEnums": {
+    "evidence": ["已证实", "部分证实", "未知", "存在冲突"],
+    "verification": ["通过", "失败", "未测试", "阻塞", "不适用"],
+    "knowledge": ["候选", "已审核", "已发布", "已淘汰"],
+    "runtime": ["未连接", "连接中", "已连接", "异常", "演示"]
+  }
+}
