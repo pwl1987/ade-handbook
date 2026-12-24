@@ -11,7 +11,16 @@
       "plan-01",
       "plan-02",
       "plan-04",
-      "setup-05"
+      "setup-05",
+      "plan-08",
+      "plan-09",
+      "plan-10",
+      "plan-11",
+      "plan-12",
+      "plan-13",
+      "plan-14",
+      "plan-15",
+      "plan-16"
     ]
   },
   {
@@ -28,7 +37,16 @@
       "plan-07",
       "maint-01",
       "maint-05",
-      "maint-07"
+      "maint-07",
+      "plan-08",
+      "plan-09",
+      "plan-10",
+      "plan-11",
+      "plan-12",
+      "plan-13",
+      "plan-14",
+      "plan-15",
+      "plan-16"
     ]
   },
   {
@@ -99,7 +117,10 @@
       "maint-03",
       "maint-07",
       "setup-06",
-      "setup-07"
+      "setup-07",
+      "agent-09",
+      "agent-10",
+      "agent-11"
     ]
   },
   {
@@ -111,7 +132,10 @@
     "relatedSolutions": [
       "agent-01",
       "agent-07",
-      "agent-02"
+      "agent-02",
+      "agent-09",
+      "agent-10",
+      "agent-11"
     ]
   },
   {
@@ -161,7 +185,11 @@
       "ui-02",
       "qa-03",
       "maint-04",
-      "ops-09"
+      "ops-09",
+      "ui-06",
+      "ui-07",
+      "ui-08",
+      "ui-09"
     ]
   },
   {
@@ -270,7 +298,12 @@
       "qa-06",
       "ops-06",
       "ops-07",
-      "ops-08"
+      "ops-08",
+      "qa-07",
+      "qa-08",
+      "qa-09",
+      "qa-10",
+      "qa-11"
     ]
   },
   {
@@ -283,7 +316,12 @@
       "ops-02",
       "qa-01",
       "qa-02",
-      "qa-04"
+      "qa-04",
+      "qa-07",
+      "qa-08",
+      "qa-09",
+      "qa-10",
+      "qa-11"
     ]
   },
   {
@@ -315,7 +353,11 @@
       "ui-02",
       "ui-03",
       "ui-04",
-      "ui-05"
+      "ui-05",
+      "ui-06",
+      "ui-07",
+      "ui-08",
+      "ui-09"
     ]
   },
   {
@@ -362,6 +404,235 @@
       "plan-03",
       "qa-06",
       "maint-06"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "PRD（产品需求文档）",
+    "cat": "规则与沟通",
+    "plain": "讲清为什么做、为谁做、做什么、怎么判断做对；不是代码方案。",
+    "say": "先帮我确认实际需求和验收，再写最小 PRD。",
+    "relatedSolutions": [
+      "plan-09",
+      "plan-11"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Goal（研发目标合同）",
+    "cat": "规则与沟通",
+    "plain": "把已确认需求转成有边界、可验证、可停止的一批工作。",
+    "say": "请从已确认 PRD 生成 Goal 合同、任务和验收。",
+    "relatedSolutions": [
+      "plan-12",
+      "plan-13"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "AC（验收条件）",
+    "cat": "测试与质量",
+    "plain": "用户或测试可以观察并确认完成的具体条件。",
+    "say": "每个功能对应一个可观察验收 ID 和证据。",
+    "relatedSolutions": [
+      "plan-11",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Feature Map（功能地图）",
+    "cat": "规则与沟通",
+    "plain": "按真实用户入口组织的功能清单，包含操作方式、验证和已知陷阱。",
+    "say": "先做功能地图，区分真实可用和计划，验证改动后同步维护。",
+    "relatedSolutions": [
+      "plan-10",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Epic / Story（大任务 / 用户故事）",
+    "cat": "协作与CI",
+    "plain": "大目标拆成具体用户可使用的增量，而不是机械地按文件拆。",
+    "say": "按用户价值和依赖拆任务，每项验收独立可测。",
+    "relatedSolutions": [
+      "plan-12",
+      "ops-09"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "PASS / PARTIAL / BLOCKED / NOT_RUN",
+    "cat": "测试与质量",
+    "plain": "已实测通过 / 部分完成 / 有明确阻碍 / 未测试；分别报告，不混为一谈。",
+    "say": "用普通话解释状态、影响、证据及下一步。",
+    "relatedSolutions": [
+      "agent-09",
+      "plan-13"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Exact SHA（精确提交）",
+    "cat": "协作与CI",
+    "plain": "代码某个确切的版本标识，CI 必须对应实际交付的那一版。",
+    "say": "用实际候选 SHA 核对测试与 CI，不用其他版本的绿灯。",
+    "relatedSolutions": [
+      "plan-13",
+      "qa-05"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Statechart（状态图）",
+    "cat": "交互与安全",
+    "plain": "说明从等待到成功、失败、取消和重试如何变化的图。",
+    "say": "先画大白话状态图，再验证不变量和异常路径。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Invariant（不变量）",
+    "cat": "测试与质量",
+    "plain": "任何合法操作都不得打破的业务底线。",
+    "say": "把关键底线写为可执行断言，并找反例。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-09"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Property Test（性质测试）",
+    "cat": "测试与质量",
+    "plain": "不只测一个样本，而是用许多生成输入检查同一条规则。",
+    "say": "围绕关键不变量生成合法与边界输入，保留失败种子。",
+    "relatedSolutions": [
+      "qa-08",
+      "qa-09"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Mutation Test（变异测试）",
+    "cat": "测试与质量",
+    "plain": "在隔离副本制造小错误，检查现有测试能否抓住。",
+    "say": "用可恢复变体检查关键测试，不提交变体。",
+    "relatedSolutions": [
+      "qa-10"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Golden Test（黄金样本）",
+    "cat": "测试与质量",
+    "plain": "拿已审定的标准输出和新输出比较，可规范化无关动态字段。",
+    "say": "确认标准样本后复核真实输出与数据回读。",
+    "relatedSolutions": [
+      "qa-11"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "感知延迟 / Perceived latency",
+    "cat": "交互与安全",
+    "plain": "用户感觉等待了多久，未必等于真实耗时；两者都应测量。",
+    "say": "量化实际延迟和用户感受，不用假进度掩盖失败。",
+    "relatedSolutions": [
+      "ui-08",
+      "qa-04"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "优雅降级 / Graceful degradation",
+    "cat": "交互与安全",
+    "plain": "部分能力故障仍尽量保留核心工作，明确告知用户。",
+    "say": "试验故障场景和降级路径，不能静默丢数据。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-08"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "信息气味 / Information scent",
+    "cat": "交互与安全",
+    "plain": "按钮、导航和标签让人一眼知道点进去会发生什么。",
+    "say": "用关键用户旅程检查标签和入口是否直观。",
+    "relatedSolutions": [
+      "ui-06",
+      "ui-08"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "活性 / Liveness",
+    "cat": "测试与质量",
+    "plain": "正常条件下任务最终能继续或结束，而非无限等待。",
+    "say": "验证超时、重试和取消，记录假设与失败条件。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-08"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "无死锁 / Deadlock freedom",
+    "cat": "测试与质量",
+    "plain": "系统没有因相互等待而永久卡住的状态；不等于一定高性能。",
+    "say": "对并发协议核实锁顺序与最小反例。",
+    "relatedSolutions": [
+      "ui-09",
+      "qa-07"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "线性一致性 / Linearizability",
+    "cat": "测试与质量",
+    "plain": "并发操作看起来像在调用和返回之间某一时刻原子生效；并非所有系统都要求。",
+    "say": "说明一致性需求，验证关键并发操作的可观察行为。",
+    "relatedSolutions": [
+      "qa-07",
+      "qa-09"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "空真 / Vacuously true",
+    "cat": "测试与质量",
+    "plain": "断言没覆盖到任何真实对象却通过，例如空数据循环全绿。",
+    "say": "用非空实际样本及故障反例确认断言确实生效。",
+    "relatedSolutions": [
+      "qa-10",
+      "qa-11"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Coyote time / 宽容输入窗口",
+    "cat": "交互与安全",
+    "plain": "游戏中短时宽限输入；普通应用可类比容错，但不应放宽关键授权。",
+    "say": "先判断用户操作是否需要容错，并验证边界行为。",
+    "relatedSolutions": [
+      "ui-08",
+      "qa-08"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Hitstop / Impact frame（反馈强调）",
+    "cat": "交互与安全",
+    "plain": "游戏中的短暂停顿或视觉强调；适合表达动作反馈，不是所有界面都要加动画。",
+    "say": "仅给有意义操作及时反馈，尊重减少动画设置。",
+    "relatedSolutions": [
+      "ui-08",
+      "ui-05"
     ]
   }
 ]

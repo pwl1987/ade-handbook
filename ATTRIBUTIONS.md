@@ -24,3 +24,6 @@
    - 借鉴内容：极简核心工具集、TypeScript Extensions 生命周期钩子（`tool_call`）与 `.pi/mcp.json` / `.pi/agent/skills/` 适配规范。
 6. **GitHub Spec Kit（`github/spec-kit`）与社区工程实践**
    - 来源：<https://github.com/github/spec-kit>（Specify → Plan → Tasks 规格驱动流程）、Diátaxis（<https://diataxis.fr/zh_CN/>）、Agent Skills（<https://agentskills.io/specification>）、`AGENTS.md`（<https://agents.md/>）、Anthropic / Simon Willison / Andrej Karpathy（Context Engineering）、Harper Reed（访谈式立项）、`obra/superpowers`（TDD 与 Subagent 审查）、Geoffrey Huntley（无状态循环）、`@shing19_eth`（语音高密度输入与 Reflect & Reverse），以及 OWASP Top 10 for Agentic Applications（2026）。
+
+7. **Shing（@shing19_eth）及 pstack 公开分享**：<https://x.com/shing19_eth/status/2131631652044677537>（经 FxTwitter 获取关联长文）；<https://poteto.fyi/en/interviews/>（第三方访谈索引）。独立整理八种实践，不复制长文、不将其统计数据当独立证据。
+8. **BMAD Method**：<https://github.com/bmad-code-org/BMAD-METHOD>，借鉴从需求发现到计划、实现的按需分阶段流程；ADE 工作流独立编写。

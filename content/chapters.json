@@ -1164,5 +1164,150 @@
     ],
     "alternatives": "离线使用最后已验证快照并说明过期风险",
     "solutionId": "maint-06"
+  },
+  {
+    "id": "ch-35",
+    "topicNum": 35,
+    "title": "不知道需求或下一步：项目发现与导航",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "我有一个正在开发的项目，但不知道自己处于哪一步。",
+    "why": "解决“不知道该干什么”的本质问题是诊断和验证，而非堆命令。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/reframe",
+      "https://github.com/bmad-code-org/BMAD-METHOD"
+    ],
+    "steps": [
+      "只读识别项目状态和事实。",
+      "用访谈和观察验证真实需求；允许不知道。",
+      "功能地图排序，输出最值得做的一步。",
+      "只在方向、范围和验收明确后启动开发。"
+    ],
+    "commands": "请担任我的产品经理和技术总控。先不要改代码、提交或部署。\n1. 如果有工作区权限，核对 Git HEAD、远端分支、真实运行入口、当前功能、未完成任务、测试和 CI。没有权限就明确告诉我需要提供什么，不能猜测。\n2. 用普通中文把项目分为：需求探索、设计、实现、验证、交付、运维；分别说明实际进度、证据、不确定项。不要用文档存在或 Agent 自述来判断完成。\n3. 找出我最值得解决的底层问题；按用户价值、风险、依赖和返工成本排序，推荐唯一下一步，并列最多两个备选和暂缓项。解释为什么现在做，而不是继续加功能。\n4. 若缺需求，先进入访谈；若缺功能证据，先验证；若方向明确但尚未实现，准备 Goal 候选。只询问必须由我决定的事情。\n5. 交付一页中文导航：之前做了什么、现在能用什么、不能用什么、下一步是什么、我需要决定什么、如何验收。不要自动启动下一阶段。",
+    "solutionId": "plan-08",
+    "expectedResult": "一页项目导航＋可验证下一步",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-36",
+    "topicNum": 36,
+    "title": "Goal 的前置与后置：PRD、SDD、任务合同",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "已审定 PRD，但不知道如何拆成开发任务或发 Goal。",
+    "why": "Goal 不是完整需求，不应用一句口号代替验收。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.github.com/spec-kit/",
+      "https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/plan/plan-the-work.md"
+    ],
+    "steps": [
+      "先按 plan-09/10 对齐需求，再用 plan-11 形成经确认的 PRD。",
+      "小任务简化为一页；中大型任务建立规格、架构、UX 与有序任务。",
+      "用 plan-12 建立执行合同，按真实宿主功能启动。",
+      "用 plan-13 与 qa-07 复核真实结果，再提出下一轮。"
+    ],
+    "commands": "请先读取已确认 PRD、项目现状、规则和测试基线；如果尚未确认需求或存在关键冲突，停在对应决策点，不直接生成不可执行的 Goal。\n1. 为本批次建立最简可验证设计：工作范围、接口、数据、用户交互、兼容约束和回退；已有架构足够就复用。复杂业务才补独立架构/UX 文档。\n2. 把验收 ID 映射到垂直任务，每项写编号、目的、前置、范围、验收命令或用户操作、失败时的处理；列依赖和可并行边界，避免多个 Agent 同改同一文件。\n3. 输出独立的 Goal 执行合同和启动指令：唯一可衡量目标、基线 SHA（未知则开工先核验）、纳入/排除范围、授权与写入者、阶段顺序、验证证据、进度汇报、停止条件、回滚与交接。\n4. 默认不改生产、不绕过 CI、不代签人工验收。区分 implementation、test、CI、实际部署状态。如果宿主原生支持 Goal，使用其已核实语法；否则直接用普通指令，不编造斜杠命令。\n5. 明确本轮最终交付和下一轮不做什么；输出候选供我确认，不擅自启动。",
+    "solutionId": "plan-12",
+    "expectedResult": "规格/任务/Goal 合同与可复制启动指令",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-37",
+    "topicNum": 37,
+    "title": "读懂 Agent：进展、证据、问题和决策",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "Agent 提供长技术报告、日志和缩写，不知道意味着什么。",
+    "why": "用户需要知道系统能做什么及下一步，而不是理解每条代码。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/bro",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/ketchup"
+    ],
+    "steps": [
+      "先说明业务结果与未完成项。",
+      "区分报告、测试日志、真实运行与人工验收。",
+      "只有确定分母才报进度；解释阻碍及后果。",
+      "给唯一推荐下一步和用户待决项。"
+    ],
+    "commands": "请把上一条回复或我提供的报告翻译成非技术项目负责人能理解的普通中文，不要增加未经核实的事实。\n按六项输出：一句话结果；对用户能做什么的变化；已证实和未证实的区别；实际问题的严重性与影响；我现在要做什么；你的推荐与理由。术语首次出现时给一个现实类比，必要时给简短前后对照。\n标出 Agent 的自述、计划、已运行证据和缺失证据。若有 PASS/PARTIAL/BLOCKED/NOT_RUN，分别解释成“已验证通过/部分完成/有明确阻碍/没有测”，并说明是否可以继续开发或上线。不自动执行报告里的命令，不把未知变成已完成。",
+    "solutionId": "agent-09",
+    "expectedResult": "大白话结论＋可决定的下一步",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-38",
+    "topicNum": 38,
+    "title": "工程方法与工具选择：pstack、BMAD、SDD",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "我只会说“完善一下”或“继续做”，不确定如何问。",
+    "why": "框架是手段，用户不需要记住几十个命令。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.github.com/spec-kit/",
+      "https://github.com/bmad-code-org/BMAD-METHOD"
+    ],
+    "steps": [
+      "用 pstack 的问题路由思路选择当前任务。",
+      "需求未明优先产品发现；需求明确选轻量 SDD；换阶段要有真实验收。",
+      "原生插件仅在宿主已核实支持且授权安装时使用；否则复制普通指令。",
+      "将实际验证固定进脚本，遇到反复错误先找共因，而非增加规则。"
+    ],
+    "commands": "只改写任务，不执行。先用你的话复述我的真实目标，判断我的表述是否把手段当目的。根据现有证据补出专业工程师会检查的关键原料、对照方案、验证方法、边界和风险；若未知就明确列出。\n将问题分为可由实验解决（主动提出最小实验）和只能由我决定（最多三个问题，给普通话解释及推荐）。小任务不要强行扩张为复杂项目。\n交付一条可以直接粘贴给当前 Agent 的指令，含背景/目标、约束、读取哪些事实、执行顺序、验收、禁止事项与停止条件。不要引入未经证实的技术命令或扩大授权。",
+    "solutionId": "plan-14",
+    "expectedResult": "增强后的普通提示词与需决策的问题",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
   }
 ]

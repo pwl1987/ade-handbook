@@ -87,6 +87,7 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
     ''
   ];
 
+  lines.splice(lines.length - 2, 0, '## 我不知道下一步：按困惑导航', '', ...meta.guidance.flatMap(x=>[`- **${x.title}**：${x.desc} — ${x.id}`]), '', '## Goal 从需求到验收的顺序', '', '配套模板：templates/项目导航与Goal合同.md（含示例）', ...meta.workflow.map(x=>`- **${x.stage}**：${x.output} — ${x.id}`), '', '## 推荐工具与方法（不要求安装）', '', ...meta.toolkit.flatMap(x=>[`### [${x.name}](${x.url})`,x.purpose,x.setup,`对应指令：${x.ids.join('、')}`,'']), '## pstack 技能索引', '', ...meta.pstackSkills.map(([n,w,id])=>`- [/${n}](https://github.com/cursor/plugins/tree/main/pstack/skills/${n})：${w} → ${id}`), '', '## 研究资料与核验边界', '', ...meta.researchSources.map(([n,u,v])=>`- [${n}](${u})：${v}`), '');
   for (const ch of chapters) {
     const ptLabel = ch.projectType === 'greenfield' ? '绿地路线' : ch.projectType === 'brownfield' ? '棕地路线' : '绿地/棕地通用';
     lines.push(`### [第 ${ch.topicNum} 章] ${ch.title}`);
@@ -183,6 +184,15 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
 export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) {
   const solMap = new Map(solutions.map((s) => [s.id, s]));
   const termMap = new Map(glossary.map((g) => [g.id, g]));
+  const guidanceHtml = meta.guidance.map(x => {
+    const sol = solMap.get(x.id);
+    return `<article class="guide-card" id="guide-${escHtml(x.id)}"><h3>${escHtml(x.title)}</h3><p>${escHtml(x.desc)}</p><div class="guide-actions"><button class="pill-btn primary copy-bundle-btn" type="button" data-bundle="${escHtml(sol.prompt)}">复制指令</button><a href="#sol-${escHtml(x.id)}">查看完整方法 →</a></div></article>`;
+  }).join('');
+  const workflowHtml = meta.workflow.map(x => `<li><div><a href="#sol-${escHtml(x.id)}">${escHtml(x.stage)}</a><p>${escHtml(x.output)}</p></div><button type="button" class="pill-btn copy-bundle-btn" data-bundle="${escHtml(solMap.get(x.id).prompt)}">复制指令</button></li>`).join('');
+  const toolsHtml = meta.toolkit.map(t => `<article class="tool-card"><h3><a href="${escHtml(t.url)}">${escHtml(t.name)}</a></h3><p>${escHtml(t.purpose)}</p><p><strong>怎么用：</strong>${escHtml(t.setup)}</p><div class="guide-actions">${t.ids.map(id=>`<a href="#sol-${escHtml(id)}">${escHtml(solMap.get(id).title)}</a>`).join('')}</div></article>`).join('');
+  const skillsHtml = meta.pstackSkills.map(([name,when,id])=>`<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/${escHtml(name)}">/${escHtml(name)}</a></td><td>${escHtml(when)}</td><td><a href="#sol-${escHtml(id)}">中文指令</a> <button class="pill-btn copy-bundle-btn" type="button" data-bundle="${escHtml(solMap.get(id).prompt)}">复制</button></td></tr>`).join('');
+  const sourcesHtml = meta.researchSources.map(([name,url,note])=>`<li><a href="${escHtml(url)}">${escHtml(name)}</a> — ${escHtml(note)}</li>`).join('');
+
 
   const chaptersHtml = chapters
     .map((ch) => {
@@ -378,7 +388,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
       sub: s.symptom,
       targetId: `sol-${s.id}`,
       copyValue: s.prompt,
-      search: `${s.id} ${s.title} ${s.symptom} ${s.tags.join(' ')} ${s.prompt}`.toLowerCase()
+      search: `${s.id} ${s.title} ${s.symptom} ${s.tags.join(' ')} ${meta.pstackSkills.filter(x=>x[2]===s.id).map(x=>x[0]).join(' ')} ${s.prompt}`.toLowerCase()
     })),
     ...meta.hosts.map((h) => ({
       type: '宿主对照',
@@ -637,6 +647,24 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
     .hero-links { display:flex; flex-wrap:wrap; gap:10px; background:#0c2945; padding:0 30px 28px; }
     .hero-action { display:inline-flex; gap:20px; align-items:center; padding:9px 15px; border-radius:9px; background:#a3ddff; color:#0b2945; font-weight:700; font-size:.93rem; }
     .hero-action.secondary { color:#e5f3ff; background:#173c5b; border:1px solid #416b8d; }
+    .guide-section {padding:24px;scroll-margin-top:86px;}
+    .guide-section h2 {font-size:1.5rem;margin:0 0 6px;}
+    .guide-section > p {color:var(--text-muted);margin:0 0 16px;}
+    .guide-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .guide-card,.tool-card {min-width:0;border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:8px;scroll-margin-top:85px;}
+    .guide-card:first-child {border:2px solid var(--accent);background:var(--accent-soft);}
+    .guide-card h3,.tool-card h3 {font-size:1.05rem;line-height:1.4;margin:0;}
+    .guide-card p,.tool-card p {margin:0;color:var(--text-secondary);line-height:1.65;font-size:.94rem;}
+    .guide-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto;}
+    .guide-actions a {font-size:.91rem;}
+    .workflow-list {list-style:none;padding:0;display:grid;gap:8px;}
+    .workflow-list li {display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:12px 16px;}
+    .workflow-list a {font-weight:700;}.workflow-list p {margin:3px 0 0;color:var(--text-muted);font-size:.92rem;}
+    .tool-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+    .source-list {padding-left:24px;}.source-list li {margin:8px 0;overflow-wrap:anywhere;}
+    .tool-table {overflow-x:auto;}.tool-table table {min-width:530px;}
+    .tool-table .pill-btn {margin:3px;}
+    @media(max-width:980px) {.guide-section{padding:16px}.guide-grid,.tool-grid{grid-template-columns:1fr}.workflow-list li{flex-wrap:wrap;}}
     .scenario-heading {padding:24px 24px 8px;}
     .scenario-heading h2 {margin:0;font-size:1.35rem;}
     .scenario-heading p {margin:4px 0;color:var(--text-muted);font-size:1rem;}
@@ -718,6 +746,8 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
 
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="工作台导航">
+      <div class="toc-group-label">我的研发导航</div>
+      <ul class="toc-list"><li><a href="#sec-next">不知道下一步？</a></li><li><a href="#sec-goalflow">Goal 完整工作流</a></li><li><a href="#sec-toolkit">方法与插件推荐</a></li></ul>
       <div class="toc-group-label">百科全书与实战</div>
       <ul class="toc-list">
         <li><a href="#sec-encyclopedia"><span>完整知识百科</span><span class="toc-badge">${chapters.length}</span></a></li>
@@ -745,6 +775,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
         <strong>整套拿走 · 模板与离线版</strong>
         单一真源构建，无手工漂移：
         <div class="sidebar-links">
+          <a href="templates/项目导航与Goal合同.md" download>项目导航与 Goal 合同模板</a>
           <a href="downloads/ade-starter-kit.zip" download>下载绿地/棕地实战练习包 (.zip)</a>
           <a href="downloads/ADE-AI协同开发小白实战手册.md" download>下载完整离线 Markdown 手册</a>
           <a href="templates/提示词卡片.md" download>下载 ${solutions.length} 条解法指令集</a>
@@ -758,16 +789,36 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
     <main class="main">
       <section class="workbench-header" id="sec-scenarios" data-section>
         <div class="hero-kicker">ADE HANDBOOK · 研发实践</div>
-        <h1>从想法到交付，<br>每一步都有方法。</h1>
+        <h1>不知道下一步？<br>先找到值得做的事。</h1>
         <p class="workbench-sub">${escHtml(meta.subtitle)}</p>
         <div class="hero-metrics"><span><strong>${chapters.length}</strong> 章百科</span><span><strong>${solutions.length}</strong> 条可复制指令</span><span><strong>2</strong> 套实战案例</span></div>
-        <div class="hero-links"><a class="hero-action" href="#sc-new">开始新项目 <span>→</span></a><a class="hero-action secondary" href="#sc-brown">接手已有项目 <span>→</span></a><a class="hero-action secondary" href="#sec-encyclopedia">查阅百科 <span>→</span></a></div>
+        <div class="hero-links"><a class="hero-action" href="#sec-next">我不知道下一步 <span>→</span></a><a class="hero-action secondary" href="#sec-goalflow">我的 Goal 工作流 <span>→</span></a><a class="hero-action secondary" href="#sec-toolkit">工具推荐 <span>→</span></a></div>
+        <section class="guide-section" id="sec-next" data-section>
+          <h2>你现在最困扰的是什么？</h2><p>不用懂技术术语，也不用先确定需求。选一项，把指令复制给当前 Agent；它必须根据真实项目判断，不能猜测。</p>
+          <div class="guide-grid">${guidanceHtml}</div>
+        </section>
+        <section class="guide-section" id="sec-goalflow" data-section>
+          <h2>从不确定的想法，到完整 Goal</h2><p>无需每步都做。缺什么补什么：需求未明先访谈，已确认的需求直接进入规格或执行；小任务简化，复杂项目分批次。Goal 是执行合同，不是需求定义。</p>
+          <ol class="workflow-list">${workflowHtml}</ol>
+          <p>最后的用户决策：可用结果是什么？证据是什么？下一步推荐什么？生产上线和人工接收不由 Agent 代签。</p><p><a href="templates/项目导航与Goal合同.md" download>下载项目状态卡、PRD、Goal 合同和完整示例</a></p>
+        </section>
         <div class="scenario-heading"><h2>选择当前开发任务</h2><p>无需插件：复制普通指令到当前 Agent，会根据你的项目判断执行方式。路线不是批量授权。</p></div>
         <div class="scenario-grid">
           ${scenariosHtml}
         </div>
       </section>
 
+      <section id="sec-toolkit" data-section>
+        <div class="sec-head"><h2>如何选择方法、Skill 和插件</h2></div>
+        <p class="sec-summary">默认先复制普通指令，不安装任何工具。反复使用、确有收益且宿主支持时才考虑安装。这里是本手册的推荐映射，不是插件原生命令等价实现。</p>
+        <div class="tool-grid">${toolsHtml}</div>
+        <div class="tool-card" style="margin-top:14px">
+          <h3>土豆姐 pstack 技能速查（${meta.pstackSkills.length} 个任务型技能）</h3>
+          <p>原生技能名称只在支持且安装后的宿主使用；点击中文指令可不装插件直接使用。原生语义不等同于中文引导，尤其是并行、视频和形式化验证。</p>
+          <details><summary>展开技能对照与复制入口</summary><div class="tool-table"><table><thead><tr><th>原生 Skill</th><th>适合什么时候</th><th>无需安装的对应方法</th></tr></thead><tbody>${skillsHtml}</tbody></table></div></details>
+        </div>
+        <div class="tool-card" style="margin-top:14px"><h3>研究依据与访谈索引</h3><ul class="source-list">${sourcesHtml}</ul></div>
+      </section>
       <section id="sec-encyclopedia" data-section>
         <div class="sec-head">
           <span class="sec-num">00A</span>

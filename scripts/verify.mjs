@@ -81,6 +81,21 @@ for (const m of html.matchAll(/href="([^"]+)"/g)) {
 // 5. 场景包与双向互链完整性校验
 const solIds = new Set(sources.solutions.map((s) => s.id));
 const termIds = new Set(sources.glossary.map((g) => g.id));
+// Decision-first navigation: every card, stage, tool, and native-skill mapping resolves to a usable prompt.
+for (const ref of [...sources.meta.guidance, ...sources.meta.workflow]) {
+  assert(solIds.has(ref.id), `Navigation references unknown solution ${ref.id}`);
+  assert(html.includes(`#sol-${ref.id}`), `Navigation target missing ${ref.id}`);
+}
+for (const tool of sources.meta.toolkit) {
+  assert(/^https:\/\//.test(tool.url), `Bad tool source ${tool.name}`);
+  assert(tool.ids.every(id => solIds.has(id)), `Unknown tool mapping ${tool.name}`);
+}
+assert(new Set(sources.meta.pstackSkills.map(x=>x[0])).size === sources.meta.pstackSkills.length, 'Duplicate pstack skill');
+for (const [name, use, id] of sources.meta.pstackSkills) {
+  assert(/^[a-z0-9-]+$/.test(name) && use && solIds.has(id), `Invalid pstack mapping ${name}`);
+}
+assert(fs.existsSync(path.join(ROOT, 'templates/项目导航与Goal合同.md')), 'Missing Goal contract template');
+
 for (const sc of sources.meta.scenarios) {
   assert(sc.solutionIds.length >= 2, `Scenario ${sc.id} has fewer than 2 solutions`);
   for (const sid of sc.solutionIds) {
