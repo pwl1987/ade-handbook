@@ -1,20 +1,32 @@
-# ADE 全场景实战开发百科手册
+# ADE 问题 → 快速解法工作台（V4.0 · 四宿主通用）
 
-面向零基础开发者与实战团队的 AI Agent / ADE 协同开发百科规范（SOP）。不带练习册，打开即可按场景检索并复制命令、配置与解决指令投入真实项目。
+> **定位**：面向 **ZCode / mCode / DeepSeek Harness (`dsh`) / pi** 四家宿主的自用快速检索工作台。按「遇到什么症状 → 复制零占位符指令 → 拿到什么证据 → 怎么回退」组织，复制即用，无需现场改写。
 
-- **主线工具**：国产智能体开发环境 **ZCode（智谱 Z.ai）** 与 **mCode（MiniMax Code）**
-- **融合方法论**：Context Engineering（Anthropic / Karpathy / Simon Willison）、Spec-Driven Development（SDD & Harper Reed）、`pstack` & `obra/superpowers`、`@shing19_eth` 沟通法、Ralph Wiggum 无状态长任务循环、`AGENTS.md` 渐进式披露、以及 `extract-taste` + `software-craft-glossary` 体验与工艺优化。
+## 在线工作台
 
-## 在线阅读（单页官网）
+**[打开 GitHub Pages 工作台](https://pwl1987.github.io/ade-handbook/)**（支持 6 大场景包一键复制整套、无 JS 静态完整阅读、`⌘K` / `/` 全局检索、双向互链术语词典与明暗主题切换）。
 
-**[打开 GitHub Pages 实战百科](https://pwl1987.github.io/ade-handbook/)**
+## 单一真源流水线（`content/` → 产物）
 
-## 仓库结构
+```bash
+node scripts/build.mjs    # 从 content/ 生成 index.html、离线手册与 templates 卡片
+node scripts/verify.mjs   # 运行 7 层门禁校验（真源一致、零【】占位符、无 JS 可读、互链与 CI 安全）
+```
 
-- [index.html](index.html) —— 浅色极简工程风单页百科官网（支持暗黑模式、6 大项目形态 / 5 大工作形态切换、三端系统命令联动、12 大场景指令分类筛选、一键复制、交互式发版清单）
-- [downloads/ADE-AI协同开发小白实战手册.md](downloads/ADE-AI协同开发小白实战手册.md) —— 完整 Markdown 百科原文
-- [templates/](templates/) —— 直接复制到项目里使用的标准资产：
-  - [AGENTS.md](templates/AGENTS.md) —— 40～100 行渐进式披露项目协作约定模板
-  - [提示词卡片.md](templates/提示词卡片.md) —— 12 大全场景实战解决指令库
-  - [项目执行清单.md](templates/项目执行清单.md) —— 一页式全流程 Checklist
-  - [ci-node-starter.yml](templates/ci-node-starter.yml) —— GitHub Actions CI 起步模板
+- **真源目录（只改这里）**：
+  - [content/meta.json](content/meta.json) —— v4.0.0 元数据、6 大场景路由包、四宿主差异对照表与实测状态
+  - [content/solutions.json](content/solutions.json) —— 28 条零占位符四段式解法（日常开发 11 · Agent 自身问题 8 · 上手配置 4 · 质量与进阶 5）
+  - [content/glossary.json](content/glossary.json) —— 24 条双向互链术语词典
+- **自动生成产物（请勿手工修改）**：
+  - [index.html](index.html) · [downloads/ADE-AI协同开发小白实战手册.md](downloads/ADE-AI协同开发小白实战手册.md) · [templates/提示词卡片.md](templates/提示词卡片.md) · [templates/黑话速查表.md](templates/黑话速查表.md)
+
+## 整套拿走的模板包（[templates/](templates/)）
+
+- **项目规格与交接**：[spec.md](templates/spec.md)、[todo.md](templates/todo.md)、[handoff.md](templates/handoff.md)、[pull_request_template.md](templates/pull_request_template.md)、[项目执行清单.md](templates/项目执行清单.md)
+- **分语言精简 `AGENTS.md`（30～100 行）**：[AGENTS.md](templates/AGENTS.md)、[AGENTS-node.md](templates/AGENTS-node.md)、[AGENTS-python.md](templates/AGENTS-python.md)、[AGENTS-go.md](templates/AGENTS-go.md)
+- **Hooks / MCP / Skills**：[pi-safety-hook.ts](templates/pi-safety-hook.ts)、[mcp-readonly-example.json](templates/mcp-readonly-example.json)、[verify-before-merge/SKILL.md](templates/skills/verify-before-merge/SKILL.md)、[adversarial-review/SKILL.md](templates/skills/adversarial-review/SKILL.md)
+- **安全与 CI/CD 参考模板**：[gitignore-starter.txt](templates/gitignore-starter.txt)、[env-example-starter.txt](templates/env-example-starter.txt)、[ci-node-starter.yml](templates/ci-node-starter.yml)、[ci-python-starter.yml](templates/ci-python-starter.yml)、[ci-go-starter.yml](templates/ci-go-starter.yml)、[ci-parallel-matrix.yml](templates/ci-parallel-matrix.yml)、[ci-self-hosted-cd.yml](templates/ci-self-hosted-cd.yml)
+
+## 许可与署名
+
+- 代码、脚本与模板采用 [MIT License](LICENSE)；文字与结构化知识内容采用 **CC BY 4.0**。上游来源与改编说明见 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)。

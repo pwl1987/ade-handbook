@@ -1,0 +1,9 @@
+{
+  "_comment": "最小只读 MCP 参考配置：按宿主放到 .zcode/config.json 或 .pi/mcp.json（通过 pi-mcp-adapter）",
+  "mcpServers": {
+    "filesystem-readonly": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    }
+  }
+}

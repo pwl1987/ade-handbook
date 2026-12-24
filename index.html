@@ -3,1342 +3,2080 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ADE 全场景实战开发百科手册 · ZCode / mCode 通用版</title>
-  <meta name="description" content="全场景 AI Agent / ADE 协同开发百科规范手册：融合上下文工程、SDD、pstack、superpowers、Ralph Loop 与软件工艺词库，覆盖全项目形态与 12 大即拿即用解决指令。" />
+  <title>ADE 问题 → 快速解法工作台 · v4.0.0</title>
+  <meta name="description" content="四宿主（ZCode / mCode / DeepSeek Harness / pi）通用：遇到症状直接复制，0 改写粘贴，缺的信息由 Agent 先追问。" />
   <style>
     :root {
       --bg: #fafafa;
       --surface: #ffffff;
-      --surface-subtle: #f4f4f5;
+      --surface-subtle: #f4f4f6;
+      --surface-hover: #eceef2;
       --border: #e4e4e7;
       --border-strong: #d4d4d8;
-      --text: #18181b;
+      --text: #09090b;
+      --text-secondary: #3f3f46;
       --text-muted: #52525b;
       --text-faint: #71717a;
-      --accent: #0f766e;
-      --accent-bg: #f0fdfa;
-      --accent-border: #99f6e4;
-      --code-bg: #f4f4f5;
-      --code-header: #ececef;
-      --prompt-bg: #f8fafc;
-      --prompt-border: #cbd5e1;
-      --warn-bg: #fffbeb;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
       --warn-border: #fde68a;
-      --warn-text: #92400e;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --radius: 8px;
-      --radius-lg: 12px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px -8px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px -12px rgba(15, 23, 42, 0.22);
+      --radius: 10px;
+      --radius-lg: 14px;
       --header-h: 58px;
-      --sidebar-w: 264px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sidebar-w: 254px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
     }
-
     html[data-theme="dark"] {
-      --bg: #09090b;
-      --surface: #111114;
-      --surface-subtle: #18181b;
-      --border: #27272a;
-      --border-strong: #3f3f46;
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --text-faint: #71717a;
-      --accent: #2dd4bf;
-      --accent-bg: rgba(20, 184, 166, 0.1);
-      --accent-border: rgba(45, 212, 191, 0.3);
-      --code-bg: #141418;
-      --code-header: #1c1c22;
-      --prompt-bg: #11161d;
-      --prompt-border: #273445;
-      --warn-bg: rgba(245, 158, 11, 0.08);
-      --warn-border: rgba(245, 158, 11, 0.25);
-      --warn-text: #fbbf24;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --bg: #09090c;
+      --surface: #111116;
+      --surface-subtle: #18181f;
+      --surface-hover: #22222c;
+      --border: #252530;
+      --border-strong: #383847;
+      --text: #f4f4f6;
+      --text-secondary: #d4d4dc;
+      --text-muted: #a1a1b0;
+      --text-faint: #717182;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-border: rgba(129, 140, 248, 0.34);
+      --ok: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.12);
+      --ok-border: rgba(52, 211, 153, 0.3);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.1);
+      --warn-border: rgba(251, 191, 36, 0.28);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4), 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.72);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      scrollbar-gutter: stable;
-      font-size: 16px;
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; font-size: 15.5px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.68; -webkit-font-smoothing: antialiased; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.86em;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 0.12em 0.38em;
-      border-radius: 5px;
-    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    code { font-family: var(--font-mono); font-size: 0.85em; background: var(--surface-subtle); border: 1px solid var(--border); padding: 0.12em 0.38em; border-radius: 5px; }
 
-    /* Top Bar */
+    .noscript-bar { padding: 10px 20px; background: var(--warn-soft); border-bottom: 1px solid var(--warn-border); color: var(--warn); font-size: 13px; text-align: center; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      height: var(--header-h);
+      position: sticky; top: 0; z-index: 40; height: var(--header-h);
       background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 12px;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .menu-btn {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 5px 9px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-
+    .menu-btn { display: none; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 7px; padding: 5px 10px; cursor: pointer; font-size: 13px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--text); white-space: nowrap; }
+    .version-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .search-box { position: relative; display: flex; align-items: center; }
-    .search-box input {
-      width: 210px;
-      height: 32px;
-      padding: 0 28px 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s, width 0.15s;
-    }
-    .search-box input:focus {
-      border-color: var(--accent);
-      width: 250px;
-      background: var(--surface);
-    }
-    .search-kbd {
-      position: absolute;
-      right: 7px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-faint);
-      pointer-events: none;
-    }
-    .icon-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .cmd-trigger { height: 34px; min-width: 240px; padding: 0 10px 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text-muted); font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cmd-trigger:hover { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+    .kbd-pill { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text-faint); }
+    .icon-btn { height: 34px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer; }
 
-    /* Layout Shell */
-    .shell {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-      gap: 32px;
-      padding: 28px 24px 80px;
-    }
-
-    /* Sidebar TOC */
-    .sidebar {
-      position: sticky;
-      top: calc(var(--header-h) + 24px);
-      align-self: start;
-      max-height: calc(100vh - var(--header-h) - 48px);
-      overflow-y: auto;
-      padding-right: 8px;
-    }
-    .toc-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-faint);
-      margin: 0 0 10px 10px;
-    }
+    .shell { max-width: 1340px; margin: 0 auto; display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); gap: 32px; padding: 24px 24px 88px; }
+    .sidebar { position: sticky; top: calc(var(--header-h) + 20px); align-self: start; max-height: calc(100vh - var(--header-h) - 40px); overflow-y: auto; padding-right: 8px; }
+    .toc-group-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); margin: 14px 0 6px 10px; }
+    .toc-group-label:first-child { margin-top: 0; }
     .toc-list { list-style: none; margin: 0; padding: 0; }
-    .toc-list a {
-      display: block;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      border-left: 2px solid transparent;
-      transition: background 0.12s, color 0.12s;
-    }
-    .toc-list a:hover {
-      background: var(--surface-subtle);
-      color: var(--text);
-      text-decoration: none;
-    }
-    .toc-list a.active {
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-weight: 600;
-      border-left-color: var(--accent);
-    }
-    .toc-sub { list-style: none; margin: 2px 0 6px 14px; padding: 0; }
-    .toc-sub a { font-size: 12.5px; padding: 4px 10px; }
+    .toc-list a { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-radius: 7px; font-size: 13.2px; color: var(--text-muted); border-left: 2px solid transparent; }
+    .toc-list a:hover { background: var(--surface-subtle); color: var(--text); text-decoration: none; }
+    .toc-list a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
+    .toc-badge { font-family: var(--font-mono); font-size: 10.5px; padding: 0 6px; border-radius: 999px; background: var(--surface-subtle); color: var(--text-faint); }
+    .sidebar-box { margin-top: 16px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); font-size: 12.4px; color: var(--text-muted); }
+    .sidebar-box strong { display: block; color: var(--text); margin-bottom: 6px; }
+    .sidebar-links { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
 
-    .sidebar-card {
-      margin-top: 18px;
-      padding: 12px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .sidebar-card strong { display: block; color: var(--text); margin-bottom: 6px; }
-    .sidebar-links { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-    .sidebar-links a { font-weight: 500; }
+    .main { min-width: 0; max-width: 960px; }
+    .workbench-header { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px 24px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .workbench-header h1 { margin: 0 0 6px; font-size: 1.65rem; letter-spacing: -0.025em; }
+    .workbench-sub { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
 
-    /* Main Content */
-    .main { min-width: 0; max-width: 840px; }
+    /* 6 Scenario Routing Grid */
+    .scenario-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .scenario-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-subtle); padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .scenario-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .scenario-head h3 { margin: 0; font-size: 14.5px; color: var(--text); }
+    .scenario-when { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+    .scenario-steps { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+    .step-link { font-family: var(--font-mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); }
+    .step-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
-    /* Hero */
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 28px;
-    }
-    .hero-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .hero h1 {
-      margin: 0 0 10px;
-      font-size: 1.85rem;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-    .hero-desc {
-      margin: 0 0 16px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-    .meta-pill {
-      font-size: 12px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-    html[data-theme="dark"] .btn-primary { color: #042f2e; }
-    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 7px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-    .btn-secondary:hover { border-color: var(--border-strong); text-decoration: none; }
+    section { scroll-margin-top: calc(var(--header-h) + 20px); margin-bottom: 44px; }
+    .sec-head { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+    .sec-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 8px; border-radius: 6px; }
+    .sec-head h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .tier-badge, .count-badge, .status-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--border); color: var(--text-muted); }
+    .tier-badge.adv { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .status-badge.pending { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+    .sec-summary { font-size: 13.8px; color: var(--text-muted); margin: 0 0 16px; }
 
-    /* Sections */
-    section {
-      scroll-margin-top: calc(var(--header-h) + 20px);
-      margin-bottom: 42px;
-    }
-    section.is-hidden { display: none; }
-    h2 {
-      font-size: 1.4rem;
-      letter-spacing: -0.015em;
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .sec-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-    h3 {
-      font-size: 1.08rem;
-      margin: 22px 0 10px;
-      scroll-margin-top: calc(var(--header-h) + 20px);
-    }
-    p { margin: 0 0 12px; }
-    ul, ol { margin: 0 0 14px; padding-left: 20px; }
-    li { margin-bottom: 5px; }
+    /* 4-Part Solution Card */
+    .sol-card { background: var(--surface); border: 1px solid var(--border); border-left: 3.5px solid var(--accent); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; box-shadow: var(--shadow-xs); scroll-margin-top: calc(var(--header-h) + 20px); }
+    .sol-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 15px; background: var(--surface-subtle); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .sol-title-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+    .sol-id { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
+    .sol-title-wrap h3 { margin: 0; font-size: 14.5px; color: var(--text); }
+    .sol-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sol-block { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+    .sol-block.prompt-box { grid-column: 1 / -1; background: color-mix(in srgb, var(--accent-soft) 24%, var(--surface)); }
+    .sol-block.symptom { grid-column: 1 / -1; }
+    .sol-block.deliverable { border-right: 1px solid var(--border); border-bottom: none; }
+    .sol-block.fallback { border-bottom: none; }
+    .sol-label { font-size: 11.5px; font-weight: 700; color: var(--text-faint); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .sol-block p { margin: 0; font-size: 13.3px; color: var(--text-secondary); }
+    .sol-block pre { margin: 0; font-family: var(--font-mono); font-size: 12.6px; line-height: 1.6; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+    .sol-terms { padding: 8px 15px; border-top: 1px solid var(--border); background: var(--surface-subtle); font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .term-chip, .sol-chip { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--accent); }
+    .term-chip:hover, .sol-chip:hover { border-color: var(--accent); text-decoration: none; }
 
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 14px 0 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      text-align: left;
-    }
-    th, td {
-      padding: 10px 13px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
+    .pill-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+    .pill-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .pill-btn.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
-    th {
-      background: var(--surface-subtle);
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-    }
+    th { background: var(--surface-subtle); font-weight: 600; color: var(--text); white-space: nowrap; }
+    .host-ref, .host-pit { font-size: 11.8px; color: var(--text-muted); margin-top: 4px; }
 
-    /* Callouts */
-    .callout {
-      padding: 12px 15px;
-      border-radius: var(--radius);
-      border: 1px solid var(--accent-border);
-      background: var(--accent-bg);
-      margin: 14px 0;
-      font-size: 14px;
-    }
-    .callout.warn {
-      border-color: var(--warn-border);
-      background: var(--warn-bg);
-      color: var(--warn-text);
-    }
-    .callout strong { display: block; margin-bottom: 4px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .filter-pill { border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 12.5px; padding: 4px 11px; border-radius: 999px; cursor: pointer; }
+    .filter-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 
-    /* Segmented Tabs & Filter Pills */
-    .tab-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      margin: 8px 0 14px;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.12s, color 0.12s;
-    }
-    .tab-btn[aria-selected="true"] {
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .glossary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .term-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 15px; display: flex; flex-direction: column; gap: 6px; scroll-margin-top: calc(var(--header-h) + 20px); }
+    .term-item.is-hidden { display: none; }
+    .term-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .term-item-name { margin: 0; font-weight: 700; font-size: 14px; color: var(--text); }
+    .term-cat { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--surface-subtle); color: var(--text-faint); border: 1px solid var(--border); white-space: nowrap; }
+    .term-plain { font-size: 12.8px; color: var(--text-muted); margin: 0; }
+    .term-say { padding: 6px 9px; border-radius: 7px; background: var(--surface-subtle); border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .term-links { font-size: 11.8px; color: var(--text-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: auto; }
 
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0 16px;
-    }
-    .filter-pill {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.12s;
-    }
-    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
-    .filter-pill.active {
-      background: var(--accent-bg);
-      border-color: var(--accent-border);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Code & Prompt Blocks */
-    .code-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin: 12px 0 16px;
-      background: var(--code-bg);
-    }
-    .code-card.is-prompt {
-      border-color: var(--prompt-border);
-      background: var(--prompt-bg);
-    }
-    .code-card.is-filtered-out { display: none; }
-    .code-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 12px;
-      background: var(--code-header);
-      border-bottom: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .code-card.is-prompt .code-head {
-      background: color-mix(in srgb, var(--prompt-border) 22%, var(--surface));
-      border-bottom-color: var(--prompt-border);
-    }
-    .code-lang {
-      font-family: var(--font-mono);
-      font-weight: 600;
-      font-size: 11.5px;
-      letter-spacing: 0.02em;
-    }
-    .copy-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 2px 9px;
-      border-radius: 5px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    .copy-btn.copied {
-      color: var(--accent);
-      border-color: var(--accent-border);
-      background: var(--accent-bg);
-    }
-    pre {
-      margin: 0;
-      padding: 13px 15px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    /* Interactive Checklist */
-    .checklist-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      padding: 16px 18px;
-      margin: 14px 0;
-    }
-    .checklist-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .checklist-head strong { font-size: 14.5px; }
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 6px 0;
-      cursor: pointer;
-      font-size: 14px;
-    }
+    .checklist-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin: 12px 0 18px; }
+    .checklist-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .checklist-actions { display: inline-flex; gap: 6px; }
+    .storage-note { display: none; font-size: 12px; color: var(--warn); margin-bottom: 8px; }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; cursor: pointer; font-size: 13.5px; color: var(--text-secondary); }
     .check-item input { margin-top: 4px; accent-color: var(--accent); cursor: pointer; }
     .check-item.checked span { text-decoration: line-through; color: var(--text-faint); }
 
-    /* Details */
-    details {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      padding: 10px 14px;
-      margin: 10px 0;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--text);
-    }
-    details[open] summary { margin-bottom: 10px; }
+    .cmd-backdrop { display: none; position: fixed; inset: 0; z-index: 80; background: rgba(9, 9, 11, 0.52); backdrop-filter: blur(5px); align-items: flex-start; justify-content: center; padding: 10vh 16px 24px; }
+    .cmd-backdrop.open { display: flex; }
+    .cmd-modal { width: 100%; max-width: 660px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow-lg); overflow: hidden; display: flex; flex-direction: column; max-height: 76vh; }
+    .cmd-input-row { display: flex; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); gap: 10px; }
+    .cmd-input-row input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 15px; outline: none; }
+    .cmd-results { overflow-y: auto; padding: 8px; }
+    .cmd-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 8px; }
+    .cmd-item:hover, .cmd-item:focus-within { background: var(--accent-soft); }
+    .cmd-item-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .cmd-item-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 470px; }
+    .cmd-empty { padding: 26px; text-align: center; font-size: 13.5px; color: var(--text-muted); }
+    .cmd-footer { padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface-subtle); font-size: 11.5px; color: var(--text-faint); display: flex; justify-content: space-between; }
 
-    /* Cards Grid */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 14px 0;
-    }
-    .mini-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      padding: 15px;
-    }
-    .mini-card h4 { margin: 0 0 6px; font-size: 14.5px; }
-    .mini-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
-
-    .search-empty {
-      display: none;
-      padding: 24px;
-      text-align: center;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 920px) {
-      .shell { grid-template-columns: 1fr; padding: 20px 16px 64px; }
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; padding: 16px 14px 72px; }
       .menu-btn { display: inline-flex; }
-      .sidebar {
-        display: none;
-        position: fixed;
-        top: var(--header-h);
-        left: 0;
-        right: 0;
-        bottom: 0;
-        max-height: none;
-        background: var(--surface);
-        z-index: 35;
-        padding: 18px 20px 40px;
-        border-bottom: 1px solid var(--border);
-      }
+      .sidebar { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; max-height: none; background: var(--surface); z-index: 35; padding: 18px 20px 40px; }
       .sidebar.open { display: block; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .search-box input { width: 135px; }
-      .search-box input:focus { width: 170px; }
-    }
-    @media print {
-      .topbar, .sidebar, .copy-btn, .tab-bar, .filter-bar { display: none !important; }
-      .tab-panel, .code-card.is-filtered-out { display: block !important; }
-      .shell { display: block; padding: 0; }
+      .scenario-grid, .sol-grid, .glossary-grid { grid-template-columns: 1fr; }
+      .sol-block.deliverable { border-right: none; border-bottom: 1px solid var(--border); }
+      .cmd-trigger { min-width: auto; }
+      .cmd-trigger span:first-child { display: none; }
     }
   </style>
 </head>
 <body>
+  <noscript>
+    <div class="noscript-bar">当前浏览器未启用 JavaScript：全部 6 大场景包、四宿主对照表、28 条四段式解法与 24 条术语词典均已静态输出，可完整阅读与复制。</div>
+  </noscript>
+
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开目录">目录</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidebar">目录</button>
       <div class="brand">
-        <span>ADE 全场景实战百科</span>
-        <span class="brand-badge">ZCode / mCode</span>
+        <span>ADE 问题 → 快速解法工作台</span>
+        <span class="version-tag">v4.0.0 · ZCode / mCode / dsh / pi</span>
       </div>
     </div>
     <div class="topbar-right">
-      <div class="search-box">
-        <input id="searchInput" type="search" placeholder="搜场景、工具或指令..." aria-label="筛选章节" />
-        <span class="search-kbd">/</span>
-      </div>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">深色</button>
+      <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="打开全站搜索命令面板">
+        <span>搜症状、解法、宿主或术语...</span>
+        <span class="kbd-pill">⌘K /</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button">深色</button>
     </div>
   </header>
 
   <div class="shell">
-    <aside class="sidebar" id="sidebar" aria-label="手册目录">
-      <p class="toc-title">百科全书目录</p>
-      <ul class="toc-list" id="tocList">
-        <li>
-          <a href="#sec-0">0. 全项目与工作形态地图</a>
-          <ul class="toc-sub">
-            <li><a href="#sec-0-projects">6 大项目/代码形态</a></li>
-            <li><a href="#sec-0-workmodes">5 大工作协作形态</a></li>
-          </ul>
-        </li>
-        <li>
-          <a href="#sec-1">1. 三端环境与三层隔离</a>
-          <ul class="toc-sub">
-            <li><a href="#sec-1-os">Mac / Win / Linux 初始化</a></li>
-            <li><a href="#sec-1-env">Dev / Test / Prod 红线</a></li>
-          </ul>
-        </li>
-        <li>
-          <a href="#sec-2">2. ADE 与规则体系武装</a>
-          <ul class="toc-sub">
-            <li><a href="#sec-2-ade">ZCode &amp; mCode 配置</a></li>
-            <li><a href="#sec-2-agents">AGENTS.md 瘦身与披露</a></li>
-            <li><a href="#sec-2-mcp">CLI 优先、MCP 与 Worktree</a></li>
-            <li><a href="#sec-2-git">GitHub 连接与 CI</a></li>
-          </ul>
-        </li>
-        <li><a href="#sec-3">3. 全球一线方法论与沟通</a></li>
-        <li><a href="#sec-4">4. 设计到上线全流程 SOP</a></li>
-        <li><a href="#sec-5">5. 12 大全场景解决指令库</a></li>
-        <li><a href="#sec-6">6. 发版清单与排障速查</a></li>
+    <aside class="sidebar" id="sidebar" aria-label="工作台导航">
+      <div class="toc-group-label">快速入口</div>
+      <ul class="toc-list">
+        <li><a href="#sec-scenarios"><span>00. 6 大场景一键包</span><span class="toc-badge">6</span></a></li>
+        <li><a href="#sec-dev"><span>01. 日常开发高频</span><span class="toc-badge">11</span></a></li>
+        <li><a href="#sec-agent"><span>02. Agent 自身出问题</span><span class="toc-badge">8</span></a></li>
+        <li><a href="#sec-setup"><span>03. 上手与宿主配置</span><span class="toc-badge">4</span></a></li>
       </ul>
-
-      <div class="sidebar-card">
-        <strong>即拿即用模板与原文</strong>
-        纯规范资产，无练习册：
+      <div class="toc-group-label">参考与交付</div>
+      <ul class="toc-list">
+        <li><a href="#sec-hosts"><span>四宿主差异对照表</span><span class="toc-badge">4</span></a></li>
+        <li><a href="#sec-ops"><span>04. 质量交付与进阶包</span><span class="toc-badge">5</span></a></li>
+        <li><a href="#sec-glossary"><span>05. 双向互链术语词典</span><span class="toc-badge">24</span></a></li>
+        <li><a href="#sec-verify"><span>06. 发版清单与实测状态</span></a></li>
+      </ul>
+      <div class="sidebar-box">
+        <strong>整套拿走 · 模板与离线版</strong>
+        单一真源构建，无手工漂移：
         <div class="sidebar-links">
-          <a href="downloads/ADE-AI协同开发小白实战手册.md" download>下载完整 Markdown 百科</a>
-          <a href="https://github.com/pwl1987/ade-handbook/tree/main/templates" target="_blank" rel="noopener">查看 templates/ 模板目录</a>
-          <a href="https://github.com/pwl1987/ade-handbook" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="downloads/ADE-AI协同开发小白实战手册.md" download>下载完整离线 Markdown 手册</a>
+          <a href="templates/提示词卡片.md" download>下载 28 条解法指令集</a>
+          <a href="templates/黑话速查表.md" download>下载 24 词术语速查表</a>
+          <a href="ATTRIBUTIONS.md">来源署名与许可说明</a>
+          <a href="LICENSE">MIT 开源许可证</a>
         </div>
       </div>
     </aside>
 
     <main class="main">
-      <div class="hero">
-        <div class="hero-kicker">ADE ENGINEERING ENCYCLOPEDIA · COPY-PASTE SOP</div>
-        <h1>ADE 全场景实战开发百科手册</h1>
-        <p class="hero-desc">
-          面向零基础与实战团队的 AI 协同开发工具书。以国产 <strong>ZCode（智谱）</strong> 与 <strong>mCode（MiniMax Code）</strong> 为主线，融合全球一线社区工程实践，遇到任何项目形态或开发难题，都能在这里直接找到对应的解决指令。
-        </p>
-        <div class="pill-row">
-          <span class="meta-pill">Context Engineering</span>
-          <span class="meta-pill">Spec-Driven (SDD)</span>
-          <span class="meta-pill">pstack &amp; superpowers</span>
-          <span class="meta-pill">Ralph Loop</span>
-          <span class="meta-pill">AGENTS.md 渐进式披露</span>
-          <span class="meta-pill">Craft Glossary &amp; Extract Taste</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#sec-5">直达 12 大场景解决指令</a>
-          <a class="btn-secondary" href="#sec-2-agents">优化 AGENTS.md</a>
-          <a class="btn-secondary" href="downloads/ADE-AI协同开发小白实战手册.md" download>下载 .md 百科原文</a>
-        </div>
-      </div>
-
-      <div class="search-empty" id="searchEmpty">
-        没有匹配当前关键词的章节，清空顶部搜索框即可恢复全部内容。
-      </div>
-
-      <!-- SECTION 0 -->
-      <section id="sec-0" data-section>
-        <h2><span class="sec-num">00</span> 全项目形态与工作形态总地图</h2>
-        <p>开工前先对号入座——<strong>不同的代码形式和团队协作形态，第一步动作完全不同</strong>。切换标签查看对应策略：</p>
-
-        <div class="tab-bar" data-tab-group="map">
-          <button class="tab-btn" type="button" data-tab="projects" aria-selected="true">6 大项目 / 代码形态</button>
-          <button class="tab-btn" type="button" data-tab="workmodes" aria-selected="false">5 大工作协作形态</button>
-        </div>
-
-        <div class="tab-panel active" id="sec-0-projects" data-tab-group="map" data-tab-panel="projects">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>项目 / 代码形态</th><th>最大坑点</th><th>第一步必做动作</th><th>标准推进路径</th></tr></thead>
-              <tbody>
-                <tr><td><strong>绿地项目（0→1）</strong></td><td>需求没对齐就让 AI 堆出几千行垃圾代码</td><td>一问一答产出 <code>spec.md</code> + 不做清单</td><td>SDD 规格驱动 → 极简骨架 → 垂直切片 → 验收</td></tr>
-                <tr><td><strong>棕地 / 遗留老项目</strong></td><td>改 A 坏 B、破坏历史兼容与线上数据</td><td><strong>只读盘点</strong>目录、Git 历史、锁文件与基线测试</td><td>先补特征测试锁旧行为 → 最小改动 → 回归</td></tr>
-                <tr><td><strong>Monorepo 多包仓库</strong></td><td>根目录规则太长污染上下文；共享包雪崩</td><td>根目录精简总 <code>AGENTS.md</code> + 子包局部规则</td><td>渐进式披露规则 + 仅跑受影响包测试</td></tr>
-                <tr><td><strong>前后端分离全栈</strong></td><td>字段对不上、Mock 假通过、状态不同步</td><td>先锁定接口契约（OpenAPI / TS 类型 / JSON）</td><td>定契约 → 后端单测 → 前端联调 → 真浏览器验</td></tr>
-                <tr><td><strong>脚本 / 数据 / 自动化</strong></td><td>误删真实文件、跑一半中断数据错乱</td><td>强制加 <code>--dry-run</code> 预演，先跑样本副本</td><td>样本验证 → 幂等校验 → 正式执行与日志留痕</td></tr>
-                <tr><td><strong>开源贡献 / 提 PR</strong></td><td>乱改无关格式、违背社区规范被直接拒</td><td>先读 <code>CONTRIBUTING.md</code> 与近期已合并 PR</td><td>最小 diff → 严格贴合原风格 → 附复现证据</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="tab-panel" id="sec-0-workmodes" data-tab-group="map" data-tab-panel="workmodes">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>工作协作形态</th><th>核心挑战</th><th>标准化做法</th></tr></thead>
-              <tbody>
-                <tr><td><strong>单人独立开发（Solo）</strong></td><td>没人帮看代码，容易自我感觉良好</td><td>拆成“实施会话”和“独立只读反方审查会话”</td></tr>
-                <tr><td><strong>小团队多人协作</strong></td><td>风格混乱、分支冲突、PR 质量参差不齐</td><td><code>AGENTS.md</code> + PR 模板 + GitHub Actions CI 门禁</td></tr>
-                <tr><td><strong>多 Agent 并行（Worktree）</strong></td><td>多 Agent 改同一目录导致文件互相覆盖</td><td>用 <code>git worktree</code> 建外层同级隔离目录，一目录一任务</td></tr>
-                <tr><td><strong>长周期自主循环（Ralph）</strong></td><td>单会话越聊越笨（Context Rot 上下文腐烂）</td><td>进度落盘 <code>todo.md</code> + 自动化测试，完成 1 项即 commit 换新会话</td></tr>
-                <tr><td><strong>紧急线上救火（Hotfix）</strong></td><td>慌乱中在生产乱改导致故障扩大</td><td>先回滚止血 → 隔离复现 → 最小补丁 → 补回归测试</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 1 -->
-      <section id="sec-1" data-section>
-        <h2><span class="sec-num">01</span> 三端系统初始化与三层环境隔离</h2>
-
-        <h3 id="sec-1-os">1.1 操作系统一次性初始化（点选你的系统）</h3>
-        <p>切换一次系统，全页所有平台命令都会同步切换：</p>
-
-        <div class="tab-bar" data-tab-group="os">
-          <button class="tab-btn" type="button" data-tab="mac" aria-selected="true">macOS</button>
-          <button class="tab-btn" type="button" data-tab="win" aria-selected="false">Windows (WSL2)</button>
-          <button class="tab-btn" type="button" data-tab="linux" aria-selected="false">Linux (Ubuntu)</button>
-        </div>
-
-        <div class="tab-panel active" data-tab-group="os" data-tab-panel="mac">
-          <div class="code-card">
-            <div class="code-head"><span class="code-lang">bash · macOS</span><button class="copy-btn" type="button">复制</button></div>
-            <pre><code>xcode-select --install
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install git gh ripgrep fd jq ast-grep</code></pre>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-tab-group="os" data-tab-panel="win">
-          <div class="callout">
-            <strong>Windows 强烈推荐 WSL2 + Ubuntu 24.04</strong>
-            代码务必放在 WSL Linux 文件系统（如 <code>~/code/</code>）下，不要放 <code>/mnt/c/</code>，否则 IO 极慢且权限异常。
-          </div>
-          <div class="code-card">
-            <div class="code-head"><span class="code-lang">powershell · 管理员终端</span><button class="copy-btn" type="button">复制</button></div>
-            <pre><code>wsl --install -d Ubuntu-24.04</code></pre>
-          </div>
-          <div class="code-card">
-            <div class="code-head"><span class="code-lang">bash · 重启后打开 Ubuntu 24.04 终端</span><button class="copy-btn" type="button">复制</button></div>
-            <pre><code>sudo apt update && sudo apt install -y git curl unzip build-essential ripgrep fd-find jq
-mkdir -p ~/.local/bin && ln -sf "$(which fdfind)" ~/.local/bin/fd</code></pre>
-          </div>
-        </div>
-
-        <div class="tab-panel" data-tab-group="os" data-tab-panel="linux">
-          <div class="code-card">
-            <div class="code-head"><span class="code-lang">bash · Ubuntu 24.04 LTS</span><button class="copy-btn" type="button">复制</button></div>
-            <pre><code>sudo apt update && sudo apt install -y git curl unzip build-essential ripgrep fd-find jq
-mkdir -p ~/.local/bin && ln -sf "$(which fdfind)" ~/.local/bin/fd
-
-# 安装 GitHub CLI (gh)
-(type -p wget >/dev/null || (sudo apt update && sudo apt-get install wget -y)) \
-  && sudo mkdir -p -m 755 /etc/apt/keyrings \
-  && out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
-  && cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
-  && sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
-  && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
-  && sudo apt update && sudo apt install gh -y</code></pre>
-          </div>
-        </div>
-
-        <p><strong>语言运行时按需装</strong>：Node.js 用 <code>fnm</code> + <code>npm ci</code>；Python 用 <code>uv</code> + <code>uv sync</code>；Go / Rust 用官方工具链与锁文件。</p>
-
-        <h3 id="sec-1-env">1.2 Dev / Test / Prod 三层隔离与密钥铁律</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>环境</th><th>谁能改</th><th>数据与安全要求</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Dev（本地）</strong></td><td>你和本地 ADE</td><td>本地假数据；<code>.env</code> 仅留本机，严禁进 Git</td></tr>
-              <tr><td><strong>Test / Staging</strong></td><td>仅通过 PR + CI</td><td>结构贴近生产，使用独立测试库与脱敏数据</td></tr>
-              <tr><td><strong>Prod（生产）</strong></td><td><strong>禁止 Agent 直连</strong></td><td>仅发布验证过的制品，改前必有备份与回滚预案</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout warn">
-          <strong>密钥铁律</strong>
-          仓库只提交 <code>.env.example</code>；<code>.gitignore</code> 必须屏蔽 <code>.env</code> 与私钥。一旦密钥误提交进 Git，立刻去平台作废并轮换新密钥。
-        </div>
-      </section>
-
-      <!-- SECTION 2 -->
-      <section id="sec-2" data-section>
-        <h2><span class="sec-num">02</span> ADE 工具与规则体系全套武装</h2>
-
-        <h3 id="sec-2-ade">2.1 主线 ADE：ZCode 与 mCode 安装配置</h3>
-        <div class="tab-bar" data-tab-group="ade">
-          <button class="tab-btn" type="button" data-tab="zcode" aria-selected="true">ZCode（智谱 Z.ai）</button>
-          <button class="tab-btn" type="button" data-tab="mcode" aria-selected="false">mCode（MiniMax Code）</button>
-        </div>
-
-        <div class="tab-panel active" data-tab-group="ade" data-tab-panel="zcode">
-          <ul>
-            <li><strong>客户端与登录</strong>：下载桌面客户端（macOS / Windows / Linux），使用<strong>浏览器授权登录</strong>（国内用 BigModel 手机号自动关联 GLM Coding Plan 权益），或配置 BYOK API Key。</li>
-            <li><strong>核心路径</strong>：
-              <ul>
-                <li>项目规则：根目录 <code>AGENTS.md</code></li>
-                <li>Skill 目录：全局 <code>~/.zcode/skills/</code> · 项目级 <code>.zcode/skills/</code>（对话中自动触发或 <code>$技能名</code> 手动点名）</li>
-                <li>MCP 配置：图形界面「设置 → MCP 服务器」，或 <code>~/.zcode/cli/config.json</code> / <code>.zcode/config.json</code></li>
-                <li>自定义模型路由：<code>~/.zcode/v2/provider_config.json</code></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tab-panel" data-tab-group="ade" data-tab-panel="mcode">
-          <ul>
-            <li><strong>桌面端</strong>：从 MiniMax Code 官方渠道或 Windows Microsoft Store 搜索 <code>MiniMax Code</code> 安装；支持配套 MCode Stack 技能生态。</li>
-            <li><strong>CLI 终端工具</strong>（常用命令：<code>/status</code> 查额度，<code>/provider</code> 切模型）：</li>
-          </ul>
-          <div class="tab-panel active" data-tab-group="os" data-tab-panel="mac">
-            <div class="code-card">
-              <div class="code-head"><span class="code-lang">bash · macOS / Linux</span><button class="copy-btn" type="button">复制</button></div>
-              <pre><code>curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash
-mcode --version && mcode login
-cd your-project && mcode</code></pre>
-            </div>
-          </div>
-          <div class="tab-panel" data-tab-group="os" data-tab-panel="win">
-            <div class="code-card">
-              <div class="code-head"><span class="code-lang">powershell · Windows</span><button class="copy-btn" type="button">复制</button></div>
-              <pre><code>irm https://filecdn.minimax.chat/public/install.ps1 | iex
-mcode --version; mcode login
-cd your-project; mcode</code></pre>
-            </div>
-          </div>
-          <div class="tab-panel" data-tab-group="os" data-tab-panel="linux">
-            <div class="code-card">
-              <div class="code-head"><span class="code-lang">bash · Linux</span><button class="copy-btn" type="button">复制</button></div>
-              <pre><code>curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash
-mcode --version && mcode login
-cd your-project && mcode</code></pre>
-            </div>
-          </div>
-        </div>
-
-        <h3 id="sec-2-agents">2.2 <code>AGENTS.md</code> 深度优化指南（渐进式披露）</h3>
-        <div class="grid-2">
-          <div class="mini-card">
-            <h4>控长 40～100 行，删掉显而易见的废话</h4>
-            <p>500 行大杂烩规则会严重稀释模型注意力。只写代码里看不出来的精确命令、业务边界和历史坑点。</p>
-          </div>
-          <div class="mini-card">
-            <h4>渐进式披露 + Monorepo 嵌套</h4>
-            <p>根目录只做“路由表”（指向 <code>docs/DATABASE.md</code> 等按需文档）；多包仓库在各子包放局部 <code>AGENTS.md</code>。</p>
-          </div>
-          <div class="mini-card">
-            <h4>工具强制优先于文字约束</h4>
-            <p>缩进、命名、类型检查交给 ESLint / Ruff / <code>tsc</code>，规则里只写运行它们的命令，不写大段风格散文。</p>
-          </div>
-          <div class="mini-card">
-            <h4>给正向替代方案 + 当“活文档”修剪</h4>
-            <p>别只写“不要用 X”，要写“用 Y 替代 X”。AI 反复犯错就补 1 句规则，定期删掉过时条款。</p>
-          </div>
-        </div>
-
-        <div class="code-card">
-          <div class="code-head"><span class="code-lang">markdown · 黄金精简版 AGENTS.md（直接复制到项目根目录）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code># AGENTS.md
-
-## 1. 精确命令（Commands First）
-- 安装：`&lt;npm ci / uv sync&gt;`
-- 启动：`&lt;npm run dev&gt;`
-- 检查与单测：`&lt;npm run check&gt;`（单文件：`&lt;npm test -- path/to/file&gt;`）
-
-## 2. 边界（Always / Ask First / Never）
-- Always：先读现状与 git status 再改；行为改动必补测试；结束前真实运行检查并贴输出。
-- Ask First：改数据库表结构、公开 API 契约、新增第三方依赖或跨 3+ 模块重构前先确认。
-- Never：不提交 .env/密钥；不强推 main；不直连生产；不删断言或过度 Mock 造假通过。
-
-## 3. 按需加载文档（Progressive Disclosure）
-- 架构与模块边界 -&gt; `docs/ARCHITECTURE.md`（改核心架构时再读）
-- 数据库与迁移规范 -&gt; `docs/DATABASE.md`（改表结构时再读）</code></pre>
-        </div>
-
-        <h3 id="sec-2-mcp">2.3 CLI 优先原则、最小 MCP 与多 Agent Worktree</h3>
-        <p><strong>一线共识（Simon Willison 等）</strong>：凡是成熟 CLI（<code>rg</code> / <code>fd</code> / <code>ast-grep</code> / <code>jq</code> / <code>gh</code> / <code>git</code>）能干的活，直接让 Agent 跑终端命令，比挂一堆臃肿 MCP 更省上下文、更稳定；MCP 仅用于浏览器操控、文档检索或受控外部源，且默认只读。</p>
-
-        <div class="code-card">
-          <div class="code-head"><span class="code-lang">bash · 高频查询/替换工具 + 多 Agent Git Worktree 隔离命令</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code># 极速代码检索与语法树安全查找（不误伤注释与字符串）
-rg -n "createOrder" src/
-fd -e ts -e py src/
-sg --pattern 'console.log($$$)' src/
-
-# 多 Agent 并行开发：把隔离目录建在主仓库同级外层，严禁多 Agent 共改同一目录
-git worktree add ../myproj-wt-auth -b feat/auth main
-git worktree add ../myproj-wt-tests -b test/legacy main
-# 合并完后及时清理
-git worktree remove ../myproj-wt-auth && git worktree prune</code></pre>
-        </div>
-
-        <h3 id="sec-2-git">2.4 GitHub 连接与 CI 起步模板</h3>
-        <div class="code-card">
-          <div class="code-head"><span class="code-lang">bash · 首次登录 GitHub 与最小 PR 分支流</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>git config --global user.name "你的名字"
-git config --global user.email "你的邮箱"
-gh auth login
-
-# 每次新任务：拉最新 main → 切分支 → 改完验证 → 精确暂存 → 提 PR
-git checkout main && git pull --ff-only
-git checkout -b feat/short-task-name
-git status && git diff
-git add &lt;确认无误的文件&gt;
-git commit -m "feat: 简述改动意图"
-git push -u origin feat/short-task-name
-gh pr create --fill
-# CI 失败时拉取真实报错日志喂给 ADE：
-gh run view --log-failed</code></pre>
-        </div>
-
-        <details>
-          <summary>点击展开：可复制到项目 .github/workflows/ci.yml 的通用 CI 模板</summary>
-          <div class="code-card">
-            <div class="code-head"><span class="code-lang">yaml · .github/workflows/ci.yml</span><button class="copy-btn" type="button">复制</button></div>
-            <pre><code>name: CI
-on:
-  push:
-    branches: [main]
-  pull_request:
-permissions:
-  contents: read
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run check</code></pre>
-          </div>
-        </details>
-      </section>
-
-      <!-- SECTION 3 -->
-      <section id="sec-3" data-section>
-        <h2><span class="sec-num">03</span> 融合全球一线社区的核心心法</h2>
-        <div class="grid-2">
-          <div class="mini-card">
-            <h4>Context Engineering（上下文工程）</h4>
-            <p>上下文是预算不是垃圾桶。静态规则放前，长日志写文件让 Agent 用 <code>rg</code> 查；对话臃肿就收口换新会话，杜绝 Context Rot。</p>
-          </div>
-          <div class="mini-card">
-            <h4>SDD + Harper Reed 规格驱动</h4>
-            <p>规格（<code>spec.md</code>）才是唯一真相。先花 15 分钟一问一答打磨规格和 <code>todo.md</code>，省去后面几小时改烂 diff。</p>
-          </div>
-          <div class="mini-card">
-            <h4>pstack &amp; superpowers 工程纪律</h4>
-            <p>TDD 先写失败测试、先删后加（Subtract Before You Add）、不拿真实运行证据不算完成、合并前必须做反方对抗 Review。</p>
-          </div>
-          <div class="mini-card">
-            <h4>@shing19_eth 语音与反问法</h4>
-            <p>用语音一次性讲清用户场景和异常分支；强制 <strong>Reflect &amp; Reverse</strong>（先重述需求并反问模糊点，没对齐绝不写代码）。</p>
-          </div>
-          <div class="mini-card">
-            <h4>Ralph Wiggum 无状态长循环</h4>
-            <p>长任务不靠一个超级会话硬扛。用磁盘 <code>todo.md</code> + 自动化测试当记忆，每完成 1 项就 commit 并切干净上下文继续。</p>
-          </div>
-          <div class="mini-card">
-            <h4>Extract Taste + Craft Glossary</h4>
-            <p>前端先定 Design Tokens 再写样式；遇到卡顿、手感怪、局部报错拖垮全站或假通过，先对标专业工艺词库落地代码再用大白话复盘。</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4 -->
-      <section id="sec-4" data-section>
-        <h2><span class="sec-num">04</span> 设计 → 开发 → 验证 → 审查 → 上线全流程</h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>阶段</th><th>核心动作</th><th>硬性过关证据（缺证据不往下走）</th></tr></thead>
-            <tbody>
-              <tr><td><strong>1. 设计</strong></td><td>绿地一问一答定 <code>spec.md</code> 与状态图；棕地只读盘点基线</td><td>AI 复述无歧义、架构极简、基线命令可跑通</td></tr>
-              <tr><td><strong>2. 开发</strong></td><td>切独立分支，TDD 先写失败测试，最小垂直切片实现</td><td><code>git diff</code> 聚焦，先删后加，无多余依赖</td></tr>
-              <tr><td><strong>3. 验证</strong></td><td>跑静态检查/单测 + 实际启动服务走真实接口或浏览器</td><td>命令退出码为 0，真实响应符合预期，无 Mock 假通过</td></tr>
-              <tr><td><strong>4. 审查</strong></td><td>新开干净会话做只读对抗性 Code Review + 提 PR</td><td>无高危安全/边界漏洞，GitHub Actions CI 全绿</td></tr>
-              <tr><td><strong>5. 上线</strong></td><td>隔离测试机预演 → 核对密钥/备份/兼容性 → 发布 → 冒烟</td><td>生产健康探测通过，保留上一版健康制品可随时回滚</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 5 -->
-      <section id="sec-5" data-section>
-        <h2><span class="sec-num">05</span> 12 大全场景百科解决指令库（复制即用）</h2>
-        <p>遇到任何开发状况，按下方场景标签快速筛选，复制并替换 <code>【】</code> 内容发给 ZCode / mCode 即可：</p>
-
-        <div class="filter-bar" id="promptFilterBar" aria-label="按场景筛选指令">
-          <button class="filter-pill active" type="button" data-filter="all">全部 (12)</button>
-          <button class="filter-pill" type="button" data-filter="start">立项与接盘</button>
-          <button class="filter-pill" type="button" data-filter="build">开发与重构</button>
-          <button class="filter-pill" type="button" data-filter="debug">调试与性能</button>
-          <button class="filter-pill" type="button" data-filter="ui">UI 与体验打磨</button>
-          <button class="filter-pill" type="button" data-filter="review">审查与规则瘦身</button>
-          <button class="filter-pill" type="button" data-filter="ops">数据库与线上救火</button>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="start">
-          <div class="code-head"><span class="code-lang">01 · 绿地立项与规格对齐（Harper Reed + Reflect &amp; Reverse）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>我要从零做一个【项目/功能简述】，目标用户是【谁】，核心解决【什么痛点】。
-先不要建文件，也不要写代码。请：
-1. 每次问我 1～3 个最关键的问题，帮我把需求、用户旅程、边界异常和“本阶段明确不做项”对齐清楚。
-2. 对齐后输出一份精简的 spec.md（含数据模型、状态流转和验收标准）以及拆解好的 todo.md。
-3. 等我确认 spec.md 后，再搭建最小可运行骨架。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="start">
-          <div class="code-head"><span class="code-lang">02 · 棕地接盘与只读盘点（接手老项目第一步）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>先不要修改任何文件。请只读检查当前仓库：
-1. 查看 git status、最近 15 次 git log、目录结构与包管理锁文件。
-2. 找出项目的安装、启动、lint 和测试命令，并实际运行一遍作为基线。
-3. 画出核心入口与数据流向，指出潜在技术债或高风险区域；严格区分“已证实的事实”和“推断”。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="build">
-          <div class="code-head"><span class="code-lang">03 · 无测试老代码安全重构（特征测试锁住旧行为）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>我需要重构【目标模块/文件】，但目前测试覆盖不足。
-请严格按两步走，不要一步直接大改：
-第一步：只读分析现有对外行为与边界输入，先补齐“特征测试（Characterization Tests）”把当前行为完整锁住并跑绿（不要改业务代码）。
-第二步：在测试全绿的保护下，以最小改动完成重构（先删后加，保持对外契约不变），重跑全部测试并给出 diff 摘要。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="build">
-          <div class="code-head"><span class="code-lang">04 · 万能日常功能开发契约（TDD 垂直切片）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>【分支】feat/___
-【目标】实现【功能】，完成意味着：【验收条件 1 / 2 / 3（可运行、可观察）】
-【边界】只修改相关文件；不新增非必要依赖；不动无关模块和生产配置。
-【执行要求】
-1. 先核对现有代码与复用能力，有歧义先反问我。
-2. 先补/改可重复的自动化测试，再写实现代码。
-3. 完成后实际运行检查命令和真实接口/页面流程，贴出真实命令、退出码、关键输出和改动清单。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="debug">
-          <div class="code-head"><span class="code-lang">05 · 疑难 Bug 根因排查（禁止盲猜乱改）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>【异常现象】___
-【触发条件】___
-【预期表现】___
-先不要改业务代码。请先用测试或命令稳定复现这个错误，保存真实报错日志；沿着调用链和 git log 定位根因。
-区分“已证实事实”与“假设”，给出最小修复方案；修复后重跑同一复现步骤证明彻底解决，不得通过删断言或吞异常来绕过报错。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="ui">
-          <div class="code-head"><span class="code-lang">06 · 界面卡顿 / 手感怪 / 选项复杂 / 怀疑假通过（Craft Glossary 专项优化）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>当前【页面/模块】存在以下问题：【例如：界面卡顿 / 操作手感怪 / 页面选项太复杂 / 局部报错拖垮全站 / 怀疑测试假通过】。
-请先对照软件工艺与交互体验的最佳实践（如渐进式披露、布局稳定性、乐观反馈、错误边界隔离、去 Mock 真实集成验证等），找出对应的专业优化做法：
-1. 直接把可落地的改进改到代码里，并跑通验证。
-2. 改完后用大白话告诉我：你具体用了哪几个做法、改了哪里、用户实际体验会有什么变化。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="ui">
-          <div class="code-head"><span class="code-lang">07 · 提取设计品味与 UI 视觉升级（Extract Taste 思路）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>请先不要直接堆砌零散样式。先为【目标页面】定义一套克制统一的 Design Tokens（色板、字号阶梯、间距、边框、阴影与明暗主题变量）和组件规范，确保排版层级清晰、对比度达标、移动端自适应。
-给出方案确认后再落地代码，避免引入臃肿的外部依赖。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="debug">
-          <div class="code-head"><span class="code-lang">08 · 性能优化（Benchmark 证据驱动，拒绝凭感觉改）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>【目标接口/页面/脚本】感觉很慢，优化目标是【例如 P95 &lt; 200ms 或构建 &lt; 10s】。
-先不要改代码。请：
-1. 建立可重复的基准测量脚本，先测出当前优化前的真实数据（多轮取中位数）。
-2. 用剖析工具或计时日志找出真正的瓶颈点，而不是靠猜。
-3. 实施最小改动优化后，用同一基准脚本复测对比，同时证明所有业务功能与测试行为完全不变。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="ops">
-          <div class="code-head"><span class="code-lang">09 · 数据库迁移 / API 破坏性变更（高危操作防线）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>我们需要对【表结构 / API 契约】做变更：【具体描述】。
-先不要直接执行迁移。请先评估：
-1. 是否向前兼容（老版本代码在新表结构下能否存活，支持平滑发布与回滚）？
-2. 存量数据如何安全迁移与备份？是否需要采用“先加新列双写 → 迁移历史 → 再切读删旧列”的两步策略？
-3. 输出迁移脚本、回滚脚本及在隔离测试库演练的验证步骤，等我确认后再执行。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="review">
-          <div class="code-head"><span class="code-lang">10 · 独立对抗性 Code Review（防 AI 自卖自夸）</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>请以“严苛的资深代码审查者”身份，只读审查当前 git diff（严禁修改任何文件）。
-重点猎杀以下真实缺陷：
-1. 业务逻辑漏洞、空值/并发/重试边界异常。
-2. 安全与权限越权、敏感信息泄露。
-3. 局部报错是否会导致全局崩溃。
-4. 测试是否存在过度 Mock 或断言缺失导致的“假通过”。
-每条发现请给出：文件与行号、复现方式、预期 vs 实际、严重级别。不要因为个人风格偏好阻塞合并。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="review">
-          <div class="code-head"><span class="code-lang">11 · 审计与瘦身 AGENTS.md / Skill 规则</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>请只读审计当前仓库的 AGENTS.md、Rules 和 Skill 文件：
-1. 找出与实际代码/package.json 矛盾、过时、或重复的条款。
-2. 找出本应交给 Linter/Formatter/CI 强制执行、却写在文字规则里的内容。
-3. 提出精简方案（根目录 AGENTS.md 目标控制在 40～100 行，复杂细节拆成按需读取指针），等我确认后再修改。</code></pre>
-        </div>
-
-        <div class="code-card is-prompt" data-prompt-cat="ops">
-          <div class="code-head"><span class="code-lang">12 · 紧急线上救火（Hotfix）与会话收口交接</span><button class="copy-btn" type="button">复制</button></div>
-          <pre><code>【紧急救火模式】线上出现故障：【现象与日志摘要】。
-1. 优先确认是否可以通过回滚上一个健康制品立刻止血；严禁直接在生产环境试错。
-2. 在独立 hotfix 分支复现问题，只做最小止血改动，严禁顺手重构无关代码。
-3. 补上防复发回归测试，给出完整验证证据与合并建议。
+      <section class="workbench-header" id="sec-scenarios" data-section>
+        <h1>ADE 问题 → 快速解法工作台</h1>
+        <p class="workbench-sub">四宿主（ZCode / mCode / DeepSeek Harness / pi）通用：遇到症状直接复制，0 改写粘贴，缺的信息由 Agent 先追问。（核验日期：2026-12-24）</p>
+        <div class="scenario-grid">
+          <article class="scenario-card" id="sc-new">
+        <div class="scenario-head">
+          <h3>新项目启动</h3>
+          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="### 步骤 1：刚装好 Agent：诊断并配齐本机开发环境（setup-01）
+请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：
+第一步（只读诊断）：检查我的操作系统、CPU 架构、Shell、是否已有 WSL2（如在 Windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 Node `fnm` / Python `uv` / Go），先向我确认技术栈并输出“已有 vs 缺失”清单。
+第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。
 
 ---
 
-【会话收口交接】请在当前边界停止扩展修改，按真实 Git 状态与运行结果汇报：
-1. 已完成项（附 commit SHA、改动文件列表）。
-2. 已验证项（真实命令与结果）与未验证/阻塞项（如实说明原因）。
-3. 遗留风险，以及下一次新开干净会话时的唯一建议起点。</code></pre>
+### 步骤 2：新项目立项与规格对齐（第一性原理 + 质询）（dev-05）
+先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：
+1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。
+2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。
+3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 A/B 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。
+
+---
+
+### 步骤 3：接入 GitHub 并初始化精简规则（默认单人模式）（setup-02）
+请按默认「单人 + Agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：
+1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。
+2. 生成 30～100 行精简版根目录 `AGENTS.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。
+3. 给出日常短分支开发与 Squash Merge 的最小命令说明。
+
+---
+
+### 步骤 4：加小功能（访谈式 TDD 垂直切片）（dev-06）
+我要在当前项目新增一个小功能。先不要改文件：
+1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。
+2. 对齐后采用 TDD 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。
+3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。">一键复制整套</button>
+        </div>
+        <p class="scenario-when">从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。</p>
+        <div class="scenario-steps"><a class="step-link" href="#sol-setup-01">setup-01 刚装好 Agent：诊断并配齐本机开发环境</a><a class="step-link" href="#sol-dev-05">dev-05 新项目立项与规格对齐（第一性原理 + 质询）</a><a class="step-link" href="#sol-setup-02">setup-02 接入 GitHub 并初始化精简规则（默认单人模式）</a><a class="step-link" href="#sol-dev-06">dev-06 加小功能（访谈式 TDD 垂直切片）</a></div>
+      </article>
+<article class="scenario-card" id="sc-brown">
+        <div class="scenario-head">
+          <h3>接手老项目</h3>
+          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="### 步骤 1：只读解释代码与调用链（接手陌生代码）（dev-03）
+严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：
+1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `AGENTS.md`/`README.md`。
+2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。
+3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。
+
+---
+
+### 步骤 2：无测试老代码安全重构（特征测试锁行为）（dev-08）
+我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：
+第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（Characterization Tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。
+第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。
+
+---
+
+### 步骤 3：规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）（agent-06）
+只读审计当前仓库的 `AGENTS.md`、Rules 和 Skills 文件：
+1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。
+2. 指出哪些格式/语法条款应该移交给 Linter/Formatter/Hook 强制执行，而不是占着文字上下文。
+3. 按「渐进式披露」给出瘦身方案：根目录 `AGENTS.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。">一键复制整套</button>
+        </div>
+        <p class="scenario-when">刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。</p>
+        <div class="scenario-steps"><a class="step-link" href="#sol-dev-03">dev-03 只读解释代码与调用链（接手陌生代码）</a><a class="step-link" href="#sol-dev-08">dev-08 无测试老代码安全重构（特征测试锁行为）</a><a class="step-link" href="#sol-agent-06">agent-06 规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）</a></div>
+      </article>
+<article class="scenario-card" id="sc-bug">
+        <div class="scenario-head">
+          <h3>修 Bug 与看日志</h3>
+          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="### 步骤 1：看报错日志定位异常（不刷爆上下文）（dev-10）
+请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：
+1. 若我还没给日志路径或 CI 编号，先问我是本地日志文件路径、Docker 容器名还是 GitHub Actions PR 编号。
+2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。
+3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。
+
+---
+
+### 步骤 2：报错了帮我定位根因并修复（dev-01）
+先不要改任何业务代码。请针对当前遇到的问题执行根因排查：
+1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。
+2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。
+3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。
+4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。
+
+---
+
+### 步骤 3：怀疑测试“假通过”（Mock 造假 / 删断言）（agent-03）
+只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：
+1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 Mock 掉了，或者写死了假返回值。
+2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。
+3. 脱离测试框架，用真实输入启动程序或跑一次真实 HTTP/CLI 请求，贴出原始命令与实际输出证明核心路径真能跑通。
+
+---
+
+### 步骤 4：写 Commit 信息与 PR 描述（dev-02）
+请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：
+1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。
+2. 按 Conventional Commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。
+3. 生成可直接粘进 PR 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。
+4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。">一键复制整套</button>
+        </div>
+        <p class="scenario-when">功能报错、测试失败或线上日志异常，需要快速复现并根治。</p>
+        <div class="scenario-steps"><a class="step-link" href="#sol-dev-10">dev-10 看报错日志定位异常（不刷爆上下文）</a><a class="step-link" href="#sol-dev-01">dev-01 报错了帮我定位根因并修复</a><a class="step-link" href="#sol-agent-03">agent-03 怀疑测试“假通过”（Mock 造假 / 删断言）</a><a class="step-link" href="#sol-dev-02">dev-02 写 Commit 信息与 PR 描述</a></div>
+      </article>
+<article class="scenario-card" id="sc-feat">
+        <div class="scenario-head">
+          <h3>写功能与改 UI</h3>
+          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="### 步骤 1：加小功能（访谈式 TDD 垂直切片）（dev-06）
+我要在当前项目新增一个小功能。先不要改文件：
+1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。
+2. 对齐后采用 TDD 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。
+3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。
+
+---
+
+### 步骤 2：前后端接口契约对齐与真实联调（dev-11）
+请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：
+1. 先输出并锁定唯一接口契约：URL、Method、请求校验规则、正常 JSON 结构、4xx/5xx 错误体与空列表返回格式。
+2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。
+3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。
+
+---
+
+### 步骤 3：改 UI / 修手感与 Design Tokens 升级（dev-07）
+请帮我优化当前页面或组件的视觉与交互体验：
+1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。
+2. 先统一或检查 Design Tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。
+3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（CLS）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。
+4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。
+
+---
+
+### 步骤 4：写 Commit 信息与 PR 描述（dev-02）
+请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：
+1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。
+2. 按 Conventional Commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。
+3. 生成可直接粘进 PR 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。
+4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。">一键复制整套</button>
+        </div>
+        <p class="scenario-when">日常开发新需求、前后端联调或打磨界面手感。</p>
+        <div class="scenario-steps"><a class="step-link" href="#sol-dev-06">dev-06 加小功能（访谈式 TDD 垂直切片）</a><a class="step-link" href="#sol-dev-11">dev-11 前后端接口契约对齐与真实联调</a><a class="step-link" href="#sol-dev-07">dev-07 改 UI / 修手感与 Design Tokens 升级</a><a class="step-link" href="#sol-dev-02">dev-02 写 Commit 信息与 PR 描述</a></div>
+      </article>
+<article class="scenario-card" id="sc-test">
+        <div class="scenario-head">
+          <h3>补测试与对抗审查</h3>
+          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="### 步骤 1：给指定函数或模块补齐测试（dev-04）
+请为当前改动或我指定的函数/模块补齐可重复的自动化测试：
+1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。
+2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 Mock 掉来凑绿灯。
+3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。
+
+---
+
+### 步骤 2：独立对抗性审查 + 安全与提示注入审计（ops-01）
+请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：
+1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 Mock 导致的假通过。
+2. 猎杀安全与 Agentic 风险：硬编码密钥、SQL 拼接、未转义 `innerHTML`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 Shell/提示词引发的命令注入或提示注入（Prompt Injection）。
+3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（P0/P1/P2），主观风格偏好不阻塞合并。
+
+---
+
+### 步骤 3：乱序 / 模糊 / 真实 UI / 类人探索性测试（ops-02）
+请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：
+1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、Emoji 与重复提交边界用例。
+2. 真实 UI 与类人探索性测试：用 Playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 Tab 修改同条数据。
+3. 如实汇报通过项、发现的 P0/P1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。
+
+---
+
+### 步骤 4：清理 AI 垃圾封装与过度设计（`/unslop`）（agent-08）
+请对当前分支改动或我指定的目录执行一次只去冗余的清理（Unslop）：
+1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。
+2. 严禁顺手改变任何对外接口或业务逻辑行为。
+3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。">一键复制整套</button>
+        </div>
+        <p class="scenario-when">合 PR 前防假通过、补齐边界与乱序/类人测试并做安全审计。</p>
+        <div class="scenario-steps"><a class="step-link" href="#sol-dev-04">dev-04 给指定函数或模块补齐测试</a><a class="step-link" href="#sol-ops-01">ops-01 独立对抗性审查 + 安全与提示注入审计</a><a class="step-link" href="#sol-ops-02">ops-02 乱序 / 模糊 / 真实 UI / 类人探索性测试</a><a class="step-link" href="#sol-agent-08">agent-08 清理 AI 垃圾封装与过度设计（`/unslop`）</a></div>
+      </article>
+<article class="scenario-card" id="sc-ops">
+        <div class="scenario-head">
+          <h3>发版、救火与交接</h3>
+          <button type="button" class="pill-btn primary copy-bundle-btn" data-bundle="### 步骤 1：跨会话无损交接（Ralph 无状态循环）（agent-07）
+请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：
+1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit SHA 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。
+2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。
+3. 给出下一个干净会话启动时唯一推荐的起步指令。
+
+---
+
+### 步骤 2：搭建隔离测试/预发环境与 `.env` 密钥边界（setup-04）
+请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：
+1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。
+2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 HEALTHCHECK、端口仅绑定 `127.0.0.1`）。
+3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。
+
+---
+
+### 步骤 3：紧急线上救火（Hotfix）与回滚止血（ops-03）
+进入紧急救火模式（严禁直接在生产环境试错）：
+1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。
+2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。
+3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。
+
+---
+
+### 步骤 4：并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）（ops-05）
+请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 CI / 私有库自托管 CD / A/B 灰度开关 / 性能基准压测）：
+1. 若配 CI/CD：将独立检查拆成并行 Job 并固定 Action SHA、外部输入经 `env` 传递；自托管 CD 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 PR、且回滚路径不得依赖被跳过的构建 Job。
+2. 若做 A/B 灰度：设计稳定分桶与一键切回旧版的 Feature Flag，并补正反双路径测试。
+3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/P95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。">一键复制整套</button>
+        </div>
+        <p class="scenario-when">上下文太长交接、线上紧急回滚止血或配隔离测试/CI。</p>
+        <div class="scenario-steps"><a class="step-link" href="#sol-agent-07">agent-07 跨会话无损交接（Ralph 无状态循环）</a><a class="step-link" href="#sol-setup-04">setup-04 搭建隔离测试/预发环境与 `.env` 密钥边界</a><a class="step-link" href="#sol-ops-03">ops-03 紧急线上救火（Hotfix）与回滚止血</a><a class="step-link" href="#sol-ops-05">ops-05 并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）</a></div>
+      </article>
         </div>
       </section>
 
-      <!-- SECTION 6 -->
-      <section id="sec-6" data-section>
-        <h2><span class="sec-num">06</span> 交互式发版清单与排障速查</h2>
+      <section id="sec-dev" data-section>
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>日常开发高频解法</h2>
+        <span class="tier-badge">主入口</span>
+        <span class="count-badge">11 条</span>
+      </div>
+      <p class="sec-summary">覆盖接盘读代码、定位根因、补测试、立项 Spec、TDD 加功能、改 UI、无测试重构、升依赖、看日志与联调。</p>
+      <article class="sol-card" id="sol-dev-01" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-01</span>
+              <h3>报错了帮我定位根因并修复</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>运行命令、接口或页面报红错，只看到一堆报错栈，不知道从哪改起。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>先不要改任何业务代码。请针对当前遇到的问题执行根因排查：
+1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。
+2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。
+3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。
+4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>稳定复现记录 + 根因说明 + 最小修复 diff + 重跑同一复现步骤全绿证据。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果本地无法稳定复现：先要求 Agent 补充关键日志打点或最小复现脚本，不要盲目凭猜测改业务代码。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-1">棕地项目 (Brownfield)</a><a class="term-chip" href="#term-17">假通过 (Fake Pass)</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-02" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-02</span>
+              <h3>写 Commit 信息与 PR 描述</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>代码改完验证好了，准备提交分支或开 PR，懒得手写提交说明和改动清单。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：
+1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。
+2. 按 Conventional Commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。
+3. 生成可直接粘进 PR 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。
+4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>干净的暂存检查报告 + 规范 Commit 信息 + 带真实证据的 PR 描述。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果当前还在 main 分支：先让 Agent 执行 `git checkout -b fix/short-desc` 切出独立分支再提交。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-15">Slop / Unslop</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-03" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-03</span>
+              <h3>只读解释代码与调用链（接手陌生代码）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>刚打开一个陌生仓库或复杂模块，看不懂入口在哪、数据怎么流、为什么这么写。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：
+1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `AGENTS.md`/`README.md`。
+2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。
+3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>入口与数据流梳理 + 基线命令真实运行结果 + 关键历史设计原因（区分事实与推断）。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果仓库完全没有测试或无法直接启动：先让 Agent 列出缺失的环境变量与依赖，不要擅自改代码强行启动。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-1">棕地项目 (Brownfield)</a><a class="term-chip" href="#term-6">Context Engineering</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-04" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-04</span>
+              <h3>给指定函数或模块补齐测试</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>写完或接手了一个函数/模块，没有测试保护，不敢重构也不确定边界对不对。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请为当前改动或我指定的函数/模块补齐可重复的自动化测试：
+1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。
+2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 Mock 掉来凑绿灯。
+3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>新增或更新的测试文件 + 真实运行全绿输出（含正常与边界用例）。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果项目尚未配置任何测试框架：先让 Agent 选用当前语言最轻量的原生测试能力（如 Node 内置 `node:test`、Python `pytest`、Go `go test`）跑通第 1 个最小测试。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-16">特征测试 (Characterization)</a><a class="term-chip" href="#term-17">假通过 (Fake Pass)</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-05" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-05</span>
+              <h3>新项目立项与规格对齐（第一性原理 + 质询）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>脑子里有个新想法，准备从 0 开始做，怕一上来让 AI 写出一堆偏离意图的代码。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：
+1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。
+2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。
+3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 A/B 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>无歧义的 `spec.md` 与 `todo.md`（参考 `templates/spec.md` 与 `templates/todo.md`），零盲写代码。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果只是一个 50 行以内的一次性小脚本：可直接跳过双原型赛马，只用 1 轮重述确认输入/输出后直接实现。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-0">绿地项目 (Greenfield)</a><a class="term-chip" href="#term-9">Reflect &amp; Reverse</a><a class="term-chip" href="#term-10">SDD (规格驱动开发)</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-06" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-06</span>
+              <h3>加小功能（访谈式 TDD 垂直切片）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>要在现有项目里加一个明确的小功能，希望 AI 一次改到位、不碰无关文件、有真实测试。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>我要在当前项目新增一个小功能。先不要改文件：
+1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。
+2. 对齐后采用 TDD 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。
+3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>独立分支上的最小实现 + 先失败后通过的测试证据 + 真实冒烟验证输出。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果发现改动波及超过 3 个核心模块或需要改数据库表结构：立即暂停编码，先输出方案权衡等我拍板。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-9">Reflect &amp; Reverse</a><a class="term-chip" href="#term-10">SDD (规格驱动开发)</a><a class="term-chip" href="#term-21">Optimistic UI (乐观反馈)</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-07" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-07</span>
+              <h3>改 UI / 修手感与 Design Tokens 升级</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>界面看起来简陋、卡顿、操作手感怪、选项太复杂，或局部报错拖垮整个页面。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请帮我优化当前页面或组件的视觉与交互体验：
+1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。
+2. 先统一或检查 Design Tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。
+3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（CLS）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。
+4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>统一 Design Tokens 与五态覆盖的 UI 改动 + 真实运行检查 + 大白话优化对照说明。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果当前只是做静态原型验证：先用独立单文件 HTML 验证排版与交互，确认后再拆进正式前端组件库。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-20">Design Tokens &amp; CLS</a><a class="term-chip" href="#term-21">Optimistic UI (乐观反馈)</a><a class="term-chip" href="#term-22">Error Boundary (故障隔离)</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-08" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-08</span>
+              <h3>无测试老代码安全重构（特征测试锁行为）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>老代码又长又乱但没有测试保护，想重构又怕把现有线上行为改坏。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：
+第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（Characterization Tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。
+第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>先绿灯的特征测试套件 + 最小重构 diff + 全部测试零回归输出。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果老代码耦合过深、连构造测试输入都困难：先只提取纯函数部分做特征测试，外部 IO 边界保持不动，分批拆解。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-1">棕地项目 (Brownfield)</a><a class="term-chip" href="#term-16">特征测试 (Characterization)</a><a class="term-chip" href="#term-21">Optimistic UI (乐观反馈)</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-09" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-09</span>
+              <h3>升级依赖与排查供应链漏洞</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>依赖版本过旧、安全扫描报高危漏洞，或不确定升级后会破坏哪些接口。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请帮我检查并安全升级项目依赖（禁止盲目全量 `upgrade`）：
+1. 先运行当前包管理器的漏洞与过期检查命令（如 `npm audit` / `pip-audit` / `govulncheck`），列出高危漏洞与需要升级的包。
+2. 核对每个待升级包的真实官方仓库、维护状态与破坏性变更说明（严防幻觉包名或拼写劫持 Slopsquatting）。
+3. 按最小范围逐个更新锁文件并重跑全量测试与构建，贴出升级前后对比及真实测试结果。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>漏洞审计输出 + 逐包变更说明 + 更新后的锁文件与全量测试通过证据。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果主版本大跨度升级导致测试大面积失败：立即回退锁文件，优先采用小版本安全补丁或隔离兼容层。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-23">Slopsquatting (幻觉依赖投毒)</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-10" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-10</span>
+              <h3>看报错日志定位异常（不刷爆上下文）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>终端、容器或 CI 吐出几百上千行日志，眼睛看花了也找不到真正出错的那一行。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：
+1. 若我还没给日志路径或 CI 编号，先问我是本地日志文件路径、Docker 容器名还是 GitHub Actions PR 编号。
+2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。
+3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>首个真实报错堆栈定位 + 对应源码行号分析 + 最小修复或验证方案。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果日志级别太低、关键信息缺失：先在局部增加结构化错误日志（脱敏后）再复现一次，禁止在生产日志打印密钥。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-6">Context Engineering</a></div>
+        </article>
+<article class="sol-card" id="sol-dev-11" data-group="dev" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">dev-11</span>
+              <h3>前后端接口契约对齐与真实联调</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>前端写完假数据、后端写完接口，一联调就字段名对不上、报错结构不统一或页面死等。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：
+1. 先输出并锁定唯一接口契约：URL、Method、请求校验规则、正常 JSON 结构、4xx/5xx 错误体与空列表返回格式。
+2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。
+3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>唯一接口契约文档 + 前后端对应实现 + 真实请求/响应联调证据。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果后端依赖尚未就绪：先用契约在本地起一个轻量级真实 HTTP stub 服务跑通联调，标注真实后端待接回。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-10">SDD (规格驱动开发)</a><a class="term-chip" href="#term-21">Optimistic UI (乐观反馈)</a></div>
+        </article>
+    </section>
+      <section id="sec-agent" data-section>
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Agent 自身出问题解法</h2>
+        <span class="tier-badge">主入口</span>
+        <span class="count-badge">8 条</span>
+      </div>
+      <p class="sec-summary">覆盖上下文腐烂串味、跑偏死循环、测试假通过、幻觉依赖、误删恢复、规则膨胀、跨会话交接与清理冗余。</p>
+      <article class="sol-card" id="sol-agent-01" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-01</span>
+              <h3>上下文爆了 / 串味 / 越聊越笨（Context Rot）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>同一个会话聊了十几轮，AI 开始忘记前面约定、重复犯同一个错、响应变慢甚至改坏无关代码。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>立即停止继续写新功能，当前会话上下文已出现膨胀或退化信号。请执行紧急收口：
+1. 运行 `git status` 与 `git diff --stat`，确认当前工作区哪些改动已验证通过、哪些是半成品。
+2. 将当前进度、已排除的错误方向、核心文件行号与唯一建议起点写入根目录 `handoff.md`（并更新 `todo.md`）。
+3. 完成后提示我“可以安全新开干净会话并读取 `handoff.md` 继续”，不要在本会话强行硬撑。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>干净落盘的 `handoff.md`（参考 `templates/handoff.md`）+ 明确的当前 Git 状态摘要。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果当前会话连生成 `handoff.md` 都开始胡言乱语：直接中断，新开一个干净会话运行 `git status` 与 `git diff` 重新盘点。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-6">Context Engineering</a><a class="term-chip" href="#term-7">Context Rot (上下文腐烂)</a><a class="term-chip" href="#term-11">Ralph Loop</a></div>
+        </article>
+<article class="sol-card" id="sol-agent-02" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-02</span>
+              <h3>Agent 跑偏 / 死循环不停试错（刹车止损）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>AI 连续修改 2～3 次还是同一个报错，越改越偏、开始乱改无关文件或反复加奇葩兼容补丁。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>立刻停手，禁止再尝试第 3 种猜测性修改！请执行故障刹车：
+1. 列出你刚才尝试过的方法、每次改了什么、以及为什么还是失败。
+2. 检查是否因为前置假设错了（例如环境版本不对、看错了配置文件、或没读到真正入口）。
+3. 询问我是否用 `git checkout --` 回退刚才失控的改动，只保留已证实的事实，等我确认新方向后再继续。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>失败尝试复盘 + 前置假设核查 + 是否回退失控改动的明确选项。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果已经改乱了十几个文件：先用 `git stash` 或 `git checkout -- .` 恢复干净工作区（先确认无未保存的个人改动），再换干净会话从最小复现开始。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-7">Context Rot (上下文腐烂)</a><a class="term-chip" href="#term-11">Ralph Loop</a></div>
+        </article>
+<article class="sol-card" id="sol-agent-03" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-03</span>
+              <h3>怀疑测试“假通过”（Mock 造假 / 删断言）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>AI 信誓旦旦说测试全绿了，但你一亲自运行还是报错，或者怀疑它把测试改水了。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：
+1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 Mock 掉了，或者写死了假返回值。
+2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。
+3. 脱离测试框架，用真实输入启动程序或跑一次真实 HTTP/CLI 请求，贴出原始命令与实际输出证明核心路径真能跑通。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>测试真实性核查结论（有无过度 Mock/删断言）+ 脱离 Mock 的真实运行证据。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果确认测试被改水：恢复原断言，补上不 Mock 核心逻辑的集成测试，重新暴露并修复真实缺陷。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-17">假通过 (Fake Pass)</a></div>
+        </article>
+<article class="sol-card" id="sol-agent-04" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-04</span>
+              <h3>怀疑 AI 编造了假包名或幻觉 API（Slopsquatting）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>AI 推荐安装某个冷门第三方包，或者写了某个库“不存在的参数/方法”，运行报找不到模块。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>先不要执行任何 `install` 命令。请核验你刚才提到的第三方包或 API：
+1. 列出每个新增依赖的精确包名、用途，以及是否可以用语言标准库或项目现有依赖替代。
+2. 检查本机已有 `node_modules` / `.venv` / 锁文件里的真实类型定义或源码，证实你调用的方法名和参数在当前版本里确实存在。
+3. 若确需引入新包，先等我核对官方仓库与维护情况确认后再安装。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>标准库替代评估 + 基于本地源码/锁文件的 API 存在性核验结果。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果已经误装了可疑或不存在的包：立即卸载并检查 `package.json`/锁文件变更，运行一次安全审计确认无异常脚本执行。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-23">Slopsquatting (幻觉依赖投毒)</a></div>
+        </article>
+<article class="sol-card" id="sol-agent-05" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-05</span>
+              <h3>Agent 误删代码或把工作区改乱了（安全恢复）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>Agent 在没有备份的情况下删掉了有用代码、覆盖了手写改动或把整个目录改得面目全非。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>禁止再修改任何代码文件！请只读帮我抢救和恢复现场：
+1. 立即执行 `git status` 和 `git diff --stat`，列出所有被修改、被删除和新增未跟踪的文件。
+2. 区分哪些是我想保留的改动、哪些是失控改动。
+3. 给出精准的局部恢复命令（如针对单个失控文件使用 `git checkout -- &lt;file&gt;`，或先 `git stash push -u` 备份现场），等我逐项确认后再执行恢复。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>完整受损文件清单 + 无损抢救方案 + 精确单文件恢复命令（绝不盲目 `reset --hard`）。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果文件从未纳入 Git 且已被覆盖：先检查 IDE 本地历史（Local History）或系统回收站，不要再对同目录执行写入操作以免覆盖磁盘块。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-12">Git Worktree (工作树)</a></div>
+        </article>
+<article class="sol-card" id="sol-agent-06" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-06</span>
+              <h3>规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>项目里的 `AGENTS.md` / 规则越写越长，但 AI 依然经常无视其中的某几条规范。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>只读审计当前仓库的 `AGENTS.md`、Rules 和 Skills 文件：
+1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。
+2. 指出哪些格式/语法条款应该移交给 Linter/Formatter/Hook 强制执行，而不是占着文字上下文。
+3. 按「渐进式披露」给出瘦身方案：根目录 `AGENTS.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>过时/冲突条款清单 + 30～100 行瘦身版 `AGENTS.md` 草案。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果是 Monorepo 多包项目：在根目录保留极简总表，把各端专属规则下沉到对应子包的局部 `AGENTS.md`。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-5">Skill (SKILL.md)</a><a class="term-chip" href="#term-8">Progressive Disclosure</a></div>
+        </article>
+<article class="sol-card" id="sol-agent-07" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-07</span>
+              <h3>跨会话无损交接（Ralph 无状态循环）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>大任务没做完要下班、切换设备，或准备按 Ralph 循环开启下一个干净会话继续干。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：
+1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit SHA 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。
+2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。
+3. 给出下一个干净会话启动时唯一推荐的起步指令。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>落盘的 `handoff.md`（对齐 `templates/handoff.md`）+ 更新后的 `todo.md`。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果只是临时暂停 10 分钟且未改代码：无需新建 `handoff.md`，直接让 Agent 输出 5 行内的当前状态摘要即可。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-7">Context Rot (上下文腐烂)</a><a class="term-chip" href="#term-11">Ralph Loop</a></div>
+        </article>
+<article class="sol-card" id="sol-agent-08" data-group="agent" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">agent-08</span>
+              <h3>清理 AI 垃圾封装与过度设计（`/unslop`）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>功能是能跑，但 AI 写了一堆只用一次的包装函数、死代码、多余 try/catch 和废话注释。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请对当前分支改动或我指定的目录执行一次只去冗余的清理（Unslop）：
+1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。
+2. 严禁顺手改变任何对外接口或业务逻辑行为。
+3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>更简洁的 diff + 删除行数统计 + 全部原有测试通过证据。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果项目当前没有测试覆盖该模块：先运行指令 #dev-08（第一步特征测试）把行为锁住，再执行清理。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-15">Slop / Unslop</a><a class="term-chip" href="#term-16">特征测试 (Characterization)</a></div>
+        </article>
+    </section>
+      <section id="sec-setup" data-section>
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>上手与四宿主配置解法</h2>
+        <span class="tier-badge">主入口</span>
+        <span class="count-badge">4 条</span>
+      </div>
+      <p class="sec-summary">装好 1 个本地 Agent 后，直接复制指令让它诊断配齐本机环境、GitHub 规范、Hooks/MCP 与隔离测试环境。</p>
+      <article class="sol-card" id="sol-setup-01" data-group="setup" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">setup-01</span>
+              <h3>刚装好 Agent：诊断并配齐本机开发环境</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>刚装完 ZCode / mCode / dsh / pi，不确定电脑里缺什么基础工具或运行时版本。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：
+第一步（只读诊断）：检查我的操作系统、CPU 架构、Shell、是否已有 WSL2（如在 Windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 Node `fnm` / Python `uv` / Go），先向我确认技术栈并输出“已有 vs 缺失”清单。
+第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>系统工具诊断清单 + 官方方式补齐缺失项 + 各工具 `--version` 实测输出。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果本机没有管理员权限或网络受限：只列出离线安装包地址与最小替代命令，不强行修改系统级目录。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-0">绿地项目 (Greenfield)</a></div>
+        </article>
+<article class="sol-card" id="sol-setup-02" data-group="setup" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">setup-02</span>
+              <h3>接入 GitHub 并初始化精简规则（默认单人模式）</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>新项目或本地目录还没连上 GitHub，也没放 `AGENTS.md`、`.gitignore` 和 PR 模板。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请按默认「单人 + Agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：
+1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。
+2. 生成 30～100 行精简版根目录 `AGENTS.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。
+3. 给出日常短分支开发与 Squash Merge 的最小命令说明。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>已连上 GitHub 的仓库 + 精简 `AGENTS.md` + 安全 `.gitignore` + PR 模板。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果当前只是本地实验不打算推上 GitHub：跳过 `gh auth` 与 PR 模板，仅完成本地 `git init`、`.gitignore` 与 `AGENTS.md`。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-8">Progressive Disclosure</a></div>
+        </article>
+<article class="sol-card" id="sol-setup-03" data-group="setup" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">setup-03</span>
+              <h3>配置 Hooks（自动检查）、Skills 与最小只读 MCP</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>希望 Agent 改完代码自动跑格式/测试、拦截危险命令，或需要安全接入浏览器/数据库工具。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请根据我当前使用的宿主（先问我是 ZCode、mCode、DeepSeek Harness 还是 pi）帮我配置最精简的自动化与工具扩展：
+1. Hooks / 防护：为我配置高危命令拦截（如拦截 `rm -rf`、强推 `main`）和编辑结束自动跑 lint/单测的机制（如 `pi` 使用 `.pi/extensions/` TypeScript Hook）。
+2. Skills：把项目高频验收流程沉淀成按需加载的 `SKILL.md` 放到对应宿主目录。
+3. MCP：遵循 CLI 优先原则，仅在确有必要时帮我生成最小只读权限的 MCP 配置，并检查无明文密钥写入仓库。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>对应宿主的 Hook/Extension 配置 + 按需加载 `SKILL.md` + 最小只读 MCP 配置。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果当前宿主版本不支持某项 Hook：退回在 `AGENTS.md` 与 `package.json`/Makefile 中固化统一检查命令，并在末尾提示人工确认。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-2">ADE / Harness</a><a class="term-chip" href="#term-3">MCP (Model Context Protocol)</a><a class="term-chip" href="#term-4">Hooks / Extensions</a><a class="term-chip" href="#term-5">Skill (SKILL.md)</a></div>
+        </article>
+<article class="sol-card" id="sol-setup-04" data-group="setup" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">setup-04</span>
+              <h3>搭建隔离测试/预发环境与 `.env` 密钥边界</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>本地开发和测试混用同一份数据，或担心 `.env` 里的真实密钥被 AI 读到甚至传上 GitHub。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：
+1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。
+2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 HEALTHCHECK、端口仅绑定 `127.0.0.1`）。
+3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>`.env.example` + 隔离测试配置 + `/healthz` 实测响应 + 清理命令。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果本机未安装 Docker：改用本地独立端口与临时 SQLite/内存测试库隔离数据，标注容器演练待执行。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-2">ADE / Harness</a></div>
+        </article>
+    </section>
 
+      <section id="sec-hosts" data-section>
+        <div class="sec-head">
+          <span class="sec-num">HOSTS</span>
+          <h2>四宿主差异统一对照表（通用指令不写宿主名）</h2>
+          <span class="count-badge">4 家</span>
+        </div>
+        <p class="sec-summary">指令本身保持跨宿主通用；只有文件路径、扩展机制和常见坑收敛到下面这张表，按实际测试状态标明。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>宿主</th><th>规则文件</th><th>Skills 路径</th><th>Hooks / Extensions</th><th>MCP 配置</th><th>命令 / 常见坑</th><th>实测状态</th></tr>
+            </thead>
+            <tbody>
+              <tr id="host-zcode">
+        <td><strong>ZCode（智谱 Z.ai）</strong><div class="host-ref">智谱 Z.ai 官方客户端与开放平台文档（核验 2026-12-24）</div></td>
+        <td><code>根目录 AGENTS.md</code></td>
+        <td>全局 ~/.zcode/skills/ · 项目 .zcode/skills/</td>
+        <td>桌面端工作区生命周期与内置规则</td>
+        <td>~/.zcode/cli/config.json · 项目 .zcode/config.json</td>
+        <td>$技能名（如 $verify-before-merge）<div class="host-pit"><strong>常见坑：</strong>规则文件过长会稀释注意力，建议根目录 AGENTS.md 控制在 30～100 行。</div></td>
+        <td><span class="status-badge pending">待实测</span></td>
+      </tr>
+<tr id="host-mcode">
+        <td><strong>mCode（MiniMax Code）</strong><div class="host-ref">MiniMax Code 官方文档与 MCode Stack（核验 2026-12-24）</div></td>
+        <td><code>根目录 AGENTS.md（兼容项目指令）</code></td>
+        <td>MCode Stack 技能生态与工作区目录</td>
+        <td>桌面端 / CLI / 移动端多端进度协同</td>
+        <td>客户端设置或工作区 MCP 配置</td>
+        <td>/status · /provider<div class="host-pit"><strong>常见坑：</strong>CLI 首次使用需 mcode login 完成浏览器授权；长任务注意及时收口交接。</div></td>
+        <td><span class="status-badge pending">待实测</span></td>
+      </tr>
+<tr id="host-dsh">
+        <td><strong>DeepSeek Harness（dsh）</strong><div class="host-ref">deepseek-ai/deepseek-harness（MIT 开源，核验 2026-12-24）</div></td>
+        <td><code>根目录 AGENTS.md / 插件上下文注入</code></td>
+        <td>Cordis 插件与动态工具过滤列表</td>
+        <td>基于 Cordis 的事件中间件（权限守卫 / 上下文压缩 / 沙箱）</td>
+        <td>动态工具注册插件与 MCP 适配器</td>
+        <td>Web UI (:3080) · Standard / PTC / Minimal / Creation 模式<div class="host-pit"><strong>常见坑：</strong>长日志若不落盘容易撑爆上下文；高危工具调用务必挂载审批拦截插件。</div></td>
+        <td><span class="status-badge pending">待实测</span></td>
+      </tr>
+<tr id="host-pi">
+        <td><strong>pi（@mariozechner/pi-coding-agent）</strong><div class="host-ref">mariozechner/pi-coding-agent（核验 2026-12-24）</div></td>
+        <td><code>根目录 AGENTS.md（兼容 CLAUDE.md / AGENTS.override.md）</code></td>
+        <td>全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/）</td>
+        <td>TypeScript Extensions（~/.pi/agent/extensions/ · .pi/agent/extensions/），监听 tool_call / onBeforeTurn / onToolResult</td>
+        <td>通过 pi-mcp-adapter 接入：~/.pi/agent/mcp.json · 项目 .pi/mcp.json</td>
+        <td>pi install npm:&lt;pkg&gt; 安装扩展与预设<div class="host-pit"><strong>常见坑：</strong>默认不内置 MCP 与花哨工具，需要通过 pi install 或 TypeScript Extension 按需挂载（如 templates/pi-safety-hook.ts）。</div></td>
+        <td><span class="status-badge pending">待实测</span></td>
+      </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-ops" data-section>
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>质量交付与进阶包</h2>
+        <span class="tier-badge adv">含进阶包</span>
+        <span class="count-badge">5 条</span>
+      </div>
+      <p class="sec-summary">包含核心对抗审查、乱序/类人测试与线上救火，以及多 Agent Worktree、并行 CI/CD、A/B 灰度与基准性能进阶包。</p>
+      <article class="sol-card" id="sol-ops-01" data-group="ops" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">ops-01</span>
+              <h3>独立对抗性审查 + 安全与提示注入审计</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>功能写完准备合并，需要像严苛的资深同事一样把代码、权限和安全隐患全过一遍。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：
+1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 Mock 导致的假通过。
+2. 猎杀安全与 Agentic 风险：硬编码密钥、SQL 拼接、未转义 `innerHTML`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 Shell/提示词引发的命令注入或提示注入（Prompt Injection）。
+3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（P0/P1/P2），主观风格偏好不阻塞合并。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>只读对抗审查报告（含文件/行号/复现/P0-P2）+ 安全与依赖审计结论。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果 diff 过大超过单次审查舒适区：按目录或提交拆分成多个只读审查批次，先审鉴权、数据写入与外部输入边界。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-17">假通过 (Fake Pass)</a><a class="term-chip" href="#term-22">Error Boundary (故障隔离)</a><a class="term-chip" href="#term-23">Slopsquatting (幻觉依赖投毒)</a></div>
+        </article>
+<article class="sol-card" id="sol-ops-02" data-group="ops" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">ops-02</span>
+              <h3>乱序 / 模糊 / 真实 UI / 类人探索性测试</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>单测全绿但心里没底，想抓出状态污染、界面错位以及小白乱点才会触发的隐藏 Bug。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：
+1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、Emoji 与重复提交边界用例。
+2. 真实 UI 与类人探索性测试：用 Playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 Tab 修改同条数据。
+3. 如实汇报通过项、发现的 P0/P1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>乱序多轮结果 + 边界用例 + UI/类人探索测试实证报告（含明确 PASS/FAIL/BLOCKED）。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果当前环境未安装 Playwright 浏览器二进制：明确标记浏览器 UI 项为 BLOCKED，仅交付乱序/模糊测试与 HTTP API 实测结果并附人工操作清单。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-18">乱序与模糊测试</a><a class="term-chip" href="#term-19">类人探索性测试</a></div>
+        </article>
+<article class="sol-card" id="sol-ops-03" data-group="ops" data-tier="core">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">ops-03</span>
+              <h3>紧急线上救火（Hotfix）与回滚止血</h3>
+              
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>线上出故障了，急需先保住业务、再查原因并安全上线最小补丁。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>进入紧急救火模式（严禁直接在生产环境试错）：
+1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。
+2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。
+3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>回滚止血可行性评估 + 独立 `hotfix/` 最小补丁 + 复现与回归通过证据。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果数据库已被不可逆破坏性迁移修改：优先启用只读降级或恢复最近备份，不要尝试用热修复代码强行兜底损坏的 Schema。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-14">Self-Hosted Runner</a></div>
+        </article>
+<article class="sol-card" id="sol-ops-04" data-group="ops" data-tier="advanced">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">ops-04</span>
+              <h3>多 Agent Git Worktree 并行开发与无冲突合并（进阶）</h3>
+              <span class="tier-badge adv">进阶</span>
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>大需求拆给多个 Agent 并行写，怕它们在同一个文件夹里互相覆盖文件和索引。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>我准备把当前大任务拆给多个 Agent（或 Subagents）并行实施。请先做任务正交拆解，不要直接写业务代码：
+1. 先问我当前需求范围与是否已有共享接口变动；若涉及共享契约，先单独合入契约分支。
+2. 将剩余工作拆成 2～4 个互不修改同一文件的独立子任务，明确每个子任务的文件边界与独立验收命令。
+3. 给出在仓库外层同级目录创建隔离 worktree 的命令（如 `git worktree add ../repo-wt-a -b feat/a main`）、串行合并顺序、全量回归命令以及 `git worktree prune` 清理命令。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>正交文件边界矩阵 + 外层 worktree 命令 + 合并与清理步骤。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果拆不出互不重叠的文件边界：退回单 Agent 串行按 `todo.md` 垂直切片推进，强行并行只会制造合并地狱。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-12">Git Worktree (工作树)</a></div>
+        </article>
+<article class="sol-card" id="sol-ops-05" data-group="ops" data-tier="advanced">
+          <div class="sol-head">
+            <div class="sol-title-wrap">
+              <span class="sol-id">ops-05</span>
+              <h3>并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）</h3>
+              <span class="tier-badge adv">进阶</span>
+              <span class="status-badge pending">待实测</span>
+            </div>
+            <button type="button" class="pill-btn primary copy-sol-btn">复制这句（0 改写）</button>
+          </div>
+          <div class="sol-grid">
+            <div class="sol-block symptom">
+              <div class="sol-label">1. 你现在看到什么</div>
+              <p>串行 CI 太慢、需要私有库自托管部署、想做功能开关 A/B 灰度，或要压测接口性能。</p>
+            </div>
+            <div class="sol-block prompt-box">
+              <div class="sol-label">2. 粘贴这句（缺的信息 Agent 会先追问 1～3 句）</div>
+              <pre><code>请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 CI / 私有库自托管 CD / A/B 灰度开关 / 性能基准压测）：
+1. 若配 CI/CD：将独立检查拆成并行 Job 并固定 Action SHA、外部输入经 `env` 传递；自托管 CD 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 PR、且回滚路径不得依赖被跳过的构建 Job。
+2. 若做 A/B 灰度：设计稳定分桶与一键切回旧版的 Feature Flag，并补正反双路径测试。
+3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/P95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。</code></pre>
+            </div>
+            <div class="sol-block deliverable">
+              <div class="sol-label">3. 做完你会拿到什么</div>
+              <p>对应安全配置/实验代码/压测脚本 + 真实可验证结果或明确待目标环境实测清单。</p>
+            </div>
+            <div class="sol-block fallback">
+              <div class="sol-label">4. 不行 / 另一种情况</div>
+              <p>如果项目尚处于早期单人验证阶段：优先保持单 Job 起步 CI（`templates/ci-node-starter.yml` 等），暂不上复杂矩阵与自托管部署。</p>
+            </div>
+          </div>
+          <div class="sol-terms"><span>关联术语：</span><a class="term-chip" href="#term-13">Parallel Matrix CI</a><a class="term-chip" href="#term-14">Self-Hosted Runner</a></div>
+        </article>
+    </section>
+
+      <section id="sec-glossary" data-section>
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <h2>术语词典（与解法双向互链 · 24 词）</h2>
+          <span class="count-badge">24 词</span>
+        </div>
+        <p class="sec-summary">每个词条直接关联到可执行的解法卡片，点卡片下方链接即可跳转对应解法。</p>
+        <div class="filter-bar" id="glossaryFilterBar" aria-label="术语分类筛选">
+          <button class="filter-pill active" type="button" data-gfilter="all">全部 (24)</button>
+          <button class="filter-pill" type="button" data-gfilter="引擎与起点">引擎与起点</button>
+          <button class="filter-pill" type="button" data-gfilter="规则与沟通">规则与沟通</button>
+          <button class="filter-pill" type="button" data-gfilter="协作与CI">协作与 CI/CD</button>
+          <button class="filter-pill" type="button" data-gfilter="测试与质量">测试与质量</button>
+          <button class="filter-pill" type="button" data-gfilter="交互与安全">交互与安全</button>
+        </div>
+        <div class="glossary-grid" id="glossaryContainer">
+          <article class="term-item" id="term-0" data-gcat="引擎与起点">
+        <div class="term-item-top">
+          <h3 class="term-item-name">绿地项目 (Greenfield)</h3>
+          <span class="term-cat">引擎与起点</span>
+        </div>
+        <p class="term-plain">从零开始建新项目；最怕需求没对齐就堆烂代码。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「先用第一性原理做立项访谈，对齐 spec.md 再建文件。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="先用第一性原理做立项访谈，对齐 spec.md 再建文件。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-05">dev-05 新项目立项与规格对齐（第一性原理 + 质询）</a><a class="sol-chip" href="#sol-setup-01">setup-01 刚装好 Agent：诊断并配齐本机开发环境</a></div>
+      </article>
+<article class="term-item" id="term-1" data-gcat="引擎与起点">
+        <div class="term-item-top">
+          <h3 class="term-item-name">棕地项目 (Brownfield)</h3>
+          <span class="term-cat">引擎与起点</span>
+        </div>
+        <p class="term-plain">接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「先只读摸清调用链并跑通基线测试，再做最小改动。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="先只读摸清调用链并跑通基线测试，再做最小改动。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-03">dev-03 只读解释代码与调用链（接手陌生代码）</a><a class="sol-chip" href="#sol-dev-08">dev-08 无测试老代码安全重构（特征测试锁行为）</a></div>
+      </article>
+<article class="term-item" id="term-2" data-gcat="引擎与起点">
+        <div class="term-item-top">
+          <h3 class="term-item-name">ADE / Harness</h3>
+          <span class="term-cat">引擎与起点</span>
+        </div>
+        <p class="term-plain">包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 AI 能不能写出稳定代码。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「把 lint、单测和冒烟封装成统一退出码命令，给 Harness 稳定反馈。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="把 lint、单测和冒烟封装成统一退出码命令，给 Harness 稳定反馈。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-setup-03">setup-03 配置 Hooks（自动检查）、Skills 与最小只读 MCP</a><a class="sol-chip" href="#sol-ops-05">ops-05 并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）</a></div>
+      </article>
+<article class="term-item" id="term-3" data-gcat="引擎与起点">
+        <div class="term-item-top">
+          <h3 class="term-item-name">MCP (Model Context Protocol)</h3>
+          <span class="term-cat">引擎与起点</span>
+        </div>
+        <p class="term-plain">给 AI 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 CLI，MCP 默认只开最小只读权限。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「先检查哪些能力用本地 CLI 就能完成，仅在必要时配置只读 MCP。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="先检查哪些能力用本地 CLI 就能完成，仅在必要时配置只读 MCP。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-setup-03">setup-03 配置 Hooks（自动检查）、Skills 与最小只读 MCP</a></div>
+      </article>
+<article class="term-item" id="term-4" data-gcat="引擎与起点">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Hooks / Extensions</h3>
+          <span class="term-cat">引擎与起点</span>
+        </div>
+        <p class="term-plain">在工具执行前后自动触发的脚本或插件（如 pi 的 TypeScript Extension），用于拦截危险命令或自动跑测试。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-setup-03">setup-03 配置 Hooks（自动检查）、Skills 与最小只读 MCP</a></div>
+      </article>
+<article class="term-item" id="term-5" data-gcat="引擎与起点">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Skill (SKILL.md)</h3>
+          <span class="term-cat">引擎与起点</span>
+        </div>
+        <p class="term-plain">把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「把这个验收或审查流程沉淀成 SKILL.md，按需加载调用。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="把这个验收或审查流程沉淀成 SKILL.md，按需加载调用。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-06">agent-06 规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）</a><a class="sol-chip" href="#sol-ops-01">ops-01 独立对抗性审查 + 安全与提示注入审计</a></div>
+      </article>
+<article class="term-item" id="term-6" data-gcat="规则与沟通">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Context Engineering</h3>
+          <span class="term-cat">规则与沟通</span>
+        </div>
+        <p class="term-plain">上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-01">agent-01 上下文爆了 / 串味 / 越聊越笨（Context Rot）</a><a class="sol-chip" href="#sol-dev-10">dev-10 看报错日志定位异常（不刷爆上下文）</a></div>
+      </article>
+<article class="term-item" id="term-7" data-gcat="规则与沟通">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Context Rot (上下文腐烂)</h3>
+          <span class="term-cat">规则与沟通</span>
+        </div>
+        <p class="term-plain">单次对话聊太长、报错太多导致 AI 注意力涣散、开始忽略规则或胡乱改代码。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-01">agent-01 上下文爆了 / 串味 / 越聊越笨（Context Rot）</a><a class="sol-chip" href="#sol-agent-07">agent-07 跨会话无损交接（Ralph 无状态循环）</a></div>
+      </article>
+<article class="term-item" id="term-8" data-gcat="规则与沟通">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Progressive Disclosure</h3>
+          <span class="term-cat">规则与沟通</span>
+        </div>
+        <p class="term-plain">渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「根目录 AGENTS.md 控在 30～100 行，长细节拆成按需读取指针。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="根目录 AGENTS.md 控在 30～100 行，长细节拆成按需读取指针。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-06">agent-06 规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）</a></div>
+      </article>
+<article class="term-item" id="term-9" data-gcat="规则与沟通">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Reflect &amp; Reverse</h3>
+          <span class="term-cat">规则与沟通</span>
+        </div>
+        <p class="term-plain">重述与反问：逼 AI 在写第一行代码前先复述目标并追问所有歧义点。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「先别写代码，用你的话重述我的目标并向我反问模糊处。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="先别写代码，用你的话重述我的目标并向我反问模糊处。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-05">dev-05 新项目立项与规格对齐（第一性原理 + 质询）</a><a class="sol-chip" href="#sol-dev-06">dev-06 加小功能（访谈式 TDD 垂直切片）</a></div>
+      </article>
+<article class="term-item" id="term-10" data-gcat="规则与沟通">
+        <div class="term-item-top">
+          <h3 class="term-item-name">SDD (规格驱动开发)</h3>
+          <span class="term-cat">规则与沟通</span>
+        </div>
+        <p class="term-plain">spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「先对齐 spec.md 和状态流转表，确认后再开始编码。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="先对齐 spec.md 和状态流转表，确认后再开始编码。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-05">dev-05 新项目立项与规格对齐（第一性原理 + 质询）</a><a class="sol-chip" href="#sol-dev-06">dev-06 加小功能（访谈式 TDD 垂直切片）</a></div>
+      </article>
+<article class="term-item" id="term-11" data-gcat="规则与沟通">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Ralph Loop</h3>
+          <span class="term-cat">规则与沟通</span>
+        </div>
+        <p class="term-plain">无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「只完成 todo.md 下一项，测试全绿后提交并更新交接状态。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="只完成 todo.md 下一项，测试全绿后提交并更新交接状态。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-07">agent-07 跨会话无损交接（Ralph 无状态循环）</a><a class="sol-chip" href="#sol-agent-01">agent-01 上下文爆了 / 串味 / 越聊越笨（Context Rot）</a></div>
+      </article>
+<article class="term-item" id="term-12" data-gcat="协作与CI">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Git Worktree (工作树)</h3>
+          <span class="term-cat">协作与CI</span>
+        </div>
+        <p class="term-plain">同一仓库检出多个外层独立目录，让多个 Agent 并行开发互不覆盖文件。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-ops-04">ops-04 多 Agent Git Worktree 并行开发与无冲突合并（进阶）</a></div>
+      </article>
+<article class="term-item" id="term-13" data-gcat="协作与CI">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Parallel Matrix CI</h3>
+          <span class="term-cat">协作与CI</span>
+        </div>
+        <p class="term-plain">把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「把互不依赖的检查拆成并行 Job 与分片矩阵，全部通过后再构建。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="把互不依赖的检查拆成并行 Job 与分片矩阵，全部通过后再构建。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-ops-05">ops-05 并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）</a></div>
+      </article>
+<article class="term-item" id="term-14" data-gcat="协作与CI">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Self-Hosted Runner</h3>
+          <span class="term-cat">协作与CI</span>
+        </div>
+        <p class="term-plain">用自己服务器跑 CI/CD（可连内网/复用缓存），严禁绑定公开仓库跑外部 PR。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「配置私有库自托管 CD，通过镜像仓库传递不可变 digest 并支持独立回滚。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="配置私有库自托管 CD，通过镜像仓库传递不可变 digest 并支持独立回滚。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-ops-05">ops-05 并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）</a></div>
+      </article>
+<article class="term-item" id="term-15" data-gcat="测试与质量">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Slop / Unslop</h3>
+          <span class="term-cat">测试与质量</span>
+        </div>
+        <p class="term-plain">Slop 指 AI 堆砌的冗余封装与死代码；Unslop 即在不改行为的前提下精简瘦身。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「做一次 Unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="做一次 Unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-08">agent-08 清理 AI 垃圾封装与过度设计（`/unslop`）</a></div>
+      </article>
+<article class="term-item" id="term-16" data-gcat="测试与质量">
+        <div class="term-item-top">
+          <h3 class="term-item-name">特征测试 (Characterization)</h3>
+          <span class="term-cat">测试与质量</span>
+        </div>
+        <p class="term-plain">改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-08">dev-08 无测试老代码安全重构（特征测试锁行为）</a><a class="sol-chip" href="#sol-dev-04">dev-04 给指定函数或模块补齐测试</a></div>
+      </article>
+<article class="term-item" id="term-17" data-gcat="测试与质量">
+        <div class="term-item-top">
+          <h3 class="term-item-name">假通过 (Fake Pass)</h3>
+          <span class="term-cat">测试与质量</span>
+        </div>
+        <p class="term-plain">测试看着全绿，其实是 AI 把核心逻辑 Mock 掉了或偷偷删了失败断言。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「只读核查测试代码，排查是否存在过度 Mock、写死返回值或删减断言。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="只读核查测试代码，排查是否存在过度 Mock、写死返回值或删减断言。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-03">agent-03 怀疑测试“假通过”（Mock 造假 / 删断言）</a><a class="sol-chip" href="#sol-ops-01">ops-01 独立对抗性审查 + 安全与提示注入审计</a></div>
+      </article>
+<article class="term-item" id="term-18" data-gcat="测试与质量">
+        <div class="term-item-top">
+          <h3 class="term-item-name">乱序与模糊测试</h3>
+          <span class="term-cat">测试与质量</span>
+        </div>
+        <p class="term-plain">随机打乱测试顺序抓状态污染，用空值/Emoji/超长脏数据探测边界崩溃。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-ops-02">ops-02 乱序 / 模糊 / 真实 UI / 类人探索性测试</a></div>
+      </article>
+<article class="term-item" id="term-19" data-gcat="测试与质量">
+        <div class="term-item-top">
+          <h3 class="term-item-name">类人探索性测试</h3>
+          <span class="term-cat">测试与质量</span>
+        </div>
+        <p class="term-plain">模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「模拟真实用户的非常规操作做探索性测试，按 P0/P1/P2 报告缺陷。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="模拟真实用户的非常规操作做探索性测试，按 P0/P1/P2 报告缺陷。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-ops-02">ops-02 乱序 / 模糊 / 真实 UI / 类人探索性测试</a></div>
+      </article>
+<article class="term-item" id="term-20" data-gcat="交互与安全">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Design Tokens &amp; CLS</h3>
+          <span class="term-cat">交互与安全</span>
+        </div>
+        <p class="term-plain">用统一 CSS 变量管颜色/字号/间距；CLS 指切换或加载时不乱跳的布局稳定性。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「先提取统一 Design Tokens，补齐五态界面并消除切换时的布局抖动。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="先提取统一 Design Tokens，补齐五态界面并消除切换时的布局抖动。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-07">dev-07 改 UI / 修手感与 Design Tokens 升级</a></div>
+      </article>
+<article class="term-item" id="term-21" data-gcat="交互与安全">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Optimistic UI (乐观反馈)</h3>
+          <span class="term-cat">交互与安全</span>
+        </div>
+        <p class="term-plain">点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「给提交、复制和切换操作加上即时状态反馈与防重复提交保护。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="给提交、复制和切换操作加上即时状态反馈与防重复提交保护。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-07">dev-07 改 UI / 修手感与 Design Tokens 升级</a></div>
+      </article>
+<article class="term-item" id="term-22" data-gcat="交互与安全">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Error Boundary (故障隔离)</h3>
+          <span class="term-cat">交互与安全</span>
+        </div>
+        <p class="term-plain">局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-dev-07">dev-07 改 UI / 修手感与 Design Tokens 升级</a><a class="sol-chip" href="#sol-ops-01">ops-01 独立对抗性审查 + 安全与提示注入审计</a></div>
+      </article>
+<article class="term-item" id="term-23" data-gcat="交互与安全">
+        <div class="term-item-top">
+          <h3 class="term-item-name">Slopsquatting (幻觉依赖投毒)</h3>
+          <span class="term-cat">交互与安全</span>
+        </div>
+        <p class="term-plain">攻击者抢注 AI 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。</p>
+        <div class="term-say">
+          <span>对 Agent 说：「装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。」</span>
+          <button type="button" class="pill-btn copy-say-btn" data-say="装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。">复制</button>
+        </div>
+        <div class="term-links"><span>对应解法：</span><a class="sol-chip" href="#sol-agent-04">agent-04 怀疑 AI 编造了假包名或幻觉 API（Slopsquatting）</a><a class="sol-chip" href="#sol-dev-09">dev-09 升级依赖与排查供应链漏洞</a><a class="sol-chip" href="#sol-ops-01">ops-01 独立对抗性审查 + 安全与提示注入审计</a></div>
+      </article>
+        </div>
+      </section>
+
+      <section id="sec-verify" data-section>
+        <div class="sec-head">
+          <span class="sec-num">06</span>
+          <h2>发版门禁清单与当前实测状态</h2>
+        </div>
         <div class="checklist-card" id="checklistCard">
           <div class="checklist-head">
-            <strong>每次合并 / 上线前必勾清单（进度自动保存在本机）</strong>
-            <button class="copy-btn" id="resetChecksBtn" type="button">重置</button>
+            <strong>合并 PR / 上线前必核 6 项</strong>
+            <div class="checklist-actions">
+              <button class="pill-btn" id="exportChecksBtn" type="button">导出 Markdown 证据</button>
+              <button class="pill-btn" id="resetChecksBtn" type="button">重置</button>
+            </div>
           </div>
-          <label class="check-item"><input type="checkbox" data-check-id="c1" /><span>已核对当前不在 <code>main</code> 分支，且 <code>git diff</code> 无无关文件与密钥</span></label>
-          <label class="check-item"><input type="checkbox" data-check-id="c2" /><span>已跑通自动化检查（lint / 类型 / 单测）且确认无 Mock 假通过</span></label>
-          <label class="check-item"><input type="checkbox" data-check-id="c3" /><span>已用真实接口或浏览器亲自走通主流程与异常输入</span></label>
-          <label class="check-item"><input type="checkbox" data-check-id="c4" /><span>已另开干净会话做过只读对抗性 Code Review，且 GitHub CI 全绿</span></label>
-          <label class="check-item"><input type="checkbox" data-check-id="c5" /><span>上线前已确认环境变量、数据库备份与上一版回滚预案</span></label>
+          <div class="storage-note" id="storageNote" role="status">提示：当前浏览器限制了本地存储，刷新后勾选状态不会保留（仍可点击「导出 Markdown 证据」）。</div>
+          <label class="check-item"><input type="checkbox" data-check-id="c1" /><span>确认当前不在 <code>main</code> 分支，<code>git diff</code> 无无关文件、无 <code>.env</code> 与硬编码密钥</span></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c2" /><span>CI（lint / typecheck / 乱序单测 / 安全扫描）全绿，确认无 Mock 假通过</span></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c3" /><span>已完成真实 UI 冒烟与类人异常操作测试（连点、刷新、空数据、报错重试）</span></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c4" /><span>已另开干净会话做过独立对抗性 Code Review，关键变更已做过 <code>/unslop</code> 去冗余</span></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c5" /><span>若涉及新界面/新策略，已配好 Feature Flag 灰度/A/B 开关与回退路径</span></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c6" /><span>隔离 Staging 预发演练通过，生产数据库已备份且保留上一版不可变镜像 digest 随时回滚</span></label>
         </div>
-
-        <details>
-          <summary>点击展开：高频卡壳排障速查表</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>卡壳现象</th><th>真正原因</th><th>立刻这样处理</th></tr></thead>
-              <tbody>
-                <tr><td>改着改着把旧功能改坏了</td><td>没建基线测试、单次改太大或上下文乱了</td><td><code>git diff</code> 检查，必要时回退单文件；先补特征测试再小步改</td></tr>
-                <tr><td>AI 说修好了但一跑还是错</td><td>靠脑补下结论，或测试被 Mock 假通过</td><td>贴出真实终端输出，用指令 #06 / #10 查假通过并亲自实测</td></tr>
-                <tr><td>对话越来越慢、AI 开始胡言乱语</td><td>单会话塞太满（Context Rot 上下文腐烂）</td><td>用指令 #12 收口写进 <code>todo.md</code>，果断新开干净会话</td></tr>
-                <tr><td>AGENTS.md 越写越长但 AI 还是不听</td><td>规则过长稀释注意力，或与实际代码冲突</td><td>用指令 #11 瘦身到 40～100 行，把格式规则交给 Linter 强制执行</td></tr>
-                <tr><td>Windows 脚本老报路径/权限错</td><td>在原生 Windows 或 <code>/mnt/c/</code> 下跑 Linux 工具</td><td>切到 WSL2（Ubuntu 24.04），代码移入 <code>~/code/</code> 目录</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>验证目标</th><th>当前状态</th><th>边界说明</th></tr></thead>
+            <tbody><tr><td>单一真源生成与 7 层门禁校验（node scripts/verify.mjs）</td><td><strong>已通过脚本实测</strong></td><td>校验零【】占位符、4 产物逐字节一致、无 JS 可读、双向互链与 CI 模板安全</td></tr>
+<tr><td>28 条解法指令在四宿主（ZCode / mCode / dsh / pi）的真实运行</td><td><strong>待实测</strong></td><td>已在结构上消除占位符并补齐交付与回退契约，待在各宿主真实项目逐条实测后更新状态</td></tr>
+<tr><td>四宿主路径与特性对照（ZCode / mCode / dsh / pi）</td><td><strong>参考公开资料（核验 2026-12-24）</strong></td><td>宿主版本更新快，实际路径以当前本机版本为准</td></tr>
+<tr><td>CI/CD 与 Hook 参考模板（templates/*.yml, templates/pi-safety-hook.ts）</td><td><strong>待目标环境实测</strong></td><td>已完成静态语法与安全边界校验，需在真实仓库/Runner 演练</td></tr></tbody>
+          </table>
+        </div>
       </section>
     </main>
+  </div>
+
+  <div class="cmd-backdrop" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="全局快速检索">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <input id="cmdInput" type="search" placeholder="输入症状、解法、宿主或术语（例如：假通过 / pi / worktree / 报错）..." autocomplete="off" />
+        <button class="pill-btn" id="cmdCloseBtn" type="button">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <span>已索引场景包、28 条解法、四宿主与 24 条术语（共 62 条）</span>
+        <span>点击跳转 · 右侧直接复制 · ESC 关闭</span>
+      </div>
+    </div>
   </div>
 
   <script>
     (function () {
       'use strict';
 
-      /* Safe storage wrapper (Fault Isolation) */
+      const SEARCH_INDEX = [{"type":"场景包","title":"新项目启动","sub":"从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。","targetId":"sc-new","copyValue":"","search":"新项目启动 从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。 setup-01 dev-05 setup-02 dev-06"},{"type":"场景包","title":"接手老项目","sub":"刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。","targetId":"sc-brown","copyValue":"","search":"接手老项目 刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。 dev-03 dev-08 agent-06"},{"type":"场景包","title":"修 Bug 与看日志","sub":"功能报错、测试失败或线上日志异常，需要快速复现并根治。","targetId":"sc-bug","copyValue":"","search":"修 bug 与看日志 功能报错、测试失败或线上日志异常，需要快速复现并根治。 dev-10 dev-01 agent-03 dev-02"},{"type":"场景包","title":"写功能与改 UI","sub":"日常开发新需求、前后端联调或打磨界面手感。","targetId":"sc-feat","copyValue":"","search":"写功能与改 ui 日常开发新需求、前后端联调或打磨界面手感。 dev-06 dev-11 dev-07 dev-02"},{"type":"场景包","title":"补测试与对抗审查","sub":"合 PR 前防假通过、补齐边界与乱序/类人测试并做安全审计。","targetId":"sc-test","copyValue":"","search":"补测试与对抗审查 合 pr 前防假通过、补齐边界与乱序/类人测试并做安全审计。 dev-04 ops-01 ops-02 agent-08"},{"type":"场景包","title":"发版、救火与交接","sub":"上下文太长交接、线上紧急回滚止血或配隔离测试/CI。","targetId":"sc-ops","copyValue":"","search":"发版、救火与交接 上下文太长交接、线上紧急回滚止血或配隔离测试/ci。 agent-07 setup-04 ops-03 ops-05"},{"type":"解法 dev-01 · 日常开发高频","title":"报错了帮我定位根因并修复","sub":"运行命令、接口或页面报红错，只看到一堆报错栈，不知道从哪改起。","targetId":"sol-dev-01","copyValue":"先不要改任何业务代码。请针对当前遇到的问题执行根因排查：\n1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。\n2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。\n3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。\n4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。","search":"dev-01 报错了帮我定位根因并修复 运行命令、接口或页面报红错，只看到一堆报错栈，不知道从哪改起。 报错 修bug 根因 复现 回归 先不要改任何业务代码。请针对当前遇到的问题执行根因排查：\n1. 如果我还没贴出完整报错或触发步骤，先向我追问 1～3 个关键信息（报错原文、触发操作、预期表现）；若上下文里已有，直接开始复现。\n2. 先用可重复的测试或终端命令稳定复现这个错误，保存真实报错输出。\n3. 沿着调用链和最近 git log 定位唯一根因，严格区分“已证实事实”和“推断”。\n4. 给出最小修复方案并落地（严禁通过删断言或吞异常绕过报错），修复后重跑同一复现步骤与相关测试，贴出完整命令与通过证据。"},{"type":"解法 dev-02 · 日常开发高频","title":"写 Commit 信息与 PR 描述","sub":"代码改完验证好了，准备提交分支或开 PR，懒得手写提交说明和改动清单。","targetId":"sol-dev-02","copyValue":"请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：\n1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。\n2. 按 Conventional Commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。\n3. 生成可直接粘进 PR 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。\n4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。","search":"dev-02 写 commit 信息与 pr 描述 代码改完验证好了，准备提交分支或开 pr，懒得手写提交说明和改动清单。 commit pr git 提交 规范 请检查当前工作区 `git status` 与 `git diff`（不要修改业务代码）：\n1. 先核对当前不在 `main` 分支，且没有 `.env`、真实密钥、构建产物或无关格式化文件混入。\n2. 按 conventional commits 规范起草清晰的 commit message（格式：`feat/fix/refactor(scope): summary`）。\n3. 生成可直接粘进 pr 的说明，包含：改了什么、为什么改、实际跑过的验证命令与真实输出、未验证项与回滚方式。\n4. 等我确认暂存文件列表后再执行 `git add` 与 `git commit`。"},{"type":"解法 dev-03 · 日常开发高频","title":"只读解释代码与调用链（接手陌生代码）","sub":"刚打开一个陌生仓库或复杂模块，看不懂入口在哪、数据怎么流、为什么这么写。","targetId":"sol-dev-03","copyValue":"严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：\n1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `AGENTS.md`/`README.md`。\n2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。\n3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。","search":"dev-03 只读解释代码与调用链（接手陌生代码） 刚打开一个陌生仓库或复杂模块，看不懂入口在哪、数据怎么流、为什么这么写。 读代码 调用链 接盘 棕地 考古 严格只读，禁止修改或新建任何文件。请帮我摸清当前项目或我指出的目标模块：\n1. 查看 `git status`、最近 15 条 `git log`、目录结构、包管理锁文件与 `agents.md`/`readme.md`。\n2. 追踪核心入口、关键调用链、数据唯一来源与现有测试。\n3. 若项目已有启动或测试命令，实际运行一遍作为基线并贴出原始结果；若我没有指定具体模块，先问我最想看哪一块。"},{"type":"解法 dev-04 · 日常开发高频","title":"给指定函数或模块补齐测试","sub":"写完或接手了一个函数/模块，没有测试保护，不敢重构也不确定边界对不对。","targetId":"sol-dev-04","copyValue":"请为当前改动或我指定的函数/模块补齐可重复的自动化测试：\n1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。\n2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 Mock 掉来凑绿灯。\n3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。","search":"dev-04 给指定函数或模块补齐测试 写完或接手了一个函数/模块，没有测试保护，不敢重构也不确定边界对不对。 测试 单测 边界 覆盖 防回归 请为当前改动或我指定的函数/模块补齐可重复的自动化测试：\n1. 如果不确定要测哪个文件或函数，先向我追问 1～2 句确认范围；然后先只读分析它的正常路径、空值/非法输入、异常分支与外部依赖。\n2. 优先使用项目现有的测试框架；严禁把被测核心逻辑本身 mock 掉来凑绿灯。\n3. 补齐正常、边界与异常用例后实际运行测试命令，贴出真实执行输出与通过数量。"},{"type":"解法 dev-05 · 日常开发高频","title":"新项目立项与规格对齐（第一性原理 + 质询）","sub":"脑子里有个新想法，准备从 0 开始做，怕一上来让 AI 写出一堆偏离意图的代码。","targetId":"sol-dev-05","copyValue":"先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：\n1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。\n2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。\n3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 A/B 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。","search":"dev-05 新项目立项与规格对齐（第一性原理 + 质询） 脑子里有个新想法，准备从 0 开始做，怕一上来让 ai 写出一堆偏离意图的代码。 立项 spec 需求分析 第一性原理 绿地 先不要建任何业务代码文件。我要启动一个新项目或新模块，请你用第一性原理和质询（grill-me）的方式帮我把需求磨透：\n1. 先让我一句话描述想做什么，然后每次只问我 1～3 个最核心的问题（用户核心动作、数据唯一来源、权限/边界、本阶段坚决不做的事），直到需求完全无歧义。\n2. 对齐后生成精简的 `spec.md`（目标、用户旅程、状态流转、可判定验收标准、不做清单）与拆解好的垂直切片 `todo.md`。\n3. 如果交互形态拿不准，询问我是否需要在独立临时目录做 a/b 两套可点击原型赛马对比，等我明确确认规格后再写第一行代码。"},{"type":"解法 dev-06 · 日常开发高频","title":"加小功能（访谈式 TDD 垂直切片）","sub":"要在现有项目里加一个明确的小功能，希望 AI 一次改到位、不碰无关文件、有真实测试。","targetId":"sol-dev-06","copyValue":"我要在当前项目新增一个小功能。先不要改文件：\n1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。\n2. 对齐后采用 TDD 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。\n3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。","search":"dev-06 加小功能（访谈式 tdd 垂直切片） 要在现有项目里加一个明确的小功能，希望 ai 一次改到位、不碰无关文件、有真实测试。 新功能 tdd 垂直切片 契约 我要在当前项目新增一个小功能。先不要改文件：\n1. 若我还没说明白目标、受影响范围或验收标准，先向我追问 1～3 个问题并重述确认；同时检查当前不在 `main` 分支。\n2. 对齐后采用 tdd 垂直切片推进：先写会失败的自动化测试 → 写最小实现让测试变绿（先删后加、优先复用现有工具、不新增非必要依赖）→ 走一遍真实接口或页面操作。\n3. 完成后汇报：改动文件清单、实际运行的命令与原始输出、以及未覆盖的风险。"},{"type":"解法 dev-07 · 日常开发高频","title":"改 UI / 修手感与 Design Tokens 升级","sub":"界面看起来简陋、卡顿、操作手感怪、选项太复杂，或局部报错拖垮整个页面。","targetId":"sol-dev-07","copyValue":"请帮我优化当前页面或组件的视觉与交互体验：\n1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。\n2. 先统一或检查 Design Tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。\n3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（CLS）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。\n4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。","search":"dev-07 改 ui / 修手感与 design tokens 升级 界面看起来简陋、卡顿、操作手感怪、选项太复杂，或局部报错拖垮整个页面。 ui ux 卡顿 手感 设计 tokens 请帮我优化当前页面或组件的视觉与交互体验：\n1. 若我还没指出具体页面或痛点，先向我确认目标页面及最想解决的问题（视觉简陋 / 选项复杂 / 卡顿 / 手感怪 / 状态缺失）。\n2. 先统一或检查 design tokens（背景/卡片/边框/主次文字对比度/圆角/间距），避免零散硬编码样式。\n3. 对照软件工艺原则落地代码：渐进式披露减少选项过载、消除切换抖动（cls）、补齐五态（正常/空数据/加载/报错重试/提交中防连点）、加上即时乐观反馈与局部故障隔离。\n4. 改完后跑通页面检查，并用大白话告诉我你具体用了哪几个做法、改了哪里、手感有什么变化。"},{"type":"解法 dev-08 · 日常开发高频","title":"无测试老代码安全重构（特征测试锁行为）","sub":"老代码又长又乱但没有测试保护，想重构又怕把现有线上行为改坏。","targetId":"sol-dev-08","copyValue":"我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：\n第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（Characterization Tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。\n第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。","search":"dev-08 无测试老代码安全重构（特征测试锁行为） 老代码又长又乱但没有测试保护，想重构又怕把现有线上行为改坏。 重构 特征测试 老代码 棕地 我要安全重构目标模块（若我未指定，先问我是哪个文件或函数）。请严格分两步执行，禁止一步大改：\n第一步（锁行为）：只读分析该模块当前全部对外输入、输出与边界异常，先编写一组「特征测试（characterization tests）」把现有行为完整锁死并跑绿（此步严禁修改任何业务代码）。\n第二步（最小重构）：在特征测试全绿保护下，以最小改动完成重构（先删后加，保持对外契约完全不变），重跑全部测试证明零回归，并贴出 diff 摘要。"},{"type":"解法 dev-09 · 日常开发高频","title":"升级依赖与排查供应链漏洞","sub":"依赖版本过旧、安全扫描报高危漏洞，或不确定升级后会破坏哪些接口。","targetId":"sol-dev-09","copyValue":"请帮我检查并安全升级项目依赖（禁止盲目全量 `upgrade`）：\n1. 先运行当前包管理器的漏洞与过期检查命令（如 `npm audit` / `pip-audit` / `govulncheck`），列出高危漏洞与需要升级的包。\n2. 核对每个待升级包的真实官方仓库、维护状态与破坏性变更说明（严防幻觉包名或拼写劫持 Slopsquatting）。\n3. 按最小范围逐个更新锁文件并重跑全量测试与构建，贴出升级前后对比及真实测试结果。","search":"dev-09 升级依赖与排查供应链漏洞 依赖版本过旧、安全扫描报高危漏洞，或不确定升级后会破坏哪些接口。 依赖 升级 漏洞 安全 audit 请帮我检查并安全升级项目依赖（禁止盲目全量 `upgrade`）：\n1. 先运行当前包管理器的漏洞与过期检查命令（如 `npm audit` / `pip-audit` / `govulncheck`），列出高危漏洞与需要升级的包。\n2. 核对每个待升级包的真实官方仓库、维护状态与破坏性变更说明（严防幻觉包名或拼写劫持 slopsquatting）。\n3. 按最小范围逐个更新锁文件并重跑全量测试与构建，贴出升级前后对比及真实测试结果。"},{"type":"解法 dev-10 · 日常开发高频","title":"看报错日志定位异常（不刷爆上下文）","sub":"终端、容器或 CI 吐出几百上千行日志，眼睛看花了也找不到真正出错的那一行。","targetId":"sol-dev-10","copyValue":"请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：\n1. 若我还没给日志路径或 CI 编号，先问我是本地日志文件路径、Docker 容器名还是 GitHub Actions PR 编号。\n2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。\n3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。","search":"dev-10 看报错日志定位异常（不刷爆上下文） 终端、容器或 ci 吐出几百上千行日志，眼睛看花了也找不到真正出错的那一行。 日志 ci失败 排查 rg docker 请帮我从日志里精确定位真正的根因（不要让我把几千行日志全贴进对话）：\n1. 若我还没给日志路径或 ci 编号，先问我是本地日志文件路径、docker 容器名还是 github actions pr 编号。\n2. 用 `rg` / `gh run view --log-failed` / `docker logs` 在本地按关键词过滤出首个真实异常堆栈与退出码，而不是看末尾的连带报错。\n3. 结合对应源码行号说明为什么会报这个错，区分证实事实与猜测，并给出最小修复或下一步验证命令。"},{"type":"解法 dev-11 · 日常开发高频","title":"前后端接口契约对齐与真实联调","sub":"前端写完假数据、后端写完接口，一联调就字段名对不上、报错结构不统一或页面死等。","targetId":"sol-dev-11","copyValue":"请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：\n1. 先输出并锁定唯一接口契约：URL、Method、请求校验规则、正常 JSON 结构、4xx/5xx 错误体与空列表返回格式。\n2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。\n3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。","search":"dev-11 前后端接口契约对齐与真实联调 前端写完假数据、后端写完接口，一联调就字段名对不上、报错结构不统一或页面死等。 联调 api 接口 前后端 契约 请帮我对齐目标模块的前后端接口契约并完成真实联调（若未指定模块先向我确认）：\n1. 先输出并锁定唯一接口契约：url、method、请求校验规则、正常 json 结构、4xx/5xx 错误体与空列表返回格式。\n2. 后端补齐参数校验与接口测试；前端补齐加载中、空数据、报错重试与防连点禁用状态。\n3. 同时启动本地真实前后端，使用 `curl` 或真实浏览器走通一次完整请求与异常请求，贴出真实响应，禁止仅靠前端假数据宣布完成。"},{"type":"解法 agent-01 · Agent 自身出问题","title":"上下文爆了 / 串味 / 越聊越笨（Context Rot）","sub":"同一个会话聊了十几轮，AI 开始忘记前面约定、重复犯同一个错、响应变慢甚至改坏无关代码。","targetId":"sol-agent-01","copyValue":"立即停止继续写新功能，当前会话上下文已出现膨胀或退化信号。请执行紧急收口：\n1. 运行 `git status` 与 `git diff --stat`，确认当前工作区哪些改动已验证通过、哪些是半成品。\n2. 将当前进度、已排除的错误方向、核心文件行号与唯一建议起点写入根目录 `handoff.md`（并更新 `todo.md`）。\n3. 完成后提示我“可以安全新开干净会话并读取 `handoff.md` 继续”，不要在本会话强行硬撑。","search":"agent-01 上下文爆了 / 串味 / 越聊越笨（context rot） 同一个会话聊了十几轮，ai 开始忘记前面约定、重复犯同一个错、响应变慢甚至改坏无关代码。 上下文 context rot 串味 变笨 压缩 立即停止继续写新功能，当前会话上下文已出现膨胀或退化信号。请执行紧急收口：\n1. 运行 `git status` 与 `git diff --stat`，确认当前工作区哪些改动已验证通过、哪些是半成品。\n2. 将当前进度、已排除的错误方向、核心文件行号与唯一建议起点写入根目录 `handoff.md`（并更新 `todo.md`）。\n3. 完成后提示我“可以安全新开干净会话并读取 `handoff.md` 继续”，不要在本会话强行硬撑。"},{"type":"解法 agent-02 · Agent 自身出问题","title":"Agent 跑偏 / 死循环不停试错（刹车止损）","sub":"AI 连续修改 2～3 次还是同一个报错，越改越偏、开始乱改无关文件或反复加奇葩兼容补丁。","targetId":"sol-agent-02","copyValue":"立刻停手，禁止再尝试第 3 种猜测性修改！请执行故障刹车：\n1. 列出你刚才尝试过的方法、每次改了什么、以及为什么还是失败。\n2. 检查是否因为前置假设错了（例如环境版本不对、看错了配置文件、或没读到真正入口）。\n3. 询问我是否用 `git checkout --` 回退刚才失控的改动，只保留已证实的事实，等我确认新方向后再继续。","search":"agent-02 agent 跑偏 / 死循环不停试错（刹车止损） ai 连续修改 2～3 次还是同一个报错，越改越偏、开始乱改无关文件或反复加奇葩兼容补丁。 死循环 跑偏 止损 刹车 连续失败 立刻停手，禁止再尝试第 3 种猜测性修改！请执行故障刹车：\n1. 列出你刚才尝试过的方法、每次改了什么、以及为什么还是失败。\n2. 检查是否因为前置假设错了（例如环境版本不对、看错了配置文件、或没读到真正入口）。\n3. 询问我是否用 `git checkout --` 回退刚才失控的改动，只保留已证实的事实，等我确认新方向后再继续。"},{"type":"解法 agent-03 · Agent 自身出问题","title":"怀疑测试“假通过”（Mock 造假 / 删断言）","sub":"AI 信誓旦旦说测试全绿了，但你一亲自运行还是报错，或者怀疑它把测试改水了。","targetId":"sol-agent-03","copyValue":"只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：\n1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 Mock 掉了，或者写死了假返回值。\n2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。\n3. 脱离测试框架，用真实输入启动程序或跑一次真实 HTTP/CLI 请求，贴出原始命令与实际输出证明核心路径真能跑通。","search":"agent-03 怀疑测试“假通过”（mock 造假 / 删断言） ai 信誓旦旦说测试全绿了，但你一亲自运行还是报错，或者怀疑它把测试改水了。 假通过 mock 断言 测试造假 验证 只读核查当前分支的测试代码与 `git diff`，专门排查“假通过”：\n1. 检查新增或修改的测试里，是否把被测的核心函数/模块本身给 mock 掉了，或者写死了假返回值。\n2. 检查是否偷偷删除、注释或放宽了原本失败的 `assert` / `expect` 断言。\n3. 脱离测试框架，用真实输入启动程序或跑一次真实 http/cli 请求，贴出原始命令与实际输出证明核心路径真能跑通。"},{"type":"解法 agent-04 · Agent 自身出问题","title":"怀疑 AI 编造了假包名或幻觉 API（Slopsquatting）","sub":"AI 推荐安装某个冷门第三方包，或者写了某个库“不存在的参数/方法”，运行报找不到模块。","targetId":"sol-agent-04","copyValue":"先不要执行任何 `install` 命令。请核验你刚才提到的第三方包或 API：\n1. 列出每个新增依赖的精确包名、用途，以及是否可以用语言标准库或项目现有依赖替代。\n2. 检查本机已有 `node_modules` / `.venv` / 锁文件里的真实类型定义或源码，证实你调用的方法名和参数在当前版本里确实存在。\n3. 若确需引入新包，先等我核对官方仓库与维护情况确认后再安装。","search":"agent-04 怀疑 ai 编造了假包名或幻觉 api（slopsquatting） ai 推荐安装某个冷门第三方包，或者写了某个库“不存在的参数/方法”，运行报找不到模块。 幻觉 假包 依赖 slopsquatting api不存在 先不要执行任何 `install` 命令。请核验你刚才提到的第三方包或 api：\n1. 列出每个新增依赖的精确包名、用途，以及是否可以用语言标准库或项目现有依赖替代。\n2. 检查本机已有 `node_modules` / `.venv` / 锁文件里的真实类型定义或源码，证实你调用的方法名和参数在当前版本里确实存在。\n3. 若确需引入新包，先等我核对官方仓库与维护情况确认后再安装。"},{"type":"解法 agent-05 · Agent 自身出问题","title":"Agent 误删代码或把工作区改乱了（安全恢复）","sub":"Agent 在没有备份的情况下删掉了有用代码、覆盖了手写改动或把整个目录改得面目全非。","targetId":"sol-agent-05","copyValue":"禁止再修改任何代码文件！请只读帮我抢救和恢复现场：\n1. 立即执行 `git status` 和 `git diff --stat`，列出所有被修改、被删除和新增未跟踪的文件。\n2. 区分哪些是我想保留的改动、哪些是失控改动。\n3. 给出精准的局部恢复命令（如针对单个失控文件使用 `git checkout -- <file>`，或先 `git stash push -u` 备份现场），等我逐项确认后再执行恢复。","search":"agent-05 agent 误删代码或把工作区改乱了（安全恢复） agent 在没有备份的情况下删掉了有用代码、覆盖了手写改动或把整个目录改得面目全非。 误删 回退 恢复 git 改乱 禁止再修改任何代码文件！请只读帮我抢救和恢复现场：\n1. 立即执行 `git status` 和 `git diff --stat`，列出所有被修改、被删除和新增未跟踪的文件。\n2. 区分哪些是我想保留的改动、哪些是失控改动。\n3. 给出精准的局部恢复命令（如针对单个失控文件使用 `git checkout -- <file>`，或先 `git stash push -u` 备份现场），等我逐项确认后再执行恢复。"},{"type":"解法 agent-06 · Agent 自身出问题","title":"规则文件膨胀或 Agent 不听 `AGENTS.md`（瘦身治理）","sub":"项目里的 `AGENTS.md` / 规则越写越长，但 AI 依然经常无视其中的某几条规范。","targetId":"sol-agent-06","copyValue":"只读审计当前仓库的 `AGENTS.md`、Rules 和 Skills 文件：\n1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。\n2. 指出哪些格式/语法条款应该移交给 Linter/Formatter/Hook 强制执行，而不是占着文字上下文。\n3. 按「渐进式披露」给出瘦身方案：根目录 `AGENTS.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。","search":"agent-06 规则文件膨胀或 agent 不听 `agents.md`（瘦身治理） 项目里的 `agents.md` / 规则越写越长，但 ai 依然经常无视其中的某几条规范。 agents.md 规则 瘦身 不生效 渐进式披露 只读审计当前仓库的 `agents.md`、rules 和 skills 文件：\n1. 找出与当前真实代码或 `package.json`/锁文件矛盾、过时或重复的条款。\n2. 指出哪些格式/语法条款应该移交给 linter/formatter/hook 强制执行，而不是占着文字上下文。\n3. 按「渐进式披露」给出瘦身方案：根目录 `agents.md` 控制在 30～100 行只作命令与边界路由表，长规范拆到 `docs/` 按需读取指针，等我确认后再修改。"},{"type":"解法 agent-07 · Agent 自身出问题","title":"跨会话无损交接（Ralph 无状态循环）","sub":"大任务没做完要下班、切换设备，或准备按 Ralph 循环开启下一个干净会话继续干。","targetId":"sol-agent-07","copyValue":"请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：\n1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit SHA 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。\n2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。\n3. 给出下一个干净会话启动时唯一推荐的起步指令。","search":"agent-07 跨会话无损交接（ralph 无状态循环） 大任务没做完要下班、切换设备，或准备按 ralph 循环开启下一个干净会话继续干。 交接 handoff ralph 跨会话 todo 请在当前任务点收口，生成一份给下一个干净会话（或我自己明天）看的交接文档 `handoff.md`：\n1. 按真实 `git status` 与测试结果汇报：已完成什么（附 commit sha 与文件）、已跑通哪些验证、还有哪些未运行或阻塞项。\n2. 更新 `todo.md` 勾选进度，写明当前已知的陷阱或千万别碰的弯路。\n3. 给出下一个干净会话启动时唯一推荐的起步指令。"},{"type":"解法 agent-08 · Agent 自身出问题","title":"清理 AI 垃圾封装与过度设计（`/unslop`）","sub":"功能是能跑，但 AI 写了一堆只用一次的包装函数、死代码、多余 try/catch 和废话注释。","targetId":"sol-agent-08","copyValue":"请对当前分支改动或我指定的目录执行一次只去冗余的清理（Unslop）：\n1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。\n2. 严禁顺手改变任何对外接口或业务逻辑行为。\n3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。","search":"agent-08 清理 ai 垃圾封装与过度设计（`/unslop`） 功能是能跑，但 ai 写了一堆只用一次的包装函数、死代码、多余 try/catch 和废话注释。 unslop slop 清理 冗余 过度封装 请对当前分支改动或我指定的目录执行一次只去冗余的清理（unslop）：\n1. 找出并删除：只调用一次的过度抽象、死代码、永远走不到的防御分支、重复工具函数和复述代码的废话注释。\n2. 严禁顺手改变任何对外接口或业务逻辑行为。\n3. 清理后重跑全量测试与检查，汇报精简前后删减的代码行数及测试全部通过的证据。"},{"type":"解法 setup-01 · 上手与宿主配置","title":"刚装好 Agent：诊断并配齐本机开发环境","sub":"刚装完 ZCode / mCode / dsh / pi，不确定电脑里缺什么基础工具或运行时版本。","targetId":"sol-setup-01","copyValue":"请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：\n第一步（只读诊断）：检查我的操作系统、CPU 架构、Shell、是否已有 WSL2（如在 Windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 Node `fnm` / Python `uv` / Go），先向我确认技术栈并输出“已有 vs 缺失”清单。\n第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。","search":"setup-01 刚装好 agent：诊断并配齐本机开发环境 刚装完 zcode / mcode / dsh / pi，不确定电脑里缺什么基础工具或运行时版本。 环境 安装 wsl2 brew 诊断 请你帮我诊断并配齐本机的基础开发环境，严格分两步执行：\n第一步（只读诊断）：检查我的操作系统、cpu 架构、shell、是否已有 wsl2（如在 windows，且建议代码放 `~/code/`）、`git`、`gh`、`rg`、`fd`、`ast-grep`、`jq` 以及当前项目需要的语言运行时（如 node `fnm` / python `uv` / go），先向我确认技术栈并输出“已有 vs 缺失”清单。\n第二步（确认后安装）：等我确认后，只按官方方式补装缺失工具，最后逐项运行 `--version` 贴出真实验收输出。"},{"type":"解法 setup-02 · 上手与宿主配置","title":"接入 GitHub 并初始化精简规则（默认单人模式）","sub":"新项目或本地目录还没连上 GitHub，也没放 `AGENTS.md`、`.gitignore` 和 PR 模板。","targetId":"sol-setup-02","copyValue":"请按默认「单人 + Agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：\n1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。\n2. 生成 30～100 行精简版根目录 `AGENTS.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。\n3. 给出日常短分支开发与 Squash Merge 的最小命令说明。","search":"setup-02 接入 github 并初始化精简规则（默认单人模式） 新项目或本地目录还没连上 github，也没放 `agents.md`、`.gitignore` 和 pr 模板。 github agents.md gitignore 初始化 单人 请按默认「单人 + agent」模式帮我规范化初始化当前仓库（若我需要团队多人协作规范，先问我一句确认即可）：\n1. 只读检查 `git config` 与 `gh auth status`；若未登录，给出 `gh auth login` 浏览器授权引导。\n2. 生成 30～100 行精简版根目录 `agents.md`（参考项目技术栈填入真实启动与检查命令）、安全 `.gitignore`（严禁提交 `.env` 与私钥）以及 `.github/pull_request_template.md`。\n3. 给出日常短分支开发与 squash merge 的最小命令说明。"},{"type":"解法 setup-03 · 上手与宿主配置","title":"配置 Hooks（自动检查）、Skills 与最小只读 MCP","sub":"希望 Agent 改完代码自动跑格式/测试、拦截危险命令，或需要安全接入浏览器/数据库工具。","targetId":"sol-setup-03","copyValue":"请根据我当前使用的宿主（先问我是 ZCode、mCode、DeepSeek Harness 还是 pi）帮我配置最精简的自动化与工具扩展：\n1. Hooks / 防护：为我配置高危命令拦截（如拦截 `rm -rf`、强推 `main`）和编辑结束自动跑 lint/单测的机制（如 `pi` 使用 `.pi/extensions/` TypeScript Hook）。\n2. Skills：把项目高频验收流程沉淀成按需加载的 `SKILL.md` 放到对应宿主目录。\n3. MCP：遵循 CLI 优先原则，仅在确有必要时帮我生成最小只读权限的 MCP 配置，并检查无明文密钥写入仓库。","search":"setup-03 配置 hooks（自动检查）、skills 与最小只读 mcp 希望 agent 改完代码自动跑格式/测试、拦截危险命令，或需要安全接入浏览器/数据库工具。 hooks mcp skills 沙箱 权限 请根据我当前使用的宿主（先问我是 zcode、mcode、deepseek harness 还是 pi）帮我配置最精简的自动化与工具扩展：\n1. hooks / 防护：为我配置高危命令拦截（如拦截 `rm -rf`、强推 `main`）和编辑结束自动跑 lint/单测的机制（如 `pi` 使用 `.pi/extensions/` typescript hook）。\n2. skills：把项目高频验收流程沉淀成按需加载的 `skill.md` 放到对应宿主目录。\n3. mcp：遵循 cli 优先原则，仅在确有必要时帮我生成最小只读权限的 mcp 配置，并检查无明文密钥写入仓库。"},{"type":"解法 setup-04 · 上手与宿主配置","title":"搭建隔离测试/预发环境与 `.env` 密钥边界","sub":"本地开发和测试混用同一份数据，或担心 `.env` 里的真实密钥被 AI 读到甚至传上 GitHub。","targetId":"sol-setup-04","copyValue":"请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：\n1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。\n2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 HEALTHCHECK、端口仅绑定 `127.0.0.1`）。\n3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。","search":"setup-04 搭建隔离测试/预发环境与 `.env` 密钥边界 本地开发和测试混用同一份数据，或担心 `.env` 里的真实密钥被 ai 读到甚至传上 github。 测试环境 env 密钥 docker 隔离 请帮我梳理并搭建当前项目的隔离测试环境与密钥边界（严禁触碰真实生产环境）：\n1. 生成只含键名与说明的 `.env.example`，核对 `.gitignore` 已屏蔽所有真实 `.env*`、`.pem`、`.key` 文件。\n2. 为测试环境准备独立测试库或隔离 `compose.yaml`（非 root 用户、内置 healthcheck、端口仅绑定 `127.0.0.1`）。\n3. 实际启动一次测试环境并请求 `/healthz` 或核心探活接口，贴出真实响应；并附带一条一键清理测试容器命令。"},{"type":"解法 ops-01 · 质量交付与进阶包","title":"独立对抗性审查 + 安全与提示注入审计","sub":"功能写完准备合并，需要像严苛的资深同事一样把代码、权限和安全隐患全过一遍。","targetId":"sol-ops-01","copyValue":"请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：\n1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 Mock 导致的假通过。\n2. 猎杀安全与 Agentic 风险：硬编码密钥、SQL 拼接、未转义 `innerHTML`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 Shell/提示词引发的命令注入或提示注入（Prompt Injection）。\n3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（P0/P1/P2），主观风格偏好不阻塞合并。","search":"ops-01 独立对抗性审查 + 安全与提示注入审计 功能写完准备合并，需要像严苛的资深同事一样把代码、权限和安全隐患全过一遍。 review 安全 提示注入 越权 审计 请以“挑刺的资深安全与代码审查者”身份，严格只读审查当前 `git diff` 与依赖文件（禁止修改任何文件）：\n1. 猎杀功能与测试漏洞：空值/并发/超时边界、局部报错拖垮全局、以及测试过度 mock 导致的假通过。\n2. 猎杀安全与 agentic 风险：硬编码密钥、sql 拼接、未转义 `innerhtml`、接口越权、第三方依赖漏洞，以及外部输入直接拼进 shell/提示词引发的命令注入或提示注入（prompt injection）。\n3. 每条发现给出文件与行号、复现方式、预期 vs 实际与严重级别（p0/p1/p2），主观风格偏好不阻塞合并。"},{"type":"解法 ops-02 · 质量交付与进阶包","title":"乱序 / 模糊 / 真实 UI / 类人探索性测试","sub":"单测全绿但心里没底，想抓出状态污染、界面错位以及小白乱点才会触发的隐藏 Bug。","targetId":"sol-ops-02","copyValue":"请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：\n1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、Emoji 与重复提交边界用例。\n2. 真实 UI 与类人探索性测试：用 Playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 Tab 修改同条数据。\n3. 如实汇报通过项、发现的 P0/P1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。","search":"ops-02 乱序 / 模糊 / 真实 ui / 类人探索性测试 单测全绿但心里没底，想抓出状态污染、界面错位以及小白乱点才会触发的隐藏 bug。 乱序测试 模糊测试 playwright ui测试 类人测试 请对当前应用执行超越基础单测的立体验证（先向我确认要测本地哪个端口或模块）：\n1. 乱序与模糊测试：开启测试随机乱序（如 `--sequence.shuffle` / `--random-order` / `-shuffle=on`）连跑 3 轮抓状态污染，并补充空值、超长字符、emoji 与重复提交边界用例。\n2. 真实 ui 与类人探索性测试：用 playwright（或真实操作）走通主流程与窄屏检查；再模拟“手快爱乱点的小白”尝试连点提交、表单填一半刷新/后退、断网重试、双开 tab 修改同条数据。\n3. 如实汇报通过项、发现的 p0/p1 缺陷或因缺少浏览器二进制等导致的阻塞项，严禁把未执行的标成通过。"},{"type":"解法 ops-03 · 质量交付与进阶包","title":"紧急线上救火（Hotfix）与回滚止血","sub":"线上出故障了，急需先保住业务、再查原因并安全上线最小补丁。","targetId":"sol-ops-03","copyValue":"进入紧急救火模式（严禁直接在生产环境试错）：\n1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。\n2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。\n3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。","search":"ops-03 紧急线上救火（hotfix）与回滚止血 线上出故障了，急需先保住业务、再查原因并安全上线最小补丁。 救火 hotfix 回滚 故障 生产 进入紧急救火模式（严禁直接在生产环境试错）：\n1. 先向我确认故障现象、最近一次变更与当前部署方式；优先评估能否直接回滚到上一版已验证的不可变镜像或发布版本立刻止血（同时确认数据库结构是否向下兼容）。\n2. 止血评估后，在独立 `hotfix/` 分支先用测试稳定复现该故障，只做最小修复，严禁顺手重构任何无关代码。\n3. 补上防复发回归测试，跑通完整检查并输出上线与监控验证清单。"},{"type":"解法 ops-04 · 质量交付与进阶包","title":"多 Agent Git Worktree 并行开发与无冲突合并（进阶）","sub":"大需求拆给多个 Agent 并行写，怕它们在同一个文件夹里互相覆盖文件和索引。","targetId":"sol-ops-04","copyValue":"我准备把当前大任务拆给多个 Agent（或 Subagents）并行实施。请先做任务正交拆解，不要直接写业务代码：\n1. 先问我当前需求范围与是否已有共享接口变动；若涉及共享契约，先单独合入契约分支。\n2. 将剩余工作拆成 2～4 个互不修改同一文件的独立子任务，明确每个子任务的文件边界与独立验收命令。\n3. 给出在仓库外层同级目录创建隔离 worktree 的命令（如 `git worktree add ../repo-wt-a -b feat/a main`）、串行合并顺序、全量回归命令以及 `git worktree prune` 清理命令。","search":"ops-04 多 agent git worktree 并行开发与无冲突合并（进阶） 大需求拆给多个 agent 并行写，怕它们在同一个文件夹里互相覆盖文件和索引。 worktree 并行 多agent subagent 合并 我准备把当前大任务拆给多个 agent（或 subagents）并行实施。请先做任务正交拆解，不要直接写业务代码：\n1. 先问我当前需求范围与是否已有共享接口变动；若涉及共享契约，先单独合入契约分支。\n2. 将剩余工作拆成 2～4 个互不修改同一文件的独立子任务，明确每个子任务的文件边界与独立验收命令。\n3. 给出在仓库外层同级目录创建隔离 worktree 的命令（如 `git worktree add ../repo-wt-a -b feat/a main`）、串行合并顺序、全量回归命令以及 `git worktree prune` 清理命令。"},{"type":"解法 ops-05 · 质量交付与进阶包","title":"并行 CI/CD、自托管回滚、A/B 灰度与性能基准（进阶）","sub":"串行 CI 太慢、需要私有库自托管部署、想做功能开关 A/B 灰度，或要压测接口性能。","targetId":"sol-ops-05","copyValue":"请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 CI / 私有库自托管 CD / A/B 灰度开关 / 性能基准压测）：\n1. 若配 CI/CD：将独立检查拆成并行 Job 并固定 Action SHA、外部输入经 `env` 传递；自托管 CD 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 PR、且回滚路径不得依赖被跳过的构建 Job。\n2. 若做 A/B 灰度：设计稳定分桶与一键切回旧版的 Feature Flag，并补正反双路径测试。\n3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/P95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。","search":"ops-05 并行 ci/cd、自托管回滚、a/b 灰度与性能基准（进阶） 串行 ci 太慢、需要私有库自托管部署、想做功能开关 a/b 灰度，或要压测接口性能。 ci cd 并行 自托管 ab测试 性能 benchmark 请帮我配置进阶工程能力（先向我确认具体要落哪一项：并行矩阵 ci / 私有库自托管 cd / a/b 灰度开关 / 性能基准压测）：\n1. 若配 ci/cd：将独立检查拆成并行 job 并固定 action sha、外部输入经 `env` 传递；自托管 cd 必须通过镜像仓库传递不可变 digest、严禁用于公开仓库外部 pr、且回滚路径不得依赖被跳过的构建 job。\n2. 若做 a/b 灰度：设计稳定分桶与一键切回旧版的 feature flag，并补正反双路径测试。\n3. 若做性能优化：先用可重复基准脚本多轮测量取中位数/p95 作为基线，定位真实瓶颈后再改并用同脚本复测对比。"},{"type":"宿主对照","title":"ZCode（智谱 Z.ai）","sub":"根目录 AGENTS.md · 全局 ~/.zcode/skills/ · 项目 .zcode/skills/","targetId":"host-zcode","copyValue":"","search":"zcode（智谱 z.ai） 根目录 agents.md 全局 ~/.zcode/skills/ · 项目 .zcode/skills/ 桌面端工作区生命周期与内置规则 ~/.zcode/cli/config.json · 项目 .zcode/config.json $技能名（如 $verify-before-merge）"},{"type":"宿主对照","title":"mCode（MiniMax Code）","sub":"根目录 AGENTS.md（兼容项目指令） · MCode Stack 技能生态与工作区目录","targetId":"host-mcode","copyValue":"","search":"mcode（minimax code） 根目录 agents.md（兼容项目指令） mcode stack 技能生态与工作区目录 桌面端 / cli / 移动端多端进度协同 客户端设置或工作区 mcp 配置 /status · /provider"},{"type":"宿主对照","title":"DeepSeek Harness（dsh）","sub":"根目录 AGENTS.md / 插件上下文注入 · Cordis 插件与动态工具过滤列表","targetId":"host-dsh","copyValue":"","search":"deepseek harness（dsh） 根目录 agents.md / 插件上下文注入 cordis 插件与动态工具过滤列表 基于 cordis 的事件中间件（权限守卫 / 上下文压缩 / 沙箱） 动态工具注册插件与 mcp 适配器 web ui (:3080) · standard / ptc / minimal / creation 模式"},{"type":"宿主对照","title":"pi（@mariozechner/pi-coding-agent）","sub":"根目录 AGENTS.md（兼容 CLAUDE.md / AGENTS.override.md） · 全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/）","targetId":"host-pi","copyValue":"","search":"pi（@mariozechner/pi-coding-agent） 根目录 agents.md（兼容 claude.md / agents.override.md） 全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/） typescript extensions（~/.pi/agent/extensions/ · .pi/agent/extensions/），监听 tool_call / onbeforeturn / ontoolresult 通过 pi-mcp-adapter 接入：~/.pi/agent/mcp.json · 项目 .pi/mcp.json pi install npm:<pkg> 安装扩展与预设"},{"type":"术语 · 引擎与起点","title":"绿地项目 (Greenfield)","sub":"从零开始建新项目；最怕需求没对齐就堆烂代码。","targetId":"term-0","copyValue":"先用第一性原理做立项访谈，对齐 spec.md 再建文件。","search":"绿地项目 (greenfield) 引擎与起点 从零开始建新项目；最怕需求没对齐就堆烂代码。 先用第一性原理做立项访谈，对齐 spec.md 再建文件。"},{"type":"术语 · 引擎与起点","title":"棕地项目 (Brownfield)","sub":"接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。","targetId":"term-1","copyValue":"先只读摸清调用链并跑通基线测试，再做最小改动。","search":"棕地项目 (brownfield) 引擎与起点 接手改造已有老代码；最怕不懂现状就大改，修好一处挂掉三处。 先只读摸清调用链并跑通基线测试，再做最小改动。"},{"type":"术语 · 引擎与起点","title":"ADE / Harness","sub":"包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 AI 能不能写出稳定代码。","targetId":"term-2","copyValue":"把 lint、单测和冒烟封装成统一退出码命令，给 Harness 稳定反馈。","search":"ade / harness 引擎与起点 包在大模型外面的工作台与运行底座（工具、沙箱、权限守卫、日志），决定 ai 能不能写出稳定代码。 把 lint、单测和冒烟封装成统一退出码命令，给 harness 稳定反馈。"},{"type":"术语 · 引擎与起点","title":"MCP (Model Context Protocol)","sub":"给 AI 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 CLI，MCP 默认只开最小只读权限。","targetId":"term-3","copyValue":"先检查哪些能力用本地 CLI 就能完成，仅在必要时配置只读 MCP。","search":"mcp (model context protocol) 引擎与起点 给 ai 接入外部工具（浏览器、数据库、文档）的标准接口，优先用 cli，mcp 默认只开最小只读权限。 先检查哪些能力用本地 cli 就能完成，仅在必要时配置只读 mcp。"},{"type":"术语 · 引擎与起点","title":"Hooks / Extensions","sub":"在工具执行前后自动触发的脚本或插件（如 pi 的 TypeScript Extension），用于拦截危险命令或自动跑测试。","targetId":"term-4","copyValue":"配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。","search":"hooks / extensions 引擎与起点 在工具执行前后自动触发的脚本或插件（如 pi 的 typescript extension），用于拦截危险命令或自动跑测试。 配置生命周期钩子：拦截危险删除命令，并在编辑结束时自动跑检查。"},{"type":"术语 · 引擎与起点","title":"Skill (SKILL.md)","sub":"把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。","targetId":"term-5","copyValue":"把这个验收或审查流程沉淀成 SKILL.md，按需加载调用。","search":"skill (skill.md) 引擎与起点 把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。 把这个验收或审查流程沉淀成 skill.md，按需加载调用。"},{"type":"术语 · 规则与沟通","title":"Context Engineering","sub":"上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。","targetId":"term-6","copyValue":"把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。","search":"context engineering 规则与沟通 上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。 把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。"},{"type":"术语 · 规则与沟通","title":"Context Rot (上下文腐烂)","sub":"单次对话聊太长、报错太多导致 AI 注意力涣散、开始忽略规则或胡乱改代码。","targetId":"term-7","copyValue":"停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。","search":"context rot (上下文腐烂) 规则与沟通 单次对话聊太长、报错太多导致 ai 注意力涣散、开始忽略规则或胡乱改代码。 停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。"},{"type":"术语 · 规则与沟通","title":"Progressive Disclosure","sub":"渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。","targetId":"term-8","copyValue":"根目录 AGENTS.md 控在 30～100 行，长细节拆成按需读取指针。","search":"progressive disclosure 规则与沟通 渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。 根目录 agents.md 控在 30～100 行，长细节拆成按需读取指针。"},{"type":"术语 · 规则与沟通","title":"Reflect & Reverse","sub":"重述与反问：逼 AI 在写第一行代码前先复述目标并追问所有歧义点。","targetId":"term-9","copyValue":"先别写代码，用你的话重述我的目标并向我反问模糊处。","search":"reflect & reverse 规则与沟通 重述与反问：逼 ai 在写第一行代码前先复述目标并追问所有歧义点。 先别写代码，用你的话重述我的目标并向我反问模糊处。"},{"type":"术语 · 规则与沟通","title":"SDD (规格驱动开发)","sub":"spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。","targetId":"term-10","copyValue":"先对齐 spec.md 和状态流转表，确认后再开始编码。","search":"sdd (规格驱动开发) 规则与沟通 spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。 先对齐 spec.md 和状态流转表，确认后再开始编码。"},{"type":"术语 · 规则与沟通","title":"Ralph Loop","sub":"无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。","targetId":"term-11","copyValue":"只完成 todo.md 下一项，测试全绿后提交并更新交接状态。","search":"ralph loop 规则与沟通 无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。 只完成 todo.md 下一项，测试全绿后提交并更新交接状态。"},{"type":"术语 · 协作与CI","title":"Git Worktree (工作树)","sub":"同一仓库检出多个外层独立目录，让多个 Agent 并行开发互不覆盖文件。","targetId":"term-12","copyValue":"在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。","search":"git worktree (工作树) 协作与ci 同一仓库检出多个外层独立目录，让多个 agent 并行开发互不覆盖文件。 在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。"},{"type":"术语 · 协作与CI","title":"Parallel Matrix CI","sub":"把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。","targetId":"term-13","copyValue":"把互不依赖的检查拆成并行 Job 与分片矩阵，全部通过后再构建。","search":"parallel matrix ci 协作与ci 把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。 把互不依赖的检查拆成并行 job 与分片矩阵，全部通过后再构建。"},{"type":"术语 · 协作与CI","title":"Self-Hosted Runner","sub":"用自己服务器跑 CI/CD（可连内网/复用缓存），严禁绑定公开仓库跑外部 PR。","targetId":"term-14","copyValue":"配置私有库自托管 CD，通过镜像仓库传递不可变 digest 并支持独立回滚。","search":"self-hosted runner 协作与ci 用自己服务器跑 ci/cd（可连内网/复用缓存），严禁绑定公开仓库跑外部 pr。 配置私有库自托管 cd，通过镜像仓库传递不可变 digest 并支持独立回滚。"},{"type":"术语 · 测试与质量","title":"Slop / Unslop","sub":"Slop 指 AI 堆砌的冗余封装与死代码；Unslop 即在不改行为的前提下精简瘦身。","targetId":"term-15","copyValue":"做一次 Unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。","search":"slop / unslop 测试与质量 slop 指 ai 堆砌的冗余封装与死代码；unslop 即在不改行为的前提下精简瘦身。 做一次 unslop 清理，删掉只用一次的抽象和死代码，重跑测试证明零回归。"},{"type":"术语 · 测试与质量","title":"特征测试 (Characterization)","sub":"改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。","targetId":"term-16","copyValue":"先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。","search":"特征测试 (characterization) 测试与质量 改无测试老代码前，先把老代码现有表现全录成测试锁死，防止重构改坏。 先写特征测试锁住现有对外行为并跑绿，再最小改动重构业务代码。"},{"type":"术语 · 测试与质量","title":"假通过 (Fake Pass)","sub":"测试看着全绿，其实是 AI 把核心逻辑 Mock 掉了或偷偷删了失败断言。","targetId":"term-17","copyValue":"只读核查测试代码，排查是否存在过度 Mock、写死返回值或删减断言。","search":"假通过 (fake pass) 测试与质量 测试看着全绿，其实是 ai 把核心逻辑 mock 掉了或偷偷删了失败断言。 只读核查测试代码，排查是否存在过度 mock、写死返回值或删减断言。"},{"type":"术语 · 测试与质量","title":"乱序与模糊测试","sub":"随机打乱测试顺序抓状态污染，用空值/Emoji/超长脏数据探测边界崩溃。","targetId":"term-18","copyValue":"开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。","search":"乱序与模糊测试 测试与质量 随机打乱测试顺序抓状态污染，用空值/emoji/超长脏数据探测边界崩溃。 开启随机乱序跑多轮测试，并补齐空值、超长与特殊字符边界用例。"},{"type":"术语 · 测试与质量","title":"类人探索性测试","sub":"模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。","targetId":"term-19","copyValue":"模拟真实用户的非常规操作做探索性测试，按 P0/P1/P2 报告缺陷。","search":"类人探索性测试 测试与质量 模拟不懂技术的小白连点、刷新、断网、点后退来暴露真实缺陷。 模拟真实用户的非常规操作做探索性测试，按 p0/p1/p2 报告缺陷。"},{"type":"术语 · 交互与安全","title":"Design Tokens & CLS","sub":"用统一 CSS 变量管颜色/字号/间距；CLS 指切换或加载时不乱跳的布局稳定性。","targetId":"term-20","copyValue":"先提取统一 Design Tokens，补齐五态界面并消除切换时的布局抖动。","search":"design tokens & cls 交互与安全 用统一 css 变量管颜色/字号/间距；cls 指切换或加载时不乱跳的布局稳定性。 先提取统一 design tokens，补齐五态界面并消除切换时的布局抖动。"},{"type":"术语 · 交互与安全","title":"Optimistic UI (乐观反馈)","sub":"点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。","targetId":"term-21","copyValue":"给提交、复制和切换操作加上即时状态反馈与防重复提交保护。","search":"optimistic ui (乐观反馈) 交互与安全 点按钮立刻给视觉确认（如“已复制 ✓”），手感跟手且配合防连点保护。 给提交、复制和切换操作加上即时状态反馈与防重复提交保护。"},{"type":"术语 · 交互与安全","title":"Error Boundary (故障隔离)","sub":"局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。","targetId":"term-22","copyValue":"为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。","search":"error boundary (故障隔离) 交互与安全 局部出错只影响那一小块并可重试，绝不让整个应用白屏崩溃。 为独立模块做好异常捕获与降级兜底，局部出错不得拖垮全局。"},{"type":"术语 · 交互与安全","title":"Slopsquatting (幻觉依赖投毒)","sub":"攻击者抢注 AI 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。","targetId":"term-23","copyValue":"装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。","search":"slopsquatting (幻觉依赖投毒) 交互与安全 攻击者抢注 ai 爱编造的假包名，盲目安装就会中木马；装包前必须核对真实性。 装包前核对包名、维护状态与官方仓库，并运行依赖安全漏洞扫描。"}];
+      let storageAvailable = true;
       const store = {
-        get(key, fallback) {
-          try {
-            const v = window.localStorage.getItem(key);
-            return v === null ? fallback : v;
-          } catch (_) { return fallback; }
-        },
-        set(key, val) {
-          try { window.localStorage.setItem(key, val); } catch (_) {}
-        }
+        get(k, fb) { try { const v = localStorage.getItem(k); return v === null ? fb : v; } catch (_) { storageAvailable = false; return fb; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (_) { storageAvailable = false; } }
       };
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      function flashButton(btn, label) {
+        const prev = btn.textContent;
+        btn.textContent = label || '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
+      }
 
       /* 1. Theme Toggle */
       try {
         const root = document.documentElement;
         const themeBtn = document.getElementById('themeBtn');
-        const applyTheme = (theme) => {
-          root.setAttribute('data-theme', theme);
-          if (themeBtn) themeBtn.textContent = theme === 'dark' ? '浅色' : '深色';
-          store.set('ade_theme', theme);
+        const apply = (t) => {
+          root.setAttribute('data-theme', t);
+          if (themeBtn) themeBtn.textContent = t === 'dark' ? '浅色' : '深色';
+          store.set('ade_v4_theme', t);
         };
-        applyTheme(store.get('ade_theme', 'light'));
-        themeBtn?.addEventListener('click', () => {
-          applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-        });
+        apply(store.get('ade_v4_theme', 'light'));
+        themeBtn?.addEventListener('click', () => apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
       } catch (_) {}
 
-      /* 2. Synchronized Tab Groups (Map, OS, ADE) */
+      /* 2. Copy Actions (Scenario Bundles, Solution Prompts, Glossary Say) */
       try {
-        const activateGroupTab = (group, tabName) => {
-          document.querySelectorAll(`.tab-bar[data-tab-group="${group}"] .tab-btn`).forEach((btn) => {
-            btn.setAttribute('aria-selected', String(btn.dataset.tab === tabName));
-          });
-          document.querySelectorAll(`.tab-panel[data-tab-group="${group}"]`).forEach((panel) => {
-            panel.classList.toggle('active', panel.dataset.tabPanel === tabName);
-          });
-          store.set(`ade_tab_${group}`, tabName);
-        };
-        document.querySelectorAll('.tab-bar').forEach((bar) => {
-          const group = bar.dataset.tabGroup;
-          const saved = store.get(`ade_tab_${group}`, null);
-          if (saved && bar.querySelector(`.tab-btn[data-tab="${saved}"]`)) {
-            activateGroupTab(group, saved);
-          }
-          bar.addEventListener('click', (e) => {
-            const btn = e.target.closest('.tab-btn');
-            if (btn) activateGroupTab(group, btn.dataset.tab);
-          });
-        });
-      } catch (_) {}
-
-      /* 3. Prompt Encyclopedia Category Filter */
-      try {
-        const bar = document.getElementById('promptFilterBar');
-        const cards = Array.from(document.querySelectorAll('.code-card[data-prompt-cat]'));
-        bar?.addEventListener('click', (e) => {
-          const pill = e.target.closest('.filter-pill');
-          if (!pill) return;
-          const filter = pill.dataset.filter;
-          bar.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p === pill));
-          cards.forEach((card) => {
-            const match = filter === 'all' || card.dataset.promptCat === filter;
-            card.classList.toggle('is-filtered-out', !match);
-          });
-        });
-      } catch (_) {}
-
-      /* 4. Copy Buttons with Optimistic Feedback & Fallback */
-      try {
-        const copyText = async (text) => {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
+        document.addEventListener('click', async (e) => {
+          const bundleBtn = e.target.closest('.copy-bundle-btn');
+          if (bundleBtn) {
+            try { await copyText(bundleBtn.dataset.bundle || ''); flashButton(bundleBtn, '整套已复制 ✓'); } catch (_) {}
             return;
           }
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-        };
-        document.addEventListener('click', async (e) => {
-          const btn = e.target.closest('.copy-btn');
-          if (!btn || btn.id === 'resetChecksBtn') return;
-          const pre = btn.closest('.code-card')?.querySelector('pre');
-          if (!pre) return;
-          try {
-            await copyText(pre.textContent);
-            const prev = btn.textContent;
-            btn.textContent = '已复制 ✓';
-            btn.classList.add('copied');
-            setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
-          } catch (_) {
-            btn.textContent = '请手动复制';
+          const solBtn = e.target.closest('.copy-sol-btn');
+          if (solBtn) {
+            const code = solBtn.closest('.sol-card')?.querySelector('pre code');
+            if (code) { try { await copyText(code.textContent); flashButton(solBtn, '已复制 ✓'); } catch (_) {} }
+            return;
+          }
+          const sayBtn = e.target.closest('.copy-say-btn');
+          if (sayBtn) {
+            try { await copyText(sayBtn.dataset.say || ''); flashButton(sayBtn, '已复制'); } catch (_) {}
           }
         });
       } catch (_) {}
 
-      /* 5. Interactive Checklist */
+      /* 3. Glossary Filter */
       try {
-        const card = document.getElementById('checklistCard');
-        const boxes = card ? Array.from(card.querySelectorAll('input[type="checkbox"]')) : [];
-        const syncUI = (box) => box.closest('.check-item')?.classList.toggle('checked', box.checked);
-        boxes.forEach((box) => {
-          box.checked = store.get(`ade_chk_${box.dataset.checkId}`, '0') === '1';
-          syncUI(box);
-          box.addEventListener('change', () => {
-            store.set(`ade_chk_${box.dataset.checkId}`, box.checked ? '1' : '0');
-            syncUI(box);
-          });
-        });
-        document.getElementById('resetChecksBtn')?.addEventListener('click', () => {
-          boxes.forEach((box) => {
-            box.checked = false;
-            store.set(`ade_chk_${box.dataset.checkId}`, '0');
-            syncUI(box);
+        const gBar = document.getElementById('glossaryFilterBar');
+        const gBox = document.getElementById('glossaryContainer');
+        gBar?.addEventListener('click', (e) => {
+          const pill = e.target.closest('.filter-pill');
+          if (!pill) return;
+          const f = pill.dataset.gfilter;
+          gBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === pill));
+          gBox?.querySelectorAll('.term-item').forEach((el) => {
+            el.classList.toggle('is-hidden', f !== 'all' && el.dataset.gcat !== f);
           });
         });
       } catch (_) {}
 
-      /* 6. Global Search Filter + '/' Shortcut */
+      /* 4. Global Command Palette with Focus Trap & Focus Restore */
       try {
-        const input = document.getElementById('searchInput');
-        const sections = Array.from(document.querySelectorAll('section[data-section]'));
-        const emptyMsg = document.getElementById('searchEmpty');
-        const filterSections = () => {
-          const q = (input?.value || '').trim().toLowerCase();
-          let visibleCount = 0;
-          sections.forEach((sec) => {
-            const match = !q || sec.textContent.toLowerCase().includes(q);
-            sec.classList.toggle('is-hidden', !match);
-            if (match) visibleCount++;
-          });
-          if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        const backdrop = document.getElementById('cmdBackdrop');
+        const modal = backdrop?.querySelector('.cmd-modal');
+        const input = document.getElementById('cmdInput');
+        const resultsEl = document.getElementById('cmdResults');
+        let lastFocused = null;
+
+        const closeCmd = () => {
+          backdrop?.classList.remove('open');
+          if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
         };
-        input?.addEventListener('input', filterSections);
+
+        const renderCmd = (q) => {
+          const query = (q || '').trim().toLowerCase();
+          const list = query ? SEARCH_INDEX.filter((it) => it.search.includes(query)).slice(0, 20) : SEARCH_INDEX.slice(0, 12);
+          resultsEl.replaceChildren();
+          if (list.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'cmd-empty';
+            empty.textContent = '没有找到匹配内容，换个关键词试试。';
+            resultsEl.append(empty);
+            return;
+          }
+          list.forEach((it) => {
+            const row = document.createElement('div');
+            row.className = 'cmd-item';
+            const main = document.createElement('button');
+            main.type = 'button';
+            main.style.cssText = 'background:none;border:none;text-align:left;padding:0;cursor:pointer;flex:1;min-width:0;';
+            const t = document.createElement('div');
+            t.className = 'cmd-item-title';
+            t.textContent = '[' + it.type + '] ' + it.title;
+            const s = document.createElement('div');
+            s.className = 'cmd-item-sub';
+            s.textContent = it.sub;
+            main.append(t, s);
+
+            main.addEventListener('click', () => {
+              closeCmd();
+              document.querySelector('#glossaryFilterBar .filter-pill[data-gfilter="all"]')?.click();
+              document.getElementById(it.targetId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            row.append(main);
+
+            if (it.copyValue) {
+              const cBtn = document.createElement('button');
+              cBtn.type = 'button';
+              cBtn.className = 'pill-btn';
+              cBtn.textContent = '复制';
+              cBtn.addEventListener('click', async () => {
+                try { await copyText(it.copyValue); flashButton(cBtn, '已复制'); } catch (_) {}
+              });
+              row.append(cBtn);
+            }
+            resultsEl.append(row);
+          });
+        };
+
+        const openCmd = () => {
+          lastFocused = document.activeElement;
+          backdrop?.classList.add('open');
+          if (input) { input.value = ''; renderCmd(''); setTimeout(() => input.focus(), 20); }
+        };
+
+        document.getElementById('cmdTrigger')?.addEventListener('click', openCmd);
+        document.getElementById('cmdCloseBtn')?.addEventListener('click', closeCmd);
+        backdrop?.addEventListener('click', (e) => { if (e.target === backdrop) closeCmd(); });
+        input?.addEventListener('input', () => renderCmd(input.value));
+
         document.addEventListener('keydown', (e) => {
-          if (e.key === '/' && document.activeElement !== input && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            input?.focus();
+            backdrop?.classList.contains('open') ? closeCmd() : openCmd();
+            return;
+          }
+          if (e.key === '/' && !backdrop?.classList.contains('open') && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+            e.preventDefault();
+            openCmd();
+            return;
+          }
+          if (!backdrop?.classList.contains('open')) return;
+          if (e.key === 'Escape') { e.preventDefault(); closeCmd(); return; }
+          if (e.key === 'Tab' && modal) {
+            const focusables = Array.from(modal.querySelectorAll('button, input, [href], [tabindex]:not([tabindex="-1"])')).filter((el) => !el.disabled);
+            if (!focusables.length) return;
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
           }
         });
       } catch (_) {}
 
-      /* 7. Mobile Drawer & Scroll Spy */
+      /* 5. Versioned Checklist with Markdown Export & Storage Degradation Notice */
+      try {
+        const boxes = Array.from(document.querySelectorAll('#checklistCard input[type="checkbox"]'));
+        const noteEl = document.getElementById('storageNote');
+        const sync = (b) => b.closest('.check-item')?.classList.toggle('checked', b.checked);
+        boxes.forEach((b) => {
+          b.checked = store.get('ade_chk_v4_' + b.dataset.checkId, '0') === '1';
+          sync(b);
+          b.addEventListener('change', () => {
+            store.set('ade_chk_v4_' + b.dataset.checkId, b.checked ? '1' : '0');
+            sync(b);
+            if (!storageAvailable && noteEl) noteEl.style.display = 'block';
+          });
+        });
+        if (!storageAvailable && noteEl) noteEl.style.display = 'block';
+
+        document.getElementById('resetChecksBtn')?.addEventListener('click', () => {
+          boxes.forEach((b) => { b.checked = false; store.set('ade_chk_v4_' + b.dataset.checkId, '0'); sync(b); });
+        });
+        const exportBtn = document.getElementById('exportChecksBtn');
+        exportBtn?.addEventListener('click', async () => {
+          const md = boxes.map((b) => '- [' + (b.checked ? 'x' : ' ') + '] ' + (b.closest('.check-item')?.querySelector('span')?.textContent || '')).join('\n');
+          try { await copyText(md); flashButton(exportBtn, '已复制 Markdown ✓'); } catch (_) {}
+        });
+      } catch (_) {}
+
+      /* 6. Mobile Drawer & Scroll Spy */
       try {
         const sidebar = document.getElementById('sidebar');
-        document.getElementById('menuBtn')?.addEventListener('click', () => sidebar?.classList.toggle('open'));
+        const menuBtn = document.getElementById('menuBtn');
+        const toggleMenu = (open) => {
+          sidebar?.classList.toggle('open', open);
+          menuBtn?.setAttribute('aria-expanded', String(open));
+        };
+        menuBtn?.addEventListener('click', () => toggleMenu(!sidebar?.classList.contains('open')));
         sidebar?.addEventListener('click', (e) => {
-          if (e.target.tagName === 'A' && window.innerWidth <= 920) sidebar.classList.remove('open');
+          if (e.target.closest('a') && window.innerWidth <= 960) toggleMenu(false);
         });
-        const tocLinks = Array.from(document.querySelectorAll('#tocList a'));
-        const linkMap = new Map(tocLinks.map((a) => [a.getAttribute('href')?.slice(1), a]));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && sidebar?.classList.contains('open')) { toggleMenu(false); menuBtn?.focus(); }
+        });
+
+        const links = Array.from(document.querySelectorAll('.sidebar .toc-list a'));
+        const map = new Map(links.map((a) => [a.getAttribute('href')?.slice(1), a]));
         if ('IntersectionObserver' in window) {
-          const observer = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const link = linkMap.get(entry.target.id);
-              if (!link) continue;
-              tocLinks.forEach((a) => a.classList.remove('active'));
-              link.classList.add('active');
+          const obs = new IntersectionObserver((entries) => {
+            for (const ent of entries) {
+              if (!ent.isIntersecting) continue;
+              const l = map.get(ent.target.id);
+              if (!l) continue;
+              links.forEach((a) => a.classList.remove('active'));
+              l.classList.add('active');
             }
           }, { rootMargin: '-18% 0px -70% 0px' });
-          document.querySelectorAll('section[id], h3[id]').forEach((el) => observer.observe(el));
+          document.querySelectorAll('section[id]').forEach((s) => obs.observe(s));
         }
       } catch (_) {}
     })();

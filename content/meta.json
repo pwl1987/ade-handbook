@@ -1,0 +1,105 @@
+{
+  "version": "4.0.0",
+  "lastReviewed": "2026-12-24",
+  "title": "ADE 问题 → 快速解法工作台",
+  "subtitle": "四宿主（ZCode / mCode / DeepSeek Harness / pi）通用：遇到症状直接复制，0 改写粘贴，缺的信息由 Agent 先追问。",
+  "primaryUser": "自用高效开发工作台（覆盖日常开发高频、Agent 自身故障、四宿主配置与质量交付）",
+  "hosts": [
+    {
+      "id": "zcode",
+      "name": "ZCode（智谱 Z.ai）",
+      "rulesFile": "根目录 AGENTS.md",
+      "skillsPath": "全局 ~/.zcode/skills/ · 项目 .zcode/skills/",
+      "hooksOrExt": "桌面端工作区生命周期与内置规则",
+      "mcpConfig": "~/.zcode/cli/config.json · 项目 .zcode/config.json",
+      "slashCmds": "$技能名（如 $verify-before-merge）",
+      "sandboxNote": "桌面端授权登录；自定义模型路由 ~/.zcode/v2/provider_config.json",
+      "pitfalls": "规则文件过长会稀释注意力，建议根目录 AGENTS.md 控制在 30～100 行。",
+      "testedStatus": "待实测",
+      "officialRef": "智谱 Z.ai 官方客户端与开放平台文档（核验 2026-12-24）"
+    },
+    {
+      "id": "mcode",
+      "name": "mCode（MiniMax Code）",
+      "rulesFile": "根目录 AGENTS.md（兼容项目指令）",
+      "skillsPath": "MCode Stack 技能生态与工作区目录",
+      "hooksOrExt": "桌面端 / CLI / 移动端多端进度协同",
+      "mcpConfig": "客户端设置或工作区 MCP 配置",
+      "slashCmds": "/status · /provider",
+      "sandboxNote": "CLI 安装：curl -fsSL https://filecdn.minimax.chat/public/install.sh | bash（Win PowerShell: irm https://filecdn.minimax.chat/public/install.ps1 | iex）",
+      "pitfalls": "CLI 首次使用需 mcode login 完成浏览器授权；长任务注意及时收口交接。",
+      "testedStatus": "待实测",
+      "officialRef": "MiniMax Code 官方文档与 MCode Stack（核验 2026-12-24）"
+    },
+    {
+      "id": "dsh",
+      "name": "DeepSeek Harness（dsh）",
+      "rulesFile": "根目录 AGENTS.md / 插件上下文注入",
+      "skillsPath": "Cordis 插件与动态工具过滤列表",
+      "hooksOrExt": "基于 Cordis 的事件中间件（权限守卫 / 上下文压缩 / 沙箱）",
+      "mcpConfig": "动态工具注册插件与 MCP 适配器",
+      "slashCmds": "Web UI (:3080) · Standard / PTC / Minimal / Creation 模式",
+      "sandboxNote": "npx @deepseek-ai/dsh web 启动；Append-only 事件日志 + Trajectory 轨迹回放与 ctx.sessions.fork",
+      "pitfalls": "长日志若不落盘容易撑爆上下文；高危工具调用务必挂载审批拦截插件。",
+      "testedStatus": "待实测",
+      "officialRef": "deepseek-ai/deepseek-harness（MIT 开源，核验 2026-12-24）"
+    },
+    {
+      "id": "pi",
+      "name": "pi（@mariozechner/pi-coding-agent）",
+      "rulesFile": "根目录 AGENTS.md（兼容 CLAUDE.md / AGENTS.override.md）",
+      "skillsPath": "全局 ~/.pi/agent/skills/ · 项目 .pi/agent/skills/（或 .pi/skills/）",
+      "hooksOrExt": "TypeScript Extensions（~/.pi/agent/extensions/ · .pi/agent/extensions/），监听 tool_call / onBeforeTurn / onToolResult",
+      "mcpConfig": "通过 pi-mcp-adapter 接入：~/.pi/agent/mcp.json · 项目 .pi/mcp.json",
+      "slashCmds": "pi install npm:<pkg> 安装扩展与预设",
+      "sandboxNote": "极简核心默认仅 read / write / edit / bash 4 工具与 ~1K token 系统提示词；支持 40+ 模型供应商",
+      "pitfalls": "默认不内置 MCP 与花哨工具，需要通过 pi install 或 TypeScript Extension 按需挂载（如 templates/pi-safety-hook.ts）。",
+      "testedStatus": "待实测",
+      "officialRef": "mariozechner/pi-coding-agent（核验 2026-12-24）"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sc-new",
+      "title": "新项目启动",
+      "when": "从空白目录开始，需要立项规格、配环境、初始化规则与首个测试。",
+      "solutionIds": ["setup-01", "dev-05", "setup-02", "dev-06"]
+    },
+    {
+      "id": "sc-brown",
+      "title": "接手老项目",
+      "when": "刚拉下来陌生仓库，不敢乱改，需要先摸清结构与基线。",
+      "solutionIds": ["dev-03", "dev-08", "agent-06"]
+    },
+    {
+      "id": "sc-bug",
+      "title": "修 Bug 与看日志",
+      "when": "功能报错、测试失败或线上日志异常，需要快速复现并根治。",
+      "solutionIds": ["dev-10", "dev-01", "agent-03", "dev-02"]
+    },
+    {
+      "id": "sc-feat",
+      "title": "写功能与改 UI",
+      "when": "日常开发新需求、前后端联调或打磨界面手感。",
+      "solutionIds": ["dev-06", "dev-11", "dev-07", "dev-02"]
+    },
+    {
+      "id": "sc-test",
+      "title": "补测试与对抗审查",
+      "when": "合 PR 前防假通过、补齐边界与乱序/类人测试并做安全审计。",
+      "solutionIds": ["dev-04", "ops-01", "ops-02", "agent-08"]
+    },
+    {
+      "id": "sc-ops",
+      "title": "发版、救火与交接",
+      "when": "上下文太长交接、线上紧急回滚止血或配隔离测试/CI。",
+      "solutionIds": ["agent-07", "setup-04", "ops-03", "ops-05"]
+    }
+  ],
+  "verificationStatus": [
+    { "target": "单一真源生成与 7 层门禁校验（node scripts/verify.mjs）", "status": "已通过脚本实测", "note": "校验零【】占位符、4 产物逐字节一致、无 JS 可读、双向互链与 CI 模板安全" },
+    { "target": "28 条解法指令在四宿主（ZCode / mCode / dsh / pi）的真实运行", "status": "待实测", "note": "已在结构上消除占位符并补齐交付与回退契约，待在各宿主真实项目逐条实测后更新状态" },
+    { "target": "四宿主路径与特性对照（ZCode / mCode / dsh / pi）", "status": "参考公开资料（核验 2026-12-24）", "note": "宿主版本更新快，实际路径以当前本机版本为准" },
+    { "target": "CI/CD 与 Hook 参考模板（templates/*.yml, templates/pi-safety-hook.ts）", "status": "待目标环境实测", "note": "已完成静态语法与安全边界校验，需在真实仓库/Runner 演练" }
+  ]
+}

@@ -1,0 +1,112 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildAllOutputs, loadSources } from './build.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+function assert(cond, msg) {
+  if (!cond) {
+    throw new Error('VERIFY FAILED: ' + msg);
+  }
+}
+
+const sources = loadSources(ROOT);
+const expected = buildAllOutputs(ROOT);
+
+// 1. 单一真源 4 个生成物逐字节一致性校验
+for (const [relPath, expectedContent] of Object.entries(expected)) {
+  const diskPath = path.join(ROOT, relPath);
+  assert(fs.existsSync(diskPath), `Missing generated file: ${relPath}`);
+  const actualContent = fs.readFileSync(diskPath, 'utf8');
+  assert(actualContent === expectedContent, `Generated file out of sync with content/: ${relPath}. Run: node scripts/build.mjs`);
+}
+
+// 2. 零【】占位符强制门禁
+for (const s of sources.solutions) {
+  assert(!s.prompt.includes('【') && !s.prompt.includes('】'), `Solution ${s.id} prompt still contains 【】 placeholder`);
+}
+
+// 3. 无 JS 静态可读性校验
+const html = expected['index.html'];
+const htmlWithoutScripts = html.replace(/<script>[\s\S]*?<\/script>/g, '');
+for (const s of sources.solutions) {
+  assert(htmlWithoutScripts.includes(`id="sol-${s.id}"`), `Solution sol-${s.id} missing from static HTML`);
+  assert(expected['downloads/ADE-AI协同开发小白实战手册.md'].includes(s.title), `Solution ${s.id} missing from offline Markdown`);
+}
+for (const g of sources.glossary) {
+  assert(htmlWithoutScripts.includes(`id="term-${g.id}"`), `Glossary term-${g.id} missing from static HTML`);
+  assert(expected['downloads/ADE-AI协同开发小白实战手册.md'].includes(g.name), `Glossary ${g.name} missing from offline Markdown`);
+}
+
+// 4. 内联 JS 语法、锚点与本地链接校验
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert(scripts.length > 0, 'No inline script found in index.html');
+for (const s of scripts) {
+  new Function(s[1]);
+}
+const staticIds = new Set([...htmlWithoutScripts.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+for (const m of html.matchAll(/href="#([^"]+)"/g)) {
+  assert(staticIds.has(m[1]), `Broken internal anchor #${m[1]}`);
+}
+for (const m of html.matchAll(/href="([^"]+)"/g)) {
+  const href = m[1];
+  if (href.startsWith('#') || /^https?:\/\//.test(href)) continue;
+  const decoded = decodeURIComponent(href.split('#')[0].split('?')[0]);
+  assert(fs.existsSync(path.join(ROOT, decoded)), `Missing local linked file: ${decoded}`);
+}
+
+// 5. 场景包与双向互链完整性校验
+const solIds = new Set(sources.solutions.map((s) => s.id));
+const termIds = new Set(sources.glossary.map((g) => g.id));
+for (const sc of sources.meta.scenarios) {
+  assert(sc.solutionIds.length >= 2, `Scenario ${sc.id} has fewer than 2 solutions`);
+  for (const sid of sc.solutionIds) {
+    assert(solIds.has(sid), `Scenario ${sc.id} references unknown solution ${sid}`);
+  }
+}
+for (const s of sources.solutions) {
+  for (const tid of s.relatedTerms || []) {
+    assert(termIds.has(tid), `Solution ${s.id} references unknown term ${tid}`);
+  }
+}
+for (const g of sources.glossary) {
+  assert((g.relatedSolutions || []).length > 0, `Glossary ${g.name} has no relatedSolutions`);
+  for (const sid of g.relatedSolutions) {
+    assert(solIds.has(sid), `Glossary ${g.name} references unknown solution ${sid}`);
+  }
+}
+
+// 6. 无障碍、合规文件与禁用词校验
+assert(html.includes('prefers-reduced-motion'), 'Missing prefers-reduced-motion media query');
+assert(html.includes('aria-expanded='), 'Missing aria-expanded on mobile menu');
+assert(html.includes('<noscript>'), 'Missing <noscript> fallback notice');
+assert(html.includes('role="dialog"'), 'Missing role="dialog" on command palette');
+assert(fs.existsSync(path.join(ROOT, 'LICENSE')), 'Missing LICENSE');
+assert(fs.existsSync(path.join(ROOT, 'ATTRIBUTIONS.md')), 'Missing ATTRIBUTIONS.md');
+
+const forbiddenPhrases = ['第一性原则', '3～4 倍提速', '30 秒回滚'];
+for (const [relPath, content] of Object.entries(expected)) {
+  for (const phrase of forbiddenPhrases) {
+    assert(!content.includes(phrase), `Forbidden phrase "${phrase}" found in ${relPath}`);
+  }
+}
+
+// 7. CI/CD 模板安全与回滚路径校验
+const cdYml = fs.readFileSync(path.join(ROOT, 'templates/ci-self-hosted-cd.yml'), 'utf8');
+const runBlocks = [...cdYml.matchAll(/run:\s*\|([\s\S]*?)(?=\n\s*[a-zA-Z0-9_-]+:|\n*$)/g)].map((m) => m[1]);
+for (const rb of runBlocks) {
+  assert(!rb.includes('${{ inputs.'), 'Unsafe direct ${{ inputs.* }} interpolation inside run: block');
+}
+assert(cdYml.includes('docker push'), 'Self-hosted CD template missing docker push');
+assert(cdYml.includes('docker pull'), 'Self-hosted CD template missing docker pull');
+assert(cdYml.includes("inputs.rollback_ref != ''"), 'Self-hosted CD template missing independent rollback condition');
+
+const searchMatch = html.match(/const SEARCH_INDEX = (\[[\s\S]*?\]);/);
+assert(searchMatch, 'SEARCH_INDEX missing');
+const searchItems = JSON.parse(searchMatch[1]);
+
+console.log(
+  `ALL 7 VERIFICATION GATES PASSED | v${sources.meta.version} | Scenarios: ${sources.meta.scenarios.length} | Hosts: ${sources.meta.hosts.length} | Solutions: ${sources.solutions.length} | Glossary: ${sources.glossary.length} | SearchIndex: ${searchItems.length}`
+);

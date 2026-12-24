@@ -1,0 +1,106 @@
+# 参考模板：自托管 Runner 制品推送 + 预发冒烟 + 生产审批与回滚
+# 验证状态：参考模板（已修复跨 Runner 镜像交付链路、回滚路径跳过 Bug 与环境变量注入问题；仍需在私有测试仓库与真实 Runner 演练通过后再用于生产）。
+# ⚠️ 安全铁律：自托管 Runner 仅限【私有仓库】或【已合并到 main 的受信任发布】，严禁绑定到公开仓库跑外部 PR！
+# 建议：生产仓库请将 uses 的 Action 固定到完整 40 位 commit SHA，并使用短期 OIDC 凭据登录镜像仓库。
+# 复制到项目: .github/workflows/cd-self-hosted.yml
+name: Self-Hosted CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback_ref:
+        description: '需要回滚时填写上一版已验证镜像引用（如 ghcr.io/org/app@sha256:...；留空则正常构建发布）'
+        required: false
+        default: ''
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
+
+jobs:
+  # 阶段 1：正常发布时构建不可变镜像并推送到 Registry，输出不可变 digest 引用
+  build-and-push:
+    if: ${{ inputs.rollback_ref == '' }}
+    runs-on: [self-hosted, linux, x64, build]
+    timeout-minutes: 15
+    outputs:
+      image_ref: ${{ steps.push.outputs.image_ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Login to registry (use scoped short-lived token)
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REGISTRY_USER: ${{ github.actor }}
+        run: echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "$REGISTRY_USER" --password-stdin
+      - name: Build and push immutable image
+        id: push
+        env:
+          IMAGE_TAG: sha-${{ github.sha }}
+        run: |
+          docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" .
+          docker push "${IMAGE_NAME}:${IMAGE_TAG}"
+          DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${IMAGE_NAME}:${IMAGE_TAG}")
+          echo "image_ref=${DIGEST}" >> "$GITHUB_OUTPUT"
+
+  # 阶段 2：正常发布时先在隔离 Staging 拉取同一不可变镜像并做健康探测
+  deploy-staging:
+    needs: [build-and-push]
+    if: ${{ inputs.rollback_ref == '' }}
+    runs-on: [self-hosted, linux, x64, staging]
+    timeout-minutes: 10
+    steps:
+      - name: Pull verified image and smoke-test staging
+        env:
+          IMAGE_REF: ${{ needs.build-and-push.outputs.image_ref }}
+        run: |
+          docker pull "$IMAGE_REF"
+          docker rm -f myapp-staging || true
+          docker run -d --name myapp-staging -p 127.0.0.1:3001:3000 \
+            --env-file /srv/secrets/staging.env \
+            --cap-drop=ALL --security-opt no-new-privileges:true \
+            "$IMAGE_REF"
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3001/healthz; then exit 0; fi
+            sleep 1
+          done
+          docker logs myapp-staging && exit 1
+
+  # 阶段 3：支持两条受控路径进入生产（均需在 GitHub Environment 配置人工审批）：
+  #   路径 A（正常发布）：build-and-push 与 deploy-staging 全部成功
+  #   路径 B（紧急回滚）：填写了 rollback_ref，直接拉取上一版已验证 digest 切换，不被跳过的构建 Job 阻塞
+  deploy-prod:
+    needs: [build-and-push, deploy-staging]
+    if: >-
+      ${{ !cancelled() && (
+        (inputs.rollback_ref == '' && needs.build-and-push.result == 'success' && needs.deploy-staging.result == 'success') ||
+        (inputs.rollback_ref != '')
+      ) }}
+    environment: production
+    runs-on: [self-hosted, linux, x64, prod]
+    timeout-minutes: 10
+    steps:
+      - name: Rollout or rollback production with immutable image ref
+        env:
+          ROLLBACK_REF: ${{ inputs.rollback_ref }}
+          BUILT_REF: ${{ needs.build-and-push.outputs.image_ref }}
+        run: |
+          TARGET_REF="${ROLLBACK_REF:-$BUILT_REF}"
+          if [ -z "$TARGET_REF" ]; then
+            echo "ERROR: empty target image reference" >&2
+            exit 1
+          fi
+          case "$TARGET_REF" in
+            ghcr.io/*@sha256:*) ;;
+            *) echo "ERROR: target must be an immutable digest ref (ghcr.io/...@sha256:...)" >&2; exit 1 ;;
+          esac
+          docker pull "$TARGET_REF"
+          /srv/scripts/rollout.sh "$TARGET_REF"

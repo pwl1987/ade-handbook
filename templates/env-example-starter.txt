@@ -1,0 +1,5 @@
+# 复制为项目根目录的 .env.example（只写键名与说明，严禁填真实密钥）
+APP_ENV=development
+PORT=3000
+DATABASE_URL=postgres://user:password@127.0.0.1:5432/app_dev
+API_SECRET=replace-with-local-dev-secret
