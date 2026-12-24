@@ -79,21 +79,21 @@
     "reviewedAt": "2026-12-24",
     "testedStatus": "已审定",
     "what": "使用 Git 进行本地版本快照与分支隔离，用 GitHub 与 gh CLI 完成远端托管、PR 协作与安全鉴权。",
-    "why": "Git 是 AI 失控时唯一可靠的“后悔药”；gh CLI 让 Agent 和人都能用统一、可审计的方式管理仓库、Issue 与 PR。",
-    "whenToUse": "所有个人与团队项目（必须项）。",
-    "whenNotToUse": "无。",
+    "why": "Git 提供可追溯的版本与恢复依据；备份和可重复测试仍然必要。gh CLI 可统一操作远端仓库，但不是必须。",
+    "whenToUse": "需要版本追踪的个人或团队项目。",
+    "whenNotToUse": "一次性无状态的小实验可不建远端仓库。",
     "toolChoice": "Git + GitHub CLI (`gh auth login` HTTPS OAuth 为新手首选；进阶可选 Ed25519 SSH Key)。",
     "officialSources": [
       "https://cli.github.com/manual/",
       "https://docs.github.com/authentication"
     ],
     "steps": [
-      "配置全局 Git 用户名与邮箱。",
-      "运行 gh auth login 通过浏览器完成授权登录。",
-      "新建工作分支再让 Agent 改代码，禁止直接在 main 裸奔。"
+      "确认仓库既有分支策略、工作区与远端 HEAD，保护未提交成果。",
+      "需要 GitHub 时运行 gh auth login 完成授权，密钥不得进入仓库。",
+      "默认隔离分支；若项目明确使用 main 作为开发分支且已授权单写者，则遵守现有策略，不擅自切换。"
     ],
-    "commands": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngh auth login\n\n# 每次新任务先开分支\ngit checkout -b feat/my-task",
-    "expectedResult": "gh auth status 显示 Logged in，当前处于独立 feat/ 分支。",
+    "commands": "# 先只读检查\ngit status -sb\ngit remote -v\ngit branch --show-current\n# 如需 GitHub 登录且已授权\ngh auth status\n# 仅在确定独立分支策略后使用 git switch -c feat/my-task",
+    "expectedResult": "鉴权、分支策略、未提交改动与远端目标均已明确。",
     "verification": "gh auth status && git branch --show-current",
     "commonErrors": [
       "把 .env 或密钥文件 git add -A 一起提交到公开仓库。",
@@ -180,7 +180,7 @@
     "phaseLabel": "工具体系",
     "reviewedAt": "2026-12-24",
     "testedStatus": "参考公开资料",
-    "what": "四款主流高性价比中文/开源生态 Coding Agent 宿主的路径、扩展机制与使用边界。",
+    "what": "常见 Coding Agent 宿主的扩展能力与使用边界，具体特性和路径以安装版本为准。",
     "why": "不同宿主读取规则文件、Skills 和 MCP 的路径不同，明确对照表可避免配置写了却不生效。",
     "whenToUse": "配置多宿主协同或切换主力编码客户端。",
     "whenNotToUse": "仅使用单一内置云端网页版工具时。",
@@ -189,18 +189,18 @@
       "https://github.com/mariozechner/pi-coding-agent"
     ],
     "steps": [
-      "在项目根目录统一放置精简 AGENTS.md（30～100 行）。",
-      "按宿主路径挂载 Skills（如 ~/.pi/agent/skills/ 或 .zcode/skills/）。",
-      "在 Pi 中通过 TypeScript Extension 挂载安全拦截（参考 templates/pi-safety-hook.ts）。"
+      "先检查实际宿主版本、帮助和项目规则加载机制。",
+      "没有扩展也可以直接复制本手册指令；只有明确收益时才按宿主文档配置 Skills。",
+      "需要安装扩展时先核对来源、版本、权限和回滚方案，获得授权后再操作。"
     ],
-    "commands": "# Pi 安装扩展示例\npi install npm:@ly-aios/deepstack",
-    "expectedResult": "宿主启动后正确识别项目规则与扩展工具。",
-    "verification": "让 Agent 复述项目 AGENTS.md 中的一条核心约束，确认已加载。",
+    "commands": "# 核实已安装的 Pi 版本与命令\npi --version\npi --help",
+    "expectedResult": "已知当前宿主能力与可用扩展机制；不默认已安装或已加载。",
+    "verification": "通过宿主实际加载日志、命令注册或最小行为对照确认；仅复述规则不构成证据。",
     "commonErrors": [
-      "把规则写进错误目录导致宿主静默忽略。",
-      "AGENTS.md 超过 300 行引发注意力稀释。"
+      "把规则写进未确认的目录。",
+      "规则重复、矛盾或不必要地常驻上下文。"
     ],
-    "alternatives": "遵循 agentskills.io 标准将技能同时软链或放在 .agents/skills/。"
+    "alternatives": "直接复制普通指令，无需部署 Skill；跨宿主目录以已验证版本为准。"
   },
   {
     "id": "ch-07",
@@ -256,13 +256,13 @@
       "https://github.com/anthropics/claude-plugins-official"
     ],
     "steps": [
-      "以根目录 AGENTS.md 作为跨宿主唯一规则入口，必要时软链 CLAUDE.md。",
-      "高复杂长任务在 Antigravity 中使用 /plan 与 /goal 模式先对齐后执行。",
-      "涉及网页视觉交互时交给内置浏览器子 Agent 验证真实 DOM。"
+      "检查实际宿主的规则文件发现机制，以唯一来源和必要的指针避免重复规则。",
+      "高复杂度任务先使用普通自然语言明确计划与验收；仅在宿主确实支持相关功能时使用专有命令。",
+      "网页交互需真实浏览器和授权；无浏览器时如实标记未验证。"
     ],
-    "commands": "# 跨宿主共享技能目录建议\nmkdir -p .agents/skills",
-    "expectedResult": "不同宿主的开发者打开同一仓库均可获得一致工程约束。",
-    "verification": "在目标宿主执行一次只读检查与单元测试，确认规则生效。",
+    "commands": "# 已装宿主的帮助示例（按实际工具选用）\ncodex --help\nclaude --help",
+    "expectedResult": "明确当前宿主的实际功能、规则入口及未知项。",
+    "verification": "通过帮助、加载日志及最小行为试验确认，而非假设各宿主命令兼容。",
     "commonErrors": [
       "在 AGENTS.md 和 CLAUDE.md 中写两套互相矛盾的规则。"
     ],
@@ -289,8 +289,8 @@
       "https://modelcontextprotocol.io/"
     ],
     "steps": [
-      "先问：这是“确定性硬规则”还是“启发式流程”？硬规则写进 Hook/Linter，流程写进 SKILL.md。",
-      "确保 SKILL.md 的 name 与 description 简短精准（仅占 ~50-100 tokens），支持渐进式披露。",
+      "先判定需求：可执行硬约束由测试、Linter、权限或 Hook 实现；一次性流程直接用提示词，重复且实测有收益才沉淀 Skill。",
+      "需要 Skill 时，核对当前标准与宿主加载机制，描述清晰、只在需要时加载，不以固定 token 数作为硬门禁。",
       "MCP 默认配置最小只读权限（参考 templates/mcp-readonly-example.json）。"
     ],
     "commands": "# 校验 Skill 目录结构\nls -la templates/skills/verify-before-merge/SKILL.md",
@@ -379,7 +379,7 @@
     "phase": "development",
     "phaseLabel": "绿地路线",
     "reviewedAt": "2026-12-24",
-    "testedStatus": "已实测（examples/greenfield-taskboard）",
+    "testedStatus": "案例单测通过；完整上线流程需目标环境验证",
     "what": "从空白目录开始，经过立项规格、骨架搭建、TDD 纵切开发、CI 门禁到容器化发布与运维回滚的完整路径。",
     "why": "绿地项目最怕“第一天写爽了，第三天结构崩了”。先立契约与测试基线，后续每步才可叠加。",
     "whenToUse": "全新想法验证、新建微服务、新建工具或独立前端应用。",
@@ -389,14 +389,17 @@
       "examples/greenfield-taskboard/README.md"
     ],
     "steps": [
-      "阶段 1：写 1 页 spec.md（目标、非目标、验收标准）并初始化 Git + .gitignore + .env.example。",
-      "阶段 2：搭最小可运行骨架（含 /healthz 与第 1 个集成测试）。",
-      "阶段 3：按垂直切片（每次只做 1 个端到端小功能）走 Red → Green → Refactor。",
-      "阶段 4：配置 GitHub Actions CI（lint + test），合并 PR 前强制通过。",
-      "阶段 5：容器化打包、配置健康检查与回滚 Tag 后发布。"
+      "1. 立项：需求、非目标、用户旅程、验收标准、预算与风险（plan-01）。",
+      "2. 研究并验证技术选型（plan-02/03），定最小架构、接口和数据模型。",
+      "3. UI/UX：界定核心流程、状态和可用性，先原型验证（ui-01/02）。",
+      "4. 配置开发/测试环境、版本管理与依赖锁定（setup-01/05/06）。",
+      "5. 按实际项目流程建立最小可运行骨架、测试和 CI；用垂直切片交付（dev-06）。",
+      "6. 分层测试、真实用户旅程、异常与安全验证（qa-01/02/03/05）。",
+      "7. 在隔离预发验证制品、配置、数据与回滚路径；获生产授权后发布（ops-06/07）。",
+      "8. 确认监控、运维、交接和反馈；有证据才结束任务。"
     ],
     "commands": "cd examples/greenfield-taskboard && npm run check",
-    "expectedResult": "4 组测试全通过，具备独立运行、容器化与 CI 能力。",
+    "expectedResult": "案例测试可运行；真实项目按需求形成可执行验收与部署证据，不预设所有环境均通过。",
     "verification": "运行 npm run check 并启动服务验证 http://127.0.0.1:3000。",
     "commonErrors": [
       "一上来让 AI 生成 20 个页面和假数据而不写任何测试。",
@@ -414,7 +417,7 @@
     "phase": "development",
     "phaseLabel": "棕地路线",
     "reviewedAt": "2026-12-24",
-    "testedStatus": "已实测（examples/brownfield-legacy-api）",
+    "testedStatus": "案例特征与回归测试通过；实际项目另验",
     "what": "接手已有历史债务、缺少文档或缺少测试的存量仓库，在不破坏现有业务的前提下安全修复与演进。",
     "why": "Agent 在棕地项目最容易犯的错是“未理解全局就自作主张大规模重构”，导致隐性业务契约被破坏。",
     "whenToUse": "接手他人遗留代码、开源项目二次开发、老系统修 Bug。",
@@ -424,10 +427,13 @@
       "examples/brownfield-legacy-api/README.md"
     ],
     "steps": [
-      "阶段 1（只读盘点）：禁止改文件，先读 README、入口、包清单与近期 git log，画出核心数据流。",
-      "阶段 2（锁定基线）：对要改动的模块先补「特征测试」锁住现有真实输出。",
-      "阶段 3（最小改动）：修 Bug 先写复现失败测试，再做最小补丁；禁止顺手重命名全库文件。",
-      "阶段 4（渐进重构）：在 CI 门禁保护下小步拆分，每步提交可独立回滚。"
+      "1. 接管前只读检查工作区、远端与权限，保护未提交成果。",
+      "2. 梳理真实代码、依赖、业务、运行入口、数据流、CI 和既有规则（dev-03）。",
+      "3. 分类项目垃圾、重复文档和互斥指令，核实引用、读取、历史与风险（maint-01/02/03）。",
+      "4. 运行原始测试、建立特征与黑盒基线，记录已存在缺陷及尚未覆盖项。",
+      "5. 评估保留、重构或替换；先用最小对照验证，再按授权逐批变更（plan-07/maint-04）。",
+      "6. 执行回归、兼容性、迁移、UI 与真实业务测试，复核独立证据。",
+      "7. 严格按既定分支策略交付，预发演练、日志与回滚验证后才申请生产发布。"
     ],
     "commands": "cd examples/brownfield-legacy-api && npm run check",
     "expectedResult": "特征测试与回归测试全通过，既有接口契约零破坏。",
@@ -849,8 +855,8 @@
     ],
     "steps": [
       "第一步（立即刹车）：停止当前生成，运行 git status 与 git diff --stat 评估破坏范围。",
-      "第二步（安全隔离）：若部分改动有用，先 git stash -u 暂存；若完全跑偏，用 git restore 恢复工作区（谨慎清理未跟踪文件前先 git clean -n 预览）。",
-      "第三步（清理与复核）：对复杂改动启用 /unslop 清理过度封装，并换用独立会话做对抗性审查。"
+      "先保存可恢复快照，核对哪些改动属于用户；只读列出可回退文件，获授权后仅恢复指定内容。未跟踪文件先 git clean -n 预览，禁止无授权清空。",
+      "复杂改动先定位多余封装与真实引用，按最小补丁清理，并独立复测；专用 /unslop 命令不是前置条件。"
     ],
     "commands": "git status -sb\ngit diff --stat\n# 仅预览将被清理的未跟踪文件（安全只读）\ngit clean -nd",
     "expectedResult": "工作区恢复到已知干净基线，问题拆小后重新出发。",

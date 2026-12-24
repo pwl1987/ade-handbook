@@ -61,25 +61,26 @@ sudo apt update && sudo apt install -y git curl build-essential ripgrep jq
 > 象限：**操作指南** · 路线：**绿地/棕地通用** · 阶段：**环境准备** · 核验：**2026-12-24** · 状态：**已审定**
 
 - **是什么**：使用 Git 进行本地版本快照与分支隔离，用 GitHub 与 gh CLI 完成远端托管、PR 协作与安全鉴权。
-- **为什么需要**：Git 是 AI 失控时唯一可靠的“后悔药”；gh CLI 让 Agent 和人都能用统一、可审计的方式管理仓库、Issue 与 PR。
-- **适用情况**：所有个人与团队项目（必须项）。
-- **不适用情况**：无。
+- **为什么需要**：Git 提供可追溯的版本与恢复依据；备份和可重复测试仍然必要。gh CLI 可统一操作远端仓库，但不是必须。
+- **适用情况**：需要版本追踪的个人或团队项目。
+- **不适用情况**：一次性无状态的小实验可不建远端仓库。
 - **工具选择**：Git + GitHub CLI (`gh auth login` HTTPS OAuth 为新手首选；进阶可选 Ed25519 SSH Key)。
 - **官方来源**：https://cli.github.com/manual/ , https://docs.github.com/authentication
 - **实际操作步骤**：
-  1. 配置全局 Git 用户名与邮箱。
-  2. 运行 gh auth login 通过浏览器完成授权登录。
-  3. 新建工作分支再让 Agent 改代码，禁止直接在 main 裸奔。
+  1. 确认仓库既有分支策略、工作区与远端 HEAD，保护未提交成果。
+  2. 需要 GitHub 时运行 gh auth login 完成授权，密钥不得进入仓库。
+  3. 默认隔离分支；若项目明确使用 main 作为开发分支且已授权单写者，则遵守现有策略，不擅自切换。
 - **可复制命令与指令**：
 ```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-gh auth login
-
-# 每次新任务先开分支
-git checkout -b feat/my-task
+# 先只读检查
+git status -sb
+git remote -v
+git branch --show-current
+# 如需 GitHub 登录且已授权
+gh auth status
+# 仅在确定独立分支策略后使用 git switch -c feat/my-task
 ```
-- **预期结果**：gh auth status 显示 Logged in，当前处于独立 feat/ 分支。
+- **预期结果**：鉴权、分支策略、未提交改动与远端目标均已明确。
 - **验证方法**：gh auth status && git branch --show-current
 - **常见错误**：把 .env 或密钥文件 git add -A 一起提交到公开仓库。；在别人未同步的分支上使用 git push --force 覆盖历史。
 - **替代方案**：企业内网可使用 Gitea / GitLab 及对应 glab CLI。
@@ -140,25 +141,26 @@ docker compose logs --tail=50
 ### [第 6 章] 宿主工具：ZCode、mCode、Pi 与 Pi-Web
 > 象限：**技术参考** · 路线：**绿地/棕地通用** · 阶段：**工具体系** · 核验：**2026-12-24** · 状态：**参考公开资料**
 
-- **是什么**：四款主流高性价比中文/开源生态 Coding Agent 宿主的路径、扩展机制与使用边界。
+- **是什么**：常见 Coding Agent 宿主的扩展能力与使用边界，具体特性和路径以安装版本为准。
 - **为什么需要**：不同宿主读取规则文件、Skills 和 MCP 的路径不同，明确对照表可避免配置写了却不生效。
 - **适用情况**：配置多宿主协同或切换主力编码客户端。
 - **不适用情况**：仅使用单一内置云端网页版工具时。
 - **工具选择**：ZCode（桌面端+$技能）、mCode（多端协同+MCode Stack）、Pi（极简 4 工具核心+TS 扩展）、Pi-Web（Web 工作台）。
 - **官方来源**：https://github.com/mariozechner/pi-coding-agent
 - **实际操作步骤**：
-  1. 在项目根目录统一放置精简 AGENTS.md（30～100 行）。
-  2. 按宿主路径挂载 Skills（如 ~/.pi/agent/skills/ 或 .zcode/skills/）。
-  3. 在 Pi 中通过 TypeScript Extension 挂载安全拦截（参考 templates/pi-safety-hook.ts）。
+  1. 先检查实际宿主版本、帮助和项目规则加载机制。
+  2. 没有扩展也可以直接复制本手册指令；只有明确收益时才按宿主文档配置 Skills。
+  3. 需要安装扩展时先核对来源、版本、权限和回滚方案，获得授权后再操作。
 - **可复制命令与指令**：
 ```bash
-# Pi 安装扩展示例
-pi install npm:@ly-aios/deepstack
+# 核实已安装的 Pi 版本与命令
+pi --version
+pi --help
 ```
-- **预期结果**：宿主启动后正确识别项目规则与扩展工具。
-- **验证方法**：让 Agent 复述项目 AGENTS.md 中的一条核心约束，确认已加载。
-- **常见错误**：把规则写进错误目录导致宿主静默忽略。；AGENTS.md 超过 300 行引发注意力稀释。
-- **替代方案**：遵循 agentskills.io 标准将技能同时软链或放在 .agents/skills/。
+- **预期结果**：已知当前宿主能力与可用扩展机制；不默认已安装或已加载。
+- **验证方法**：通过宿主实际加载日志、命令注册或最小行为对照确认；仅复述规则不构成证据。
+- **常见错误**：把规则写进未确认的目录。；规则重复、矛盾或不必要地常驻上下文。
+- **替代方案**：直接复制普通指令，无需部署 Skill；跨宿主目录以已验证版本为准。
 
 ### [第 7 章] DeepSeek Harness (`dsh`) 架构与事件中间件实战
 > 象限：**技术参考** · 路线：**绿地/棕地通用** · 阶段：**工具体系** · 核验：**2026-12-24** · 状态：**参考公开资料**
@@ -192,16 +194,17 @@ npx @deepseek-ai/dsh web
 - **工具选择**：Claude Code（CLAUDE.md + .claude/skills）、Codex（AGENTS.md + codex plugin）、Antigravity（内置浏览器/子 Agent/Worktree/Goal）。
 - **官方来源**：https://github.com/openai/codex , https://github.com/anthropics/claude-plugins-official
 - **实际操作步骤**：
-  1. 以根目录 AGENTS.md 作为跨宿主唯一规则入口，必要时软链 CLAUDE.md。
-  2. 高复杂长任务在 Antigravity 中使用 /plan 与 /goal 模式先对齐后执行。
-  3. 涉及网页视觉交互时交给内置浏览器子 Agent 验证真实 DOM。
+  1. 检查实际宿主的规则文件发现机制，以唯一来源和必要的指针避免重复规则。
+  2. 高复杂度任务先使用普通自然语言明确计划与验收；仅在宿主确实支持相关功能时使用专有命令。
+  3. 网页交互需真实浏览器和授权；无浏览器时如实标记未验证。
 - **可复制命令与指令**：
 ```bash
-# 跨宿主共享技能目录建议
-mkdir -p .agents/skills
+# 已装宿主的帮助示例（按实际工具选用）
+codex --help
+claude --help
 ```
-- **预期结果**：不同宿主的开发者打开同一仓库均可获得一致工程约束。
-- **验证方法**：在目标宿主执行一次只读检查与单元测试，确认规则生效。
+- **预期结果**：明确当前宿主的实际功能、规则入口及未知项。
+- **验证方法**：通过帮助、加载日志及最小行为试验确认，而非假设各宿主命令兼容。
 - **常见错误**：在 AGENTS.md 和 CLAUDE.md 中写两套互相矛盾的规则。
 - **替代方案**：使用 DeepStack 跨宿主适配包统一分发。
 
@@ -215,8 +218,8 @@ mkdir -p .agents/skills
 - **工具选择**：遵循 agentskills.io 规范编写 SKILL.md；高危命令拦截用 Hook；文档/Issue 查询用只读 MCP。
 - **官方来源**：https://agentskills.io/ , https://modelcontextprotocol.io/
 - **实际操作步骤**：
-  1. 先问：这是“确定性硬规则”还是“启发式流程”？硬规则写进 Hook/Linter，流程写进 SKILL.md。
-  2. 确保 SKILL.md 的 name 与 description 简短精准（仅占 ~50-100 tokens），支持渐进式披露。
+  1. 先判定需求：可执行硬约束由测试、Linter、权限或 Hook 实现；一次性流程直接用提示词，重复且实测有收益才沉淀 Skill。
+  2. 需要 Skill 时，核对当前标准与宿主加载机制，描述清晰、只在需要时加载，不以固定 token 数作为硬门禁。
   3. MCP 默认配置最小只读权限（参考 templates/mcp-readonly-example.json）。
 - **可复制命令与指令**：
 ```bash
@@ -275,7 +278,7 @@ jq empty content/meta.json && echo "JSON OK"
 - **替代方案**：无 Context7 时直接阅读 node_modules 中对应包的 d.ts 类型定义。
 
 ### [第 12 章] 绿地项目全生命周期独立路线（从 0 到上线）
-> 象限：**教程** · 路线：**绿地路线** · 阶段：**绿地路线** · 核验：**2026-12-24** · 状态：**已实测（examples/greenfield-taskboard）**
+> 象限：**教程** · 路线：**绿地路线** · 阶段：**绿地路线** · 核验：**2026-12-24** · 状态：**案例单测通过；完整上线流程需目标环境验证**
 
 - **是什么**：从空白目录开始，经过立项规格、骨架搭建、TDD 纵切开发、CI 门禁到容器化发布与运维回滚的完整路径。
 - **为什么需要**：绿地项目最怕“第一天写爽了，第三天结构崩了”。先立契约与测试基线，后续每步才可叠加。
@@ -284,22 +287,25 @@ jq empty content/meta.json && echo "JSON OK"
 - **工具选择**：spec.md + todo.md + AGENTS.md + node:test/pytest + GitHub Actions。
 - **官方来源**：examples/greenfield-taskboard/README.md
 - **实际操作步骤**：
-  1. 阶段 1：写 1 页 spec.md（目标、非目标、验收标准）并初始化 Git + .gitignore + .env.example。
-  2. 阶段 2：搭最小可运行骨架（含 /healthz 与第 1 个集成测试）。
-  3. 阶段 3：按垂直切片（每次只做 1 个端到端小功能）走 Red → Green → Refactor。
-  4. 阶段 4：配置 GitHub Actions CI（lint + test），合并 PR 前强制通过。
-  5. 阶段 5：容器化打包、配置健康检查与回滚 Tag 后发布。
+  1. 1. 立项：需求、非目标、用户旅程、验收标准、预算与风险（plan-01）。
+  2. 2. 研究并验证技术选型（plan-02/03），定最小架构、接口和数据模型。
+  3. 3. UI/UX：界定核心流程、状态和可用性，先原型验证（ui-01/02）。
+  4. 4. 配置开发/测试环境、版本管理与依赖锁定（setup-01/05/06）。
+  5. 5. 按实际项目流程建立最小可运行骨架、测试和 CI；用垂直切片交付（dev-06）。
+  6. 6. 分层测试、真实用户旅程、异常与安全验证（qa-01/02/03/05）。
+  7. 7. 在隔离预发验证制品、配置、数据与回滚路径；获生产授权后发布（ops-06/07）。
+  8. 8. 确认监控、运维、交接和反馈；有证据才结束任务。
 - **可复制命令与指令**：
 ```bash
 cd examples/greenfield-taskboard && npm run check
 ```
-- **预期结果**：4 组测试全通过，具备独立运行、容器化与 CI 能力。
+- **预期结果**：案例测试可运行；真实项目按需求形成可执行验收与部署证据，不预设所有环境均通过。
 - **验证方法**：运行 npm run check 并启动服务验证 http://127.0.0.1:3000。
 - **常见错误**：一上来让 AI 生成 20 个页面和假数据而不写任何测试。；未设置 .gitignore 就提交，泄露本地配置或依赖包。
 - **替代方案**：极早期原型可先做单文件验证，确认可行后再补齐工程骨架。
 
 ### [第 13 章] 棕地项目全生命周期独立路线（接管、修复与演进）
-> 象限：**教程** · 路线：**棕地路线** · 阶段：**棕地路线** · 核验：**2026-12-24** · 状态：**已实测（examples/brownfield-legacy-api）**
+> 象限：**教程** · 路线：**棕地路线** · 阶段：**棕地路线** · 核验：**2026-12-24** · 状态：**案例特征与回归测试通过；实际项目另验**
 
 - **是什么**：接手已有历史债务、缺少文档或缺少测试的存量仓库，在不破坏现有业务的前提下安全修复与演进。
 - **为什么需要**：Agent 在棕地项目最容易犯的错是“未理解全局就自作主张大规模重构”，导致隐性业务契约被破坏。
@@ -308,10 +314,13 @@ cd examples/greenfield-taskboard && npm run check
 - **工具选择**：只读盘点（rg/git log）+ 特征测试（Characterization Test）+ 最小补丁。
 - **官方来源**：examples/brownfield-legacy-api/README.md
 - **实际操作步骤**：
-  1. 阶段 1（只读盘点）：禁止改文件，先读 README、入口、包清单与近期 git log，画出核心数据流。
-  2. 阶段 2（锁定基线）：对要改动的模块先补「特征测试」锁住现有真实输出。
-  3. 阶段 3（最小改动）：修 Bug 先写复现失败测试，再做最小补丁；禁止顺手重命名全库文件。
-  4. 阶段 4（渐进重构）：在 CI 门禁保护下小步拆分，每步提交可独立回滚。
+  1. 1. 接管前只读检查工作区、远端与权限，保护未提交成果。
+  2. 2. 梳理真实代码、依赖、业务、运行入口、数据流、CI 和既有规则（dev-03）。
+  3. 3. 分类项目垃圾、重复文档和互斥指令，核实引用、读取、历史与风险（maint-01/02/03）。
+  4. 4. 运行原始测试、建立特征与黑盒基线，记录已存在缺陷及尚未覆盖项。
+  5. 5. 评估保留、重构或替换；先用最小对照验证，再按授权逐批变更（plan-07/maint-04）。
+  6. 6. 执行回归、兼容性、迁移、UI 与真实业务测试，复核独立证据。
+  7. 7. 严格按既定分支策略交付，预发演练、日志与回滚验证后才申请生产发布。
 - **可复制命令与指令**：
 ```bash
 cd examples/brownfield-legacy-api && npm run check
@@ -604,8 +613,8 @@ git push origin v1.0.0
 - **官方来源**：templates/skills/adversarial-review/SKILL.md
 - **实际操作步骤**：
   1. 第一步（立即刹车）：停止当前生成，运行 git status 与 git diff --stat 评估破坏范围。
-  2. 第二步（安全隔离）：若部分改动有用，先 git stash -u 暂存；若完全跑偏，用 git restore 恢复工作区（谨慎清理未跟踪文件前先 git clean -n 预览）。
-  3. 第三步（清理与复核）：对复杂改动启用 /unslop 清理过度封装，并换用独立会话做对抗性审查。
+  2. 先保存可恢复快照，核对哪些改动属于用户；只读列出可回退文件，获授权后仅恢复指定内容。未跟踪文件先 git clean -n 预览，禁止无授权清空。
+  3. 复杂改动先定位多余封装与真实引用，按最小补丁清理，并独立复测；专用 /unslop 命令不是前置条件。
 - **可复制命令与指令**：
 ```bash
 git status -sb
@@ -1650,9 +1659,9 @@ git clean -nd
 | 引擎与起点 | **Skill (SKILL.md)** | 把固定多步骤工作流写成标准说明书，按需延迟加载，不常驻占用上下文。 | 「把这个验收或审查流程沉淀成 SKILL.md，按需加载调用。」 | `agent-06`, `ops-01`, `setup-03`, `maint-02`, `maint-06`, `setup-05`, `setup-07` |
 | 规则与沟通 | **Context Engineering** | 上下文工程：把模型窗口当预算精打细算，只给高信号信息，长日志写文件按需查。 | 「把长报错日志落盘再用 rg 检索关键行，别整段灌进对话。」 | `agent-01`, `dev-10`, `dev-03`, `plan-01`, `plan-06`, `plan-07`, `maint-02`, `maint-03`, `maint-07`, `setup-06`, `setup-07` |
 | 规则与沟通 | **Context Rot (上下文腐烂)** | 单次对话聊太长、报错太多导致 AI 注意力涣散、开始忽略规则或胡乱改代码。 | 「停止继续修改，立刻把当前进度和坑点写进 handoff.md 准备换新会话。」 | `agent-01`, `agent-07`, `agent-02` |
-| 规则与沟通 | **Progressive Disclosure** | 渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。 | 「根目录 AGENTS.md 控在 30～100 行，长细节拆成按需读取指针。」 | `agent-06`, `setup-02`, `maint-02`, `maint-03`, `maint-06`, `setup-07` |
+| 规则与沟通 | **Progressive Disclosure** | 渐进式披露：入口只给核心规则与指针，详细规范和高级选项用到时再加载。 | 「根目录规则只保留有证据的必要约束，细节按需读取，不设绝对行数。」 | `agent-06`, `setup-02`, `maint-02`, `maint-03`, `maint-06`, `setup-07` |
 | 规则与沟通 | **Reflect & Reverse** | 重述与反问：逼 AI 在写第一行代码前先复述目标并追问所有歧义点。 | 「先别写代码，用你的话重述我的目标并向我反问模糊处。」 | `dev-05`, `dev-06`, `plan-02`, `plan-03`, `plan-05` |
-| 规则与沟通 | **SDD (规格驱动开发)** | spec.md 与 todo.md 才是唯一真相，代码和测试围绕规格与验收标准生成。 | 「先对齐 spec.md 和状态流转表，确认后再开始编码。」 | `dev-05`, `dev-06`, `dev-11`, `plan-03`, `plan-04`, `plan-05`, `plan-06`, `ui-01`, `ui-02`, `qa-03`, `maint-04`, `ops-09` |
+| 规则与沟通 | **SDD (规格驱动开发)** | 规格定义预期，代码和实测证明实际；冲突需要审定，不能仅信文档。 | 「先对齐 spec.md 和状态流转表，确认后再开始编码。」 | `dev-05`, `dev-06`, `dev-11`, `plan-03`, `plan-04`, `plan-05`, `plan-06`, `ui-01`, `ui-02`, `qa-03`, `maint-04`, `ops-09` |
 | 规则与沟通 | **Ralph Loop** | 无状态长循环：靠磁盘 todo.md + 自动化测试记进度，完成 1 项就提交并换新会话防变笨。 | 「只完成 todo.md 下一项，测试全绿后提交并更新交接状态。」 | `agent-07`, `agent-01`, `agent-02`, `plan-06`, `maint-07`, `ops-09` |
 | 协作与CI | **Git Worktree (工作树)** | 同一仓库检出多个外层独立目录，让多个 Agent 并行开发互不覆盖文件。 | 「在外层同级目录开独立 worktree 分支并行开发，合并后及时 prune。」 | `ops-04`, `agent-05`, `plan-05`, `plan-06`, `maint-01`, `setup-06`, `ops-09` |
 | 协作与CI | **Parallel Matrix CI** | 把 lint、类型、分片测试、安全扫描拆成并行任务同时跑，减少串行等待。 | 「把互不依赖的检查拆成并行 Job 与分片矩阵，全部通过后再构建。」 | `ops-05`, `ops-06` |
