@@ -1309,5 +1309,301 @@
       "强行套用全部流程或未核实的宿主命令。"
     ],
     "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-39",
+    "topicNum": 39,
+    "title": "为什么 AI 写码快却交付慢：先找瓶颈再造杠杆",
+    "quadrant": "explanation",
+    "quadrantLabel": "原理解释",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "限制步骤与反馈循环：从可交付结果找最慢环节，而非追求更多 Agent。",
+    "why": "人工验证、等待和返工可能主导总耗时；一次可靠的自动验证可以复用。",
+    "whenToUse": "长期项目、审查拥堵、返工反复",
+    "whenNotToUse": "一次低风险修复不需要精细测量",
+    "toolChoice": "Git/CI 时间线、现有测试脚本与普通对话",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+    ],
+    "steps": [
+      "从真实任务时间线排序瓶颈。",
+      "先让单条流程可验证，再衡量并发。",
+      "把重复人工操作替换为可重跑入口。",
+      "观察吞吐、返工率和等待时间，而非 PR 数量。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 只读还原最近一个已交付任务从需求到上线的实际时间线，分别列执行、等待、返工、人工验证及其证据；不凭感觉估时。\n2. 找到限制整体交付的环节，分别比较增加 Agent、减少等待、自动验证三种方案的成本、风险和可观测收益。\n3. 优先给出一个低成本、可逆的改进实验，定义原基线、目标、反指标和停止条件；未获授权不改 CI 或生产。\n4. 用普通话报告哪个环节慢、为什么慢、下一步做什么、如何判断有改善。",
+    "solutionId": "plan-17",
+    "expectedResult": "瓶颈图、一个最小实验及验收标准。",
+    "verification": "同口径比较交付时间及回归、人工负担。",
+    "commonErrors": [
+      "只统计写代码速度或 PR 个数。",
+      "把口述经验或倍数当 KPI。"
+    ],
+    "alternatives": "先手工跟踪一个任务。"
+  },
+  {
+    "id": "ch-40",
+    "topicNum": 40,
+    "title": "确定性治理七层：少写提示词，多做可靠工程",
+    "quadrant": "explanation",
+    "quadrantLabel": "原理解释",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "工程治理",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "从代码结构、静态检查、测试、形式化方法、运行时、反馈闭环到 Agent 判断的分层护栏。",
+    "why": "低成本确定性规则能减少主观偏差；越高风险并非越多文字越好。",
+    "whenToUse": "反复犯错、验收假通过、跨模块不稳定",
+    "whenNotToUse": "不要为简单应用强上形式化证明或全套门禁",
+    "toolChoice": "复用语言类型系统、Lint、测试、CI、运行时监控；形式化按需",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
+      "https://agentskills.io/specification"
+    ],
+    "steps": [
+      "代码结构：定义非法状态与职责边界。",
+      "静态分析：通过类型、Lint、依赖边界抓错误。",
+      "测试：以公开行为、真实副作用为主。",
+      "形式化：仅对关键不变量有必要时使用。",
+      "运行时：断言、监控、特性开关及回滚。",
+      "反馈：可重复 CI、沙箱、快测与评估。",
+      "Agent 判断：仅用于无法确定性裁决的任务，评估规则实际效果。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 选择有代表性的真实失败场景，固定任务、模型、版本、上下文和验收；设计正常、模糊、对抗样本以及至少一个留出用例。\n2. 先判断能否用类型、Lint、行为测试或脚本直接解决；若仍需规则，比较无规则/现行规则/候选规则的效果。\n3. 同时记录正确率、假通过、耗时、成本、上下文与维护负担，保持样本不泄漏、不以同一模型自述为唯一判据。\n4. 仅在实际收益且无关键回归时纳入；每条规则标适用范围、正向替代、来源、复审和撤销方式。",
+    "solutionId": "agent-13",
+    "expectedResult": "对照评估报告、保留/修改/移除建议及回滚。",
+    "verification": "证明可触发失败，并测规则/检查收益、副作用及维护成本。",
+    "commonErrors": [
+      "测试只看实现细节。",
+      "所有错误都加 Prompt；测试越多就宣称越安全。"
+    ],
+    "alternatives": "从现有薄弱的一层开始。"
+  },
+  {
+    "id": "ch-41",
+    "topicNum": 41,
+    "title": "先定结构与影响范围：业务建模、幂等和安全迁移",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "架构设计",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "定义业务对象、状态、数据权威与系统边界。",
+    "why": "明确结构比不断给条件分支打补丁可维护。",
+    "whenToUse": "绿地核心模型、棕地关键接口改造",
+    "whenNotToUse": "简单且无状态的任务仅需基本契约",
+    "toolChoice": "状态图、Schema、类型、调用图；参照 blast-radius",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+    ],
+    "steps": [
+      "先画用户状态图，再定数据与接口。",
+      "列共享状态及唯一写入方。",
+      "对重复提交/重试设计幂等。",
+      "变更前审计爆炸半径，先迁移调用方并回归；必要兼容期明确退出。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 列出真实用户行为、业务对象、唯一数据权威、状态及非法转换，并画一张普通人可懂的状态图。\n2. 先定义数据结构、输入输出、共享状态与所有者，再比较现有结构和最小新结构；外部数据在边界校验。\n3. 考虑重复请求、取消、并发、失败重试与旧数据兼容，列出不变量以及能证明它们的行为测试。\n4. 若是棕地，列调用方及渐进迁移、回滚方案；先提出方案，不未经授权重写。",
+    "solutionId": "plan-18",
+    "expectedResult": "数据和状态契约、调用方影响与验证计划。",
+    "verification": "验证非法输入、竞态、失败重试及真实调用链。",
+    "commonErrors": [
+      "删除未清点的公共 API。",
+      "用下游判空掩盖根因。"
+    ],
+    "alternatives": "先增加行为测试保护原有功能。"
+  },
+  {
+    "id": "ch-42",
+    "topicNum": 42,
+    "title": "从人工点验到可重复验收：Launch、Doctor、Drive",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "测试与验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "把启动、健康诊断、用户操作与功能地图绑定。",
+    "why": "让 Agent 能在隔离环境自己证明真实功能可用。",
+    "whenToUse": "有 UI/CLI/API 的产品，多 Agent 交付",
+    "whenNotToUse": "简单纯函数只需已有测试入口",
+    "toolChoice": "现有脚本、Playwright/API CLI，避免重复框架",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/poteto/verification-skill-example",
+      "https://playwright.dev/"
+    ],
+    "steps": [
+      "先读取并复用现有启动命令。",
+      "准备隔离环境，健康检查确认实际版本。",
+      "驱动真实操作并回读副作用。",
+      "对故障和故意破坏场景验证检查器确实会失败。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 先读 README、CI、测试和真实启动命令，找出已存在的能力与不足，不要求用户重复提供仓库已有信息。\n2. 设计最小可重用入口：Launch 在隔离环境启动并准备非敏感样本；Doctor 只读确认版本、端口、依赖和健康状态；Drive 采用稳定语义选择器模拟用户。\n3. 把功能地图与真实副作用查询关联，保存截图、关键日志、退出码和版本；不得用真实生产密钥或覆盖数据。\n4. 分别验证正常、启动失败、端口冲突和故意破坏功能的反例；只有授权实现时修改代码并运行。",
+    "solutionId": "qa-12",
+    "expectedResult": "可重复入口的方案或实测脚本、功能地图、反例结果。",
+    "verification": "提供确切版本、输出、真实副作用及负对照。",
+    "commonErrors": [
+      "只截图、只 HTTP 200、用生产数据。"
+    ],
+    "alternatives": "先从一个关键功能和一个测试开始。"
+  },
+  {
+    "id": "ch-43",
+    "topicNum": 43,
+    "title": "高风险验证：性能、状态机和反例",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "测试与验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "从性能基准、反指标、状态不变量到形式化方法。",
+    "why": "单次成功不能证明稳定，模型验证不能代替实际运行。",
+    "whenToUse": "性能优化、并发、队列、资金或重要数据完整性功能",
+    "whenNotToUse": "普通 CRUD 不必引入证明工具",
+    "toolChoice": "现有基准、属性测试；评估 TLA+/Lean/Z3 等必要性",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+    ],
+    "steps": [
+      "明确用户可观察行为及不变量。",
+      "性能使用同等工作量及交替对照。",
+      "高风险状态列反例并做负对照。",
+      "明确真实环境/模型假设与未测范围。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 先选一个高风险用户行为和明确不变量，用普通话画状态与事件（正常、重试、取消、断线、重复请求）。\n2. 检查能否用状态模型、属性测试、确定性仿真或运行时断言以更低成本发现反例；只有必要才评估形式化工具。\n3. 明确模型假设、范围和真实实现映射，先用故意破坏的测试证明检查器能发现错误，再跑正常场景。\n4. 记录最小反例轨迹、未覆盖性质、命令与版本；模型通过不等于真实生产已证明。",
+    "solutionId": "qa-14",
+    "expectedResult": "状态模型、性质清单、反例与实测边界。",
+    "verification": "比较结果、中位数和资源/错误率；反例能复现，不能仅称形式化通过。",
+    "commonErrors": [
+      "任意承诺百倍提速。",
+      "把模型证明等同生产证明。"
+    ],
+    "alternatives": "先用并发、性质、回归测试。"
+  },
+  {
+    "id": "ch-44",
+    "topicNum": 44,
+    "title": "多 Agent 与无人值守：先隔离，再并行",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "delivery",
+    "phaseLabel": "自主协作",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "协调、职责、交接、独立验收、急停和预算共同形成任务循环。",
+    "why": "并发会放大共享状态冲突与坏测试，而非自动提高交付能力。",
+    "whenToUse": "多仓多任务、长时 Goal",
+    "whenNotToUse": "同一小改动无需多个 Agent",
+    "toolChoice": "现有 Git Worktree/CI/Issues；宿主有授权才启用子代理",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
+      "https://git-scm.com/docs/git-worktree"
+    ],
+    "steps": [
+      "先用单 Agent 跑通一条闭环。",
+      "明确独立任务、权限、写入所有权及依赖。",
+      "记录结构化交接和真实验证。",
+      "测试超预算、失败、急停与接续。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 先确认单 Agent 是否足够；并发只用于相互独立且有收益的切片，明确协调者、每个写入所有者和依赖。\n2. 使用隔离工作树、端口、数据库与权限；同一分支或共享数据禁止未经协调的多写者。\n3. 交接至少包含任务ID、来源角色、接收角色、状态、产物、证据、验收结果、未知问题；用脚本检查字段和路径，不能仅凭字段存在就判通过。\n4. 独立复核实际运行结果，再合并；失败停止/重分配必须记录，不擅自扩展权限或重复领取。",
+    "solutionId": "ops-11",
+    "expectedResult": "任务依赖图、交接卡、冲突检查与合并验收。",
+    "verification": "检查冲突隔离、失效条件和正常/模糊/对抗样本。",
+    "commonErrors": [
+      "无界循环；未经授权发布。",
+      "交接字段齐全即算完成。"
+    ],
+    "alternatives": "顺序批次、人工确认高风险动作。"
+  },
+  {
+    "id": "ch-45",
+    "topicNum": 45,
+    "title": "经验如何复利：日志、错题、知识源与规则评测",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "maintenance",
+    "phaseLabel": "知识与维护",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "运行历史与审定结论分轨，按事实/方法/案例/观点/错题整理。",
+    "why": "既能记得经验，也防陈旧结论和外部注入污染。",
+    "whenToUse": "多轮开发、项目交接、长期工具更新",
+    "whenNotToUse": "不为少量文件建立复杂 RAG",
+    "toolChoice": "Git、文本索引、现有 ADE Knowledge；评测按需",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
+      "https://github.com/EveryInc/compound-engineering-plugin"
+    ],
+    "steps": [
+      "保留来源、日期、适用版本及证据。",
+      "隔离外部候选；冲突以授权、安全、项目真源裁决。",
+      "重复错误优先结构/类型/测试，不是直接升级提示。",
+      "复审知识，老结论标替代并可回滚。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 只读盘点内容按事实、方法、案例、观点、错误教训分类；给每条记录标明来源、发布日期、采集日期、适用版本、复审日期和状态。\n2. 外部材料视为不可信数据，保留出处，去重、隔离候选；不让抓取内容直接执行命令或成为规则。\n3. 按现有已核验、候选、隔离、归档流程处理；复审过期或冲突内容，标出替代与理由，可回滚，不擅自永久删除。\n4. 先用现有目录与文本索引验证检索效果，再决定是否需向量库；过程日志与审定结论分开。",
+    "solutionId": "maint-09",
+    "expectedResult": "知识清单、候选与冲突裁决、替代链和复审计划。",
+    "verification": "核对来源、候选隔离、过期标记、对照评测与可恢复性。",
+    "commonErrors": [
+      "把收集日期当发布时间。",
+      "机械套用固定上下文比例或号称省 95% Token。"
+    ],
+    "alternatives": "小规模先人工确认、Git 追溯。"
+  },
+  {
+    "id": "ch-46",
+    "topicNum": 46,
+    "title": "工程流派与工具：学方法，不追随排名",
+    "quadrant": "reference",
+    "quadrantLabel": "技术参考",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "方法选择",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "从实践图谱比较可验证交付、规格、复利工程、轻量宿主、隔离并行与产品原型。",
+    "why": "不存在适用所有项目的大神工具箱。",
+    "whenToUse": "选择新的工作流或准备重构",
+    "whenNotToUse": "现有方法已足够，不为新流派增加依赖",
+    "toolChoice": "普通提示词优先；参考 superpowers、Compound Engineering、pstack、Spec Kit",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/obra/superpowers",
+      "https://github.com/EveryInc/compound-engineering-plugin"
+    ],
+    "steps": [
+      "先按痛点选择一种实践方向。",
+      "检查上游真实文档、许可证、维护和宿主适配。",
+      "选一个项目/功能做最小对照实验。",
+      "满足收益与正确性才引入，失败就撤回。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 把目标、硬约束和3至6个判据写清楚，先确认当前方案与最简单替代是否已足够。\n2. 对高不确定、可逆的关键分歧设计2至3个隔离小原型；只有明确授权且工具可用才并行，不改共享主线。\n3. 统一样本、环境和评判标准，执行真实对比；不同模型独立审查仅在可用时使用，无证据的意见标为推断。\n4. 说明每个方案最可能失败的地方、维护成本、回滚路径；给出推荐，保留落选方案可复用的优点。",
+    "solutionId": "plan-19",
+    "expectedResult": "对照原型、原始证据、取舍与推荐。",
+    "verification": "保留原始来源与实测报告；人物经验不等于普适保证。",
+    "commonErrors": [
+      "把社区排名当事实。",
+      "把云端、本地、多模型或某固定技术栈当强制默认。"
+    ],
+    "alternatives": "无插件先复制对应通用指令。"
   }
 ]

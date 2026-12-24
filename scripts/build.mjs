@@ -88,6 +88,15 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
   ];
 
   lines.splice(lines.length - 2, 0, '## 我不知道下一步：按困惑导航', '', ...meta.guidance.flatMap(x=>[`- **${x.title}**：${x.desc} — ${x.id}`]), '', '## Goal 从需求到验收的顺序', '', '配套模板：templates/项目导航与Goal合同.md（含示例）', ...meta.workflow.map(x=>`- **${x.stage}**：${x.output} — ${x.id}`), '', '## 推荐工具与方法（不要求安装）', '', ...meta.toolkit.flatMap(x=>[`### [${x.name}](${x.url})`,x.purpose,x.setup,`对应指令：${x.ids.join('、')}`,'']), '## pstack 技能索引', '', ...meta.pstackSkills.map(([n,w,id])=>`- [/${n}](https://github.com/cursor/plugins/tree/main/pstack/skills/${n})：${w} → ${id}`), '', '## 研究资料与核验边界', '', ...meta.researchSources.map(([n,u,v])=>`- [${n}](${u})：${v}`), '');
+  const atlas = meta.engineeringAtlas;
+  lines.splice(lines.length - 2, 0,
+    '## 工程实践图谱：从社区经验到可执行方法', '',
+    atlas.intro, '', `[阅读原始研究手册（固定提交）](${atlas.source})`, '',
+    ...atlas.topics.flatMap(([title, desc, ids]) => [`### ${title}`, desc, ...ids.map(id=>`- \`${id}\` ${solMap.get(id).title}`), '']),
+    '### pstack 24 个工程原则（按需参考）', '',
+    ...atlas.principles.map(([n,d,id])=>`- [${n}](https://github.com/cursor/plugins/tree/main/pstack/skills/${n})：${d} → ${id}`), '',
+    '### pstack 22 个场景 Playbook（按需参考）', '',
+    ...atlas.playbooks.map(([n,d,id])=>`- [${n}](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/${n}.md)：${d} → ${id}`), '');
   for (const ch of chapters) {
     const ptLabel = ch.projectType === 'greenfield' ? '绿地路线' : ch.projectType === 'brownfield' ? '棕地路线' : '绿地/棕地通用';
     lines.push(`### [第 ${ch.topicNum} 章] ${ch.title}`);
@@ -191,6 +200,9 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
   const workflowHtml = meta.workflow.map(x => `<li><div><a href="#sol-${escHtml(x.id)}">${escHtml(x.stage)}</a><p>${escHtml(x.output)}</p></div><button type="button" class="pill-btn copy-bundle-btn" data-bundle="${escHtml(solMap.get(x.id).prompt)}">复制指令</button></li>`).join('');
   const toolsHtml = meta.toolkit.map(t => `<article class="tool-card"><h3><a href="${escHtml(t.url)}">${escHtml(t.name)}</a></h3><p>${escHtml(t.purpose)}</p><p><strong>怎么用：</strong>${escHtml(t.setup)}</p><div class="guide-actions">${t.ids.map(id=>`<a href="#sol-${escHtml(id)}">${escHtml(solMap.get(id).title)}</a>`).join('')}</div></article>`).join('');
   const skillsHtml = meta.pstackSkills.map(([name,when,id])=>`<tr><td><a href="https://github.com/cursor/plugins/tree/main/pstack/skills/${escHtml(name)}">/${escHtml(name)}</a></td><td>${escHtml(when)}</td><td><a href="#sol-${escHtml(id)}">中文指令</a> <button class="pill-btn copy-bundle-btn" type="button" data-bundle="${escHtml(solMap.get(id).prompt)}">复制</button></td></tr>`).join('');
+  const atlas = meta.engineeringAtlas;
+  const atlasHtml = atlas.topics.map(([title,desc,ids]) => `<article class="tool-card"><h3>${escHtml(title)}</h3><p>${escHtml(desc)}</p><div class="guide-actions">${ids.map(id=>`<a href="#sol-${escHtml(id)}">${escHtml(solMap.get(id).title)}</a>`).join('')}</div></article>`).join('');
+  const atlasRows = (items, base, ext='') => items.map(([name,desc,id]) => `<tr><td><a href="${base}${escHtml(name)}${ext}">${escHtml(name)}</a></td><td>${escHtml(desc)}</td><td><a href="#sol-${escHtml(id)}">${escHtml(solMap.get(id).title)}</a> <button class="pill-btn copy-bundle-btn" type="button" data-bundle="${escHtml(solMap.get(id).prompt)}">复制</button></td></tr>`).join('');
   const sourcesHtml = meta.researchSources.map(([name,url,note])=>`<li><a href="${escHtml(url)}">${escHtml(name)}</a> — ${escHtml(note)}</li>`).join('');
 
 
@@ -388,7 +400,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
       sub: s.symptom,
       targetId: `sol-${s.id}`,
       copyValue: s.prompt,
-      search: `${s.id} ${s.title} ${s.symptom} ${s.tags.join(' ')} ${meta.pstackSkills.filter(x=>x[2]===s.id).map(x=>x[0]).join(' ')} ${s.prompt}`.toLowerCase()
+      search: `${s.id} ${s.title} ${s.symptom} ${s.tags.join(' ')} ${[...meta.pstackSkills,...atlas.principles,...atlas.playbooks].filter(x=>x[2]===s.id).map(x=>x[0]).join(' ')} ${s.prompt}`.toLowerCase()
     })),
     ...meta.hosts.map((h) => ({
       type: '宿主对照',
@@ -747,7 +759,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
   <div class="shell">
     <aside class="sidebar" id="sidebar" aria-label="工作台导航">
       <div class="toc-group-label">我的研发导航</div>
-      <ul class="toc-list"><li><a href="#sec-next">不知道下一步？</a></li><li><a href="#sec-goalflow">Goal 完整工作流</a></li><li><a href="#sec-toolkit">方法与插件推荐</a></li></ul>
+      <ul class="toc-list"><li><a href="#sec-next">不知道下一步？</a></li><li><a href="#sec-goalflow">Goal 完整工作流</a></li><li><a href="#sec-toolkit">方法与插件推荐</a></li><li><a href="#sec-atlas">土豆姐与工程实践图谱</a></li></ul>
       <div class="toc-group-label">百科全书与实战</div>
       <ul class="toc-list">
         <li><a href="#sec-encyclopedia"><span>完整知识百科</span><span class="toc-badge">${chapters.length}</span></a></li>
@@ -818,6 +830,17 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
           <details><summary>展开技能对照与复制入口</summary><div class="tool-table"><table><thead><tr><th>原生 Skill</th><th>适合什么时候</th><th>无需安装的对应方法</th></tr></thead><tbody>${skillsHtml}</tbody></table></div></details>
         </div>
         <div class="tool-card" style="margin-top:14px"><h3>研究依据与访谈索引</h3><ul class="source-list">${sourcesHtml}</ul></div>
+      </section>
+      <section id="sec-atlas" data-section>
+        <div class="sec-head"><h2>土豆姐与工程实践图谱</h2></div>
+        <p class="sec-summary">${escHtml(atlas.intro)} <a href="${escHtml(atlas.source)}">阅读完整原始研究手册 →</a></p>
+        <div class="tool-grid">${atlasHtml}</div>
+        <div class="tool-card" style="margin-top:14px">
+          <details><summary>展开 pstack ${atlas.principles.length} 个工程原则与中文指令</summary><div class="tool-table"><table><thead><tr><th>原始原则</th><th>什么时候用</th><th>对应指令</th></tr></thead><tbody>${atlasRows(atlas.principles,'https://github.com/cursor/plugins/tree/main/pstack/skills/')}</tbody></table></div></details>
+        </div>
+        <div class="tool-card" style="margin-top:14px">
+          <details><summary>展开 ${atlas.playbooks.length} 个场景 Playbook（工作剧本）与中文指令</summary><div class="tool-table"><table><thead><tr><th>原始剧本</th><th>什么时候用</th><th>对应指令</th></tr></thead><tbody>${atlasRows(atlas.playbooks,'https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/','.md')}</tbody></table></div></details>
+        </div>
       </section>
       <section id="sec-encyclopedia" data-section>
         <div class="sec-head">

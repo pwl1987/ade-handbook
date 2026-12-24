@@ -94,6 +94,24 @@ assert(new Set(sources.meta.pstackSkills.map(x=>x[0])).size === sources.meta.pst
 for (const [name, use, id] of sources.meta.pstackSkills) {
   assert(/^[a-z0-9-]+$/.test(name) && use && solIds.has(id), `Invalid pstack mapping ${name}`);
 }
+const atlas = sources.meta.engineeringAtlas;
+assert(atlas && /^https:\/\/github\.com\/pwl1987\/ade-handbook\/blob\/[a-f0-9]{40}\/docs\//.test(atlas.source), 'Atlas must cite immutable original research');
+assert(fs.existsSync(path.join(ROOT, 'docs/poteto-and-vibe-coding-handbook.md')), 'Missing original research');
+assert(staticIds.has('sec-atlas'), 'Missing atlas section');
+assert(atlas.principles.length === 24 && atlas.playbooks.length === 22, 'Missing pstack principle or playbook mappings');
+for (const [key, list] of [['principles',atlas.principles],['playbooks',atlas.playbooks]]) {
+  assert(new Set(list.map(x=>x[0])).size === list.length, 'Duplicate atlas '+key);
+  for (const [name, desc, id] of list) {
+    assert(/^[a-z0-9-]+$/.test(name) && desc && solIds.has(id), 'Invalid atlas mapping '+name);
+    assert(expected['downloads/ADE-AI协同开发小白实战手册.md'].includes(name), 'Missing offline atlas mapping '+name);
+  }
+}
+for (const [name,desc,ids] of atlas.topics) {
+  assert(name && desc && ids.length && ids.every(id=>solIds.has(id)), 'Invalid atlas topic '+name);
+}
+for (const ch of sources.chapters) {
+  if (ch.solutionId) assert(solIds.has(ch.solutionId), 'Invalid chapter solution '+ch.id);
+}
 assert(fs.existsSync(path.join(ROOT, 'templates/项目导航与Goal合同.md')), 'Missing Goal contract template');
 
 for (const sc of sources.meta.scenarios) {

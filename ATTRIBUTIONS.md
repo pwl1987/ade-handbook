@@ -27,3 +27,5 @@
 
 7. **Shing（@shing19_eth）及 pstack 公开分享**：<https://x.com/shing19_eth/status/2131631652044677537>（经 FxTwitter 获取关联长文）；<https://poteto.fyi/en/interviews/>（第三方访谈索引）。独立整理八种实践，不复制长文、不将其统计数据当独立证据。
 8. **BMAD Method**：<https://github.com/bmad-code-org/BMAD-METHOD>，借鉴从需求发现到计划、实现的按需分阶段流程；ADE 工作流独立编写。
+
+9. **用户提供的综合研究手册**：<https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md>。保留原材料，不重新授予其中第三方内容许可；ADE 新增主题、通用中文提示和方法映射均为独立整理，未经证实的排名、声称绩效与特定宿主安装步骤不视为实测。2026-12-24 复查 pstack 的路由器原文、60 个技能目录、22 个剧本目录；新增工具条目仅经仓库元数据核对，尚未安装或安全实测。

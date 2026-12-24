@@ -1,5 +1,5 @@
 {
-  "version": "5.2.0",
+  "version": "5.3.0",
   "lastReviewed": "2026-12-24",
   "title": "ADE 中文 AI 协同开发百科全书",
   "subtitle": "不知道需求、下一步、界面方案或 Agent 做了什么？先选择你的困惑，让 Agent 帮你诊断、解释并推荐行动。无需安装 Skill。",
@@ -195,6 +195,40 @@
         "qa-07",
         "plan-13"
       ]
+    },
+    {
+      "id": "sc-verification-loop",
+      "title": "验证闭环 · 让 Agent 自己证明",
+      "when": "经常需要人类手动启动、点击和验证项目；先复用已有测试。",
+      "solutionIds": [
+        "plan-17",
+        "qa-12",
+        "qa-07",
+        "qa-13"
+      ]
+    },
+    {
+      "id": "sc-autonomy",
+      "title": "长时 Goal 与安全多 Agent",
+      "when": "需要并发或无人值守，先明确隔离、授权与停止条件。",
+      "solutionIds": [
+        "plan-12",
+        "ops-11",
+        "ops-10",
+        "agent-12",
+        "qa-05"
+      ]
+    },
+    {
+      "id": "sc-engineering-governance",
+      "title": "工程治理 · 错误复发、规则和知识",
+      "when": "反复返工或规则混乱，尽量转换为检查与可复用资产。",
+      "solutionIds": [
+        "dev-12",
+        "maint-10",
+        "agent-13",
+        "maint-09"
+      ]
     }
   ],
   "verificationStatus": [
@@ -279,6 +313,16 @@
       "title": "我希望突破现状，但不能改坏",
       "desc": "定义大胆目标、固定基线与真实验收，避免无根据承诺。",
       "id": "plan-16"
+    },
+    {
+      "title": "我总得亲自替 Agent 测试",
+      "desc": "建立启动、诊断和真实操作的重复验证入口。",
+      "id": "qa-12"
+    },
+    {
+      "title": "我想让多个 Agent 长时间自行开发",
+      "desc": "安全隔离、写入边界、任务交接、预算和急停。",
+      "id": "ops-10"
     }
   ],
   "workflow": [
@@ -442,6 +486,66 @@
         "qa-08",
         "qa-09"
       ]
+    },
+    {
+      "name": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "purpose": "规格澄清、测试先行与分阶段工程工作流。",
+      "setup": "MIT；仓库元数据已查。先用现有测试复现，无需安装；宿主适配以当前 README 为准。",
+      "ids": [
+        "dev-06",
+        "dev-12"
+      ]
+    },
+    {
+      "name": "Compound Engineering",
+      "url": "https://github.com/EveryInc/compound-engineering-plugin",
+      "purpose": "把实际验证过的经验沉淀为可复用方法。",
+      "setup": "MIT；仓库元数据已查。勿自动将每条对话升级为项目规则，先做效益评估。",
+      "ids": [
+        "agent-13",
+        "maint-09"
+      ]
+    },
+    {
+      "name": "12-Factor Agents",
+      "url": "https://github.com/humanlayer/12-factor-agents",
+      "purpose": "参考确定性控制、上下文和可恢复状态的设计思路。",
+      "setup": "仅作阅读参考；许可证元数据 NOASSERTION，未逐条验证方法。",
+      "ids": [
+        "ops-10",
+        "agent-12"
+      ]
+    },
+    {
+      "name": "Matt Pocock Skills",
+      "url": "https://github.com/mattpocock/skills",
+      "purpose": "将需求追问、上下文与测试实践作为工具选择候选。",
+      "setup": "MIT；仓库元数据已查。先复制普通指令，具体技能名与宿主安装查上游。",
+      "ids": [
+        "plan-19",
+        "plan-09"
+      ]
+    },
+    {
+      "name": "Context7",
+      "url": "https://github.com/upstash/context7",
+      "purpose": "按需检索库与 SDK 文档，减少过时 API。",
+      "setup": "MIT；安装前审查访问范围、外传风险和宿主文档；官方文档仍为准。",
+      "ids": [
+        "plan-03",
+        "agent-04"
+      ]
+    },
+    {
+      "name": "Playwright MCP / Chrome DevTools MCP",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "purpose": "通过真实浏览器操作或诊断证据补齐测试；DevTools MCP：https://github.com/ChromeDevTools/chrome-devtools-mcp。",
+      "setup": "前者 Apache-2.0，后者 BSD-3-Clause；仓库元数据已查。真实宿主权限与隔离尚待实测，已有 CLI 足够时无需安装。",
+      "ids": [
+        "qa-12",
+        "ui-07"
+      ]
     }
   ],
   "pstackSkills": [
@@ -508,17 +612,17 @@
     [
       "architect",
       "先定义结构与接口",
-      "plan-05"
+      "plan-18"
     ],
     [
       "arena",
       "多方案并行比较（仅有明确授权时）",
-      "plan-02"
+      "plan-19"
     ],
     [
       "swarm",
       "独立切片协作（需权限和隔离）",
-      "ops-04"
+      "ops-11"
     ],
     [
       "interrogate",
@@ -528,7 +632,7 @@
     [
       "blast-radius",
       "分析变更影响",
-      "maint-05"
+      "maint-08"
     ],
     [
       "tdd",
@@ -538,7 +642,7 @@
     [
       "show-me-your-work",
       "记录决策与证据",
-      "plan-13"
+      "agent-12"
     ],
     [
       "figure-it-out",
@@ -548,7 +652,7 @@
     [
       "create-verification-skill",
       "建立真实验证功能地图",
-      "qa-07"
+      "qa-12"
     ],
     [
       "maintain-verification-skill",
@@ -558,22 +662,22 @@
     [
       "create-formal-verification-skill",
       "高风险状态机与并发性质验证",
-      "qa-07"
+      "qa-14"
     ],
     [
       "maintain-formal-verification-skill",
       "维护形式化验证模型",
-      "qa-07"
+      "qa-14"
     ],
     [
       "statechart",
       "展示状态、迁移与未证实路径",
-      "ui-06"
+      "ui-09"
     ],
     [
       "benchmark-checklist",
       "验证性能指标可信度",
-      "qa-04"
+      "qa-13"
     ],
     [
       "correct",
@@ -603,12 +707,12 @@
     [
       "reflect",
       "把已验证经验沉淀为流程",
-      "agent-11"
+      "agent-13"
     ],
     [
       "automate-me",
       "从重复任务提炼可复用方法",
-      "agent-11"
+      "plan-17"
     ],
     [
       "typescript-best-practices",
@@ -706,6 +810,317 @@
       "@poteto X 原帖 2119521036660314339",
       "https://x.com/poteto/status/2119521036660314339",
       "通过 FxTwitter 直接获取公开正文：形式化验证与状态图适用于高风险状态机。"
+    ],
+    [
+      "新增综合研究手册（原始材料，固定提交）",
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "共八节，涵盖 pstack、社区实践与 50 人经验索引；原稿完整保留。本文只采用通用可验证方法，人物归属、数据、排名和所有原帖尚未逐项独立核验。"
+    ],
+    [
+      "pstack poteto-mode 官方路由器",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/SKILL.md",
+      "本轮直接读取；目录枚举为 60 个技能目录（36 任务型、24 原则）及 22 个 playbook。中文方法独立改写，不等于原生能力。"
     ]
-  ]
+  ],
+  "engineeringAtlas": {
+    "source": "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+    "intro": "原文八章、50 位实践者的经验索引保留为研究材料；以下按问题重排，不为人物排名背书。首先用普通指令，之后再比较是否值得安装工具。",
+    "topics": [
+      [
+        "交付瓶颈与管理杠杆",
+        "I / III：把人工等待、复现和验证变成可重复工具；先单路验证后并发。",
+        [
+          "plan-17",
+          "qa-12"
+        ]
+      ],
+      [
+        "工程原则与架构减法",
+        "II / III：先定结构、减少复杂度、直接证伪失败前提。",
+        [
+          "plan-18",
+          "maint-10",
+          "dev-12",
+          "maint-08"
+        ]
+      ],
+      [
+        "需求、审美与测试捷径",
+        "IV：语音、复述、功能地图、状态图和四类自动化测试；原有入口继续可用。",
+        [
+          "plan-15",
+          "plan-14",
+          "plan-10",
+          "ui-09",
+          "qa-08",
+          "qa-09",
+          "qa-10",
+          "qa-11"
+        ]
+      ],
+      [
+        "多 Agent 与个人知识源",
+        "V：结构化交接、隔离权限、急停、过程与结论分开。",
+        [
+          "ops-11",
+          "ops-10",
+          "agent-12",
+          "maint-09"
+        ]
+      ],
+      [
+        "实践者与工具选择",
+        "VI / VII：以痛点选方法，核验宿主与许可后试用，不以名气、星数和 PR 数裁决。",
+        [
+          "plan-19",
+          "agent-13",
+          "plan-02"
+        ]
+      ],
+      [
+        "逐步落地而非一口吃成胖子",
+        "VIII：先一个功能的验证；再项目级功能地图；最后评估并发和自动治理。",
+        [
+          "qa-12",
+          "qa-07",
+          "agent-13",
+          "ops-10"
+        ]
+      ]
+    ],
+    "principles": [
+      [
+        "principle-laziness-protocol",
+        "最小有效改动，避免新增无价值层",
+        "maint-10"
+      ],
+      [
+        "principle-foundational-thinking",
+        "先定核心结构与共享状态",
+        "plan-18"
+      ],
+      [
+        "principle-redesign-from-first-principles",
+        "从目标重新推演架构，渐进迁移",
+        "maint-05"
+      ],
+      [
+        "principle-attack-the-premise",
+        "连续失败时直接检验共同前提",
+        "dev-12"
+      ],
+      [
+        "principle-subtract-before-you-add",
+        "先删减确认无用的复杂度",
+        "maint-10"
+      ],
+      [
+        "principle-minimize-reader-load",
+        "缩小隐藏状态与阅读负担",
+        "maint-10"
+      ],
+      [
+        "principle-outcome-oriented-execution",
+        "阶段收敛，明确兼容退出",
+        "plan-12"
+      ],
+      [
+        "principle-experience-first",
+        "用户体验优先于实现方便",
+        "ui-06"
+      ],
+      [
+        "principle-exhaust-the-design-space",
+        "必要时比较小原型",
+        "plan-19"
+      ],
+      [
+        "principle-build-the-lever",
+        "复用可重跑工具而非重复苦力",
+        "plan-17"
+      ],
+      [
+        "principle-model-the-domain",
+        "用合适结构表达领域状态",
+        "plan-18"
+      ],
+      [
+        "principle-boundary-discipline",
+        "边界校验，核心职责清楚",
+        "plan-18"
+      ],
+      [
+        "principle-type-system-discipline",
+        "类型约束非法状态",
+        "plan-18"
+      ],
+      [
+        "principle-make-operations-idempotent",
+        "验证重试收敛",
+        "plan-18"
+      ],
+      [
+        "principle-migrate-callers-then-delete-legacy-apis",
+        "迁移调用方再安全移除旧接口",
+        "maint-08"
+      ],
+      [
+        "principle-separate-before-serializing-shared-state",
+        "优先隔离共享写入",
+        "ops-11"
+      ],
+      [
+        "principle-prove-it-works",
+        "真实行为与副作用作证",
+        "qa-12"
+      ],
+      [
+        "principle-fix-root-causes",
+        "以最小复现找根因",
+        "dev-12"
+      ],
+      [
+        "principle-sequence-verifiable-units",
+        "可独立验证的小步交付",
+        "plan-12"
+      ],
+      [
+        "principle-test-behavior-not-implementation",
+        "从公开行为写测试",
+        "qa-07"
+      ],
+      [
+        "principle-explain-the-number",
+        "基准口径与反指标",
+        "qa-13"
+      ],
+      [
+        "principle-guard-the-context-window",
+        "保留必要上下文与外置状态",
+        "agent-07"
+      ],
+      [
+        "principle-never-block-on-the-human",
+        "可逆低风险问题主动尝试，遵守授权",
+        "plan-14"
+      ],
+      [
+        "principle-encode-lessons-in-structure",
+        "重复规则优先下沉到结构与检查",
+        "agent-13"
+      ]
+    ],
+    "playbooks": [
+      [
+        "authoring-a-skill",
+        "创建或改进可复用技能",
+        "agent-13"
+      ],
+      [
+        "autonomous-run",
+        "有限自主执行",
+        "ops-10"
+      ],
+      [
+        "autopilot-full",
+        "受控自治全流程",
+        "ops-10"
+      ],
+      [
+        "autopilot-stack",
+        "任务批次与依赖",
+        "ops-11"
+      ],
+      [
+        "babysit",
+        "跟踪 PR 实际检查",
+        "ops-09"
+      ],
+      [
+        "bug-fix",
+        "复现和根因修复",
+        "dev-01"
+      ],
+      [
+        "eval",
+        "对照评测",
+        "agent-13"
+      ],
+      [
+        "feature",
+        "功能开发",
+        "dev-06"
+      ],
+      [
+        "hillclimb",
+        "可测量指标渐进优化",
+        "qa-13"
+      ],
+      [
+        "investigation",
+        "调查和证据",
+        "plan-03"
+      ],
+      [
+        "multi-phase-plan",
+        "分阶段 Goal",
+        "plan-12"
+      ],
+      [
+        "opening-a-pr",
+        "提交与 PR 描述",
+        "dev-02"
+      ],
+      [
+        "pause-safely",
+        "安全暂停与交接",
+        "agent-12"
+      ],
+      [
+        "perf-issue",
+        "性能问题定位",
+        "qa-13"
+      ],
+      [
+        "prototype",
+        "小原型比较",
+        "plan-19"
+      ],
+      [
+        "refactoring",
+        "安全重构",
+        "maint-10"
+      ],
+      [
+        "runtime-forensics",
+        "运行时排查",
+        "dev-10"
+      ],
+      [
+        "session-pickup",
+        "会话恢复",
+        "maint-07"
+      ],
+      [
+        "shipping",
+        "经授权发布及回滚",
+        "ops-07"
+      ],
+      [
+        "trace-forensics",
+        "日志和追踪排查",
+        "dev-10"
+      ],
+      [
+        "visual-parity",
+        "对照自有或获授权设计基线",
+        "ui-07"
+      ],
+      [
+        "worktree-cleanup",
+        "隔离工作树收尾",
+        "ops-11"
+      ]
+    ]
+  }
 }

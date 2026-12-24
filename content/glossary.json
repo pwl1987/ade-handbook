@@ -634,5 +634,140 @@
       "ui-08",
       "ui-05"
     ]
+  },
+  {
+    "id": 45,
+    "name": "Limiting step（限制步骤）",
+    "cat": "工程治理",
+    "plain": "决定整条交付链速度的最慢环节。",
+    "say": "测量等待、执行与返工，优先改最慢环节。",
+    "relatedSolutions": [
+      "plan-17"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Managerial leverage（管理杠杆）",
+    "cat": "工程治理",
+    "plain": "一次自动化或硬护栏让未来重复任务受益。",
+    "say": "先验证重复成本，再制作可重跑入口。",
+    "relatedSolutions": [
+      "plan-17",
+      "qa-12",
+      "agent-13"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Data shape（数据结构）",
+    "cat": "架构与状态",
+    "plain": "业务对象长什么样、谁能更改、哪些组合不合法。",
+    "say": "先定真实业务结构和边界再写逻辑。",
+    "relatedSolutions": [
+      "plan-18"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Idempotency（幂等）",
+    "cat": "架构与状态",
+    "plain": "同一操作重试多次应收敛到同一合法结果。",
+    "say": "验证重复请求不会重复写入或重复扣费。",
+    "relatedSolutions": [
+      "plan-18",
+      "qa-14"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Blast radius（影响范围）",
+    "cat": "架构与状态",
+    "plain": "一次改动可能影响多少调用方、数据和用户功能。",
+    "say": "列调用链并对高风险路径做可重跑探针。",
+    "relatedSolutions": [
+      "maint-08"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Launch / Doctor / Drive",
+    "cat": "测试与验证",
+    "plain": "可重复启动、只读健康诊断和实际操作三种验证入口。",
+    "say": "复用现有命令并检查真实版本与副作用。",
+    "relatedSolutions": [
+      "qa-12"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Counter-metric（反指标）",
+    "cat": "测试与验证",
+    "plain": "提升一个指标时可能下降的其他指标。",
+    "say": "同时报告延迟、内存、正确性与错误率。",
+    "relatedSolutions": [
+      "qa-13"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Counterexample（反例）",
+    "cat": "测试与验证",
+    "plain": "能够推翻某个假设或性质的具体可复现输入或行为。",
+    "say": "用最小反例验证检查器不是假绿灯。",
+    "relatedSolutions": [
+      "dev-12",
+      "qa-14"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Append-only runlog（只追加运行日志）",
+    "cat": "Agent 治理",
+    "plain": "保留事件顺序和证据；后续更正用追加记录。",
+    "say": "记录任务、时间、决定、理由与证据，不存密钥。",
+    "relatedSolutions": [
+      "agent-12"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "DAG（有向无环依赖图）",
+    "cat": "Agent 治理",
+    "plain": "任务有先后依赖，不能形成自己等待自己的环。",
+    "say": "先排好依赖与唯一写入者再并发。",
+    "relatedSolutions": [
+      "ops-11",
+      "ops-10"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Tidy First（先整理）",
+    "cat": "工程治理",
+    "plain": "先以小步结构整理降低变更难度，再改业务行为。",
+    "say": "独立回归每一批，别借机大改。",
+    "relatedSolutions": [
+      "maint-10"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "TTL / Provenance（有效期 / 来源溯源）",
+    "cat": "知识治理",
+    "plain": "知识需要复审日期和可追溯出处，不是永久真理。",
+    "say": "标发布日期、采集日、适用版本与替代链。",
+    "relatedSolutions": [
+      "maint-09"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Eval（评测）",
+    "cat": "Agent 治理",
+    "plain": "用固定真实任务和可比较指标验证 Agent 或规则效果。",
+    "say": "设正常、模糊、对抗与留出场景；同时测成本与正确性。",
+    "relatedSolutions": [
+      "agent-13"
+    ]
   }
 ]
