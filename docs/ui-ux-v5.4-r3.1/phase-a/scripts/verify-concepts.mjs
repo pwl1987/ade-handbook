@@ -305,6 +305,13 @@ async function downloadsAndClipboard(objective, mode) {
   check('downloaded-json-parses-draft', Boolean(dlJson) && dlJson.status === 'draft' && dlJson.authorization?.issued === false && String(dlJson.objective || '').includes(objective), dlJson ? { draftId: dlJson.draftId, status: dlJson.status, issued: dlJson.authorization?.issued } : files);
   check('downloads-match-preview-and-clipboard', Boolean(dlJson && json1) && dlJson.draftId === json1.draftId && String(dlJson.objective) === String(json1.objective) && clipObj && clipObj.draftId === dlJson.draftId && clipMd.trim() === dlMd.trim(), { fileDraft: dlJson?.draftId, previewDraft: json1?.draftId, clipboardDraft: clipObj?.draftId, clipboardMdLength: clipMd.length, fileMdLength: dlMd.length });
   fs.writeFileSync(path.join(dir, 'inspection.json'), JSON.stringify({ objective, draft: json1 ? draft(json1, objective) : null, files, clipboardMarkdownChars: clipMd.length, downloadedMarkdownChars: dlMd.length }, null, 2));
+  // Chrome may drop its own download UI/metadata files into the target directory.
+  // They are not part of the deliverable and must not dirty the worktree.
+  for (const name of fs.readdirSync(dir)) {
+    if (name === 'downloads.html' || name.endsWith('.crdownload')) {
+      fs.rmSync(path.join(dir, name), { force: true });
+    }
+  }
   return { json1, jsonText1, md1, clipMd, clipJson, clipObj, dlMd, dlJson };
 }
 
@@ -629,6 +636,18 @@ try {
   process.exitCode = 2;
 } finally {
   try { await b.close(); } catch { /* ignore */ }
+  // Chrome can write its download UI/metadata after a test returns; clean up
+  // only after the browser process is closed so exports stay reviewable.
+  await new Promise((r) => setTimeout(r, 250));
+  for (const concept of ['a', 'b', 'c']) {
+    const dir = path.join(EXPORTS, concept);
+    if (!fs.existsSync(dir)) continue;
+    for (const name of fs.readdirSync(dir)) {
+      if (name === 'downloads.html' || name.endsWith('.crdownload')) {
+        fs.rmSync(path.join(dir, name), { force: true });
+      }
+    }
+  }
   await new Promise((r) => server.close(r));
 }
 if (runError) process.exit(1);

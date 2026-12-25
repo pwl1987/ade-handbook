@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T00:40:57.421Z",
+  "generatedAt": "2026-12-25T00:45:59.972Z",
   "scope": "Phase A candidate prototypes only — user design approval remains pending; NOT formal Phase D or DESIGN_APPROVED.",
   "environment": {
     "browser": "local Chrome headless via CDP; fresh process per candidate in final run",
@@ -1834,7 +1834,7 @@
       "detail": {
         "phase": "A prototype verification only",
         "browser": "local real Chrome via CDP",
-        "origin": "http://127.0.0.1:52810",
+        "origin": "http://127.0.0.1:55946",
         "requestCount": 115,
         "onlyLocalHTTP": true,
         "note": "Not DESIGN_APPROVED; not Phase D visual parity of formal product; not formal Phase B/C implementation."
