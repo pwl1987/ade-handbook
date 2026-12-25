@@ -16,7 +16,7 @@ PR：#2（Draft）
 | **VISUAL_PARITY_PASS** | **NOT_ACHIEVED / 待人工审定** | 阶段 A 未交付单一组合原型。阶段 D 的 48/48 零差异是同一正式构建的两次捕获，只证明回归稳定性，不是对独立组合原型的视觉 parity；详见 [`phase-d/README.md`](README.md) §2–3 |
 | 同构建重复捕获一致性（补充证据，非原门） | **PASS（48/48 字节一致）** | 6 视口 × 8 状态，0 changed pixels；[`visual-parity-report.json`](evidence/visual-parity-report.json) |
 | **FUNCTIONAL_PASS** | **PASS（本地自动化范围 70/70）；完整合同 PARTIAL** | 真实 HTTP 正式构建，0 运行时错误；连接相关为本地 mock。原 90+18 项/30 条旅程未逐条重签；[`functional-report.json`](evidence/functional-report.json) |
-| **工程候选 SHA 的 CI** | **PASS** | `cd87685fe5680b864ac1320081995669dada8046`；GitHub Actions run `51704001067`（`Site & Single-Source Check`，job `verify`）成功：[run](https://github.com/pwl1987/ade-handbook/actions/runs/51704001067) |
+| **工程候选 SHA 的 CI** | **PASS** | `cd87685fe5680b864ac1320081995669dada8046`；GitHub Actions run `51704001067`（`Site & Single-Source Check`，job `verify`）成功：[run](https://github.com/pwl1987/ade-handbook/actions/runs/51704001067)；后续报告提交 `d900731` 的 run `51705132935` 也成功 |
 | **独立复核** | **PASS_WITH_LIMITS（独立代理只读复核）** | 复核发现视觉门口径、过期阶段 A 快照、缺失最终交付、复跑说明等问题；均已整改，见 §6。不等同人工验收 |
 | **用户最终批准合并/发布** | **PENDING** | 未合并 main、未部署 GitHub Pages、未创建 Release、未强推、未删除历史 |
 
@@ -89,6 +89,8 @@ PR：#2（Draft）
 4. **中 — 复跑步骤缺失**：`phase-d/README.md` 与 `phase-b/README.md` 已补本地 HTTP 服务启动步骤。
 5. **中 — 不存在的 `visual/diff/` 引用**：已更正为零差异不生成 diff 图，旧缺陷 24 张差异图位于 `visual/diff-v1-before-overflow-fix/`。
 6. **低 — 下载断言与 AI 重连失败残留密钥**：下载断言已修正；重连失败残留密钥保留为低风险未关闭项，已在 §5.2 披露。
+
+**整改后复检（独立代理，只读）**：结论仍为 **PASS_WITH_LIMITS**；上述高/中严重度文档与证据口径问题均已关闭，`index.html`、`content/`、`scripts/build.mjs`、`scripts/r31/` 相对 `cd87685` 未变。复检另指出两处低风险：README 对截图脚本的注释不准确（已改为需先启动 HTTP 服务）；下载等待 3 秒偶发不足（已延长至 10 秒并复跑 70/70）。AI 重连失败残留旧 session 密钥仍作为未关闭低风险项披露；复检不等同人工验收。
 
 **独立复核不等同人工验收，也不替代用户最终批准。**
 

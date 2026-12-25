@@ -60,7 +60,7 @@ trap 'kill "$SERVER_PID"' EXIT
 # 正式功能测试（脚本自身启动临时 mock API 与 Chrome）
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-formal.mjs
 
-# 视觉基线/实际截图（需本机 Chrome，脚本启动本地 HTTP 与 CDP）
+# 视觉基线/实际截图（需本机 Chrome；需先启动上述本地 HTTP 服务，截图脚本只启动 Chrome/CDP）
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/capture-visual.mjs baseline
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/capture-visual.mjs actual
 PY=/Users/pwl/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3

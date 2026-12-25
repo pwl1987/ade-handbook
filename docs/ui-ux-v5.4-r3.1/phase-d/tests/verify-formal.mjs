@@ -371,7 +371,8 @@ try {
       const payload = await js(`window.__ADE_R31_LAST_DOWNLOAD__`);
       assert(payload && payload.filename === filename, 'payload=' + JSON.stringify(payload && payload.filename));
       let fileSeen = false;
-      for (let i = 0; i < 30; i++) { if (fs.existsSync(path.join(DOWNLOADS, filename))) { fileSeen = true; break; } await sleep(100); }
+      // Browser download completion can lag behind the click under load; allow up to 10s.
+      for (let i = 0; i < 100; i++) { if (fs.existsSync(path.join(DOWNLOADS, filename))) { fileSeen = true; break; } await sleep(100); }
       assert(fileSeen, 'real download file was not written to disk: ' + filename);
       const disk = fs.readFileSync(path.join(DOWNLOADS, filename), 'utf8');
       assert(disk === payload.content, 'disk content differs for ' + filename);
