@@ -1,0 +1,18 @@
+{
+  "objective": "阶段 A 审定：验证离线本地草案可导出且仍为未签发",
+  "draft": {
+    "validShape": true,
+    "statusDraft": true,
+    "notIssued": true,
+    "objective": true,
+    "tasks": 1,
+    "acceptance": 1,
+    "unknowns": 3
+  },
+  "files": [
+    "待命名目标-draft-04955189.json",
+    "待命名目标-draft-04955189.md"
+  ],
+  "clipboardMarkdownChars": 1048,
+  "downloadedMarkdownChars": 1048
+}

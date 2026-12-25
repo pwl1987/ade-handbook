@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="ADE V5.4 R3.1 阶段 A 候选 B：路标。蓝图网格、旅程地图、单页需求选择与实时 Goal 画布。">
+<title>路标 · ADE 阶段 A 候选 B</title>
+<link rel="stylesheet" href="./wayfinder.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<noscript>
+  <div class="noscript-box">
+    <p><span class="tag tag-yellow">无脚本回退 · 静态可读</span></p>
+    <h1>ADE 路标 · 先看地图，再迈一步</h1>
+    <p>这是阶段 A 候选 B 的静态回退。交互式选择、Goal 生成和搜索需要 JavaScript；没有脚本时，仍可直接打开正式 ADE 百科并复制通用指令，不需要安装 Skill、不需要 AI。</p>
+    <p><a href="../../../../index.html">打开正式 ADE 百科（v5.3.0）</a></p>
+    <h2>四站旅程</h2>
+    <ol><li>判断现状：先只读核验真实仓库与阶段，不盲目开发。</li><li>发现需求：用选择反推问题、使用者、首要结果与约束；不知道就标待确认。</li><li>形成 Goal：同输入同输出的草案，含范围、验收、任务、待确认，永远未签发。</li><li>真实产品验证：候选由用户审定，正式产品用同一浏览器和视口做视觉与功能验证。</li></ol>
+    <h2>五频道</h2>
+    <p>我的研发导航 · 完整研发流程 · 问题与指令库（95 条可复制指令）· 环境与工具中心（四种连接模式，可独立降级）· 知识百科（46 章、58 术语、36 个 pstack 技能映射、18 份研究来源）。</p>
+    <h2>无脚本 Goal 草案骨架</h2>
+    <pre># 标题（待确认）
+状态：DRAFT · 未签发 · 授权人：无
+目标：可验证的结果；不把推断写成事实
+基线：全新项目 / 已有项目 / 旧系统迁移 / 待确认
+范围：包含…… / 不包含：不部署、不删除、不扩大授权
+验收项与任务：逐项写清证据与完成标准
+待确认：未回答的选择保持待确认；真实执行须用户另行明确授权。</pre>
+    <p><strong>DESIGN_APPROVED：待用户审定（PENDING_USER）</strong>。本原型不联网、不调用模型、不读取真实仓库。</p>
+  </div>
+</noscript>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#home" aria-label="ADE 路标，返回我的研发导航">
+      <span class="brand-mark" aria-hidden="true">ADE</span>
+      <span class="brand-name">路标<small>V5.4 R3.1 · 候选 B</small></span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="五频道"></nav>
+    <div class="top-tools">
+      <button class="b-tool" id="openSearch" type="button" aria-label="搜索问题、指令与知识">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.4 4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="search-label">搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="b-tool tool-status" id="openConnect" type="button" aria-label="查看连接状态与能力边界"><span class="dot" aria-hidden="true"></span><span class="txt">离线启动</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<nav class="mobile-tabs" id="mobileTabs" aria-label="移动端五频道"></nav>
+<footer class="site-foot" id="siteFoot"></footer>
+<div class="overlay" id="searchOverlay" hidden>
+  <section class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="search-top">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.4 4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <h2 id="searchTitle" class="sr-only">全站搜索</h2>
+      <input id="globalSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索问题、指令、章节或术语…" aria-label="搜索问题、指令、章节或术语">
+      <button class="x-btn" id="closeSearch" type="button" aria-label="关闭搜索">×</button>
+    </div>
+    <div class="search-body">
+      <p class="search-hint">搜索本页内置内容快照（95 条解法、46 章、58 个术语），不联网。</p>
+      <div id="searchResults" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+<div class="overlay" id="connectOverlay" hidden>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="connectTitle">
+    <div class="modal-head">
+      <div><h2 id="connectTitle">连接与能力边界</h2><p>设计预览：所有连接均为未连接模拟状态，不请求权限、不发起网络请求。</p></div>
+      <button class="x-btn" id="closeConnect" type="button" aria-label="关闭连接与能力边界">×</button>
+    </div>
+    <div class="modal-body" id="connectBody"></div>
+    <div class="modal-foot"><span>未连接不等于不可用：基础模式始终可用。</span><button class="b-btn b-btn-small" id="closeConnectBottom" type="button">知道了</button></div>
+  </section>
+</div>
+<div id="bToast" role="status" aria-live="polite"></div>
+<script src="../shared/catalog.js"></script>
+<script src="../shared/core.js"></script>
+<script src="./wayfinder.js"></script>
+</body>
+</html>
