@@ -1,6 +1,6 @@
 # ADE V5.4 R3.1 · 阶段 D：视觉一致性与真实产品测试
 
-> **状态：本地正式构建与自动化实测完成（2026-12-25）；对照已审定组合的独立视觉一致性门未达成。** `functional-report.json` 70/70 PASS；`visual-parity-report.json` 的 48/48 对、0 差异像素只证明冻结的组合参考实现与同构建复拍一致，**不能据此宣称 `VISUAL_PARITY_PASS`**。真实第三方授权、第二浏览器引擎与人工独立验收的边界见文末。
+> **状态：本地正式构建与自动化实测完成（2026-12-25）；对照已审定组合的独立视觉一致性门未达成。** `functional-report.json` 70/70 PASS；另以 Playwright WebKit 27.2 通过 15/15 跨引擎补充检查（不是系统 Safari）。`visual-parity-report.json` 的 48/48 对、0 差异像素只证明冻结的组合参考实现与同构建复拍一致，**不能据此宣称 `VISUAL_PARITY_PASS`**。真实第三方授权、系统 Firefox/Safari 与人工独立验收的边界见文末。
 
 ## 1. 环境与入口
 
@@ -9,6 +9,7 @@
 - 正式构建：`node scripts/build.mjs`，由本地 HTTP `http://127.0.0.1:4174/` 提供 `index.html` 与生成文件；不是 `file://`，不是独立原型 HTML。
 - 视口：`1440×980`、`1280×900`、`1024×800`、`390×844`、`360×800`、`320×700`；另有 200% 缩放等效 `720×490` 的路由溢出检查。
 - 视觉状态（每视口 8 个，共 48 对）：`home`、`needs`、`needs-brief`、`goal`、`goal-filled`、`connect`、`library`、`search`。
+- 跨引擎补充：Playwright WebKit 27.2 headless（Safari 同引擎内核，**不是系统 Safari**）通过 15/15；Playwright Firefox 162.0.1 启动失败 `Could not find profile folder.`，记 `NOT_RUN`；系统 Safari 27.0.1 未开启 `Allow remote automation`，未修改用户设置。结果见 [`evidence/cross-browser-report.json`](evidence/cross-browser-report.json)。
 
 ## 2. 基线来源（重要范围说明）
 
@@ -37,6 +38,7 @@
 - 覆盖：真实 HTTP 加载与五频道；97 解法/58 术语/46 章保留；无外部资源请求；同页链接目标存在或属于已实现兼容路由；旧别名；四题需求发现（原话/未知/约束→可编辑简报）、复制与 Goal 交接；Goal 刷新恢复、确定性、canonical schema/contract、复制与 JSON/Markdown 下载；`Ctrl+K`/`/`/Escape/Enter/Tab` 焦点；XSS 转义；字号持久化。
 - 失败与恢复路径（全部使用本地 mock，不代表真实第三方）：AI 端点不安全拒绝、未授权不外发、500/429 保留草稿、401 清会话并回基础；GitHub 未授权拒绝、只读 GET、固定 SHA 带入 Goal、403 不猜 SHA；AI+GitHub 综合模式；离线强制基础、恢复综合、草稿不丢；刷新从会话恢复综合模式；撤销 AI/GitHub 权限；禁用脚本后旧内容可读且增强层隐藏。
 - 模拟/真实边界：`functional-report.json` 的 `mode` 明确为“本地真实 HTTP 构建 + 本地 mock AI + 页面内 mock GitHub 只读”；`mockCalls` 记录 9 次 mock 调用。**没有**真实 GitHub 账号/私库授权、真实 OpenAI 兼容服务、真实网络外发、真实商业模型或真实生产部署。
+- 跨引擎补充（同一正式 HTTP 构建 + 本地 mock）：[`evidence/cross-browser-report.json`](evidence/cross-browser-report.json) 记录 WebKit 27.2 **15/15 PASS、0 failed、1 NOT_RUN**（Firefox 启动失败）。覆盖 6 视口×5 频道无横向溢出、12 个旧别名、四题需求发现→Goal、DRAFT/schema/contract/确定性、JSON+MD 下载、`Meta+K` 搜索与焦点归还、AI 成功/撤销/500 清凭据、GitHub 只读 GET 与 SHA、无 JS 回退、0 未捕获运行时错误。预期 mock 500 的网络 console 错误与未捕获 JS 错误分开记录，不计作运行时错误。**此结果不等同系统 Safari、Firefox 或人工验收。**
 
 ## 5. 未运行 / 阻塞 / 不得声称通过
 
@@ -44,7 +46,7 @@
 |---|---|---|
 | 真实 GitHub 只读授权端到端（含真实私有仓库） | **NOT_RUN / BLOCKED** | 没有用户授权凭证/私库访问；只做了本地 mock 与协议边界验证 |
 | 真实 OpenAI 兼容 API 连接与外发同意端到端 | **NOT_RUN / BLOCKED** | 没有提供 API 凭证与授权端点；未调用收费或外部模型 |
-| 第二浏览器引擎（Firefox/Safari）真实回归 | **NOT_RUN** | 本轮只有 Chrome 159 headless；不把 Chrome 通过写成跨引擎通过 |
+| 系统 Firefox / Safari 真实回归 | **NOT_RUN** | Playwright WebKit 27.2 补充 15/15 通过，但它是 Safari 同引擎内核而非系统 Safari；Playwright Firefox 162.0.1 启动失败（`Could not find profile folder.`）；系统 Safari 27.0.1 未开启远程自动化。不得写成系统 Firefox/Safari 已通过 |
 | 人工屏幕阅读器、真实用户探索性测试与独立人工验收 | **NOT_RUN / 待用户** | 自动断言不能替代人工可访问性与可用性评估；最终合并/发布仍待用户批准 |
 | 原 R3/R3.1 的其余未覆盖项 | **保留原状态 / PARTIAL 或 NOT_RUN** | 见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) 与 `ADE-V5.4-R3.1-验收矩阵.md` 的诚实对账；不把本轮 70 项冒充原 108 项全部通过 |
 
@@ -59,6 +61,15 @@ trap 'kill "$SERVER_PID"' EXIT
 
 # 正式功能测试（脚本自身启动临时 mock API 与 Chrome）
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-formal.mjs
+
+# 可选跨引擎补充（Playwright 不加入仓库依赖；浏览器/驱动安装在仓库外）
+# 先按脚本错误提示安装 playwright-core 与 webkit；本机可用临时前缀：
+#   npm install --prefix /tmp/ade-cross-browser playwright-core
+#   node /tmp/ade-cross-browser/node_modules/playwright-core/cli.js install webkit
+ADE_BASE_URL=http://127.0.0.1:4174/ \
+ADE_PLAYWRIGHT_CORE=/tmp/ade-cross-browser/node_modules/playwright-core \
+ADE_CROSS_REPORT=docs/ui-ux-v5.4-r3.1/phase-d/evidence/cross-browser-report.json \
+node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-cross-browser.mjs
 
 # 视觉基线/实际截图（需本机 Chrome；需先启动上述本地 HTTP 服务，截图脚本只启动 Chrome/CDP）
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/capture-visual.mjs baseline

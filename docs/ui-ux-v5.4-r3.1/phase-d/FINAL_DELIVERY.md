@@ -6,7 +6,7 @@
 PR：#2（Draft）  
 用户设计审定：`m01393` 原话“组合：接受 B 的首页与 Goal 骨架 + A 的排版/字号变量 + C 的步骤状态标签；不采用暗色主题。”
 
-> **先看结论**：阶段 B 工程实现、阶段 C 内容增强与阶段 D 的本地自动化验证已完成并提交，候选提交的 CI 已成功。但本报告**不是全量验收通过**：`VISUAL_PARITY_PASS` 未达成，原 90+18 项中的多项仍为 PARTIAL / NOT_RUN，真实第三方授权/模型、第二浏览器引擎、人工验收与最终合并发布均未完成或未获授权。请勿将“70/70 本地检查”“48/48 同构建重复捕获”或“CI 成功”写成全部合同通过。
+> **先看结论**：阶段 B 工程实现、阶段 C 内容增强与阶段 D 的本地自动化验证已完成并提交，候选提交的 CI 已成功；另以 Playwright WebKit 27.2 完成 15/15 跨引擎补充检查（非系统 Safari）。但本报告**不是全量验收通过**：`VISUAL_PARITY_PASS` 未达成，原 90+18 项中的多项仍为 PARTIAL / NOT_RUN，真实第三方授权/模型、系统 Firefox/Safari、人工验收与最终合并发布均未完成或未获授权。请勿将“70/70 本地检查”“WebKit 15/15”“48/48 同构建重复捕获”或“CI 成功”写成全部合同通过。
 
 ## 1. 门禁与交付结论
 
@@ -16,6 +16,7 @@ PR：#2（Draft）
 | **VISUAL_PARITY_PASS** | **NOT_ACHIEVED / 待人工审定** | 阶段 A 未交付单一组合原型。阶段 D 的 48/48 零差异是同一正式构建的两次捕获，只证明回归稳定性，不是对独立组合原型的视觉 parity；详见 [`phase-d/README.md`](README.md) §2–3 |
 | 同构建重复捕获一致性（补充证据，非原门） | **PASS（48/48 字节一致）** | 6 视口 × 8 状态，0 changed pixels；[`visual-parity-report.json`](evidence/visual-parity-report.json) |
 | **FUNCTIONAL_PASS** | **PASS（本地自动化范围 70/70）；完整合同 PARTIAL** | 真实 HTTP 正式构建，0 运行时错误；连接相关为本地 mock。原 90+18 项/30 条旅程未逐条重签；[`functional-report.json`](evidence/functional-report.json) |
+| 跨引擎补充（WebKit 27.2，本地自动化） | **PASS（15/15；非系统 Safari）** | 同一正式 HTTP 构建；6 视口×5 频道、Goal/schema/导出、搜索、AI/GitHub mock、无 JS 回退；[`cross-browser-report.json`](evidence/cross-browser-report.json) |
 | **工程候选 SHA 的 CI** | **PASS** | 最终工程候选 `78200d90ebc49d9678653621f4c737d88d60de35`；GitHub Actions run `51706391269`（`Site & Single-Source Check`，job `verify`）成功：[run](https://github.com/pwl1987/ade-handbook/actions/runs/51706391269)。初版工程候选 `cd87685` 的 run `51704001067` 也成功 |
 | **独立复核** | **PASS_WITH_LIMITS（独立代理只读复核）** | 复核基线为 `cd87685` 与文档整改 `d900731`；视觉门口径、过期阶段 A 快照、缺失最终交付、复跑说明等问题已整改，见 §6。后续低风险安全收尾未再送独立代理复检。不等同人工验收 |
 | **用户最终批准合并/发布** | **PENDING** | 未合并 main、未部署 GitHub Pages、未创建 Release、未强推、未删除历史 |
@@ -38,7 +39,7 @@ PR：#2（Draft）
 
 ## 4. 真实产品测试证据与限制
 
-**环境与入口**：macOS 27.0.1、Node v26.13.0、Google Chrome 159.0.8154.113（headless CDP）；本地 HTTP `http://127.0.0.1:4174/` 提供正式构建，不是 `file://`，不是独立原型 HTML。
+**环境与入口**：macOS 27.0.1、Node v26.13.0、Google Chrome 159.0.8154.113（headless CDP）；本地 HTTP `http://127.0.0.1:4174/` 提供正式构建，不是 `file://`，不是独立原型 HTML。补充检查使用 Playwright WebKit 27.2 headless（不是系统 Safari）；Firefox 162.0.1 启动失败，系统 Safari 27.0.1 未开启远程自动化。
 
 **视觉回归**：
 
@@ -53,6 +54,7 @@ PR：#2（Draft）
 - 覆盖：五频道、97 解法/58 术语/46 章、同页链接、旧别名、四题需求发现（原话/未知/约束→可编辑简报）、Goal 刷新恢复/确定性/schema/合同/复制与 JSON+Markdown 下载、`Ctrl+K`/`/`/Escape/Enter/Tab`、XSS 转义、字号持久化、四连接模式、AI 端点安全、未授权不外发、500/429 保留、401 清会话、GitHub 只读 GET 与固定 SHA、403 不猜 SHA、撤销、离线降级/恢复、无 JS 回退。
 - 下载断言已加强：Chrome 未把文件落到磁盘时直接 FAIL；复跑 70/70 通过。
 - **严格区分**：`mode` 为“真实 HTTP 本地构建 + 本地 mock AI + 页面内 mock GitHub 只读”，`mockCalls` 9 次；没有真实 GitHub 私库/账号授权、没有真实 OpenAI 兼容服务/收费模型调用、没有外部数据外发。
+- 跨引擎补充：[`cross-browser-report.json`](evidence/cross-browser-report.json) 记录 WebKit 27.2 **15/15 PASS、0 failed、1 NOT_RUN**（Firefox 启动失败）。覆盖 6 视口×5 频道无横向溢出、12 个旧别名、四题需求发现→Goal、DRAFT/schema/contract/确定性、JSON+MD 下载、`Meta+K` 搜索与焦点归还、AI 成功/撤销/500 清凭据、GitHub 只读 GET 与 SHA、无 JS 回退、0 未捕获运行时错误。预期 mock 500 的网络 console 错误与未捕获 JS 错误分开记录。**此结果不等同系统 Safari、Firefox 或人工验收。**
 
 详见 [`phase-d/README.md`](README.md) 与 [`phase-d/evidence/`](evidence/)。
 
@@ -65,7 +67,7 @@ PR：#2（Draft）
 | 对照已审定组合的独立视觉一致性（`VISUAL_PARITY_PASS`） | **NOT_ACHIEVED / 待人工审定** | 无独立组合原型；当前 48/48 只是同构建回归稳定性 |
 | 真实 GitHub 账号/私库 OAuth 与真实 API 端到端 | **NOT_RUN / BLOCKED** | 无用户授权凭证与私库访问；仅本地 mock 验证协议边界 |
 | 真实 OpenAI 兼容 API、真实模型/计费与外发同意端到端 | **NOT_RUN / BLOCKED** | 无凭证/授权端点；未调用真实模型或外部服务 |
-| Firefox/Safari 等第二浏览器引擎回归 | **NOT_RUN** | 仅 Chrome 159 headless；不得写成跨引擎通过 |
+| 系统 Firefox / Safari 真实回归 | **NOT_RUN** | WebKit 27.2 是 Playwright headless 的 Safari 同引擎内核，不是系统 Safari；Firefox 162.0.1 启动失败（`Could not find profile folder.`）；系统 Safari 27.0.1 未开启 `Allow remote automation`，未改用户设置 |
 | 人工屏幕阅读器、真实用户探索性测试、独立人工验收 | **NOT_RUN / PENDING** | 自动断言与独立代理复核不能替代人工 |
 | 原 90 项 + 新增 18 项全部逐条重签、30 条旅程 J01–J30、97 条提示词真实宿主逐条效果 | **PARTIAL / NOT_RUN** | 本轮 70 项自动化不是原 108 项全量通过；详见 [`ACCEPTANCE_MATRIX_UPDATE.md`](ACCEPTANCE_MATRIX_UPDATE.md) §2–3 |
 | 最终合并 main、Pages 部署、Release | **未授权 / 未执行** | 等用户正式批准 |
@@ -77,6 +79,7 @@ PR：#2（Draft）
 - **已修复（测试健壮性）**：下载断言原先在文件未落盘时仍可能通过；已改为必须落盘并逐字节比对，复跑 70/70。
 - **已修复（交付/文档）**：视觉门禁夸大、阶段 A `GOAL_ACCEPTANCE_ADDENDUM.md` 过期且自称当前快照、缺失最终交付文件、复跑命令缺 HTTP 服务步骤、引用不存在的 `visual/diff/` 目录；均已按独立复核意见整改。
 - **已修复（安全收尾）**：AI 连接验证失败（如 `/v1/models` 返回 500）时，此前只置 `connected=false`，旧 session 密钥仍留在 `sessionStorage`。现已在失败分支同步清除内存密钥、session 密钥、外发同意和表单输入，保留 Goal 草稿；回归断言覆盖并通过。
+- **已修复（跨引擎测试健壮性）**：初版把预期 mock 500 的网络 console 错误误计为“未捕获运行时错误”；现区分 `pageerror`/非网络 console 与预期网络错误，WebKit 复跑 15/15。Firefox 启动失败保留为 `NOT_RUN`，不冒充通过。
 - 在本轮已覆盖范围内未发现其他未关闭的高/中严重度功能或视觉缺陷；覆盖外项目不得据此推定通过。
 
 ## 6. 独立复核
@@ -104,13 +107,14 @@ PR：#2（Draft）
 - 原完整验收矩阵（保留 90+18 项）：[`ADE-V5.4-R3.1-验收矩阵.md`](../ADE-V5.4-R3.1-验收矩阵.md)
 - 原完整 Goal 合同（含 2026-12-25 状态更新）：[`ADE-V5.4-R3.1-增量Goal合同.md`](../ADE-V5.4-R3.1-增量Goal合同.md)
 - 功能证据：[`phase-d/evidence/functional-report.json`](evidence/functional-report.json)
+- 跨引擎补充证据：[`phase-d/evidence/cross-browser-report.json`](evidence/cross-browser-report.json)
 - 视觉回归证据：[`phase-d/evidence/visual-parity-report.json`](evidence/visual-parity-report.json)
 - 修复前缺陷差异报告：[`phase-d/evidence/visual-diff-before-overflow-fix.json`](evidence/visual-diff-before-overflow-fix.json)
-- 测试脚本：[`phase-d/tests/verify-formal.mjs`](tests/verify-formal.mjs)、[`phase-d/tests/capture-visual.mjs`](tests/capture-visual.mjs)、[`phase-d/tests/visual-diff.py`](tests/visual-diff.py)
+- 测试脚本：[`phase-d/tests/verify-formal.mjs`](tests/verify-formal.mjs)、[`phase-d/tests/verify-cross-browser.mjs`](tests/verify-cross-browser.mjs)、[`phase-d/tests/capture-visual.mjs`](tests/capture-visual.mjs)、[`phase-d/tests/visual-diff.py`](tests/visual-diff.py)
 
 ## 8. 下一步与授权边界
 
-1. 请用户审定当前受限结果：是否接受“独立视觉一致性待人工/独立组合原型补充”的限制，或要求先补独立组合原型与人工验收再继续。
+1. 请用户审定当前受限结果：是否接受“独立视觉一致性待人工/独立组合原型补充”的限制，或要求先补独立组合原型与人工验收再继续。系统 Firefox/Safari 与真实用户探索性测试仍未运行；WebKit 补充通过不替代它们。
 2. 如需关闭真实第三方/私库/模型门，需要用户通过可控方式提供授权与凭证；本轮没有使用或请求真实密钥。
 3. 当前 PR #2 保持 Draft；未经用户明确批准，不合并 main、不部署 GitHub Pages、不创建 Release、不强推、不删除历史。
 4. 最终工程候选 `78200d9` 的 CI 已成功（run `51706391269`）；后续报告类文档提交如再触发 CI，以 PR 页面该 SHA 的检查结果为准，不用旧 SHA 的结果冒充新 SHA。

@@ -9,7 +9,7 @@
 | **DESIGN_APPROVED** | **PASS（人工）** | 用户 m01393：“组合：接受 B 的首页与 Goal 骨架 + A 的排版/字号变量 + C 的步骤状态标签；不采用暗色主题。”见 [`phase-a/APPROVAL.md`](../phase-a/APPROVAL.md) |
 | **VISUAL_PARITY_PASS** | **NOT_ACHIEVED / 待人工审定** | 阶段 A 没有独立组合原型；当前 48 对（6 视口 × 8 状态）0 差异比较的是同一 `index.html` 的两次捕获，只能证明回归稳定性，不能证明对已审定组合的独立视觉一致性。详见 [`phase-d/README.md`](../phase-d/README.md) §2 |
 | 同构建重复捕获一致性（补充证据，非原门） | **PASS（48/48 字节一致）** | [`phase-d/evidence/visual-parity-report.json`](../phase-d/evidence/visual-parity-report.json)；不把此结果当作设计 parity 或人工签字 |
-| **FUNCTIONAL_PASS（本地自动化）** | **PASS（本地范围）** | [`phase-d/evidence/functional-report.json`](../phase-d/evidence/functional-report.json)：70/70；23 路由 × 6 视口；0 运行时错误；连接相关为本地 mock。真实第三方授权、私库、真实模型、第二引擎与人工测试为 NOT_RUN/BLOCKED（见 §4） |
+| **FUNCTIONAL_PASS（本地自动化）** | **PASS（本地范围）** | [`phase-d/evidence/functional-report.json`](../phase-d/evidence/functional-report.json)：70/70；23 路由 × 6 视口；0 运行时错误；连接相关为本地 mock。另 [`cross-browser-report.json`](../phase-d/evidence/cross-browser-report.json)：Playwright WebKit 27.2 15/15（非系统 Safari）。真实第三方授权、私库、真实模型、系统 Firefox/Safari 与人工测试为 NOT_RUN/BLOCKED（见 §4） |
 | **工程候选 SHA 的 CI** | **PASS** | 最终工程候选 `78200d90ebc49d9678653621f4c737d88d60de35` 的 GitHub Actions run `51706391269`（`Site & Single-Source Check`，job `verify`）成功；本地 `node scripts/verify.mjs` 7 门通过；详见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) |
 | **独立复核** | **PASS_WITH_LIMITS（独立代理只读复核）** | 发现视觉门口径、过期阶段 A 快照与缺失最终交付等问题；已按复核意见修正，见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md)。不等同人工验收；最终合并/发布仍待用户批准 |
 | **用户最终批准合并/发布** | **PENDING** | 未强推、未合并 main、未部署 Pages、未创建 Release |
@@ -50,7 +50,8 @@
 | 对照已审定组合的独立视觉一致性（`VISUAL_PARITY_PASS`） | **NOT_ACHIEVED / 待人工审定** | 无独立组合原型；48/48 零差异只是同构建两次捕获的回归稳定性，不是设计 parity |
 | 真实 GitHub 只读授权、真实私库端到端 | **NOT_RUN / BLOCKED** | 无授权凭证与私库访问；只用本地 mock 验证协议边界 |
 | 真实 OpenAI 兼容 API 与真实外发同意 | **NOT_RUN / BLOCKED** | 无凭证/授权端点；未调用真实模型或外部服务 |
-| 第二浏览器引擎 Firefox/Safari | **NOT_RUN** | 仅 Chrome 159 headless；不得写成跨引擎通过 |
+| 跨引擎补充（Playwright WebKit 27.2） | **PASS（本地自动化 15/15）** | 同一正式 HTTP 构建；6 视口×5 频道、Goal/schema/导出、搜索、AI/GitHub mock、无 JS 回退；[`cross-browser-report.json`](../phase-d/evidence/cross-browser-report.json)。**不是系统 Safari，也不替代真实浏览器人工验收** |
+| 系统 Firefox / Safari 真实回归 | **NOT_RUN** | Firefox 162.0.1 启动失败 `Could not find profile folder.`；系统 Safari 27.0.1 未开启 `Allow remote automation`，未改用户设置；不得写成系统 Firefox/Safari 已通过 |
 | 人工屏幕阅读器、探索性用户测试、独立人工验收 | **NOT_RUN / PENDING** | 自动检查与独立代理复核不能替代人工 |
 | 原 R31-P1-07/P1-08/P1-09/P1-10/P1-12/P2-14/P2-15/P2-16/P2-17 等 | **PARTIAL / NOT_RUN** | 见 §2；不冒充全量通过 |
 | 最终合并、Pages 部署、Release | **未授权 / 未执行** | 等用户正式批准 |
@@ -59,5 +60,5 @@
 
 - 工程实现：[`phase-b/README.md`](../phase-b/README.md)
 - 内容增强：[`phase-c/CONTENT_ENHANCEMENT.md`](../phase-c/CONTENT_ENHANCEMENT.md)
-- 阶段 D 测试：[`phase-d/README.md`](../phase-d/README.md)、[`phase-d/evidence/functional-report.json`](../phase-d/evidence/functional-report.json)、[`phase-d/evidence/visual-parity-report.json`](../phase-d/evidence/visual-parity-report.json)
+- 阶段 D 测试：[`phase-d/README.md`](../phase-d/README.md)、[`phase-d/evidence/functional-report.json`](../phase-d/evidence/functional-report.json)、[`phase-d/evidence/visual-parity-report.json`](../phase-d/evidence/visual-parity-report.json)、[`phase-d/evidence/cross-browser-report.json`](../phase-d/evidence/cross-browser-report.json)、[`phase-d/tests/verify-cross-browser.mjs`](../phase-d/tests/verify-cross-browser.mjs)
 - 最终交付与候选 SHA：[`phase-d/FINAL_DELIVERY.md`](FINAL_DELIVERY.md)
