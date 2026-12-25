@@ -15,9 +15,9 @@ try {
 } catch (error) {
   console.error('NOT_RUN: playwright-core is not installed.');
   console.error('Install it outside the repo and set ADE_PLAYWRIGHT_CORE to its package directory, e.g.:');
-  console.error('  npm install --prefix /tmp/ade-cross-browser playwright-core');
-  console.error('  node /tmp/ade-cross-browser/node_modules/playwright-core/cli.js install webkit');
-  console.error('  ADE_PLAYWRIGHT_CORE=/tmp/ade-cross-browser/node_modules/playwright-core node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-cross-browser.mjs');
+  console.error('  npm install --prefix <TMP_DIR>/ade-cross-browser playwright-core');
+  console.error('  node <TMP_DIR>/ade-cross-browser/node_modules/playwright-core/cli.js install webkit');
+  console.error('  ADE_PLAYWRIGHT_CORE=<TMP_DIR>/ade-cross-browser/node_modules/playwright-core node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-cross-browser.mjs');
   process.exit(2);
 }
 const BASE = (process.env.ADE_BASE_URL || 'http://127.0.0.1:4174/').replace(/\/*$/, '/');

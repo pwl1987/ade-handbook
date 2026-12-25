@@ -1,10 +1,12 @@
 # ADE V5.4 R3.1 · 阶段 D：视觉一致性与真实产品测试
 
 > **状态：本地正式构建与自动化实测完成（2026-12-25）；用户 pwl1987 于 2026-12-25 对视觉门作 `ACCEPT_WITH_LIMITS` 受限裁定（仅限已审定基线视觉一致性；不是最终人工验收通过）。** `functional-report.json` 70/70 PASS；另以 Playwright WebKit 27.2 通过 15/15 跨引擎补充检查（不是系统 Safari）。`visual-parity-report.json` 的 48/48 对、0 差异像素是已审定组合参考基线与当前正式构建的视觉对比，**不是无限制 PASS，也不是最终人工验收通过**；独立复核待定，系统 Firefox/Safari 与真实第三方授权/模型 `NOT_RUN`；生产发布 `NO-GO`。
+>
+> **设计包截图路径说明（2026-12-25 归档瘦身，C④）**：精简设计包 ZIP 约 3.4MB，不含 `phase-a/`、`phase-d/` 的 215 张 PNG（其中 `phase-d/` 169 张，包含本目录 `screenshots/` 与 `visual/` 下 baseline、actual、旧缺陷基线和差异图的 PNG）。这些 PNG 未删除，仍在仓库松散文件：`docs/ui-ux-v5.4-r3.1/phase-d/screenshots/`、`docs/ui-ux-v5.4-r3.1/phase-d/visual/...` 等；逐张仓库相对路径、字节数、SHA-256 与阶段见 [`../VISUAL_EVIDENCE_INDEX.md`](../VISUAL_EVIDENCE_INDEX.md)。包内保留 `evidence/` 的 17 张真实 Chrome 截图、根目录 2 张 PNG 以及 `visual/` 等目录的非 PNG 文件；需要完整视觉证据时从仓库获取。包内 `content/` 为阶段 A 95 解法快照，根真源为 97 解法、46 章、58 术语（新增 `ui-10`、`ui-11`，保留旧 ID）；视觉门仍为 `ACCEPT_WITH_LIMITS`，Safari/Firefox/真实第三方 `NOT_RUN`，独立复核 `PENDING`，生产发布 `NO-GO`。详见 [`../R31-10-归档瘦身与路径脱敏记录.md`](../R31-10-归档瘦身与路径脱敏记录.md)。
 
 ## 1. 环境与入口
 
-- 候选工作区：`/Users/pwl/code/ade-handbook`，分支 `design/v5.4-r3.1`；本轮未合并 main、未部署 Pages、未创建 Release。
+- 候选工作区：`<REPO_ROOT>`，分支 `design/v5.4-r3.1`；本轮未合并 main、未部署 Pages、未创建 Release。
 - OS：macOS 27.0.1（Darwin 27.0.0）；Node `v26.13.0`；Google Chrome `159.0.8154.113`，headless 经 CDP 驱动；字体/主题/数据固定为本地环境与浅色主题。
 - 正式构建：`node scripts/build.mjs`，由本地 HTTP `http://127.0.0.1:4174/` 提供 `index.html` 与生成文件；不是 `file://`，不是独立原型 HTML。
 - 视口：`1440×980`、`1280×900`、`1024×800`、`390×844`、`360×800`、`320×700`；另有 200% 缩放等效 `720×490` 的路由溢出检查。
@@ -31,6 +33,8 @@
 | 缺陷修复与复测 | 旧工具页长 URL 在移动端造成横向溢出；在 `scripts/r31/design.css` 为 legacy 文本补 `overflow-wrap:anywhere`，重建后 6 个视口无横向溢出；原缺陷基线保留，随后冻结修复后的组合参考基线并重拍 | `verify-formal.mjs` 的视口/溢出检查；`visual/baseline-v1-before-mobile-overflow-fix/` 与 `visual/baseline/` |
 
 零差异时不生成 diff 图（报告 `diffImage` 为 null）；旧缺陷的 24 张差异图在 `visual/diff-v1-before-overflow-fix/`。没有为了消除失败修改旧基线；先修复真实产品，再保留旧基线与旧差异报告，并重新建立修复后参考基线。
+
+归档路径说明（C④）：上表与下文的 `visual/baseline/`、`visual/actual/`、`visual/baseline-v1-before-mobile-overflow-fix/`、`visual/diff-v1-before-overflow-fix/`、`phase-d/screenshots/` 中 PNG 均在仓库松散文件，不在精简 ZIP 内；ZIP 内保留对应目录的 `manifest.json`、CSS 等非 PNG 文件以及 `evidence/`、`tests/`。完整截图/基线与差异图请按 [`../VISUAL_EVIDENCE_INDEX.md`](../VISUAL_EVIDENCE_INDEX.md) 的仓库相对路径读取，不从精简 ZIP 推断视觉证据缺失或通过。
 
 ## 4. 真实产品功能与旅程结果
 
@@ -66,17 +70,17 @@ node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-formal.mjs
 
 # 可选跨引擎补充（Playwright 不加入仓库依赖；浏览器/驱动安装在仓库外）
 # 先按脚本错误提示安装 playwright-core 与 webkit；本机可用临时前缀：
-#   npm install --prefix /tmp/ade-cross-browser playwright-core
-#   node /tmp/ade-cross-browser/node_modules/playwright-core/cli.js install webkit
+#   npm install --prefix <TMP_DIR>/ade-cross-browser playwright-core
+#   node <TMP_DIR>/ade-cross-browser/node_modules/playwright-core/cli.js install webkit
 ADE_BASE_URL=http://127.0.0.1:4174/ \
-ADE_PLAYWRIGHT_CORE=/tmp/ade-cross-browser/node_modules/playwright-core \
+ADE_PLAYWRIGHT_CORE=<TMP_DIR>/ade-cross-browser/node_modules/playwright-core \
 ADE_CROSS_REPORT=docs/ui-ux-v5.4-r3.1/phase-d/evidence/cross-browser-report.json \
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-cross-browser.mjs
 
 # 视觉基线/实际截图（需本机 Chrome；需先启动上述本地 HTTP 服务，截图脚本只启动 Chrome/CDP）
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/capture-visual.mjs baseline
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/capture-visual.mjs actual
-PY=/Users/pwl/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3
+PY=<DSH_RUNTIME_PYTHON>
 "$PY" docs/ui-ux-v5.4-r3.1/phase-d/tests/visual-diff.py \
   docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline \
   docs/ui-ux-v5.4-r3.1/phase-d/visual/actual \

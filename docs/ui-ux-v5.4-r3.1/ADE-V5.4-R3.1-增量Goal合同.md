@@ -365,7 +365,7 @@ Goal 是目标与完成证据合同，不只是 PRD，也不是所有工作流�
 # ADE V5.4 自主研发合同（思维原理增强版）
 
 ## 授权与启动
-使用 Antigravity 当前宿主，禁止调用本机 Codex CLI、Agent 或其额度；不引入付费 API。仓库 pwl1987/ade-handbook，本地 /Users/pwl/code/ade-handbook。先 git status、git fetch origin --prune、检查分支与远端差异；干净 main 才 git pull --ff-only origin main。保留其他 Agent 修改，禁止强推。关联 ADE Knowledge、DeepStack、Design Flow 只读。允许自主研究、设计、开发、测试、提交、CI 与 Pages 发布；涉及生产数据、额外费用、权限扩大、不可逆操作或目标变更才暂停。单文件单写者，子 Agent 按依赖并行。以真实仓库为准，不以历史报告为完成证据。
+使用 Antigravity 当前宿主，禁止调用本机 Codex CLI、Agent 或其额度；不引入付费 API。仓库 pwl1987/ade-handbook，本地 <REPO_ROOT>。先 git status、git fetch origin --prune、检查分支与远端差异；干净 main 才 git pull --ff-only origin main。保留其他 Agent 修改，禁止强推。关联 ADE Knowledge、DeepStack、Design Flow 只读。允许自主研究、设计、开发、测试、提交、CI 与 Pages 发布；涉及生产数据、额外费用、权限扩大、不可逆操作或目标变更才暂停。单文件单写者，子 Agent 按依赖并行。以真实仓库为准，不以历史报告为完成证据。
 
 ## 目标与决策原则
 核心目标：让非专业开发者知道需求、项目现状、Agent 做了什么、下一步做什么、如何验证。以下原则按风险选择，不要求每次输出全部分析：
