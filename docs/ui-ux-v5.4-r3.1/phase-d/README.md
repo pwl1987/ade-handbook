@@ -1,6 +1,6 @@
 # ADE V5.4 R3.1 · 阶段 D：视觉一致性与真实产品测试
 
-> **状态：本地正式构建与自动化实测完成（2026-12-25）；对照已审定组合的独立视觉一致性门未达成。** `functional-report.json` 70/70 PASS；另以 Playwright WebKit 27.2 通过 15/15 跨引擎补充检查（不是系统 Safari）。`visual-parity-report.json` 的 48/48 对、0 差异像素只证明冻结的组合参考实现与同构建复拍一致，**不能据此宣称 `VISUAL_PARITY_PASS`**。真实第三方授权、系统 Firefox/Safari 与人工独立验收的边界见文末。
+> **状态：本地正式构建与自动化实测完成（2026-12-25）；用户 pwl1987 于 2026-12-25 对视觉门作 `ACCEPT_WITH_LIMITS` 受限裁定（仅限已审定基线视觉一致性；不是最终人工验收通过）。** `functional-report.json` 70/70 PASS；另以 Playwright WebKit 27.2 通过 15/15 跨引擎补充检查（不是系统 Safari）。`visual-parity-report.json` 的 48/48 对、0 差异像素是已审定组合参考基线与当前正式构建的视觉对比，**不是无限制 PASS，也不是最终人工验收通过**；独立复核待定，系统 Firefox/Safari 与真实第三方授权/模型 `NOT_RUN`；生产发布 `NO-GO`。
 
 ## 1. 环境与入口
 
@@ -16,15 +16,15 @@
 阶段 A 用户审定的是**组合**（B 首页与 Goal 骨架 + A 排版/字号 + C 步骤状态标签，浅色主题），没有交付一个单一的组合原型 HTML。因此阶段 B 把落实该组合的正式产品冻结为「组合参考基线」：
 
 - `visual/baseline/manifest.json` 记录 `baselineProvenance` 原文：阶段 A 没有单一组合原型；正式实现冻结为组合参考基线；原始 B 原型保留作设计来源对照，不替代用户最终人工验收。
-- 基线 `indexSha256 = 5d6237678134548bf05d0a0f95875bfd57e3e3addf89e0411718cfb032cff383`，与当前 `index.html` 一致。
-- 因而本报告的 48/48 是**同一构建重复捕获的回归稳定性证据**，不是把阶段 A 的 B 单方案 HTML 当作像素模板，也不是“正式产品 vs 独立组合原型”的设计一致性验收。阶段 A 没有独立组合原型，所以 `VISUAL_PARITY_PASS` 保留 **NOT_ACHIEVED / 待人工审定**；原始 B 原型仅作设计来源。
+- 基线 `indexSha256 = 5d6237678134548bf05d0a0f95875bfd57e3e3addf89e0411718cfb032cff383`（manifest `build.gitHead = 9d2e5f0c...`）；当前 `index.html` 为 `1c8d17801d5352427c0c03d74329e5bc6f15b0d0b56c89d1ef870b534219f04b`，与 actual manifest 一致。`gitHead` 是捕获时 HEAD 标签，`indexSha256` 才是构建指纹；baseline 与 actual 不是同一构建。
+- 因而本报告的 48/48 是**已审定组合参考基线与当前正式构建的视觉对比**，不是把阶段 A 的 B 单方案 HTML 当作像素模板，也不是“正式产品 vs 独立组合原型”的独立历史基线对比；原始 B 原型仅作设计来源。用户 pwl1987 于 2026-12-25 受限接受为 `ACCEPT_WITH_LIMITS`（仅限已审定基线视觉一致性），不是最终人工验收通过。
 
 ## 3. 视觉回归结果
 
 | 项目 | 结果 | 证据 |
 |---|---|---|
-| **同构建重复捕获一致性（回归稳定性，不是原设计门）** | **48/48 字节一致，0 changed pixels** | [evidence/visual-parity-report.json](evidence/visual-parity-report.json) |
-| **对照已审定组合的独立视觉一致性（`VISUAL_PARITY_PASS`）** | **NOT_ACHIEVED / 待人工审定** | 无独立组合原型；当前基线来自同一 `index.html`；48/48 只证明可重复性，不能证明设计 parity |
+| **已审定基线 vs 当前实际（补充证据）** | **已比对：48/48 对、0 差异像素** | [evidence/visual-parity-report.json](evidence/visual-parity-report.json)；baseline/actual `indexSha256` 不同，非同一构建 |
+| **已审定基线视觉一致性（`VISUAL_PARITY_PASS`）** | **ACCEPT_WITH_LIMITS（仅已审定基线视觉一致性；非最终人工验收）** | 用户 pwl1987 2026-12-25 裁定：范围 48/48、0 差异像素；6 视口 × 8 状态；Chrome 70/70、Playwright WebKit 15/15；基线来自已批准原型与设计变量，不是独立历史基线；不覆盖系统 Safari、Firefox、真实第三方 |
 | 阈值 | 每像素任一通道差 `>2/255` 计变化；变化像素比例 `≤0.0001`（0.01%）；全图平均绝对通道差 `≤0.02` | 报告 `thresholds` 与 `justification`；同 Chrome/视口/DSF=1/固定字体/主题/数据/状态 |
 | 基线、实际截图 | 各 48 张，`visual/baseline/` 与 `visual/actual/` | `manifest.json` 的 build/index SHA、状态与逐张 metrics |
 | 旧缺陷基线 vs 实际（修复前） | 24/48 失败；全部 24 个移动视口对（320/360/390 × 8 状态）受影响；最大变化比例 0.6568、最大平均差 42.05 | [evidence/visual-diff-before-overflow-fix.json](evidence/visual-diff-before-overflow-fix.json)、`visual/diff-v1-before-overflow-fix/` |
@@ -44,10 +44,12 @@
 
 | 项 | 状态 | 原因 |
 |---|---|---|
-| 真实 GitHub 只读授权端到端（含真实私有仓库） | **NOT_RUN / BLOCKED** | 没有用户授权凭证/私库访问；只做了本地 mock 与协议边界验证 |
-| 真实 OpenAI 兼容 API 连接与外发同意端到端 | **NOT_RUN / BLOCKED** | 没有提供 API 凭证与授权端点；未调用收费或外部模型 |
-| 系统 Firefox / Safari 真实回归 | **NOT_RUN** | Playwright WebKit 27.2 补充 15/15 通过，但它是 Safari 同引擎内核而非系统 Safari；Playwright Firefox 162.0.1 启动失败（`Could not find profile folder.`）；系统 Safari 27.0.1 未开启远程自动化。不得写成系统 Firefox/Safari 已通过 |
-| 人工屏幕阅读器、真实用户探索性测试与独立人工验收 | **NOT_RUN / 待用户** | 自动断言不能替代人工可访问性与可用性评估；最终合并/发布仍待用户批准 |
+| 真实 GitHub 只读授权端到端（含真实私有仓库） | **NOT_RUN** | 未授权、未联网、未配置凭据；没有用户授权凭证/私库访问；只做了本地 mock 与协议边界验证 |
+| 真实 OpenAI 兼容 API 连接与外发同意端到端 | **NOT_RUN** | 未授权、未联网、未配置凭据；没有提供 API 凭证与授权端点；未调用收费或外部模型 |
+| 系统 Firefox / Safari 真实回归 | **NOT_RUN** | 系统 Safari：需开启系统远程自动化，未改系统设置；Firefox 162.0.1：本机 profile 错误 `Could not find profile folder.`，未安装/修复环境。Playwright WebKit 27.2 补充 15/15 通过，但它是 Safari 同引擎内核而非系统 Safari；不得写成系统 Firefox/Safari 已通过 |
+| 人工屏幕阅读器、真实用户探索性测试与独立人工验收 | **NOT_RUN / PENDING** | 自动断言不能替代人工可访问性与可用性评估；用户裁定明确不是最终人工验收通过 |
+| 独立复核 | **PENDING（待定）** | 尚未指定独立 Reviewer/签署；此前独立代理只读复核仅为整改参考，不写“已复核” |
+| 最终合并 / Pages 发布 / Release / 部署 | **NO-GO** | 用户 pwl1987 2026-12-25 明确不批准；PR #2 保持 Draft（可转 Ready 供评审，但不合并） |
 | 原 R3/R3.1 的其余未覆盖项 | **保留原状态 / PARTIAL 或 NOT_RUN** | 见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) 与 `ADE-V5.4-R3.1-验收矩阵.md` 的诚实对账；不把本轮 70 项冒充原 108 项全部通过 |
 
 ## 6. 复跑命令

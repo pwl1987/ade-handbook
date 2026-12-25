@@ -1,6 +1,6 @@
 # ADE V5.4 R3.1 设计候选
 
-> **2026-12-25 状态更新（先看这里）**：用户已组合审定设计（B 首页/Goal 骨架 + A 排版/字号 + C 步骤状态标签，不采用暗色主题）。阶段 B/C/D 已执行本地实现与实测，当前门禁、未通过项和下一步见 [phase-d/FINAL_DELIVERY.md](phase-d/FINAL_DELIVERY.md)、[phase-d/ACCEPTANCE_MATRIX_UPDATE.md](phase-d/ACCEPTANCE_MATRIX_UPDATE.md)、[phase-b/README.md](phase-b/README.md)、[phase-c/CONTENT_ENHANCEMENT.md](phase-c/CONTENT_ENHANCEMENT.md)。
+> **2026-12-25 状态更新（先看这里）**：用户已组合审定设计（B 首页/Goal 骨架 + A 排版/字号 + C 步骤状态标签，不采用暗色主题）。阶段 B/C/D 已执行本地实现与实测，当前门禁、未通过项和下一步见 [phase-d/FINAL_DELIVERY.md](phase-d/FINAL_DELIVERY.md)、[phase-d/ACCEPTANCE_MATRIX_UPDATE.md](phase-d/ACCEPTANCE_MATRIX_UPDATE.md)、[phase-b/README.md](phase-b/README.md)、[phase-c/CONTENT_ENHANCEMENT.md](phase-c/CONTENT_ENHANCEMENT.md)。2026-12-25 用户 pwl1987 对视觉门作 `ACCEPT_WITH_LIMITS` 受限裁定（仅限已审定基线视觉一致性；不是最终人工验收通过）；系统 Safari/Firefox、真实第三方 `NOT_RUN`；独立复核待定；生产发布 `NO-GO`；PR #2 保持 Draft。
 >
 > **以下为阶段 A 候选包历史说明**：其中“未实施 / 无 PR / 全部 PARTIAL”等结论是阶段 A 时点文字，已被阶段 B/C/D 的当前证据取代；最终合并/发布仍未授权。
 

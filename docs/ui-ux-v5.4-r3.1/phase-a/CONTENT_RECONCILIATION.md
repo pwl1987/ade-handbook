@@ -1,6 +1,8 @@
 # 内容、路由与范围对账（阶段 A）
 
 > **阶段 C 执行后更新（2026-12-25）**：本页是阶段 A 只读快照。阶段 C 已新增 `ui-10`、`ui-11`，并增强 `ui-02`、`ui-04`、`ui-07`；当前 97 解法 / 46 章 / 58 术语。当前对账见 [阶段 C 报告](../phase-c/CONTENT_ENHANCEMENT.md)。下文“95 条 / 阶段 C 尚未执行”等为历史文字。
+>
+> **当前计数与变更来源（2026-12-25）**：`content/solutions.json` = 97 条、`content/chapters.json` = 46 章、`content/glossary.json` = 58 术语；新增 `ui-10`、`ui-11`，原有 95 条解法 ID 与全部章节/术语 ID 保留，无删除或重命名。变更来自阶段 C 内容增强，见 [阶段 C 报告](../phase-c/CONTENT_ENHANCEMENT.md) 与 [`content/solutions.json`](../../../content/solutions.json)。本页下表 95 条为阶段 A 只读快照，不是当前计数。
 
 > 结论：阶段 A **没有修改 `content/`、正式构建脚本或正式生成页面，没有新增/删除解法 ID、章节 ID、术语、频道或路由**。三套候选只读取阶段 A 的只读目录快照；阶段 C 内容增强尚未执行，不将任何新增 ID 声称为已完成。
 

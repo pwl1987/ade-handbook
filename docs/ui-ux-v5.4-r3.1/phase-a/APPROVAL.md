@@ -3,6 +3,7 @@
 > **当前正式状态：DESIGN_APPROVED（用户组合审定，2026-12-25）。**
 > 用户原话（m01393）：“组合：接受 B 的首页与 Goal 骨架 + A 的排版/字号变量 + C 的步骤状态标签；不采用暗色主题。”
 > 这是用户对阶段 A 组合方案的明确审定，授权进入阶段 B/C/D；不等于合并、部署或发布授权。
+> 2026-12-25 后续人工验收门裁定：视觉一致性为 `ACCEPT_WITH_LIMITS`（仅已审定基线视觉一致性，不是最终人工验收通过）；系统 Safari/Firefox、真实第三方 `NOT_RUN`；独立复核待定；生产发布 `NO-GO`。
 
 ## 1. 阶段 A 暂停与解除记录
 
@@ -29,10 +30,10 @@
 | 阶段 A 候选与对比交付 | **已完成（待审定）** | 三套可点击 HTML、可编辑 SVG、桌面/移动截图、对比文档、内容对账、验证报告 |
 | 阶段 A 原型自动验证 | **PASS（仅阶段 A 原型范围）** | `evidence/verification-report.json`：186/186 checks passed，0 failed，6 informational；详见 `evidence/verification-summary.md` |
 | **DESIGN_APPROVED** | **阶段 A 时 PENDING；已于 2026-12-25 由用户组合审定授予** | 用户 m01393 原话见本文件顶部；范围仅限组合设计，不含合并/部署 |
-| **VISUAL_PARITY_PASS（正式产品）** | **阶段 A 时 NOT_RUN；阶段 D 仍 NOT_ACHIEVED（待人工审定）** | 48 对只证明同一组合参考实现重复捕获一致，不能证明对已审定组合的独立视觉 parity；范围限制见 [阶段 D](../phase-d/README.md) |
+| **VISUAL_PARITY_PASS（正式产品）** | **阶段 A 时 NOT_RUN；2026-12-25 用户受限裁定 `ACCEPT_WITH_LIMITS`（仅已审定基线视觉一致性）** | 48 对为已审定组合参考基线 vs 当前正式构建的对比（baseline/actual `indexSha256` 不同，非同一构建）；不是最终人工验收通过，不覆盖系统 Safari、Firefox、真实第三方；见 [阶段 D](../phase-d/README.md) |
 | **FUNCTIONAL_PASS（正式产品）** | **阶段 A 时 NOT_RUN；阶段 D 本地范围 70/70** | 真实第三方授权、私库、真实模型、第二引擎与人工测试仍 NOT_RUN/BLOCKED；见 [验收矩阵更新](../phase-d/ACCEPTANCE_MATRIX_UPDATE.md) |
 | 工程候选 SHA 的 CI | **阶段 A 时无候选；现见最终交付** | 候选提交 SHA 与 GitHub Actions 记录见 [最终交付](../phase-d/FINAL_DELIVERY.md) |
-| 独立复核 | **阶段 A 时 NOT_RUN；阶段 D 见最终交付** | 独立代理只读复核不等同人工验收 |
+| 独立复核 | **阶段 A 时 NOT_RUN；当前正式独立复核 PENDING（待定）** | 此前独立代理只读复核仅作整改参考，不代签；见 [最终交付](../phase-d/FINAL_DELIVERY.md) |
 | 阶段 B 正式工程实现 | **已实现** | 见 [阶段 B](../phase-b/README.md) |
 | 阶段 C 内容增强 | **已执行（97 解法/46 章/58 术语）** | 见 [阶段 C](../phase-c/CONTENT_ENHANCEMENT.md) |
 | 阶段 D 正式构建视觉回归与完整用户旅程 | **本地实测完成（范围见报告）** | 见 [阶段 D](../phase-d/README.md) 与 [验收矩阵更新](../phase-d/ACCEPTANCE_MATRIX_UPDATE.md) |
