@@ -10,7 +10,7 @@
 | **VISUAL_PARITY_PASS** | **NOT_ACHIEVED / 待人工审定** | 阶段 A 没有独立组合原型；当前 48 对（6 视口 × 8 状态）0 差异比较的是同一 `index.html` 的两次捕获，只能证明回归稳定性，不能证明对已审定组合的独立视觉一致性。详见 [`phase-d/README.md`](../phase-d/README.md) §2 |
 | 同构建重复捕获一致性（补充证据，非原门） | **PASS（48/48 字节一致）** | [`phase-d/evidence/visual-parity-report.json`](../phase-d/evidence/visual-parity-report.json)；不把此结果当作设计 parity 或人工签字 |
 | **FUNCTIONAL_PASS（本地自动化）** | **PASS（本地范围）** | [`phase-d/evidence/functional-report.json`](../phase-d/evidence/functional-report.json)：70/70；23 路由 × 6 视口；0 运行时错误；连接相关为本地 mock。真实第三方授权、私库、真实模型、第二引擎与人工测试为 NOT_RUN/BLOCKED（见 §4） |
-| **工程候选 SHA 的 CI** | **PASS** | 候选 `cd87685fe5680b864ac1320081995669dada8046` 的 GitHub Actions run `51704001067`（`Site & Single-Source Check`，job `verify`）成功；本地 `node scripts/verify.mjs` 7 门通过；详见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) |
+| **工程候选 SHA 的 CI** | **PASS** | 最终工程候选 `78200d90ebc49d9678653621f4c737d88d60de35` 的 GitHub Actions run `51706391269`（`Site & Single-Source Check`，job `verify`）成功；本地 `node scripts/verify.mjs` 7 门通过；详见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) |
 | **独立复核** | **PASS_WITH_LIMITS（独立代理只读复核）** | 发现视觉门口径、过期阶段 A 快照与缺失最终交付等问题；已按复核意见修正，见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md)。不等同人工验收；最终合并/发布仍待用户批准 |
 | **用户最终批准合并/发布** | **PENDING** | 未强推、未合并 main、未部署 Pages、未创建 Release |
 
