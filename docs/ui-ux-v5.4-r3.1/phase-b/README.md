@@ -1,6 +1,6 @@
 # ADE V5.4 R3.1 · 阶段 B：正式工程实现
 
-> **状态：已实现，等待候选 SHA 的 CI 与独立复核（2026-12-25）。**
+> **状态：已实现；候选提交 `cd87685fe5680b864ac1320081995669dada8046` 的 GitHub Actions CI 已成功；独立代理复核为 PASS_WITH_LIMITS，视觉门口径已按复核意见降级为 NOT_ACHIEVED（2026-12-25）。**
 > 设计授权：用户 m01393 明确接受「B 的首页与 Goal 骨架 + A 的排版/字号变量 + C 的步骤状态标签；不采用暗色主题」。没有采用暗色主题，没有进入合并、Pages 部署或 Release。
 
 ## 1. 实现边界与单真源
@@ -44,6 +44,8 @@
 
 ```bash
 node scripts/build.mjs
+# 先在仓库根另开终端运行本地 HTTP 服务（测试脚本默认访问 127.0.0.1:4174）：
+python3 -m http.server 4174 --bind 127.0.0.1
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-formal.mjs
 ```
 

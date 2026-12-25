@@ -29,7 +29,7 @@
 | 阶段 A 候选与对比交付 | **已完成（待审定）** | 三套可点击 HTML、可编辑 SVG、桌面/移动截图、对比文档、内容对账、验证报告 |
 | 阶段 A 原型自动验证 | **PASS（仅阶段 A 原型范围）** | `evidence/verification-report.json`：186/186 checks passed，0 failed，6 informational；详见 `evidence/verification-summary.md` |
 | **DESIGN_APPROVED** | **阶段 A 时 PENDING；已于 2026-12-25 由用户组合审定授予** | 用户 m01393 原话见本文件顶部；范围仅限组合设计，不含合并/部署 |
-| **VISUAL_PARITY_PASS（正式产品）** | **阶段 A 时 NOT_RUN；阶段 D 已实测（见最终交付）** | 48 对冻结组合参考基线 vs 实际、0 差异像素；范围限制与阈值见 [阶段 D](../phase-d/README.md) |
+| **VISUAL_PARITY_PASS（正式产品）** | **阶段 A 时 NOT_RUN；阶段 D 仍 NOT_ACHIEVED（待人工审定）** | 48 对只证明同一组合参考实现重复捕获一致，不能证明对已审定组合的独立视觉 parity；范围限制见 [阶段 D](../phase-d/README.md) |
 | **FUNCTIONAL_PASS（正式产品）** | **阶段 A 时 NOT_RUN；阶段 D 本地范围 70/70** | 真实第三方授权、私库、真实模型、第二引擎与人工测试仍 NOT_RUN/BLOCKED；见 [验收矩阵更新](../phase-d/ACCEPTANCE_MATRIX_UPDATE.md) |
 | 工程候选 SHA 的 CI | **阶段 A 时无候选；现见最终交付** | 候选提交 SHA 与 GitHub Actions 记录见 [最终交付](../phase-d/FINAL_DELIVERY.md) |
 | 独立复核 | **阶段 A 时 NOT_RUN；阶段 D 见最终交付** | 独立代理只读复核不等同人工验收 |

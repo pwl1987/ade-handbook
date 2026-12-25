@@ -1,5 +1,5 @@
 # ADE V5.4 R3.1｜完整实施合同（R3 全文继承＋R3.1 增量）
-> **执行状态更新（2026-12-25）**：用户已明确组合审定设计并授权阶段 B/C/D。正式实现、内容增强、真实构建测试与本地门禁见 [阶段 B](../phase-b/README.md)、[阶段 C](../phase-c/CONTENT_ENHANCEMENT.md)、[阶段 D](../phase-d/README.md)；逐项诚实对账见 [验收矩阵更新](../phase-d/ACCEPTANCE_MATRIX_UPDATE.md)，最终候选/CI/独立复核/未通过项见 [最终交付](../phase-d/FINAL_DELIVERY.md)。**下方 2026-12-24 合同正文及“待审定/未授权/全部 NOT_RUN”是历史基线文字，原始要求与全部有效验收条款保留。** 合并 main、Pages 部署、Release 与最终发布仍未授权，仍待用户正式批准。
+> **执行状态更新（2026-12-25）**：用户已明确组合审定设计并授权阶段 B/C/D。正式实现、内容增强、真实构建测试与本地门禁见 [阶段 B](phase-b/README.md)、[阶段 C](phase-c/CONTENT_ENHANCEMENT.md)、[阶段 D](phase-d/README.md)；逐项诚实对账见 [验收矩阵更新](phase-d/ACCEPTANCE_MATRIX_UPDATE.md)，最终候选/CI/独立复核/未通过项见 [最终交付](phase-d/FINAL_DELIVERY.md)。**下方 2026-12-24 合同正文及“待审定/未授权/全部 NOT_RUN”是历史基线文字，原始要求与全部有效验收条款保留。** 合并 main、Pages 部署、Release 与最终发布仍未授权，仍待用户正式批准。
 
 2026-12-24 · DESIGN_CANDIDATE / 待审定，不授予实施权限。
 ## 增量裁决

@@ -7,10 +7,11 @@
 | 交付门 | 当前结论 | 证据 / 边界 |
 |---|---|---|
 | **DESIGN_APPROVED** | **PASS（人工）** | 用户 m01393：“组合：接受 B 的首页与 Goal 骨架 + A 的排版/字号变量 + C 的步骤状态标签；不采用暗色主题。”见 [`phase-a/APPROVAL.md`](../phase-a/APPROVAL.md) |
-| **VISUAL_PARITY_PASS** | **PASS（范围：已审定组合的冻结参考基线）** | 48 对（6 视口 × 8 状态）0 差异像素；[`phase-d/evidence/visual-parity-report.json`](../phase-d/evidence/visual-parity-report.json)。阶段 A 没有单一组合原型，基线为阶段 B 正式实现冻结的组合参考基线，详见 [`phase-d/README.md`](../phase-d/README.md) §2；不冒充对原始 B 单方案 HTML 的像素比较 |
+| **VISUAL_PARITY_PASS** | **NOT_ACHIEVED / 待人工审定** | 阶段 A 没有独立组合原型；当前 48 对（6 视口 × 8 状态）0 差异比较的是同一 `index.html` 的两次捕获，只能证明回归稳定性，不能证明对已审定组合的独立视觉一致性。详见 [`phase-d/README.md`](../phase-d/README.md) §2 |
+| 同构建重复捕获一致性（补充证据，非原门） | **PASS（48/48 字节一致）** | [`phase-d/evidence/visual-parity-report.json`](../phase-d/evidence/visual-parity-report.json)；不把此结果当作设计 parity 或人工签字 |
 | **FUNCTIONAL_PASS（本地自动化）** | **PASS（本地范围）** | [`phase-d/evidence/functional-report.json`](../phase-d/evidence/functional-report.json)：70/70；23 路由 × 6 视口；0 运行时错误；连接相关为本地 mock。真实第三方授权、私库、真实模型、第二引擎与人工测试为 NOT_RUN/BLOCKED（见 §4） |
-| **工程候选 SHA 的 CI** | 以提交后 PR 检查为准 | 本地 `node scripts/verify.mjs`：`ALL 7 VERIFICATION GATES PASSED | v5.3.0 | ... | Solutions: 97 | Glossary: 58 | SearchIndex: 220`；候选提交 SHA 与 GitHub Actions 结果见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) |
-| **独立复核** | 见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) | 独立代理只读复核，不等同人工验收；最终合并/发布仍待用户批准 |
+| **工程候选 SHA 的 CI** | **PASS** | 候选 `cd87685fe5680b864ac1320081995669dada8046` 的 GitHub Actions run `51704001067`（`Site & Single-Source Check`，job `verify`）成功；本地 `node scripts/verify.mjs` 7 门通过；详见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) |
+| **独立复核** | **PASS_WITH_LIMITS（独立代理只读复核）** | 发现视觉门口径、过期阶段 A 快照与缺失最终交付等问题；已按复核意见修正，见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md)。不等同人工验收；最终合并/发布仍待用户批准 |
 | **用户最终批准合并/发布** | **PENDING** | 未强推、未合并 main、未部署 Pages、未创建 Release |
 
 ## 2. 新增 18 项逐条对账（当前诚实状态）
@@ -46,6 +47,7 @@
 
 | 项 | 状态 | 说明 |
 |---|---|---|
+| 对照已审定组合的独立视觉一致性（`VISUAL_PARITY_PASS`） | **NOT_ACHIEVED / 待人工审定** | 无独立组合原型；48/48 零差异只是同构建两次捕获的回归稳定性，不是设计 parity |
 | 真实 GitHub 只读授权、真实私库端到端 | **NOT_RUN / BLOCKED** | 无授权凭证与私库访问；只用本地 mock 验证协议边界 |
 | 真实 OpenAI 兼容 API 与真实外发同意 | **NOT_RUN / BLOCKED** | 无凭证/授权端点；未调用真实模型或外部服务 |
 | 第二浏览器引擎 Firefox/Safari | **NOT_RUN** | 仅 Chrome 159 headless；不得写成跨引擎通过 |

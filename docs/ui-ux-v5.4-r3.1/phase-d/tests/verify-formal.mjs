@@ -372,11 +372,10 @@ try {
       assert(payload && payload.filename === filename, 'payload=' + JSON.stringify(payload && payload.filename));
       let fileSeen = false;
       for (let i = 0; i < 30; i++) { if (fs.existsSync(path.join(DOWNLOADS, filename))) { fileSeen = true; break; } await sleep(100); }
-      if (fileSeen) {
-        const disk = fs.readFileSync(path.join(DOWNLOADS, filename), 'utf8');
-        assert(disk === payload.content, 'disk content differs for ' + filename);
-        fs.copyFileSync(path.join(DOWNLOADS, filename), path.join(EVIDENCE_DOWNLOADS, filename));
-      }
+      assert(fileSeen, 'real download file was not written to disk: ' + filename);
+      const disk = fs.readFileSync(path.join(DOWNLOADS, filename), 'utf8');
+      assert(disk === payload.content, 'disk content differs for ' + filename);
+      fs.copyFileSync(path.join(DOWNLOADS, filename), path.join(EVIDENCE_DOWNLOADS, filename));
       if (filename.endsWith('.json')) { const g = JSON.parse(payload.content); const v = goalValid(g); assert(v.schema.ok && v.contract.ok, 'exported JSON invalid'); assert(payload.content === jsonBefore, 'exported JSON differs from preview'); }
       else { assert(payload.content.includes('## ') && payload.content.includes('DRAFT'), 'markdown missing headings/DRAFT'); }
     }

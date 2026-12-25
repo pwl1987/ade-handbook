@@ -1,6 +1,6 @@
 # ADE V5.4 R3.1 · 阶段 D：视觉一致性与真实产品测试
 
-> **状态：本地正式构建实测完成（2026-12-25）。** `functional-report.json` 70/70 PASS；冻结基线 vs 实际 48/48 对、0 差异像素。真实第三方授权、第二浏览器引擎与人工独立验收的边界见文末。
+> **状态：本地正式构建与自动化实测完成（2026-12-25）；对照已审定组合的独立视觉一致性门未达成。** `functional-report.json` 70/70 PASS；`visual-parity-report.json` 的 48/48 对、0 差异像素只证明冻结的组合参考实现与同构建复拍一致，**不能据此宣称 `VISUAL_PARITY_PASS`**。真实第三方授权、第二浏览器引擎与人工独立验收的边界见文末。
 
 ## 1. 环境与入口
 
@@ -16,19 +16,20 @@
 
 - `visual/baseline/manifest.json` 记录 `baselineProvenance` 原文：阶段 A 没有单一组合原型；正式实现冻结为组合参考基线；原始 B 原型保留作设计来源对照，不替代用户最终人工验收。
 - 基线 `indexSha256 = 5d6237678134548bf05d0a0f95875bfd57e3e3addf89e0411718cfb032cff383`，与当前 `index.html` 一致。
-- 因而本报告的 PASS 是**正式产品对已审定组合参考基线的像素回归**，不是把阶段 A 的 B 单方案 HTML 当作像素模板。若要求对原始单方案 HTML 做逐像素比较，本轮没有把该范围计入 PASS；原始 B 原型仅作设计来源。
+- 因而本报告的 48/48 是**同一构建重复捕获的回归稳定性证据**，不是把阶段 A 的 B 单方案 HTML 当作像素模板，也不是“正式产品 vs 独立组合原型”的设计一致性验收。阶段 A 没有独立组合原型，所以 `VISUAL_PARITY_PASS` 保留 **NOT_ACHIEVED / 待人工审定**；原始 B 原型仅作设计来源。
 
 ## 3. 视觉回归结果
 
 | 项目 | 结果 | 证据 |
 |---|---|---|
-| 冻结基线 vs 实际，48 对 | **48/48 PASS，0 changed pixels** | [evidence/visual-parity-report.json](evidence/visual-parity-report.json) |
+| **同构建重复捕获一致性（回归稳定性，不是原设计门）** | **48/48 字节一致，0 changed pixels** | [evidence/visual-parity-report.json](evidence/visual-parity-report.json) |
+| **对照已审定组合的独立视觉一致性（`VISUAL_PARITY_PASS`）** | **NOT_ACHIEVED / 待人工审定** | 无独立组合原型；当前基线来自同一 `index.html`；48/48 只证明可重复性，不能证明设计 parity |
 | 阈值 | 每像素任一通道差 `>2/255` 计变化；变化像素比例 `≤0.0001`（0.01%）；全图平均绝对通道差 `≤0.02` | 报告 `thresholds` 与 `justification`；同 Chrome/视口/DSF=1/固定字体/主题/数据/状态 |
 | 基线、实际截图 | 各 48 张，`visual/baseline/` 与 `visual/actual/` | `manifest.json` 的 build/index SHA、状态与逐张 metrics |
 | 旧缺陷基线 vs 实际（修复前） | 24/48 失败；全部 24 个移动视口对（320/360/390 × 8 状态）受影响；最大变化比例 0.6568、最大平均差 42.05 | [evidence/visual-diff-before-overflow-fix.json](evidence/visual-diff-before-overflow-fix.json)、`visual/diff-v1-before-overflow-fix/` |
 | 缺陷修复与复测 | 旧工具页长 URL 在移动端造成横向溢出；在 `scripts/r31/design.css` 为 legacy 文本补 `overflow-wrap:anywhere`，重建后 6 个视口无横向溢出；原缺陷基线保留，随后冻结修复后的组合参考基线并重拍 | `verify-formal.mjs` 的视口/溢出检查；`visual/baseline-v1-before-mobile-overflow-fix/` 与 `visual/baseline/` |
 
-差异图在 `visual/diff/`（48 对零差异时无差异像素，报告 `diffImage` 为 null）；旧缺陷的差异图在 `visual/diff-v1-before-overflow-fix/`。没有为了消除失败修改基线；先修复真实产品，再保留旧基线与旧差异报告，并重新建立修复后参考基线。
+零差异时不生成 diff 图（报告 `diffImage` 为 null）；旧缺陷的 24 张差异图在 `visual/diff-v1-before-overflow-fix/`。没有为了消除失败修改旧基线；先修复真实产品，再保留旧基线与旧差异报告，并重新建立修复后参考基线。
 
 ## 4. 真实产品功能与旅程结果
 
@@ -50,8 +51,13 @@
 ## 6. 复跑命令
 
 ```bash
-# 在仓库根，先构建再运行
+# 在仓库根，先构建并启动本地 HTTP 服务（另一个终端，或后台）
 node scripts/build.mjs
+python3 -m http.server 4174 --bind 127.0.0.1 &
+SERVER_PID=$!
+trap 'kill "$SERVER_PID"' EXIT
+
+# 正式功能测试（脚本自身启动临时 mock API 与 Chrome）
 node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-formal.mjs
 
 # 视觉基线/实际截图（需本机 Chrome，脚本启动本地 HTTP 与 CDP）
