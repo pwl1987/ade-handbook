@@ -1,0 +1,8 @@
+{
+  "designCandidate": "V5.4 R3.1",
+  "contentVersion": "5.3.0",
+  "referenceSHA": "fefdd64deb64e4159ce8f46987962ac32c62dd69",
+  "contractFile": "docs/ui-ux-v5.4-r3.1/R3.1-data-contract.schema.json",
+  "authority": "design-candidate",
+  "note": "生产 content 未修改；设计候选身份独立记录"
+}

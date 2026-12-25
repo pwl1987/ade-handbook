@@ -1,0 +1,2008 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "practice-governance-r31",
+  "description": "R3.1 增量实践治理登记：stable ID、来源/版本、审核状态、许可、映射与生命周期策略。原始 content/ 四 JSON 仍是内容唯一真源；本文件只存引用和新增 15 项思维规则的原创定义，不复制原章节、解法、术语或外部来源正文。",
+  "provenance": {
+    "contract": "docs/ui-ux-v5.4-r3.1/ADE-V5.4-R3.1-增量Goal合同.md#R31-06",
+    "design": "docs/ui-ux-v5.4-r3.1/设计规范.md §6 推荐和思维工具；§7 数据、权限、来源",
+    "baselineReview": "content/meta.json lastReviewed=2026-12-24",
+    "authoredAt": "2026-12-25",
+    "status": "CANDIDATE_IMPLEMENTATION_NOT_RELEASE_READY",
+    "limitation": "不声称已联网核验许可或来源内容，不实施采集、定时任务、GitHub Issue 或生产发布；verified 是此治理基线的初始审核状态，不是独立法律意见或用户验收。"
+  },
+  "identityPolicy": {
+    "guidance": "沿用原 content id（解法业务 ID），数组位置不构成身份；不重排、不改号。",
+    "workflow": "沿用原 content id（解法业务 ID），阶段位置不构成身份；不重排、不改号。",
+    "source": "原 researchSources 无 ID；治理层以 src-sha256(canonicalUrl) 前12位派生稳定身份。第5、10行同URL共用一个身份，18行登记与全部标题/目录位置均保留。",
+    "tool": "原 toolkit 以显示名作对象键且无编号；治理层以 tool-sha256(url) 前12位派生身份，不改原名称或顺序。URL 暂视为准规范地址，未来变更须显式迁移。",
+    "topic": "原 engineeringAtlas.topics 无 ID；治理层以 topic-sha256(精确标题) 前12位派生身份，不用数组序号。未来改名必须先登记别名或迁移。"
+  },
+  "policy": {
+    "asOfDate": "2026-12-25",
+    "reviewStates": [
+      "candidate",
+      "verified",
+      "rejected",
+      "retired"
+    ],
+    "sourceAvailabilityStates": [
+      "active",
+      "stale",
+      "unreachable",
+      "retired"
+    ],
+    "effectiveFreshnessStates": [
+      "fresh",
+      "stale",
+      "expired",
+      "unreachable",
+      "retired"
+    ],
+    "licenseStatuses": [
+      "verified",
+      "declared",
+      "unverified",
+      "denied"
+    ],
+    "ttlPolicy": {
+      "rule": "source.lastCheckedAt + source.ttlDays；asOfDate 超过到期日即为 expired，过期不删除历史。",
+      "daysByRisk": {
+        "low": 365,
+        "medium": 180,
+        "high": 90
+      },
+      "baselineRounding": "本基线为稳妥起见，所有来源显式保存 ttlDays，不按内容重要性自动缩短或延长。"
+    },
+    "recommendationRule": "仅 verified、所有引用来源 fresh、许可为 verified/declared、未被替代或撤回的实践可进入默认推荐。candidate、stale、expired、unreachable、retired、rejected、unverified/denied 许可均排除但不删记录。",
+    "licenseSeparation": "审核状态与许可状态独立更新；verified 不代表许可已确认，declared 也不自动把内容升为 verified。",
+    "freshnessSeparation": "来源可用性/时效与审核状态独立；停用或过期不会修改已签合同、核心规则或历史内容。",
+    "lifecycle": [
+      "candidate",
+      "verified",
+      "published-by-existing-baseline",
+      "retired/rejected",
+      "rollback-to-snapshot"
+    ],
+    "replacementRule": "替代必须先验证目标存在且不成环；被替代记录保留稳定 ID 和历史，不把替代当作物理删除。",
+    "ai": {
+      "required": false,
+      "role": "规则引擎决定可选行动与排除原因；AI 仅可建议表达、补充问题或候选方法，不能代签、改源数据或覆盖过期/许可状态。"
+    },
+    "defaultRecommendationLimit": 3,
+    "originalKnowledge": {
+      "rule": "原始四 JSON 只读；章节、解法、术语、工具、来源、场景、指南、工作流、主题、原则、Playbook 与宿主 ID 继续可寻址；不删、不改名、不重排作为主键。",
+      "inventoryCountExpected": 364,
+      "sourceRowsExpected": 18,
+      "missingIdPolicy": "校验失败并阻止构建；不得静默跳过。"
+    }
+  },
+  "sources": [
+    {
+      "id": "src-097ed41d64fc",
+      "origin": "external-baseline",
+      "sourceType": "x-account",
+      "author": "@poteto",
+      "titles": [
+        "@poteto 原始公开分享索引"
+      ],
+      "catalogIndices": [
+        1
+      ],
+      "canonicalUrl": "https://x.com/poteto",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-b57692b69684",
+      "origin": "external-baseline",
+      "sourceType": "github-repository",
+      "author": "cursor/plugins / pstack",
+      "titles": [
+        "pstack 官方仓库 README / 指南"
+      ],
+      "catalogIndices": [
+        2
+      ],
+      "canonicalUrl": "https://github.com/cursor/plugins/tree/main/pstack",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 180,
+      "license": {
+        "status": "declared",
+        "spdx": "MIT",
+        "attribution": "cursor/plugins pstack（Lauren Tan / @poteto）",
+        "evidence": "ATTRIBUTIONS.md 第 8 条",
+        "reuse": "reference-and-attribute-only",
+        "note": "本仓既有署名记录声明上游 MIT；本轮未联网复核，不是已实时核验的许可意见。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-38315d0c3adf",
+      "origin": "external-baseline",
+      "sourceType": "video-interview",
+      "author": "Matt Pocock × Lauren Tan",
+      "titles": [
+        "Matt Pocock × Lauren Tan 公开访谈"
+      ],
+      "catalogIndices": [
+        3
+      ],
+      "canonicalUrl": "https://www.youtube.com/watch?v=MN9dGgmLyso",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-4169d3b07994",
+      "origin": "external-baseline",
+      "sourceType": "video-interview",
+      "author": "Syntax / @poteto",
+      "titles": [
+        "Syntax：Poteto 的代码质量访谈（2026-12-16）"
+      ],
+      "catalogIndices": [
+        4
+      ],
+      "canonicalUrl": "https://www.youtube.com/watch?v=oUxt3qG3QvE",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-4fd21d23a566",
+      "origin": "external-baseline",
+      "sourceType": "interview-index",
+      "author": "poteto.fyi（第三方索引）",
+      "titles": [
+        "访谈、播客与演讲合集（第三方）",
+        "Poteto 访谈清单"
+      ],
+      "catalogIndices": [
+        5,
+        10
+      ],
+      "canonicalUrl": "https://poteto.fyi/en/interviews/",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-8efe4f1949db",
+      "origin": "external-baseline",
+      "sourceType": "x-post",
+      "author": "@shing19_eth",
+      "titles": [
+        "Shing 的 X 长文及原帖（2026-12-12）"
+      ],
+      "catalogIndices": [
+        6
+      ],
+      "canonicalUrl": "https://x.com/shing19_eth/status/2131631652044677537",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-a83332d323b5",
+      "origin": "external-baseline",
+      "sourceType": "github-repository",
+      "author": "bmad-code-org / BMAD-METHOD",
+      "titles": [
+        "BMAD 官方 Plan"
+      ],
+      "catalogIndices": [
+        7
+      ],
+      "canonicalUrl": "https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/plan/plan-the-work.md",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-5d390325ca60",
+      "origin": "external-baseline",
+      "sourceType": "official-documentation",
+      "author": "GitHub Spec Kit",
+      "titles": [
+        "GitHub Spec Kit 官方文档"
+      ],
+      "catalogIndices": [
+        8
+      ],
+      "canonicalUrl": "https://github.github.com/spec-kit/",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-c0bf2f7fc7d9",
+      "origin": "external-baseline",
+      "sourceType": "x-article",
+      "author": "@shing19_eth",
+      "titles": [
+        "Shing 长文"
+      ],
+      "catalogIndices": [
+        9
+      ],
+      "canonicalUrl": "https://x.com/i/article/2131451774473318400",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-6d71a1ad903c",
+      "origin": "external-baseline",
+      "sourceType": "x-post",
+      "author": "@poteto",
+      "titles": [
+        "@poteto X 原帖 2126754224843473374"
+      ],
+      "catalogIndices": [
+        11
+      ],
+      "canonicalUrl": "https://x.com/poteto/status/2126754224843473374",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-cffb93b9b080",
+      "origin": "external-baseline",
+      "sourceType": "x-post",
+      "author": "@poteto",
+      "titles": [
+        "@poteto X 原帖 2127183911050690606"
+      ],
+      "catalogIndices": [
+        12
+      ],
+      "canonicalUrl": "https://x.com/poteto/status/2127183911050690606",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-b9f39c2ac2af",
+      "origin": "external-baseline",
+      "sourceType": "x-post",
+      "author": "@poteto",
+      "titles": [
+        "@poteto X 原帖 2128224903812006072"
+      ],
+      "catalogIndices": [
+        13
+      ],
+      "canonicalUrl": "https://x.com/poteto/status/2128224903812006072",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-ae23f78ab657",
+      "origin": "external-baseline",
+      "sourceType": "x-post",
+      "author": "@poteto",
+      "titles": [
+        "@poteto X 原帖 2129499522242146793"
+      ],
+      "catalogIndices": [
+        14
+      ],
+      "canonicalUrl": "https://x.com/poteto/status/2129499522242146793",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-d5ed2dcc97a9",
+      "origin": "external-baseline",
+      "sourceType": "x-post",
+      "author": "@poteto",
+      "titles": [
+        "@poteto X 原帖 2082874054483255805"
+      ],
+      "catalogIndices": [
+        15
+      ],
+      "canonicalUrl": "https://x.com/poteto/status/2082874054483255805",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-b67ad20feb1e",
+      "origin": "external-baseline",
+      "sourceType": "x-post",
+      "author": "@poteto",
+      "titles": [
+        "@poteto X 原帖 2119521036660314339"
+      ],
+      "catalogIndices": [
+        16
+      ],
+      "canonicalUrl": "https://x.com/poteto/status/2119521036660314339",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-a28b386e11f1",
+      "origin": "external-baseline",
+      "sourceType": "user-supplied-handbook",
+      "author": "pwl1987 / ade-handbook",
+      "titles": [
+        "新增综合研究手册（原始材料，固定提交）"
+      ],
+      "catalogIndices": [
+        17
+      ],
+      "canonicalUrl": "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 365,
+      "license": {
+        "status": "declared",
+        "spdx": null,
+        "attribution": "ADE Handbook 作者 pwl1987",
+        "evidence": "ATTRIBUTIONS.md 第 9 条",
+        "reuse": "attribution-with-third-party-carveout",
+        "note": "ADE 新增文字按 CC BY 4.0；第三方原始内容保留原权利，不重新授权。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "src-2abf771d5b53",
+      "origin": "external-baseline",
+      "sourceType": "official-documentation",
+      "author": "cursor/plugins pstack / poteto-mode",
+      "titles": [
+        "pstack poteto-mode 官方路由器"
+      ],
+      "catalogIndices": [
+        18
+      ],
+      "canonicalUrl": "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode/SKILL.md",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": "2026-12-24",
+      "checkBasis": "沿用 content/meta.json 基线 lastReviewed；本轮未重新访问该 URL，不能把登记时间当作新核验。",
+      "ttlDays": 180,
+      "license": {
+        "status": "declared",
+        "spdx": "MIT",
+        "attribution": "cursor/plugins pstack（Lauren Tan / @poteto）",
+        "evidence": "ATTRIBUTIONS.md 第 8 条",
+        "reuse": "reference-and-attribute-only",
+        "note": "本仓既有署名记录声明上游 MIT；本轮未联网复核，不是已实时核验的许可意见。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "既有公开基线登记，不是本轮独立事实或法律复核。"
+    },
+    {
+      "id": "ade-r31-design",
+      "origin": "ade-original",
+      "sourceType": "internal-design-baseline",
+      "author": "ADE Handbook / pwl1987",
+      "titles": [
+        "ADE V5.4 R3.1 设计规范与增量 Goal 合同"
+      ],
+      "catalogIndices": [],
+      "canonicalUrl": "repo://docs/ui-ux-v5.4-r3.1/设计规范.md#r31",
+      "publishedAt": "2026-12-24",
+      "firstRecordedAt": "2026-12-25",
+      "lastCheckedAt": "2026-12-25",
+      "checkBasis": "本次 R31-06 对照本地设计规范与合同整理；不是独立复核。",
+      "ttlDays": 180,
+      "license": {
+        "status": "verified",
+        "spdx": "CC-BY-4.0",
+        "attribution": "ADE Handbook 作者 pwl1987",
+        "evidence": "ATTRIBUTIONS.md：手册文字与结构化知识内容采用 CC BY 4.0",
+        "reuse": "attribution-required",
+        "note": "本仓原创规则文字；不包含第三方原文复制。"
+      },
+      "reviewStatus": "verified",
+      "reviewBasis": "规则文字基于本仓 R3.1 设计规范重新组织；本次实现阶段基线，标记 verified 仅表示可进入基线推荐集合。"
+    }
+  ],
+  "researchSourceRefs": [
+    {
+      "index": 1,
+      "id": "src-097ed41d64fc"
+    },
+    {
+      "index": 2,
+      "id": "src-b57692b69684"
+    },
+    {
+      "index": 3,
+      "id": "src-38315d0c3adf"
+    },
+    {
+      "index": 4,
+      "id": "src-4169d3b07994"
+    },
+    {
+      "index": 5,
+      "id": "src-4fd21d23a566"
+    },
+    {
+      "index": 6,
+      "id": "src-8efe4f1949db"
+    },
+    {
+      "index": 7,
+      "id": "src-a83332d323b5"
+    },
+    {
+      "index": 8,
+      "id": "src-5d390325ca60"
+    },
+    {
+      "index": 9,
+      "id": "src-c0bf2f7fc7d9"
+    },
+    {
+      "index": 10,
+      "id": "src-4fd21d23a566"
+    },
+    {
+      "index": 11,
+      "id": "src-6d71a1ad903c"
+    },
+    {
+      "index": 12,
+      "id": "src-cffb93b9b080"
+    },
+    {
+      "index": 13,
+      "id": "src-b9f39c2ac2af"
+    },
+    {
+      "index": 14,
+      "id": "src-ae23f78ab657"
+    },
+    {
+      "index": 15,
+      "id": "src-d5ed2dcc97a9"
+    },
+    {
+      "index": 16,
+      "id": "src-b67ad20feb1e"
+    },
+    {
+      "index": 17,
+      "id": "src-a28b386e11f1"
+    },
+    {
+      "index": 18,
+      "id": "src-2abf771d5b53"
+    }
+  ],
+  "sourceCandidates": [
+    {
+      "id": "candidate-fxtwitter-v2-docs",
+      "origin": "external-candidate",
+      "sourceType": "api-documentation",
+      "author": "FxTwitter",
+      "canonicalUrl": "https://docs.fxembed.com/api/twitter/",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": null,
+      "ttlDays": 90,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "candidate",
+      "reviewBasis": "验收矩阵记录端点文档存在；真实 FxTwitter JSON、CORS、分页、许可与稳定性未在本轮验证，永不进入默认推荐。"
+    },
+    {
+      "id": "candidate-poteto-new-posts",
+      "origin": "external-candidate",
+      "sourceType": "x-account-watch",
+      "author": "@poteto",
+      "canonicalUrl": "https://x.com/poteto",
+      "publishedAt": null,
+      "firstRecordedAt": "2026-12-24",
+      "lastCheckedAt": null,
+      "ttlDays": 90,
+      "license": {
+        "status": "unverified",
+        "spdx": null,
+        "attribution": null,
+        "evidence": null,
+        "reuse": "link-only",
+        "note": "现有基线未给出可判定的许可；仅保留链接与既有登记，不据此新增衍生推荐。"
+      },
+      "reviewStatus": "candidate",
+      "reviewBasis": "@poteto 作为后续公开来源观察候选保留；与基线索引同一 URL，不重复创建已审核来源身份。"
+    }
+  ],
+  "thinkingMethodReview": {
+    "status": "verified",
+    "reviewedAt": "2026-12-25",
+    "reviewedBy": "r31-06-author-baseline",
+    "evidenceRefs": [
+      "docs/ui-ux-v5.4-r3.1/设计规范.md#6",
+      "docs/ui-ux-v5.4-r3.1/ADE-V5.4-R3.1-增量Goal合同.md#R31-06"
+    ],
+    "note": "本次原创补充的 15 项确定性规则基线；仅作者自检，不是独立复核或真实用户实测。"
+  },
+  "thinkingMethods": [
+    {
+      "id": "method-first-principles",
+      "order": 1,
+      "ruleId": "R31-TM-01",
+      "name": "第一性原理",
+      "summary": "从最终目标和不可省略的约束重新推导，不把既有方案或习惯当作前提。",
+      "useWhen": [
+        "目标、边界或关键前提没有说清",
+        "团队在比较方案，却无法说明各自要满足的必要条件"
+      ],
+      "avoidWhen": [
+        "目标、约束和验收已经明确，只需按既定方案执行",
+        "纯事实查询或没有设计取舍的机械操作"
+      ],
+      "operation": [
+        "写清最终目标、使用者和不可省略的约束",
+        "列出既有方案默认的前提，逐条区分事实、假设和历史妥协",
+        "从必要条件重新推导候选路径并比较反例",
+        "用一个最小实验验证最关键的未知前提"
+      ],
+      "output": [
+        "目标与必要条件清单",
+        "被质疑的隐含假设",
+        "候选方案及适用条件",
+        "可验证的下一步"
+      ],
+      "counterexample": "团队多年沿用某个数据库，只因“一直如此”；未核对它的写入瓶颈与新目标冲突，就把历史选择当作不可变约束。",
+      "evidence": "为每条前提标出来自目标、实测、授权文件还是推测；同时列出反例和仍未知的假设，不能只凭“创新”主张替换既有方案。",
+      "stopCondition": "若目标或关键约束未知，先补事实；若新路径满足必要条件、通过验证且有退出路径，停止继续推翻已有结论。",
+      "solutionIds": [
+        "plan-09"
+      ],
+      "chapterIds": [
+        "ch-35",
+        "ch-14"
+      ],
+      "principleIds": [
+        "principle-redesign-from-first-principles"
+      ],
+      "riskBands": [
+        "medium",
+        "high"
+      ],
+      "signals": [
+        "goal-unclear",
+        "constraints-conflict"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-second-order-thinking",
+      "order": 2,
+      "ruleId": "R31-TM-02",
+      "name": "二阶思维",
+      "summary": "把决定放到时间、其他模块和后续维护中检查，避免只看眼前收益。",
+      "useWhen": [
+        "改动跨越模块、共享数据或长期维护边界",
+        "本地最优可能改变他人行为、未来选择或运行成本"
+      ],
+      "avoidWhen": [
+        "结果局部、可逆且已有一手验证的小改动",
+        "没有新事实却无限推演不可检验的后果"
+      ],
+      "operation": [
+        "列出直接效果与受益者",
+        "追踪对数据、调用方、运维和后续决策的二阶影响",
+        "分别设计可观察指标、缓解措施和回滚条件",
+        "验证最可能发生的高代价影响路径"
+      ],
+      "output": [
+        "直接影响链与受影响对象",
+        "二阶风险和可观察信号",
+        "预防、回滚与负责人",
+        "停止继续推演的边界"
+      ],
+      "counterexample": "为了读取更快增加缓存，却带来陈旧数据、复杂失效和写放大；读性能通过并不代表系统整体更可靠。",
+      "evidence": "用调用关系、数据流、实测延迟或故障记录支撑影响路径；没有实测的后果标明为待验证假设，不能包装成事实。",
+      "stopCondition": "当影响路径已有证据、主要风险已有护栏和回滚，或继续推演已无法产生可验证行动时停止。",
+      "solutionIds": [
+        "maint-08"
+      ],
+      "chapterIds": [
+        "ch-41",
+        "ch-26"
+      ],
+      "principleIds": [
+        "principle-boundary-discipline"
+      ],
+      "riskBands": [
+        "medium",
+        "high"
+      ],
+      "signals": [
+        "cross-module",
+        "architecture-change"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-inversion",
+      "order": 3,
+      "ruleId": "R31-TM-03",
+      "name": "逆向思维",
+      "summary": "先假设目标失败，再反推高概率原因与提前预防或恢复手段。",
+      "useWhen": [
+        "新架构、迁移或复杂流程的失败代价较高",
+        "团队只讨论成功路径，缺少失败路径和恢复设计"
+      ],
+      "avoidWhen": [
+        "低成本、可逆且可快速试验的问题",
+        "只需要立即实验验证事实，不必先收集大量假想风险"
+      ],
+      "operation": [
+        "假设已经失败，列出可能原因",
+        "按概率与影响排序，不平均用力",
+        "为高优先原因设计预防、检测和恢复措施",
+        "把关键猜测变成测试或检查项"
+      ],
+      "output": [
+        "失败模式与优先级",
+        "早期预警信号",
+        "预防和恢复动作",
+        "验证证据与残余风险"
+      ],
+      "counterexample": "只写“成功上线”的步骤，没有验证回滚；金丝雀指标看起来正常，真正异常时才发现迁移不可逆、备份也从未恢复过。",
+      "evidence": "引用故障记录、依赖边界、测试或演练结果；假想风险必须标为假设，完成检查后写观察结果，不能把设想当已发生事实。",
+      "stopCondition": "高优先失败模式已有预防、检测和恢复动作，残余风险被明确记录并接受，或进一步枚举已无决策价值时停止。",
+      "solutionIds": [
+        "plan-19"
+      ],
+      "chapterIds": [
+        "ch-14",
+        "ch-43"
+      ],
+      "principleIds": [
+        "principle-prove-it-works"
+      ],
+      "riskBands": [
+        "high"
+      ],
+      "signals": [
+        "new-architecture",
+        "complex-design"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-compounding",
+      "order": 4,
+      "ruleId": "R31-TM-04",
+      "name": "复利效应",
+      "summary": "把反复验证有效的经验固化成可复用资产，让每次修复降低未来复发成本。",
+      "useWhen": [
+        "同类错误反复出现或长期维护成本持续上升",
+        "已有稳定做法，却只停留在口头提醒或个人记忆里"
+      ],
+      "avoidWhen": [
+        "一次性且几乎不会重现的偶发现象",
+        "规则可能很快过期，却被永久写死；或只堆积无法执行的提醒"
+      ],
+      "operation": [
+        "从记录中找出重复出现的模式和触发条件",
+        "选择最小可复用载体：测试、类型、schema、检查器或短规则",
+        "用真实反例验证该载体确实能拦住旧问题",
+        "安排负责人、复核和失效条件，避免规则僵化"
+      ],
+      "output": [
+        "可复用的测试、检查、模板或规则",
+        "修复前后复发情况",
+        "使用边界与退役条件"
+      ],
+      "counterexample": "每次事故都写一条越来越长的口头提醒，却没有回归测试；后来的人未读到提醒或读到了也无法执行，错误继续重复。",
+      "evidence": "需要重复记录、修复证据和回归结果；同时确认规则没有误伤合法场景，不能把未经验证的个人偏好沉淀成硬约束。",
+      "stopCondition": "当检查能在真实失败场景中触发、维护成本小于复发损失且已有退役条件时停止；证据不足则不固化。",
+      "solutionIds": [
+        "agent-13"
+      ],
+      "chapterIds": [
+        "ch-45"
+      ],
+      "principleIds": [
+        "principle-encode-lessons-in-structure"
+      ],
+      "riskBands": [
+        "low",
+        "medium"
+      ],
+      "signals": [
+        "repeated-mistake",
+        "knowledge-decay"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-antifragile",
+      "order": 5,
+      "ruleId": "R31-TM-05",
+      "name": "反脆弱",
+      "summary": "通过隔离、受控暴露和反馈改进，让系统在冲击后更稳，而不是追求永不出错。",
+      "useWhen": [
+        "需要长期自主运行、故障恢复或面对不可完全预测的环境",
+        "小故障反复造成大范围影响，恢复过程没有形成改进"
+      ],
+      "avoidWhen": [
+        "生产安全、权限或数据完整性不允许故意制造事故的场景",
+        "没有隔离、观测与回滚能力却准备做破坏性演练"
+      ],
+      "operation": [
+        "划定爆炸半径和不可触碰边界",
+        "在隔离或受控范围内暴露一个小扰动",
+        "观察系统响应、恢复时间和学习结果",
+        "把有效改进固化为护栏并保留退出能力"
+      ],
+      "output": [
+        "受控扰动与隔离范围",
+        "观察到的响应和恢复情况",
+        "保留下来的护栏或结构改进",
+        "未解决风险"
+      ],
+      "counterexample": "在生产数据库上直接演练故障，以为“受点伤会更强”；结果没有隔离和恢复证据，学习变成真实事故。",
+      "evidence": "使用隔离环境、金丝雀、故障注入结果和恢复时间作证；区分实测结果与意志性比喻，不把真实用户当试验材料。",
+      "stopCondition": "扰动在隔离内可控、恢复路径已验证且改进被固化时停止；若冲击超出边界或成本高于收益立即停止并回滚。",
+      "solutionIds": [
+        "ops-10"
+      ],
+      "chapterIds": [
+        "ch-26",
+        "ch-44"
+      ],
+      "principleIds": [
+        "principle-prove-it-works"
+      ],
+      "riskBands": [
+        "high"
+      ],
+      "signals": [
+        "failure-recovery",
+        "autonomy-risk"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-occam",
+      "order": 6,
+      "ruleId": "R31-TM-06",
+      "name": "奥卡姆剃刀",
+      "summary": "在满足同样目标和质量约束的方案中，优先选择结构更少、依赖更轻、可解释与可维护的方案。",
+      "useWhen": [
+        "疑似过度抽象、重复层、无关依赖或为假设需求增加复杂度",
+        "多个方案都能满足验收，需要比较维护成本"
+      ],
+      "avoidWhen": [
+        "安全、权限、合法性、可达性或正确性依赖这些“额外”复杂度",
+        "复杂是真实领域状态所必需，删减会丢失必要行为"
+      ],
+      "operation": [
+        "先写清必须保持的行为与约束",
+        "标出每层、每个依赖或抽象实际解决的已证实问题",
+        "尝试删减或合并一个局部，运行针对性回归",
+        "比较结果，保留最小但足够的结构"
+      ],
+      "output": [
+        "精简后的结构或方案",
+        "删除的无效复杂度及证据",
+        "保留约束与回归结果"
+      ],
+      "counterexample": "为减少几行代码，把权限校验合并进一个通用工具，却漏掉管理员例外；结构更短但关键安全边界被删掉。",
+      "evidence": "用真实行为测试、依赖理由、故障和维护成本证明某部分确实无效；单凭“看起来简单”不是删除安全或兼容行为的证据。",
+      "stopCondition": "方案满足验收和安全约束，且删除任何剩余部分都会破坏已证实需求时停止；简单不是越少越好。",
+      "solutionIds": [
+        "maint-10"
+      ],
+      "chapterIds": [
+        "ch-28"
+      ],
+      "principleIds": [
+        "principle-laziness-protocol",
+        "principle-subtract-before-you-add"
+      ],
+      "riskBands": [
+        "low",
+        "medium"
+      ],
+      "signals": [
+        "over-engineering",
+        "dependency-choice"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-opportunity-cost",
+      "order": 7,
+      "ruleId": "R31-TM-07",
+      "name": "机会成本",
+      "summary": "每个选择都占用了本可投向他处的资源；比较真实替代方案，而不只看这件事本身有多好。",
+      "useWhen": [
+        "优先级冲突、资源有限或功能扩张与维护压力并存",
+        "某项工作看似有价值，却挤占了更关键的交付或验证"
+      ],
+      "avoidWhen": [
+        "必须履行的安全、法律或承诺义务不能简单当作“可省略成本”",
+        "没有机会和成本信息，只凭直觉比较"
+      ],
+      "operation": [
+        "列出候选行动、停止做和延后做",
+        "比较各自收益、成本、下一好替代方案与时机",
+        "考虑团队认知与验证容量，不只计算机器或编码时间",
+        "设定复核点和停止条件"
+      ],
+      "output": [
+        "相对收益与机会成本",
+        "优先选择、被放弃的替代项",
+        "预算或容量上限",
+        "复核与退出条件"
+      ],
+      "counterexample": "因为 Agent 写代码很快，就不断增加功能；看似每项都有产出，但审查容量被占满，最终没有一项完成验收。",
+      "evidence": "用实际耗时、队列、维护负担和替代收益比较；无法量化的价值明确标为判断，不能虚构精确收益数字。",
+      "stopCondition": "当所选方案相对替代项的边际价值仍高且资源未越限时继续；若更优替代出现、收益耗尽或预算触顶就停止或调整。",
+      "solutionIds": [
+        "plan-17"
+      ],
+      "chapterIds": [
+        "ch-39"
+      ],
+      "principleIds": [
+        "principle-outcome-oriented-execution"
+      ],
+      "riskBands": [
+        "medium"
+      ],
+      "signals": [
+        "prioritization",
+        "resource-allocation"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-bayesian-update",
+      "order": 8,
+      "ruleId": "R31-TM-08",
+      "name": "贝叶斯更新",
+      "summary": "让可复现的新证据改变对假设的相信程度，并明确哪些证据会支持或推翻它。",
+      "useWhen": [
+        "新测试结果、用户反馈或故障与既有判断不一致",
+        "需要在多个不确定假设间选择下一步排查方向"
+      ],
+      "avoidWhen": [
+        "没有基线假设且证据几乎为空，无法给出有意义的更新",
+        "用它包装精确概率假象，或忽略与期望相矛盾的证据"
+      ],
+      "operation": [
+        "写出初始判断、依据和不确定程度",
+        "在执行前定义哪些观察更支持哪个竞争假设",
+        "收集独立证据，同时检查反例和混杂因素",
+        "更新判断，明确改变了什么与仍缺什么证据"
+      ],
+      "output": [
+        "更新前后的判断及依据",
+        "实际改变判断的证据",
+        "仍未知的部分",
+        "下一步最有信息的验证"
+      ],
+      "counterexample": "只跑了一个成功路径测试，就把“可能可用”改成“已完成”；没有检查竞争假设，也没有想过失败会是什么样，结果只是虚假的确定感。",
+      "evidence": "证据要可复现，最好有对照、负例和独立来源；没有可靠概率就只做有边界的定性更新，不能伪造后验数字。",
+      "stopCondition": "当判断已达到行动门槛且下一份新信息不太可能改变决定时停止；证据不足则保持未知并继续调查。",
+      "solutionIds": [
+        "qa-05"
+      ],
+      "chapterIds": [
+        "ch-24",
+        "ch-32"
+      ],
+      "principleIds": [
+        "principle-attack-the-premise"
+      ],
+      "riskBands": [
+        "medium",
+        "high"
+      ],
+      "signals": [
+        "new-evidence",
+        "test-contradicts-assumption"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-leverage",
+      "order": 9,
+      "ruleId": "R31-TM-09",
+      "name": "杠杆原理",
+      "summary": "把有限精力优先放在可重复放大结果的支点上，如可重跑验证、自动检查或共享结构，而非重复苦力。",
+      "useWhen": [
+        "人工重复检查、返工或等待成为交付瓶颈",
+        "一次投入可以明显降低未来大量同类任务的成本或错误"
+      ],
+      "avoidWhen": [
+        "流程本身尚未理解、变体很多，过早自动化会把混乱固化",
+        "高风险不可逆动作没有授权和撤销设计；或所谓支点并不影响当前瓶颈"
+      ],
+      "operation": [
+        "找出高频且高成本的人工步骤",
+        "设计最小可重跑规则、脚本、模板或测试",
+        "在小范围实际使用并测量节省、失败率与维护成本",
+        "只在收益超过新增依赖和复杂度时扩大使用"
+      ],
+      "output": [
+        "确定的杠杆点",
+        "可重跑资产或更简单的流程",
+        "前后工作量、失败与维护成本",
+        "失败时的回退"
+      ],
+      "counterexample": "给团队增加更多生成代码的 Agent，却没有减少人工验证；代码供给翻倍，审查队列更长，交付反而更慢。",
+      "evidence": "用重复次数、周期时间、缺陷或维护数据证明支点存在；收益小或维护更贵时诚实报告失败并撤回。",
+      "stopCondition": "瓶颈转移、维护成本超过节省或新增依赖带来不可接受风险时停止推广并重新测量。",
+      "solutionIds": [
+        "qa-12"
+      ],
+      "chapterIds": [
+        "ch-39",
+        "ch-42"
+      ],
+      "principleIds": [
+        "principle-build-the-lever"
+      ],
+      "riskBands": [
+        "low",
+        "medium"
+      ],
+      "signals": [
+        "manual-bottleneck",
+        "repeated-verification"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-feedback-loops",
+      "order": 10,
+      "ruleId": "R31-TM-10",
+      "name": "系统反馈环",
+      "summary": "把观察、比较、修正连成有延迟、有阈值也有刹车的闭环，让系统依据结果调整而非盲目重复。",
+      "useWhen": [
+        "长时间自动化执行、持续集成或重复修正任务",
+        "相同动作反复发生，但没有明确反馈信号、延迟或停止条件"
+      ],
+      "avoidWhen": [
+        "环境没有可靠观测，或信号本身已经失真",
+        "需要一次性人工判断且没有可验证反馈的任务；不能设计无界循环"
+      ],
+      "operation": [
+        "定义传感器：什么信号能代表结果",
+        "定义目标、比较规则、修正动作和反馈延迟",
+        "设置预算、异常阈值、防止振荡和误报的护栏",
+        "验证一次完整闭环及停止/回滚路径"
+      ],
+      "output": [
+        "输入、反馈信号、修正动作和延迟",
+        "阈值、预算与误报情况",
+        "可验证的停止点与人工接管方式"
+      ],
+      "counterexample": "CI 失败就自动重试直到变绿；偶发不稳定被掩盖，时间和额度持续消耗，系统没有学到原因反而强化了坏循环。",
+      "evidence": "需要观察真实信号、时延、干预前后结果及误报记录；没有反馈数据时只能标假设，不能宣称自动闭环已有效。",
+      "stopCondition": "达到验收条件、预算耗尽、反馈失真或回归出现时立即停止；只有新证据表明闭环仍产生净收益时才继续。",
+      "solutionIds": [
+        "ops-10"
+      ],
+      "chapterIds": [
+        "ch-44",
+        "ch-42"
+      ],
+      "principleIds": [
+        "principle-outcome-oriented-execution"
+      ],
+      "riskBands": [
+        "high"
+      ],
+      "signals": [
+        "automation-loop",
+        "long-running"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-marginal-returns",
+      "order": 11,
+      "ruleId": "R31-TM-11",
+      "name": "边际收益",
+      "summary": "关注再多投入一单位带来的新增收益；当收益低于成本或门槛时停止扩张。",
+      "useWhen": [
+        "功能继续扩张、性能优化或规则累积，但每轮新增价值开始下降",
+        "已经达到可用基线，需要决定是否继续打磨或增加复杂度"
+      ],
+      "avoidWhen": [
+        "正确性、安全、基本无障碍等不可省略的底线",
+        "仍处在零到一的必要能力建设期，不能用早期小样本断言无用"
+      ],
+      "operation": [
+        "建立基线并定义新增收益的衡量方式",
+        "小步增加投入，逐轮记录边际收益和成本",
+        "分离噪声与持续趋势，设置继续/停止阈值",
+        "在阈值处停止或转向更高收益问题"
+      ],
+      "output": [
+        "基线与增量数据",
+        "每轮新增收益、成本与噪声",
+        "停止或转向点",
+        "残余风险"
+      ],
+      "counterexample": "持续给一个使用率很低的流程增加配置选项，每加一项都要更新文档、测试和支持话术，却几乎没人使用；总功能更多，维护负担更重。",
+      "evidence": "使用可比较的基线、重复测量和实际使用数据；若只有主观感觉，应标为判断并优先补证据，不能把噪声当趋势。",
+      "stopCondition": "当下一轮预期新增价值低于继续成本、风险或明确阈值时停止；不要用边际收益为由跳过必要验收。",
+      "solutionIds": [
+        "qa-13"
+      ],
+      "chapterIds": [
+        "ch-43"
+      ],
+      "principleIds": [
+        "principle-explain-the-number"
+      ],
+      "riskBands": [
+        "medium"
+      ],
+      "signals": [
+        "optimization",
+        "feature-expansion"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-reversibility",
+      "order": 12,
+      "ruleId": "R31-TM-12",
+      "name": "可逆性",
+      "summary": "先判断每一步能否撤回，把不可逆动作缩小、延后或设为明确审批闸门。",
+      "useWhen": [
+        "架构、重构、数据迁移或上线路径可能造成难以撤回的状态变化",
+        "团队用“出问题再回滚”安慰自己，但从未验证恢复路径"
+      ],
+      "avoidWhen": [
+        "小范围、低成本、已经完全可逆的局部改动",
+        "把可逆性当作跳过必要测试的理由；可逆并非没有成本或风险"
+      ],
+      "operation": [
+        "逐步骤区分代码、配置、数据和外部副作用的可逆性",
+        "优先拆成小步、隔离和兼容迁移",
+        "验证备份恢复或回滚本身，而不只写计划",
+        "对无法安全撤销的步骤设置明确授权和停止门"
+      ],
+      "output": [
+        "每步撤销方式与成本",
+        "已实测的备份/回滚结果",
+        "不可逆点和所需授权",
+        "迁移与恢复顺序"
+      ],
+      "counterexample": "认为 Git 可以撤回提交，于是先改写生产数据结构；代码能回滚，已经迁移的数据和外部副作用却无法恢复。",
+      "evidence": "需要恢复演练、备份完整性、版本兼容的真实结果；未验证的“应该能回滚”必须标为假设。",
+      "stopCondition": "关键步骤的撤销路径已验证，残余不可逆部分被显式识别并获授权处理，或方案改为可逆的小步后停止设计。",
+      "solutionIds": [
+        "maint-05"
+      ],
+      "chapterIds": [
+        "ch-33"
+      ],
+      "principleIds": [
+        "principle-migrate-callers-then-delete-legacy-apis"
+      ],
+      "riskBands": [
+        "high"
+      ],
+      "signals": [
+        "irreversible-change",
+        "data-migration"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-falsification",
+      "order": 13,
+      "ruleId": "R31-TM-13",
+      "name": "证伪思维",
+      "summary": "主动寻找能否定当前判断的反例和测试，而不是只收集支持自己的证据。",
+      "useWhen": [
+        "连续失败、测试全绿却上线仍坏，或判断建立在强烈确信上",
+        "需要设计能真正失败的验证，而非只证明一次 Happy Path"
+      ],
+      "avoidWhen": [
+        "纯探索阶段尚无清晰假设，应先观察再形成可证伪判断",
+        "把无法构造反例误作已证实；现实中未复现不等于不存在"
+      ],
+      "operation": [
+        "把当前判断写成清晰、可被反例推翻的预测",
+        "设计负例、变异或独立判据，使错误判断必然导致测试失败",
+        "执行并区分预期结果、异常与环境问题",
+        "按实际结果更新或保留未知，不篡改反例"
+      ],
+      "output": [
+        "可证伪预测与判据",
+        "负例/变异测试及实际结果",
+        "判断更新或仍未知之处",
+        "下一项反证"
+      ],
+      "counterexample": "测试只走成功路径，mock 永远返回预期；测试全绿被当作正确性证明，却没有一次让错误实现失败过，假阳性检查器未被发现。",
+      "evidence": "先证明检查器能对故意错误的实现报错，再记录真实结果；单个反例只能否定其覆盖的假设，不能泛化为全部结论。",
+      "stopCondition": "关键竞争假设已被有效反例推翻，或现有证据足以支持决策时停止；无法由证据判定的问题保留为未知。",
+      "solutionIds": [
+        "dev-12"
+      ],
+      "chapterIds": [
+        "ch-24",
+        "ch-43"
+      ],
+      "principleIds": [
+        "principle-test-behavior-not-implementation",
+        "principle-attack-the-premise"
+      ],
+      "riskBands": [
+        "medium",
+        "high"
+      ],
+      "signals": [
+        "repeated-failure",
+        "false-green"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-margin-of-safety",
+      "order": 14,
+      "ruleId": "R31-TM-14",
+      "name": "安全边际",
+      "summary": "为估计误差、峰值、异常和未知保留可承受余量，并让余量可观察而非凭感觉。",
+      "useWhen": [
+        "数据、权限、性能、预算或发布等错误后果较高的决策",
+        "系统只在平均或理想条件下通过，接近阈值时可能失效"
+      ],
+      "avoidWhen": [
+        "低后果且已有充分余量的小改动，继续增加冗余只会提高复杂度",
+        "用“多留点余量”掩盖没有测量和瓶颈的事实"
+      ],
+      "operation": [
+        "识别峰值、异常、误差来源与不可接受的后果",
+        "用压力、故障或边界测试测出实际容限",
+        "设置留有依据的阈值、降级模式和告警",
+        "定期复核余量是否仍匹配真实环境"
+      ],
+      "output": [
+        "风险边界与测量依据",
+        "阈值、余量和降级方式",
+        "极端/部分失效测试结果",
+        "残余风险"
+      ],
+      "counterexample": "只按平均每天的数据量预留磁盘空间，没有考虑一次批量导入峰值；平时余量充足，峰值时写满磁盘并损坏数据。",
+      "evidence": "使用负载、故障、权限边界和误差范围的可复现数据；安全边际必须对应具体失效模式，不能只是主观“多留一点”。",
+      "stopCondition": "残余风险在明确可接受范围内、越界时有观测和降级路径时停止；不是无限增加冗余。",
+      "solutionIds": [
+        "qa-14"
+      ],
+      "chapterIds": [
+        "ch-43"
+      ],
+      "principleIds": [
+        "principle-separate-before-serializing-shared-state"
+      ],
+      "riskBands": [
+        "high"
+      ],
+      "signals": [
+        "high-consequence",
+        "peak-load",
+        "permission-boundary"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    },
+    {
+      "id": "method-bottleneck",
+      "order": 15,
+      "ruleId": "R31-TM-15",
+      "name": "瓶颈理论",
+      "summary": "系统吞吐由最受限环节决定；先找到并改善当前瓶颈，再重新测量下一处。",
+      "useWhen": [
+        "等待、返工或队列积压明显，但团队直觉认为“写代码还不够快”",
+        "多个步骤并行投入后总交付时间没有改善"
+      ],
+      "avoidWhen": [
+        "尚未测量流程，不知道真实限制在哪里",
+        "重要安全/质量门禁被误当瓶颈并通过降低标准来“提速”"
+      ],
+      "operation": [
+        "按时间记录从需求到验收的流转、等待和返工",
+        "找出在制品堆积、限制整体吞吐的约束",
+        "优先改善该约束的容量或减少其无效负载",
+        "测量总吞吐变化，再定位转移后的瓶颈"
+      ],
+      "output": [
+        "用数据识别的当前瓶颈",
+        "改善前后吞吐与等待数据",
+        "瓶颈转移后的新约束",
+        "没有再牺牲质量的护栏"
+      ],
+      "counterexample": "自动生成把编码步骤加快十倍，但评审队列从 10 件涨到 100 件；局部指标更好，整体交付几乎没有提前，缺陷还更容易漏过。",
+      "evidence": "用端到端时间戳、队列/在制品、返工率和交付结果验证瓶颈；不能只看单个步骤速度。",
+      "stopCondition": "当前约束已不再是总吞吐限制时停止优化它并重新测量；如果改动危害必需质量门则回退方案。",
+      "solutionIds": [
+        "plan-17"
+      ],
+      "chapterIds": [
+        "ch-39"
+      ],
+      "principleIds": [
+        "principle-build-the-lever"
+      ],
+      "riskBands": [
+        "medium",
+        "high"
+      ],
+      "signals": [
+        "delivery-wait",
+        "rework",
+        "queue-growth"
+      ],
+      "sourceRefs": [
+        "ade-r31-design"
+      ],
+      "provenanceTier": "ade-authored-synthesis",
+      "aiDependency": "optional",
+      "aiNote": "核心规则可完全离线执行；AI 只能帮助提问、整理候选或改写表达，不能代替证据、修改目标或代签验收。",
+      "skippable": true,
+      "contentVersion": "1.0.0"
+    }
+  ],
+  "practiceGroups": [
+    {
+      "recordKind": "pstack-skill",
+      "collection": "meta.pstackSkills",
+      "sourceId": "src-b57692b69684",
+      "sourceVersion": "5.3.0-baseline",
+      "provenanceTier": "legacy-published-reference",
+      "review": {
+        "status": "verified",
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "legacy-v5.3.0-baseline-publication",
+        "evidenceRefs": [
+          "content/meta.json（既有 v5.3.0 公开基线）"
+        ],
+        "note": "基线发布状态，不等同于本轮独立事实复核、安装或运行验证。"
+      },
+      "items": [
+        {
+          "id": "pstack-skill:poteto-help",
+          "originalId": "poteto-help",
+          "solutionId": "plan-08"
+        },
+        {
+          "id": "pstack-skill:poteto-mode",
+          "originalId": "poteto-mode",
+          "solutionId": "plan-12"
+        },
+        {
+          "id": "pstack-skill:setup-pstack",
+          "originalId": "setup-pstack",
+          "solutionId": "setup-05"
+        },
+        {
+          "id": "pstack-skill:in-your-own-words",
+          "originalId": "in-your-own-words",
+          "solutionId": "plan-14"
+        },
+        {
+          "id": "pstack-skill:reframe",
+          "originalId": "reframe",
+          "solutionId": "plan-09"
+        },
+        {
+          "id": "pstack-skill:sharpen",
+          "originalId": "sharpen",
+          "solutionId": "plan-14"
+        },
+        {
+          "id": "pstack-skill:ketchup",
+          "originalId": "ketchup",
+          "solutionId": "plan-13"
+        },
+        {
+          "id": "pstack-skill:recall",
+          "originalId": "recall",
+          "solutionId": "plan-13"
+        },
+        {
+          "id": "pstack-skill:bro",
+          "originalId": "bro",
+          "solutionId": "agent-09"
+        },
+        {
+          "id": "pstack-skill:teach",
+          "originalId": "teach",
+          "solutionId": "agent-10"
+        },
+        {
+          "id": "pstack-skill:how",
+          "originalId": "how",
+          "solutionId": "agent-10"
+        },
+        {
+          "id": "pstack-skill:why",
+          "originalId": "why",
+          "solutionId": "agent-10"
+        },
+        {
+          "id": "pstack-skill:architect",
+          "originalId": "architect",
+          "solutionId": "plan-18"
+        },
+        {
+          "id": "pstack-skill:arena",
+          "originalId": "arena",
+          "solutionId": "plan-19"
+        },
+        {
+          "id": "pstack-skill:swarm",
+          "originalId": "swarm",
+          "solutionId": "ops-11"
+        },
+        {
+          "id": "pstack-skill:interrogate",
+          "originalId": "interrogate",
+          "solutionId": "qa-05"
+        },
+        {
+          "id": "pstack-skill:blast-radius",
+          "originalId": "blast-radius",
+          "solutionId": "maint-08"
+        },
+        {
+          "id": "pstack-skill:tdd",
+          "originalId": "tdd",
+          "solutionId": "dev-01"
+        },
+        {
+          "id": "pstack-skill:show-me-your-work",
+          "originalId": "show-me-your-work",
+          "solutionId": "agent-12"
+        },
+        {
+          "id": "pstack-skill:figure-it-out",
+          "originalId": "figure-it-out",
+          "solutionId": "plan-08"
+        },
+        {
+          "id": "pstack-skill:create-verification-skill",
+          "originalId": "create-verification-skill",
+          "solutionId": "qa-12"
+        },
+        {
+          "id": "pstack-skill:maintain-verification-skill",
+          "originalId": "maintain-verification-skill",
+          "solutionId": "qa-07"
+        },
+        {
+          "id": "pstack-skill:create-formal-verification-skill",
+          "originalId": "create-formal-verification-skill",
+          "solutionId": "qa-14"
+        },
+        {
+          "id": "pstack-skill:maintain-formal-verification-skill",
+          "originalId": "maintain-formal-verification-skill",
+          "solutionId": "qa-14"
+        },
+        {
+          "id": "pstack-skill:statechart",
+          "originalId": "statechart",
+          "solutionId": "ui-09"
+        },
+        {
+          "id": "pstack-skill:benchmark-checklist",
+          "originalId": "benchmark-checklist",
+          "solutionId": "qa-13"
+        },
+        {
+          "id": "pstack-skill:correct",
+          "originalId": "correct",
+          "solutionId": "agent-11"
+        },
+        {
+          "id": "pstack-skill:no-prose",
+          "originalId": "no-prose",
+          "solutionId": "agent-11"
+        },
+        {
+          "id": "pstack-skill:no-comments",
+          "originalId": "no-comments",
+          "solutionId": "maint-01"
+        },
+        {
+          "id": "pstack-skill:unslop",
+          "originalId": "unslop",
+          "solutionId": "maint-04"
+        },
+        {
+          "id": "pstack-skill:technical-writing",
+          "originalId": "technical-writing",
+          "solutionId": "maint-03"
+        },
+        {
+          "id": "pstack-skill:reflect",
+          "originalId": "reflect",
+          "solutionId": "agent-13"
+        },
+        {
+          "id": "pstack-skill:automate-me",
+          "originalId": "automate-me",
+          "solutionId": "plan-17"
+        },
+        {
+          "id": "pstack-skill:typescript-best-practices",
+          "originalId": "typescript-best-practices",
+          "solutionId": "plan-02"
+        },
+        {
+          "id": "pstack-skill:ketchup-video",
+          "originalId": "ketchup-video",
+          "solutionId": "plan-13"
+        },
+        {
+          "id": "pstack-skill:make-bot-ui",
+          "originalId": "make-bot-ui",
+          "solutionId": "ui-01"
+        }
+      ]
+    },
+    {
+      "recordKind": "pstack-principle",
+      "collection": "meta.engineeringAtlas.principles",
+      "sourceId": "src-b57692b69684",
+      "sourceVersion": "5.3.0-baseline",
+      "provenanceTier": "legacy-published-reference",
+      "review": {
+        "status": "verified",
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "legacy-v5.3.0-baseline-publication",
+        "evidenceRefs": [
+          "content/meta.json（既有 v5.3.0 公开基线）"
+        ],
+        "note": "基线发布状态，不等同于本轮独立事实复核、安装或运行验证。"
+      },
+      "items": [
+        {
+          "id": "pstack-principle:principle-laziness-protocol",
+          "originalId": "principle-laziness-protocol",
+          "solutionId": "maint-10"
+        },
+        {
+          "id": "pstack-principle:principle-foundational-thinking",
+          "originalId": "principle-foundational-thinking",
+          "solutionId": "plan-18"
+        },
+        {
+          "id": "pstack-principle:principle-redesign-from-first-principles",
+          "originalId": "principle-redesign-from-first-principles",
+          "solutionId": "maint-05"
+        },
+        {
+          "id": "pstack-principle:principle-attack-the-premise",
+          "originalId": "principle-attack-the-premise",
+          "solutionId": "dev-12"
+        },
+        {
+          "id": "pstack-principle:principle-subtract-before-you-add",
+          "originalId": "principle-subtract-before-you-add",
+          "solutionId": "maint-10"
+        },
+        {
+          "id": "pstack-principle:principle-minimize-reader-load",
+          "originalId": "principle-minimize-reader-load",
+          "solutionId": "maint-10"
+        },
+        {
+          "id": "pstack-principle:principle-outcome-oriented-execution",
+          "originalId": "principle-outcome-oriented-execution",
+          "solutionId": "plan-12"
+        },
+        {
+          "id": "pstack-principle:principle-experience-first",
+          "originalId": "principle-experience-first",
+          "solutionId": "ui-06"
+        },
+        {
+          "id": "pstack-principle:principle-exhaust-the-design-space",
+          "originalId": "principle-exhaust-the-design-space",
+          "solutionId": "plan-19"
+        },
+        {
+          "id": "pstack-principle:principle-build-the-lever",
+          "originalId": "principle-build-the-lever",
+          "solutionId": "plan-17"
+        },
+        {
+          "id": "pstack-principle:principle-model-the-domain",
+          "originalId": "principle-model-the-domain",
+          "solutionId": "plan-18"
+        },
+        {
+          "id": "pstack-principle:principle-boundary-discipline",
+          "originalId": "principle-boundary-discipline",
+          "solutionId": "plan-18"
+        },
+        {
+          "id": "pstack-principle:principle-type-system-discipline",
+          "originalId": "principle-type-system-discipline",
+          "solutionId": "plan-18"
+        },
+        {
+          "id": "pstack-principle:principle-make-operations-idempotent",
+          "originalId": "principle-make-operations-idempotent",
+          "solutionId": "plan-18"
+        },
+        {
+          "id": "pstack-principle:principle-migrate-callers-then-delete-legacy-apis",
+          "originalId": "principle-migrate-callers-then-delete-legacy-apis",
+          "solutionId": "maint-08"
+        },
+        {
+          "id": "pstack-principle:principle-separate-before-serializing-shared-state",
+          "originalId": "principle-separate-before-serializing-shared-state",
+          "solutionId": "ops-11"
+        },
+        {
+          "id": "pstack-principle:principle-prove-it-works",
+          "originalId": "principle-prove-it-works",
+          "solutionId": "qa-12"
+        },
+        {
+          "id": "pstack-principle:principle-fix-root-causes",
+          "originalId": "principle-fix-root-causes",
+          "solutionId": "dev-12"
+        },
+        {
+          "id": "pstack-principle:principle-sequence-verifiable-units",
+          "originalId": "principle-sequence-verifiable-units",
+          "solutionId": "plan-12"
+        },
+        {
+          "id": "pstack-principle:principle-test-behavior-not-implementation",
+          "originalId": "principle-test-behavior-not-implementation",
+          "solutionId": "qa-07"
+        },
+        {
+          "id": "pstack-principle:principle-explain-the-number",
+          "originalId": "principle-explain-the-number",
+          "solutionId": "qa-13"
+        },
+        {
+          "id": "pstack-principle:principle-guard-the-context-window",
+          "originalId": "principle-guard-the-context-window",
+          "solutionId": "agent-07"
+        },
+        {
+          "id": "pstack-principle:principle-never-block-on-the-human",
+          "originalId": "principle-never-block-on-the-human",
+          "solutionId": "plan-14"
+        },
+        {
+          "id": "pstack-principle:principle-encode-lessons-in-structure",
+          "originalId": "principle-encode-lessons-in-structure",
+          "solutionId": "agent-13"
+        }
+      ]
+    },
+    {
+      "recordKind": "pstack-playbook",
+      "collection": "meta.engineeringAtlas.playbooks",
+      "sourceId": "src-b57692b69684",
+      "sourceVersion": "5.3.0-baseline",
+      "provenanceTier": "legacy-published-reference",
+      "review": {
+        "status": "verified",
+        "reviewedAt": "2026-12-24",
+        "reviewedBy": "legacy-v5.3.0-baseline-publication",
+        "evidenceRefs": [
+          "content/meta.json（既有 v5.3.0 公开基线）"
+        ],
+        "note": "基线发布状态，不等同于本轮独立事实复核、安装或运行验证。"
+      },
+      "items": [
+        {
+          "id": "pstack-playbook:authoring-a-skill",
+          "originalId": "authoring-a-skill",
+          "solutionId": "agent-13"
+        },
+        {
+          "id": "pstack-playbook:autonomous-run",
+          "originalId": "autonomous-run",
+          "solutionId": "ops-10"
+        },
+        {
+          "id": "pstack-playbook:autopilot-full",
+          "originalId": "autopilot-full",
+          "solutionId": "ops-10"
+        },
+        {
+          "id": "pstack-playbook:autopilot-stack",
+          "originalId": "autopilot-stack",
+          "solutionId": "ops-11"
+        },
+        {
+          "id": "pstack-playbook:babysit",
+          "originalId": "babysit",
+          "solutionId": "ops-09"
+        },
+        {
+          "id": "pstack-playbook:bug-fix",
+          "originalId": "bug-fix",
+          "solutionId": "dev-01"
+        },
+        {
+          "id": "pstack-playbook:eval",
+          "originalId": "eval",
+          "solutionId": "agent-13"
+        },
+        {
+          "id": "pstack-playbook:feature",
+          "originalId": "feature",
+          "solutionId": "dev-06"
+        },
+        {
+          "id": "pstack-playbook:hillclimb",
+          "originalId": "hillclimb",
+          "solutionId": "qa-13"
+        },
+        {
+          "id": "pstack-playbook:investigation",
+          "originalId": "investigation",
+          "solutionId": "plan-03"
+        },
+        {
+          "id": "pstack-playbook:multi-phase-plan",
+          "originalId": "multi-phase-plan",
+          "solutionId": "plan-12"
+        },
+        {
+          "id": "pstack-playbook:opening-a-pr",
+          "originalId": "opening-a-pr",
+          "solutionId": "dev-02"
+        },
+        {
+          "id": "pstack-playbook:pause-safely",
+          "originalId": "pause-safely",
+          "solutionId": "agent-12"
+        },
+        {
+          "id": "pstack-playbook:perf-issue",
+          "originalId": "perf-issue",
+          "solutionId": "qa-13"
+        },
+        {
+          "id": "pstack-playbook:prototype",
+          "originalId": "prototype",
+          "solutionId": "plan-19"
+        },
+        {
+          "id": "pstack-playbook:refactoring",
+          "originalId": "refactoring",
+          "solutionId": "maint-10"
+        },
+        {
+          "id": "pstack-playbook:runtime-forensics",
+          "originalId": "runtime-forensics",
+          "solutionId": "dev-10"
+        },
+        {
+          "id": "pstack-playbook:session-pickup",
+          "originalId": "session-pickup",
+          "solutionId": "maint-07"
+        },
+        {
+          "id": "pstack-playbook:shipping",
+          "originalId": "shipping",
+          "solutionId": "ops-07"
+        },
+        {
+          "id": "pstack-playbook:trace-forensics",
+          "originalId": "trace-forensics",
+          "solutionId": "dev-10"
+        },
+        {
+          "id": "pstack-playbook:visual-parity",
+          "originalId": "visual-parity",
+          "solutionId": "ui-07"
+        },
+        {
+          "id": "pstack-playbook:worktree-cleanup",
+          "originalId": "worktree-cleanup",
+          "solutionId": "ops-11"
+        }
+      ]
+    }
+  ]
+}

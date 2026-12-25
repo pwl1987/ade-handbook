@@ -1,0 +1,119 @@
+[
+  {
+    "id": "baseline",
+    "title": "项目从哪里开始？",
+    "help": "决定先只读诊断，还是可以直接进入规格。",
+    "options": [
+      {
+        "value": "greenfield",
+        "label": "全新项目",
+        "desc": "从想法或空仓库开始"
+      },
+      {
+        "value": "brownfield",
+        "label": "已有项目",
+        "desc": "在真实代码与用户上增量改变"
+      },
+      {
+        "value": "migration",
+        "label": "旧系统迁移",
+        "desc": "保留关键行为，渐进替换"
+      },
+      {
+        "value": "unknown",
+        "label": "不确定，请推荐",
+        "desc": "先只读诊断，不先写文件"
+      }
+    ],
+    "num": "01"
+  },
+  {
+    "id": "user",
+    "title": "谁最先使用它？",
+    "help": "只影响范围与验收语言，不替你认定用户。",
+    "options": [
+      {
+        "value": "self",
+        "label": "个人自用",
+        "desc": "首先服务你自己的高频任务"
+      },
+      {
+        "value": "team",
+        "label": "内部团队",
+        "desc": "同事之间协作使用"
+      },
+      {
+        "value": "public",
+        "label": "外部用户",
+        "desc": "面向客户或公众发布"
+      },
+      {
+        "value": "unknown",
+        "label": "还不确定",
+        "desc": "先访谈，不把猜测当事实"
+      }
+    ],
+    "num": "02"
+  },
+  {
+    "id": "outcome",
+    "title": "最想先改善哪一件事？",
+    "help": "一次只选一个首要结果，避免把愿望清单当目标。",
+    "options": [
+      {
+        "value": "clarity",
+        "label": "把目标与需求说清",
+        "desc": "减少方向偏差与反复返工"
+      },
+      {
+        "value": "delivery",
+        "label": "更快交付可用结果",
+        "desc": "用小切片打通真实运行回路"
+      },
+      {
+        "value": "ux",
+        "label": "改善关键界面体验",
+        "desc": "降低操作步骤、提升一致性与可理解性"
+      },
+      {
+        "value": "quality",
+        "label": "补齐质量与验收证据",
+        "desc": "关键路径可重复验证，不虚报通过"
+      },
+      {
+        "value": "unknown",
+        "label": "不确定，请推荐",
+        "desc": "先做诊断，再决定优先项"
+      }
+    ],
+    "num": "03"
+  },
+  {
+    "id": "constraint",
+    "title": "这次最不能牺牲什么？",
+    "help": "只选一条硬约束；其他偏好留到后面再权衡。",
+    "options": [
+      {
+        "value": "speed",
+        "label": "尽快验证",
+        "desc": "先做最小可逆切片，不提前搭大框架"
+      },
+      {
+        "value": "quality",
+        "label": "证据与质量",
+        "desc": "每个结论都要有可核对的验证"
+      },
+      {
+        "value": "stability",
+        "label": "稳定与兼容",
+        "desc": "不破坏现有行为，不扩大权限与范围"
+      },
+      {
+        "value": "unknown",
+        "label": "还不确定",
+        "desc": "先保留选择，不编造约束"
+      }
+    ],
+    "num": "04"
+  }
+]

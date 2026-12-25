@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "revision": 1,
+  "status": "DRAFT",
+  "missing": [
+    "写入者（本候选不等于实施授权）",
+    "独立复核与用户接收",
+    "发布授权（须另行申请）"
+  ],
+  "goal": "改善 ADE 需求发现与 Goal 生成的用户体验",
+  "projectType": "brownfield",
+  "audience": "第一次使用 ADE 的项目负责人",
+  "baseline": {
+    "repo": "pwl1987/ade-handbook",
+    "ref": "design/v5.4-r3.1",
+    "sha": null,
+    "environment": "静态 GitHub Pages / 浏览器本地",
+    "verification": "未知"
+  },
+  "scope": {
+    "include": [
+      "首页、需求发现、Goal 工作台、连接与工具",
+      "保留全部原有内容、路由和 ID",
+      "统一设计变量与组件"
+    ],
+    "exclude": [
+      "不自动合并、不部署、不创建 Release",
+      "不安装第三方技能，不引入新框架"
+    ],
+    "platform": [
+      "Web 浏览器（桌面与移动）"
+    ],
+    "constraints": [
+      "静态 GitHub Pages",
+      "无 JavaScript 时原内容仍可阅读",
+      "所有外部调用需明确授权"
+    ]
+  },
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "criterion": "需求发现能在四步内形成可编辑简报",
+      "procedure": "待补充可观察步骤与通过判据",
+      "evidence": [
+        "待补充实际操作记录或可复现输出"
+      ],
+      "status": "未测试"
+    },
+    {
+      "id": "AC-02",
+      "criterion": "Goal 导出为 R3.1 DRAFT 且不授予实施权限",
+      "procedure": "待补充可观察步骤与通过判据",
+      "evidence": [
+        "待补充实际操作记录或可复现输出"
+      ],
+      "status": "未测试"
+    },
+    {
+      "id": "AC-03",
+      "criterion": "连接失败后保留草稿并回基础模式",
+      "procedure": "待补充可观察步骤与通过判据",
+      "evidence": [
+        "待补充实际操作记录或可复现输出"
+      ],
+      "status": "未测试"
+    }
+  ],
+  "verificationMethods": [
+    "对照真实基线、代码、配置或可复现输出",
+    "按 AC 执行真实用户操作、异常与适用检查",
+    "保留命令/截图/日志/候选 SHA 等证据"
+  ],
+  "authorization": {
+    "requested": "只读生成完整合同；实施、PR、部署、生产动作均须独立授权",
+    "requestedActions": [
+      "write"
+    ],
+    "allowed": [
+      "read"
+    ],
+    "denied": [
+      "write",
+      "PR",
+      "deploy",
+      "production",
+      "delete",
+      "credential-transfer"
+    ],
+    "writer": "待确认",
+    "lease": "实施前再核验唯一写入者与租约；本合同不授予租约"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "depends": [],
+      "action": "核对内容真源与生成脚本",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
+    },
+    {
+      "id": "T02",
+      "depends": [
+        "T01"
+      ],
+      "action": "实现统一设计变量与组件",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
+    },
+    {
+      "id": "T03",
+      "depends": [
+        "T02"
+      ],
+      "action": "完成真实 HTTP 环境下的功能与视觉验证",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ]
+    }
+  ],
+  "dependencies": [
+    "真实基线与可复现证据",
+    "用户确认的范围和逐项验收",
+    "正式实施授权（若拟实施）"
+  ],
+  "stop": [
+    "所有逐项验收、独立复核和人工接收完成",
+    "出现范围扩大、证据冲突、预算超限或权限不足即暂停"
+  ],
+  "budget": "有限重试；触发停止条件、预算上限或授权边界即暂停。",
+  "rollback": "保留原始状态与可复现版本；实施前验证回退路径和受影响数据",
+  "handoff": "已完成 / 正在做 / 下一步 / 阻塞 / 证据 / 待人工决定 / 发布另授权",
+  "evidence": [],
+  "unknowns": [
+    "真实浏览器覆盖率与独立复核尚未完成",
+    "来源版本：内容版本",
+    "来源版本：引用 SHA",
+    "独立复核与用户接收"
+  ],
+  "host": "通用 Coding Agent（纯文本）",
+  "method": "确定性规则 ade-goal-rules/1.0",
+  "sourcePolicy": "只采用可核对来源；过期、停用、未授权或来源不明不作事实；不扩大授权",
+  "decision": "设计确认与实施授权相互独立；接受后关键修改须重新确认",
+  "risk": "风险等级尚未评估；先采用最小可逆步骤，证据不足即停止。",
+  "priority": "先验证真实用户价值与最小可逆闭环。",
+  "contractKind": "完整 Goal",
+  "background": "以唯一目标和已确认范围为约束；现状、基线和实现事实须在后续独立核验。",
+  "alternatives": [
+    "优先最小可逆方案；其他方案须给出真实取舍和证据，未核实不选定"
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "criterion": "基线、范围、权限、写入者与来源版本已核实",
+      "status": "未测试"
+    },
+    {
+      "id": "G1",
+      "criterion": "每条 AC 均有真实执行证据，关键失败已修复或明确阻塞",
+      "status": "未测试"
+    },
+    {
+      "id": "G2",
+      "criterion": "独立复核与人工接收完成；发布须另行授权",
+      "status": "未测试"
+    }
+  ],
+  "review": {
+    "independent": "未测试",
+    "userAcceptance": "未测试",
+    "release": "未经单独批准禁止发布或扩大授权"
+  },
+  "progress": {
+    "planned": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "implemented": [],
+    "tested": [],
+    "accepted": [],
+    "released": []
+  },
+  "sourceVersion": {
+    "design": "V5.4 R3.1",
+    "content": "5.3.0",
+    "referenceSHA": "9d2e5f0c69d9667138b100d032d547791ad917e5"
+  },
+  "recovery": "取消、超时、证据冲突、范围或权限变化即暂停，保留可恢复状态；复测后重新确认。"
+}

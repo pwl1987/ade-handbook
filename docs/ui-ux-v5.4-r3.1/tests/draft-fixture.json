@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0",
+  "status": "DRAFT",
+  "missing": [
+    "使用者",
+    "平台",
+    "可观察验收条件",
+    "写入者/只读边界",
+    "基线（新项目无仓或指定完整 SHA）"
+  ],
+  "goal": "测试会议软件",
+  "projectType": "新项目（绿地）",
+  "audience": "不确定，请推荐",
+  "baseline": {
+    "repo": "pwl1987/ade-handbook",
+    "ref": "main",
+    "sha": null,
+    "environment": "隔离测试环境",
+    "verification": "未知"
+  },
+  "scope": {
+    "include": [
+      "实时转写"
+    ],
+    "exclude": [
+      "不部署、不删除数据、不扩大权限及范围"
+    ],
+    "platform": [
+      "未确定"
+    ],
+    "constraints": []
+  },
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "criterion": "真实用户完成任务",
+      "procedure": "待补实际操作与可观察结果",
+      "evidence": [
+        "实际操作记录",
+        "命令输出或日志",
+        "候选 SHA（适用时）"
+      ],
+      "status": "未测试"
+    },
+    {
+      "id": "AC-02",
+      "criterion": "功能：实时转写",
+      "procedure": "待补实际操作与可观察结果",
+      "evidence": [
+        "真实功能操作或异常验证",
+        "结果记录"
+      ],
+      "status": "未测试"
+    }
+  ],
+  "verificationMethods": [
+    "真实用户功能操作",
+    "真实代码与 CI 证据"
+  ],
+  "authorization": {
+    "requested": "只读研究与方案",
+    "requestedActions": [],
+    "allowed": [
+      "read"
+    ],
+    "denied": [
+      "write",
+      "PR",
+      "deploy",
+      "production",
+      "delete",
+      "credential-transfer"
+    ],
+    "writer": "待确认",
+    "lease": "取得正式实施授权后核验单写者；原型不给予租约"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "depends": [],
+      "action": "同步并核验基线、权限与证据",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "T02",
+      "depends": [
+        "T01"
+      ],
+      "action": "核对需求与非目标、建立逐项验收",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "T03",
+      "depends": [
+        "T02"
+      ],
+      "action": "只读提出方案、不写入",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "T04",
+      "depends": [
+        "T03"
+      ],
+      "action": "执行选定验证并记录 PASS/FAIL/BLOCKED/NOT_RUN",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02"
+      ]
+    },
+    {
+      "id": "T05",
+      "depends": [
+        "T04"
+      ],
+      "action": "独立复核、回滚准备与人工交接",
+      "requires": [
+        "read"
+      ],
+      "acceptance": [
+        "AC-01",
+        "AC-02"
+      ]
+    }
+  ],
+  "dependencies": [
+    "真实基线",
+    "用户确认的验收",
+    "正式权限授权（实施时）"
+  ],
+  "stop": [
+    "达到验收标准",
+    "证据不足或授权不足"
+  ],
+  "budget": "有限重试；超限暂停",
+  "rollback": "候选分支 / 保留原数据",
+  "handoff": "已完成/正在做/下一步/阻塞/证据/人工验收",
+  "evidence": [],
+  "unknowns": [
+    "实际工程执行未测试",
+    "模拟连接无实时数据",
+    "使用者",
+    "平台",
+    "可观察验收条件",
+    "写入者/只读边界",
+    "基线（新项目无仓或指定完整 SHA）"
+  ],
+  "host": "Antigravity",
+  "method": "由 ADE 推荐",
+  "sourcePolicy": "仅已审核且未停用/未过期来源可供建议；不扩大授权",
+  "risk": "按风险判断",
+  "priority": "先验证最小可行产品",
+  "contractKind": "由 ADE 推荐",
+  "background": "用户原始目标与已确认条件；项目事实不足时只读核查",
+  "alternatives": [
+    "优先最小可逆方案",
+    "其他方案待对比，禁止无证据选择"
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "criterion": "核对真实基线及唯一写入者",
+      "status": "未测试"
+    },
+    {
+      "id": "G1",
+      "criterion": "用户确认范围及逐项验收",
+      "status": "未测试"
+    },
+    {
+      "id": "G2",
+      "criterion": "真实功能、异常、安全及适用性能测试",
+      "status": "未测试"
+    },
+    {
+      "id": "G3",
+      "criterion": "独立复核与人工接收；发布另授权",
+      "status": "未测试"
+    }
+  ],
+  "review": {
+    "independent": "未测试",
+    "userAcceptance": "未测试",
+    "release": "未经批准禁止发布"
+  },
+  "progress": {
+    "planned": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05"
+    ],
+    "implemented": [],
+    "tested": [],
+    "accepted": [],
+    "released": []
+  },
+  "sourceVersion": {
+    "design": "V5.4 R3.1",
+    "content": "5.3.0",
+    "referenceSHA": "fefdd64deb64e4159ce8f46987962ac32c62dd69"
+  },
+  "recovery": "取消/超时/证据冲突即暂停，保留可恢复状态；复测后重新确认。",
+  "decision": "人工确认不等于实施授权",
+  "revision": 1
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pwl1987/ade-handbook/blob/design/v5.4-r3.1/docs/ui-ux-v5.4-r3.1/R31-04-evidence-status.schema.json",
+  "title": "ADE R3.1 evidence, unread coverage and independent status protocol",
+  "description": "Draft 2020-12 shape contract for R31-04. Cross-field checks (subject SHA binding, unique ids, references, evidence-to-status consistency, CI versus verification) are enforced in scripts/evidence-status.mjs; this schema adds no runtime dependency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "subject", "dimensions", "coverage", "ci", "facts", "inferences", "unknowns", "recommendations"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "kind": {"const": "evidence-status-protocol"},
+    "subject": {"$ref": "#/$defs/subject"},
+    "dimensions": {"$ref": "#/$defs/dimensions"},
+    "coverage": {"$ref": "#/$defs/coverage"},
+    "ci": {"$ref": "#/$defs/ci"},
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}},
+    "inferences": {"type": "array", "items": {"$ref": "#/$defs/inference"}},
+    "unknowns": {"type": "array", "items": {"$ref": "#/$defs/unknown"}},
+    "recommendations": {"type": "array", "items": {"$ref": "#/$defs/recommendation"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{40}$", "description": "Fixed full commit SHA; branches, abbreviated SHAs and moveable labels are rejected."},
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "idList": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "sha"],
+      "properties": {
+        "repo": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
+        "sha": {"$ref": "#/$defs/sha"},
+        "ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence", "verification", "knowledge", "runtime"],
+      "description": "Four independent dimensions; review does not imply measurement.",
+      "properties": {
+        "evidence": {"enum": ["已证实", "部分证实", "未知", "存在冲突"]},
+        "verification": {"enum": ["通过", "失败", "未测试", "阻塞", "不适用"]},
+        "knowledge": {"enum": ["候选", "已审核", "已发布", "已淘汰"]},
+        "runtime": {"enum": ["未连接", "连接中", "已连接", "异常", "演示"]}
+      }
+    },
+    "reason": {"enum": ["未读", "无权限", "读取失败", "超出范围", "无法验证"]},
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read", "unread"],
+      "properties": {
+        "read": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "unread": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["scope", "reason"],
+            "properties": {"scope": {"type": "string", "minLength": 1}, "reason": {"$ref": "#/$defs/reason"}}
+          }
+        }
+      }
+    },
+    "ciStatus": {"enum": ["success", "failure", "pending", "not-run", "unavailable"]},
+    "ci": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "repo", "sha", "runId", "status", "observedAt", "url"],
+      "description": "Independent CI observation. A green CI conclusion never rewrites dimensions.verification.",
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "repo": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
+        "sha": {"$ref": "#/$defs/sha"},
+        "runId": {"type": ["integer", "null"], "minimum": 1},
+        "status": {"$ref": "#/$defs/ciStatus"},
+        "observedAt": {"$ref": "#/$defs/timestamp"},
+        "url": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "pattern": "^https://[^/\\s]+/.+/runs/[0-9]+$"}
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["success", "failure", "pending"]}}, "required": ["status"]},
+          "then": {"properties": {"runId": {"type": "integer"}, "url": {"type": "string"}}},
+          "else": {"properties": {"url": {"type": "null"}}}
+        }
+      ]
+    },
+    "testOutcome": {"enum": ["passed", "failed", "blocked", "not-run"]},
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "fact", "repo", "sha", "source", "observedAt", "coverage", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "type": {"enum": ["repository-file", "test", "ci-run", "github-issue", "pull-request", "runtime-probe", "user-report"]},
+        "fact": {"$ref": "#/$defs/text"},
+        "repo": {"type": "string", "pattern": "^[^/\\s]+/[^/\\s]+$"},
+        "sha": {"$ref": "#/$defs/sha"},
+        "ref": {"$ref": "#/$defs/text"},
+        "source": {"$ref": "#/$defs/text"},
+        "url": {"type": "string", "pattern": "^https://"},
+        "path": {"$ref": "#/$defs/text"},
+        "line": {"type": "integer", "minimum": 1},
+        "testOutcome": {"$ref": "#/$defs/testOutcome"},
+        "observedAt": {"$ref": "#/$defs/timestamp"},
+        "coverage": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["已证实", "部分证实", "未知", "存在冲突"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "test"}}, "required": ["type"]},
+          "then": {"required": ["testOutcome"]},
+          "else": {"not": {"required": ["testOutcome"]}}
+        },
+        {
+          "if": {"required": ["line"]},
+          "then": {"required": ["path"]}
+        }
+      ]
+    },
+    "inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "inference", "method", "basis", "evidenceIds", "counterEvidenceIds", "uncertainty"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "inference": {"$ref": "#/$defs/text"},
+        "method": {"enum": ["rule", "semantic"]},
+        "basis": {"$ref": "#/$defs/text"},
+        "evidenceIds": {"allOf": [{"$ref": "#/$defs/idList"}, {"minItems": 1}]},
+        "counterEvidenceIds": {"$ref": "#/$defs/idList"},
+        "uncertainty": {"$ref": "#/$defs/text"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "unknown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "unknown", "reason", "coverage"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "unknown": {"$ref": "#/$defs/text"},
+        "reason": {"$ref": "#/$defs/reason"},
+        "coverage": {"$ref": "#/$defs/text"},
+        "path": {"$ref": "#/$defs/text"}
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "recommendation", "nextStep", "acceptance", "evidenceIds"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "recommendation": {"$ref": "#/$defs/text"},
+        "nextStep": {"$ref": "#/$defs/text"},
+        "acceptance": {"$ref": "#/$defs/text"},
+        "evidenceIds": {"allOf": [{"$ref": "#/$defs/idList"}, {"minItems": 1}]},
+        "taskId": {"$ref": "#/$defs/text"},
+        "solutionId": {"$ref": "#/$defs/text"}
+      },
+      "anyOf": [{"required": ["taskId"]}, {"required": ["solutionId"]}]
+    }
+  }
+}

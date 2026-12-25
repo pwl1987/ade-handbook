@@ -1,0 +1,50 @@
+PASS baseline validates against all four original JSON files
+PASS all 15 methods preserve design order, required rule fields and authorship scope
+PASS licenses and review are separate; claims are not upgraded to real-world verification
+PASS canonical JSON is stable across key order and hashes are deterministic
+PASS original knowledge inventory remains 364 objects with preserved keys and order
+PASS source/tool/topic identities are derived, stable under reordering and not positions
+PASS validator rejects missing method fields and AI/skip violations
+PASS validator rejects invented links, source gaps, candidate promotion and identity-policy omission
+PASS validator rejects reordered pstack rows, renamed IDs and duplicate source mapping
+PASS state starts at immutable revision 1 with 97 recommendable baseline records
+PASS content hashes cover definitions; original pstack solution links are not overclaimed
+PASS freshness uses lastCheckedAt + ttlDays; boundary day is fresh and next day expires
+PASS unreachable source blocks linked methods but keeps verified review state and ID
+PASS license status change blocks independently while review status stays verified
+PASS availability and license mutations are atomic clone-on-write
+PASS practice review lifecycle excludes rejected/candidate/retired and is reversible without changing ID
+PASS replacement validates existence and cycles; retired and replacement records retain stable IDs
+PASS impact traces every affected practice, solution and source without hidden mutations
+PASS recommendation is deterministic, ranks risk then signals, returns primary plus <=2 alternatives
+PASS skip suppresses the primary and alternatives; all methods can be skipped without AI
+PASS blocked methods never enter recommendations; optional AI does not gate eligibility
+PASS formatted method is ordinary text with uses, non-uses, instruction, evidence, links and stop condition
+PASS rollback creates a new revision, restores full previous snapshots, and preserves history
+PASS rollback can restore an intermediate revision and does not delete later history
+
+R31-06 practical governance: 24 passed, 0 failed
+{
+  "root": "docs/ui-ux-v5.4-r3.1/tests",
+  "baselinePractices": 97,
+  "baselineSources": 18,
+  "thinkingMethods": 15,
+  "originalKnowledge": 364,
+  "recommendationOrder": [
+    "第一性原理",
+    "二阶思维",
+    "逆向思维",
+    "复利效应",
+    "反脆弱",
+    "奥卡姆剃刀",
+    "机会成本",
+    "贝叶斯更新",
+    "杠杆原理",
+    "系统反馈环",
+    "边际收益",
+    "可逆性",
+    "证伪思维",
+    "安全边际",
+    "瓶颈理论"
+  ]
+}

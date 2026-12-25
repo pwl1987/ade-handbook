@@ -1,0 +1,28 @@
+PASS json[contract]: R3.1-data-contract.schema.json parsed
+PASS json[Goal]: Goal.schema.json parsed
+PASS json[design-candidate]: design-candidate.json parsed
+PASS spec[parse]: 9 capability rows x 4 modes; 4 status groups
+PASS goal-alignment: id/fact/source/sha/date/coverage/status are Goal evidence field names; no claim
+PASS positive[1] contract-shape: 4 modes; 9 capability rows; 36 cells; diagnosis 4 sections; objectTypes 5 (chapter, solution, skill, tool, source); statusEnums 4 groups
+PASS source-conformance: 36/36 descriptions match 设计规范.md verbatim; all 36 levels unspecified; 3 "同左" cells inherit basic; 4 status groups match
+PASS design-candidate: V5.4 R3.1; contentVersion 5.3.0; referenceSHA fefdd64…; authority design-candidate; contractFile resolves
+PASS positive[2] allowed-level-variants: synthetic clone accepted with each of the 7 allowed level tokens
+PASS positive[3] diagnosis-full: required + optional fields accepted; 2 fact ids; confidence; evidenceIds resolve
+PASS positive[4] diagnosis-minimal: required fields only accepted; empty inferences allowed; optional fields absent
+PASS negative[1] missing-mode: rejected: modeCapabilities.modes must contain exactly 4 modes in order basic, ai, github, smart; got basic, ai, github
+PASS negative[2] illegal-level: rejected: modeCapabilities.capabilities.requirementDiscovery.cells.basic.level must be one of [available, degraded, disabled, manual, not-applicable, mixed, unspecified]; got "excellent"
+PASS negative[3] inference-missing-evidenceIds: rejected: diagnosis.inferences[0]: missing required property evidenceIds
+PASS negative[4] missing-objectType: rejected: objectTypes missing required type: tool
+PASS negative[5] fact-uses-claim: rejected: diagnosis.facts[0]: missing required property fact; diagnosis.facts[0].claim: unexpected property
+PASS negative[6] unknown-missing-reason: rejected: diagnosis.unknowns[0]: missing required property reason
+PASS negative[7] recommendation-missing-text: rejected: diagnosis.recommendations[0]: missing required property recommendation
+PASS negative[8] dangling-evidenceId: rejected: diagnosis.inferences[0].evidenceIds: unknown fact id "F-UNKNOWN"
+PASS negative[9] missing-capability-row: rejected: modeCapabilities.capabilities must contain 9 rows; got 8
+PASS negative[10] description-not-verbatim: rejected: description mismatch at requirementDiscovery.basic: expected "选项/确定性规则"; got "选项/确定性规则（改写）"
+PASS prototype-mode-rows: 9 rows match design spec labels
+PASS prototype-runtime-states: tokens match design runtime enum: 未连接/连接中/已连接/异常/演示
+NOT_RUN tests/verify-r31.js: 本轮约束不运行（会重写 fixtures；本契约校验不依赖它）
+NOT_RUN tests/verify-schema.py: 本轮约束不运行（需要 jsonschema 依赖，未安装）
+NOT_RUN zip rebuild: 本轮约束不重打 zip（现有设计包不纳入新增契约文件）
+SUMMARY 23 PASS / 0 FAIL / 0 WARN
+VERDICT PASS

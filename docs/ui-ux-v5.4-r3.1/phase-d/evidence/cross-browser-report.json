@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-12-25T02:15:19.673Z",
+  "gitSha": "399549d516e65637e169275da2c64615907eb831",
+  "node": "v26.13.0",
+  "baseUrl": "http://127.0.0.1:43132/",
+  "note": "Playwright headless engines; real local HTTP build; local mock AI and in-page mock GitHub; not system Safari, not real third-party or manual acceptance",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 980,
+      "label": "desktop-1440"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "label": "desktop-1280"
+    },
+    {
+      "width": 1024,
+      "height": 800,
+      "label": "desktop-1024"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "label": "mobile-390"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "label": "mobile-360"
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "label": "mobile-320"
+    }
+  ],
+  "engineResults": [
+    {
+      "engine": "webkit",
+      "status": "RUN",
+      "launched": true,
+      "version": "27.2",
+      "expectedNetworkConsoleErrors": [
+        "flow: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "status": "NOT_RUN",
+      "launched": false,
+      "reason": "browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> <MS_PLAYWRIGHT_CACHE>/firefox-1589/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile <TMP_DIR>/playwright_firefoxdev_profile-t13JoZ -juggler-pipe -silent\n<launched> pid=15419\n[pid=15419][err] *** You are running in headless mode.\n[pid=15419][err] Could not find profile folder.\n[pid=15419] <process did exit: exitCode=1, signal=null>\n[pid=15419] starting temporary directories cleanup\nCall log:\n  - <launching> <MS_PLAYWRIGHT_CACHE>/firefox-1589/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile <TMP_DIR>/playwright_firefoxdev_profile-t13JoZ -juggler-pipe -silent\n  - <launched> pid=15419\n  - [pid=15419][err] *** You are running in headless mode.\n  - [p"
+    }
+  ],
+  "checks": [
+    {
+      "engine": "webkit",
+      "name": "desktop-1440 五频道加载与无横向溢出",
+      "status": "PASS",
+      "pass": true,
+      "detail": "home:0, needs:0, goal:0, connect:0, r31-library:0"
+    },
+    {
+      "engine": "webkit",
+      "name": "desktop-1280 五频道加载与无横向溢出",
+      "status": "PASS",
+      "pass": true,
+      "detail": "home:0, needs:0, goal:0, connect:0, r31-library:0"
+    },
+    {
+      "engine": "webkit",
+      "name": "desktop-1024 五频道加载与无横向溢出",
+      "status": "PASS",
+      "pass": true,
+      "detail": "home:0, needs:0, goal:0, connect:0, r31-library:0"
+    },
+    {
+      "engine": "webkit",
+      "name": "mobile-390 五频道加载与无横向溢出",
+      "status": "PASS",
+      "pass": true,
+      "detail": "home:0, needs:0, goal:0, connect:0, r31-library:0"
+    },
+    {
+      "engine": "webkit",
+      "name": "mobile-360 五频道加载与无横向溢出",
+      "status": "PASS",
+      "pass": true,
+      "detail": "home:0, needs:0, goal:0, connect:0, r31-library:0"
+    },
+    {
+      "engine": "webkit",
+      "name": "mobile-320 五频道加载与无横向溢出",
+      "status": "PASS",
+      "pass": true,
+      "detail": "home:0, needs:0, goal:0, connect:0, r31-library:0"
+    },
+    {
+      "engine": "webkit",
+      "name": "旧路由别名全部可达",
+      "status": "PASS",
+      "pass": true,
+      "detail": "12 aliases"
+    },
+    {
+      "engine": "webkit",
+      "name": "需求发现四题选择与状态标签",
+      "status": "PASS",
+      "pass": true,
+      "detail": "已确认 / 待确认 / 已确认 / 已确认"
+    },
+    {
+      "engine": "webkit",
+      "name": "需求简报交接 Goal、确定性生成与合同校验",
+      "status": "PASS",
+      "pass": true,
+      "detail": "DRAFT; schema ok; deterministic; missing=4"
+    },
+    {
+      "engine": "webkit",
+      "name": "Goal JSON 与 Markdown 下载",
+      "status": "PASS",
+      "pass": true,
+      "detail": "2 files"
+    },
+    {
+      "engine": "webkit",
+      "name": "搜索键盘打开、结果、Escape 归还焦点",
+      "status": "PASS",
+      "pass": true,
+      "detail": "2 results"
+    },
+    {
+      "engine": "webkit",
+      "name": "AI 连接成功、验证失败清凭据、撤销",
+      "status": "PASS",
+      "pass": true,
+      "detail": "success -> revoke -> 500 cleared; mode basic"
+    },
+    {
+      "engine": "webkit",
+      "name": "GitHub 只读连接与 SHA 带入 Goal",
+      "status": "PASS",
+      "pass": true,
+      "detail": "2 GET; mode github; SHA propagated"
+    },
+    {
+      "engine": "webkit",
+      "name": "无 JavaScript 旧内容回退仍可读",
+      "status": "PASS",
+      "pass": true,
+      "detail": "{\"appHidden\":true,\"legacyText\":110710,\"hasUi10\":true}"
+    },
+    {
+      "engine": "webkit",
+      "name": "全流程未出现未捕获运行时错误",
+      "status": "PASS",
+      "pass": true,
+      "detail": "0 runtime errors; expected network console=1"
+    },
+    {
+      "engine": "firefox",
+      "name": "engine launch",
+      "status": "NOT_RUN",
+      "pass": false,
+      "detail": "browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> <MS_PLAYWRIGHT_CACHE>/firefox-1589/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile <TMP_DIR>/playwright_firefoxdev_profile-t13JoZ -juggler-pipe -silent\n<launched> pid=15419\n[pid=15419][err] *** You are running in headless mode.\n[pid=15419][err] Could not find profile folder.\n[pid=15419] <process did exit: exitCode=1, signal=null>\n[pid=15419] starting temporary directories cleanup\nCall log:\n  - <launching> <MS_PLAYWRIGHT_CACHE>/firefox-1589/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile <TMP_DIR>/playwright_firefoxdev_profile-t13JoZ -juggler-pipe -silent\n  - <launched> pid=15419\n  - [pid=15419][err] *** You are running in headless mode.\n  - [p"
+    }
+  ],
+  "summary": {
+    "total": 16,
+    "passed": 15,
+    "failed": 0,
+    "notRun": 1
+  }
+}

@@ -1,0 +1,316 @@
+<a class="r31-skip" href="#home">跳到主要内容</a>
+<header class="r31-top">
+  <div class="r31-top-inner">
+    <a class="r31-brand" href="#home" aria-label="ADE 先看清，再动手">
+      <span class="r31-brand-mark" aria-hidden="true">ADE</span>
+      <span class="r31-brand-name">先看清，再动手<small>V5.4 R3.1 · 研发导航</small></span>
+    </a>
+    <nav class="r31-nav" id="r31-nav" aria-label="五频道">
+      <a data-nav="home" href="#home">首页</a>
+      <a data-nav="needs" href="#needs">需求发现</a>
+      <a data-nav="goal" href="#goal">Goal 工作台</a>
+      <a data-nav="connect" href="#connect">连接</a>
+      <a data-nav="library" href="#r31-library">知识库</a>
+    </nav>
+    <div class="r31-top-tools">
+      <button class="r31-tool" id="r31-search-btn" type="button" aria-label="搜索问题、指令与知识"><span>搜索</span><kbd>⌘K</kbd></button>
+      <button class="r31-tool r31-font-tool" id="r31-font-btn" type="button" aria-label="调整阅读字号">字号：标准</button>
+      <span class="r31-mode-label" id="r31-mode-label" aria-live="polite">基础模式</span>
+    </div>
+  </div>
+</header>
+
+<div class="r31-main">
+  <section id="home" class="r31-section r31-home">
+    <div class="r31-home-grid">
+      <div class="r31-home-copy">
+        <p class="r31-eyebrow"><span class="r31-dot"></span> ADE HANDBOOK · R3.1</p>
+        <h1>把模糊想法，<br>走成一条<span class="r31-mark">可验证</span>的路。</h1>
+        <p class="r31-lead">从“我到底要解决什么”开始，经过四个问题、一份可编辑的 Goal 草稿，再到真实产品里的证据。不安装工具，不登录，不先动代码。</p>
+        <div class="r31-hero-actions">
+          <a class="r31-btn r31-btn-primary" href="#needs">从我的问题开始 <span aria-hidden="true">→</span></a>
+          <a class="r31-btn" href="#goal">先看 Goal 草稿</a>
+        </div>
+        <p class="r31-small">无需安装 · 无需 AI · 本地内容可离线使用</p>
+      </div>
+      <aside class="r31-map" aria-label="四站旅程">
+        <div class="r31-map-head"><strong>你的路线图</strong><span>四站 · 可逆</span></div>
+        <ol class="r31-map-stops">
+          <li><a href="#needs"><span class="r31-map-num">01</span><span><strong>判断起点</strong><small>先只读核验，不盲目开发</small></span></a></li>
+          <li><a href="#needs"><span class="r31-map-num">02</span><span><strong>发现需求</strong><small>四个问题，允许回答“不知道”</small></span></a></li>
+          <li><a href="#goal"><span class="r31-map-num">03</span><span><strong>形成 Goal</strong><small>同输入同输出的未签发草案</small></span></a></li>
+          <li><a href="#r31-library"><span class="r31-map-num">04</span><span><strong>用证据验证</strong><small>真实运行、用户旅程与视觉一致性</small></span></a></li>
+        </ol>
+        <p class="r31-map-foot"><span class="r31-tagline">当前：基础模式</span><span>本地规则始终可用，连接只是可选加速。</span></p>
+      </aside>
+    </div>
+
+    <div class="r31-metrics" aria-label="本地内容规模">
+      <div><strong>{{chapters}}</strong><span>章系统化知识</span></div>
+      <div><strong>{{solutions}}</strong><span>条可复制指令</span></div>
+      <div><strong>{{glossary}}</strong><span>个术语解释</span></div>
+      <div><strong>0</strong><span>强制登录或安装</span></div>
+    </div>
+
+    <div class="r31-start-head">
+      <h2>按你现在的位置出发</h2>
+      <p>三条路通向同一份内容。选择会保留，随时可以回来修改。</p>
+    </div>
+    <div class="r31-start-grid">
+      <a class="r31-start-card r31-start-a" href="#needs">
+        <span class="r31-card-index">A</span>
+        <h3>我还说不清要做什么</h3>
+        <p>用四个选择题，把模糊感受整理成一份可编辑的需求简报。</p>
+        <span class="r31-go">开始需求发现 →</span>
+      </a>
+      <a class="r31-start-card r31-start-b" href="#goal">
+        <span class="r31-card-index">B</span>
+        <h3>我已经知道要做的事</h3>
+        <p>写目标、范围与验收，导出一份不会自行生效的 Goal DRAFT。</p>
+        <span class="r31-go">打开 Goal 工作台 →</span>
+      </a>
+      <a class="r31-start-card r31-start-c" href="#r31-library">
+        <span class="r31-card-index">C</span>
+        <h3>我想查一个具体问题</h3>
+        <p>在 {{solutions}} 条解法、{{chapters}} 章百科和 {{glossary}} 个术语里直接找。</p>
+        <span class="r31-go">进入知识库 →</span>
+      </a>
+    </div>
+    <p class="r31-note">模拟示例会明确标为“示例”，不会混入你的真实结论。所有导出都是草稿，实施与发布需要另行明确授权。</p>
+  </section>
+
+  <section id="needs" class="r31-section">
+    <div class="r31-section-head">
+      <p class="r31-kicker"><span>01</span> 需求发现</p>
+      <h2>先问四个问题，<br>不急着写需求。</h2>
+      <p class="r31-lead">每道题只选一个答案；不确定就选“不确定”。没有回答的题保持待确认，不会被悄悄补全。</p>
+    </div>
+    <div class="r31-needs-layout">
+      <form class="r31-panel r31-needs-form" id="r31-needs-form" novalidate>
+        <div class="r31-field">
+          <label for="r31-raw">用你自己的话，说说现在最想改变什么</label>
+          <textarea id="r31-raw" rows="3" placeholder="例如：我们的已有项目界面步骤太多，用户不知道下一步……"></textarea>
+          <p class="r31-hint">只保存在当前浏览器，不会自动发送到任何地方。</p>
+        </div>
+        <div id="r31-needs-questions" class="r31-questions"></div>
+        <div class="r31-actions-row r31-actions-between">
+          <button class="r31-btn r31-btn-quiet" id="r31-need-demo" type="button">填入示例（模拟）</button>
+          <span id="r31-need-meta" class="r31-small" aria-live="polite"></span>
+        </div>
+      </form>
+      <aside class="r31-panel r31-brief-panel" aria-label="需求简报">
+        <div class="r31-panel-head">
+          <div><p class="r31-kicker">当前输出</p><h3>需求简报</h3></div>
+          <span class="r31-chip" data-state="pending">草稿</span>
+        </div>
+        <p class="r31-small">这里只整理你刚才的回答。待确认项会原样保留，不会被推断成事实。</p>
+        <pre class="r31-pre" id="r31-need-brief" tabindex="0">尚未填写。</pre>
+        <div class="r31-actions-row">
+          <button class="r31-btn r31-btn-quiet" id="r31-need-copy" type="button">复制简报</button>
+          <button class="r31-btn r31-btn-primary" id="r31-need-to-goal" type="button">带入 Goal 工作台 →</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="goal" class="r31-section">
+    <div class="r31-section-head">
+      <p class="r31-kicker"><span>02</span> Goal 工作台</p>
+      <h2>把需求变成可审阅的草稿，<br>而不是偷偷开工。</h2>
+      <p class="r31-lead">相同的输入会得到相同的草稿。状态始终是 DRAFT：只读授权，不写文件、不合并、不部署。你可以随时改，再导出。</p>
+    </div>
+    <div class="r31-goal-layout">
+      <form class="r31-panel r31-goal-form" id="r31-goal-form" novalidate>
+        <div class="r31-step-states" aria-label="Goal 步骤状态">
+          <span class="r31-state" data-goal-state="brief" data-state="pending">待确认</span><small>目标</small>
+          <span class="r31-state" data-goal-state="scope" data-state="pending">待确认</span><small>范围与验收</small>
+          <span class="r31-state" data-goal-state="export" data-state="pending">待确认</span><small>可导出</small>
+        </div>
+        <div class="r31-field">
+          <label for="r31-goal-title">标题</label>
+          <input id="r31-goal-title" type="text" placeholder="一句话说清要改善什么">
+        </div>
+        <div class="r31-field">
+          <label for="r31-goal-objective">目标：什么结果算“做成”</label>
+          <textarea id="r31-goal-objective" rows="2" placeholder="写成可观察的结果，不写“优化一下”。"></textarea>
+        </div>
+        <div class="r31-field-row">
+          <div class="r31-field">
+            <label for="r31-goal-audience">谁最先使用</label>
+            <input id="r31-goal-audience" type="text" placeholder="例如：第一次使用的项目负责人">
+          </div>
+          <div class="r31-field">
+            <label for="r31-goal-baseline">项目起点</label>
+            <select id="r31-goal-baseline">
+              <option value="unknown">待确认</option>
+              <option value="greenfield">全新项目</option>
+              <option value="brownfield">已有项目</option>
+              <option value="migration">旧系统迁移</option>
+            </select>
+          </div>
+        </div>
+        <div class="r31-field-row">
+          <div class="r31-field">
+            <label for="r31-goal-scope-in">范围内（每行一条）</label>
+            <textarea id="r31-goal-scope-in" rows="3" placeholder="这次要做的最小切片"></textarea>
+          </div>
+          <div class="r31-field">
+            <label for="r31-goal-scope-out">不做 / 暂不做（每行一条）</label>
+            <textarea id="r31-goal-scope-out" rows="3" placeholder="不合并、不部署、不引入新框架"></textarea>
+          </div>
+        </div>
+        <div class="r31-field">
+          <label for="r31-goal-platform">适用平台（每行一条）</label>
+          <input id="r31-goal-platform" type="text" placeholder="只写已确认的平台，例如 Web 浏览器（桌面与移动）">
+        </div>
+        <div class="r31-field">
+          <label for="r31-goal-constraints">约束（每行一条）</label>
+          <textarea id="r31-goal-constraints" rows="2" placeholder="静态 GitHub Pages；无 JavaScript 时内容仍可读；外部调用需授权"></textarea>
+        </div>
+        <div class="r31-field">
+          <label for="r31-goal-acceptance">验收标准（每行一条）</label>
+          <textarea id="r31-goal-acceptance" rows="3" placeholder="写成能观察、能复现的通过条件"></textarea>
+        </div>
+        <div class="r31-field">
+          <label for="r31-goal-tasks">任务分解（每行一条）</label>
+          <textarea id="r31-goal-tasks" rows="3" placeholder="先只读核对，再做最小切片，最后真实验收"></textarea>
+        </div>
+        <div class="r31-field">
+          <label for="r31-goal-unknowns">待确认（每行一条）</label>
+          <textarea id="r31-goal-unknowns" rows="2" placeholder="未核实的基线、尚未选定的人或范围"></textarea>
+        </div>
+        <details class="r31-details">
+          <summary>可选：关联 GitHub 只读基线</summary>
+          <div class="r31-field-row">
+            <div class="r31-field"><label for="r31-goal-repo">仓库 owner/repo</label><input id="r31-goal-repo" type="text" placeholder="pwl1987/ade-handbook"></div>
+            <div class="r31-field"><label for="r31-goal-ref">分支或标签</label><input id="r31-goal-ref" type="text" placeholder="main"></div>
+          </div>
+          <div class="r31-field"><label for="r31-goal-sha">已核验 SHA</label><input id="r31-goal-sha" type="text" placeholder="从连接页的真实 API 读取，不手填猜测值"></div>
+        </details>
+        <div class="r31-actions-row">
+          <button class="r31-btn r31-btn-quiet" id="r31-goal-demo" type="button">填入示例（模拟）</button>
+          <button class="r31-btn" id="r31-goal-copy" type="button">复制 Markdown</button>
+        </div>
+      </form>
+      <aside class="r31-panel r31-preview-panel" aria-label="Goal 草案预览">
+        <div class="r31-panel-head">
+          <div><p class="r31-kicker">实时输出</p><h3>Goal 草案预览</h3></div>
+          <span class="r31-chip" id="r31-goal-valid" data-state="pending">结构检查：待填写</span>
+        </div>
+        <p class="r31-small">这是 DRAFT，不是实施授权。验收标准、任务和待确认项都会原样出现在导出里。</p>
+        <details class="r31-details" open>
+          <summary>Markdown 预览</summary>
+          <pre class="r31-pre" id="r31-goal-preview" tabindex="0">填写左侧字段后，这里会出现可复制的 Goal 草案。</pre>
+        </details>
+        <details class="r31-details">
+          <summary>R3.1 JSON 预览</summary>
+          <pre class="r31-pre" id="r31-goal-json" tabindex="0"></pre>
+        </details>
+        <div class="r31-actions-row">
+          <button class="r31-btn r31-btn-primary" id="r31-goal-download-md" type="button">下载 Markdown</button>
+          <button class="r31-btn" id="r31-goal-download-json" type="button">下载 JSON</button>
+        </div>
+        <div class="r31-ai-box">
+          <button class="r31-btn r31-btn-quiet" id="r31-goal-ai" type="button" disabled>用 AI 提出验收建议（未采纳）</button>
+          <div class="r31-ai-output" id="r31-goal-ai-output" role="status" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="r31-section">
+    <div class="r31-section-head">
+      <p class="r31-kicker"><span>03</span> 连接</p>
+      <h2>四种模式，一条底线：<br>默认只读，外发需你点头。</h2>
+      <p class="r31-lead">不连接也能完成需求简报、Goal 草稿和全部知识阅读。连接只增加建议或只读事实，失败时保留草稿并退回基础模式。</p>
+    </div>
+    <div class="r31-offline" id="r31-offline" role="status" hidden><strong>当前离线。</strong> 你仍可使用本地内容、需求简报与 Goal 导出；需要网络的验证和调用会提示失败。</div>
+    <div class="r31-mode-banner">
+      <div><p class="r31-kicker">当前模式</p><h3 id="r31-mode-heading">基础模式</h3><p id="r31-mode-detail">无需网络与账号：本地规则、五频道内容与 Goal 导出均可使用。</p></div>
+      <div class="r31-mode-note"><span class="r31-chip" data-state="done">本地优先</span><span class="r31-chip" data-state="pending">密钥仅本次会话</span><span class="r31-chip" data-state="pending">随时可撤销</span></div>
+    </div>
+    <div class="r31-mode-grid">
+      <article class="r31-mode-card" data-mode-card="basic"><span class="r31-mode-num">00</span><h3>基础模式</h3><p>规则、选择、简报与导出。无网络也能用。</p><span class="r31-mode-state">始终可用 · 本地规则</span></article>
+      <article class="r31-mode-card" data-mode-card="ai"><span class="r31-mode-num">AI</span><h3>AI 模式</h3><p>OpenAI 兼容 API 提供建议；建议不会自动写入。</p><span class="r31-mode-state">未连接</span></article>
+      <article class="r31-mode-card" data-mode-card="github"><span class="r31-mode-num">GH</span><h3>GitHub 模式</h3><p>仅用 GET 读取仓库与固定提交事实。</p><span class="r31-mode-state">未连接</span></article>
+      <article class="r31-mode-card" data-mode-card="smart"><span class="r31-mode-num">+</span><h3>综合模式</h3><p>AI 建议 + 已核验的只读基线，两者仍需人工确认。</p><span class="r31-mode-state">需 AI + GitHub</span></article>
+    </div>
+    <div class="r31-connect-grid">
+      <article class="r31-panel r31-connect-card" aria-labelledby="r31-ai-heading">
+        <header><div><p class="r31-kicker">OpenAI 兼容 API</p><h3 id="r31-ai-heading">AI 连接</h3></div><span class="r31-chip" data-state="pending">可选</span></header>
+        <div class="r31-field"><label for="r31-ai-endpoint">API 端点</label><input id="r31-ai-endpoint" type="url" inputmode="url" placeholder="https://api.openai.com/v1" autocomplete="off"></div>
+        <div class="r31-field-row">
+          <div class="r31-field"><label for="r31-ai-model">模型名</label><input id="r31-ai-model" type="text" placeholder="gpt-4o-mini" autocomplete="off"></div>
+          <div class="r31-field"><label for="r31-ai-key">API Key（可留空）</label><input id="r31-ai-key" type="password" placeholder="仅保存在本次会话" autocomplete="off"></div>
+        </div>
+        <p class="r31-hint">允许 https，或本机 http://localhost / http://127.0.0.1。浏览器会直接访问该端点，可能受 CORS 限制；不会经过 ADE 服务器。</p>
+        <label class="r31-check"><input id="r31-ai-consent" type="checkbox"><span>我同意把本页填写的 Goal 材料发送给上面的端点。未勾选时不会发送。</span></label>
+        <div class="r31-actions-row">
+          <button class="r31-btn r31-btn-primary" id="r31-ai-connect" type="button">验证连接（只读）</button>
+          <button class="r31-btn" id="r31-ai-run" type="button" disabled>最小测试</button>
+          <button class="r31-btn r31-btn-danger" id="r31-ai-revoke" type="button">撤销并断开</button>
+        </div>
+        <p class="r31-status" id="r31-ai-status" role="status" aria-live="polite">未连接</p>
+        <div class="r31-ai-output" id="r31-ai-output" role="status" aria-live="polite"></div>
+      </article>
+      <article class="r31-panel r31-connect-card" aria-labelledby="r31-gh-heading">
+        <header><div><p class="r31-kicker">GitHub REST · 只读</p><h3 id="r31-gh-heading">GitHub 连接</h3></div><span class="r31-chip" data-state="pending">可选</span></header>
+        <div class="r31-field"><label for="r31-gh-repo">仓库 owner/repo</label><input id="r31-gh-repo" type="text" placeholder="pwl1987/ade-handbook" autocomplete="off"></div>
+        <div class="r31-field-row">
+          <div class="r31-field"><label for="r31-gh-ref">分支或标签（可留空）</label><input id="r31-gh-ref" type="text" placeholder="main" autocomplete="off"></div>
+          <div class="r31-field"><label for="r31-gh-token">只读 Token（公开库可留空）</label><input id="r31-gh-token" type="password" placeholder="仅保存在本次会话" autocomplete="off"></div>
+        </div>
+        <p class="r31-hint">只发送 GET 请求到 api.github.com；不创建 Issue、不写文件、不改仓库。Token 仅在本次会话保存，可随时撤销。</p>
+        <label class="r31-check"><input id="r31-gh-consent" type="checkbox"><span>我授权以只读方式读取该仓库的元数据与指定提交。</span></label>
+        <div class="r31-actions-row">
+          <button class="r31-btn r31-btn-primary" id="r31-gh-connect" type="button">验证只读连接</button>
+          <button class="r31-btn" id="r31-gh-to-goal" type="button" disabled>把 SHA 带入 Goal</button>
+          <button class="r31-btn r31-btn-danger" id="r31-gh-revoke" type="button">撤销并断开</button>
+        </div>
+        <p class="r31-status" id="r31-gh-status" role="status" aria-live="polite">未连接</p>
+      </article>
+    </div>
+    <div class="r31-note-grid">
+      <p><strong>基础模式</strong> 不依赖账号或模型。未连接、超时、权限被拒或离线时，需求简报和 Goal 草稿不会被清空。</p>
+      <p><strong>模拟与真实</strong> “填入示例”是本地模拟数据；只有 API 返回并成功校验的状态才显示为“已验证”。</p>
+    </div>
+  </section>
+
+  <section id="r31-library" class="r31-section r31-library">
+    <div class="r31-section-head">
+      <p class="r31-kicker"><span>04</span> 知识库</p>
+      <h2>所有旧内容都还在，<br>现在有了更清楚的入口。</h2>
+      <p class="r31-lead">原有的 {{chapters}} 章百科、{{solutions}} 条解法、{{glossary}} 个术语以及全部锚点、路由和可复制指令，继续从同一份内容真源生成。</p>
+    </div>
+    <div class="r31-library-grid">
+      <a href="#sec-encyclopedia"><span class="r31-lib-num">{{chapters}} 章</span><strong>系统化知识百科</strong><small>教程、操作指南、参考与解释</small></a>
+      <a href="#sec-toolkit"><span class="r31-lib-num">工具</span><strong>方法、Skill 与插件推荐</strong><small>默认先复制普通指令，不急着安装</small></a>
+      <a href="#sec-atlas"><span class="r31-lib-num">图谱</span><strong>工程实践图谱</strong><small>pstack 原则、Playbook 与研究来源</small></a>
+      <a href="#sec-hosts"><span class="r31-lib-num">4 家</span><strong>四宿主差异对照</strong><small>路径、规则文件、扩展与常见坑</small></a>
+      <a href="#sec-glossary"><span class="r31-lib-num">{{glossary}} 词</span><strong>术语词典</strong><small>与解法双向互链，说人话</small></a>
+      <a href="#sec-verify"><span class="r31-lib-num">验收</span><strong>发版门禁与实测状态</strong><small>不把未测试写成通过</small></a>
+    </div>
+    <p class="r31-note">下面保留了 v5.3 原始页面的完整静态内容；无 JavaScript 时，原页面仍然可以直接阅读、复制与打印。</p>
+  </section>
+</div>
+
+<nav class="r31-mobile-nav" aria-label="移动端五频道">
+  <a data-nav="home" href="#home"><span>01</span>首页</a>
+  <a data-nav="needs" href="#needs"><span>02</span>需求</a>
+  <a data-nav="goal" href="#goal"><span>03</span>Goal</a>
+  <a data-nav="connect" href="#connect"><span>04</span>连接</a>
+  <a data-nav="library" href="#r31-library"><span>05</span>知识库</a>
+</nav>
+
+<div class="r31-overlay" id="r31-search-overlay" hidden>
+  <section class="r31-search-panel" role="dialog" aria-modal="true" aria-labelledby="r31-search-title">
+    <header class="r31-search-head">
+      <div><p class="r31-kicker">本地搜索</p><h2 id="r31-search-title">搜索问题、章节或术语</h2></div>
+      <button class="r31-icon-btn" id="r31-search-close" type="button" aria-label="关闭搜索">×</button>
+    </header>
+    <input class="r31-search-input" id="r31-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="例如：需求发现 / UI / 假通过 / worktree" aria-label="搜索本地内容">
+    <div class="r31-search-results" id="r31-search-results" role="region" aria-live="polite"></div>
+    <p class="r31-small">搜索只读取本页内嵌的内容索引，不联网；按 Esc 关闭。</p>
+  </section>
+</div>
+<div id="r31-toast" role="status" aria-live="polite"></div>

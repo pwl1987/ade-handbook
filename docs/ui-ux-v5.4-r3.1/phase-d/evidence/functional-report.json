@@ -1,0 +1,590 @@
+{
+  "generatedAt": "2026-12-25T02:03:00.241Z",
+  "baseUrl": "http://127.0.0.1:4174/",
+  "mode": "real HTTP local build; local mock for AI; in-page mock for GitHub read-only (not a real third-party verification)",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 980,
+      "mobile": false,
+      "label": "desktop-1440"
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "mobile": false,
+      "label": "desktop-1280"
+    },
+    {
+      "width": 1024,
+      "height": 800,
+      "mobile": false,
+      "label": "desktop-1024"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "label": "mobile-390"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "mobile": true,
+      "label": "mobile-360"
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "mobile": true,
+      "label": "mobile-320"
+    }
+  ],
+  "routeIds": [
+    "home",
+    "needs",
+    "goal",
+    "connect",
+    "r31-library",
+    "sec-scenarios",
+    "sec-next",
+    "sec-goalflow",
+    "sec-toolkit",
+    "sec-atlas",
+    "sec-encyclopedia",
+    "sec-examples",
+    "sec-plan",
+    "sec-setup",
+    "sec-dev",
+    "sec-ui",
+    "sec-qa",
+    "sec-maint",
+    "sec-agent",
+    "sec-hosts",
+    "sec-ops",
+    "sec-glossary",
+    "sec-verify"
+  ],
+  "routeResults": [
+    {
+      "viewport": "desktop-1440",
+      "channelResult": "home:overflow=-15 needs:overflow=-15 goal:overflow=-15 connect:overflow=-15 r31-library:overflow=-15",
+      "routeResult": "23 routes",
+      "navResult": "{\"desktop\":\"flex\",\"mobile\":\"none\"}"
+    },
+    {
+      "viewport": "desktop-1280",
+      "channelResult": "home:overflow=-15 needs:overflow=-15 goal:overflow=-15 connect:overflow=-15 r31-library:overflow=-15",
+      "routeResult": "23 routes",
+      "navResult": "{\"desktop\":\"flex\",\"mobile\":\"none\"}"
+    },
+    {
+      "viewport": "desktop-1024",
+      "channelResult": "home:overflow=-15 needs:overflow=-15 goal:overflow=-15 connect:overflow=-15 r31-library:overflow=-15",
+      "routeResult": "23 routes",
+      "navResult": "{\"desktop\":\"flex\",\"mobile\":\"none\"}"
+    },
+    {
+      "viewport": "mobile-390",
+      "channelResult": "home:overflow=0 needs:overflow=0 goal:overflow=0 connect:overflow=0 r31-library:overflow=0",
+      "routeResult": "23 routes",
+      "navResult": "{\"desktop\":\"none\",\"mobile\":\"grid\"}"
+    },
+    {
+      "viewport": "mobile-360",
+      "channelResult": "home:overflow=0 needs:overflow=0 goal:overflow=0 connect:overflow=0 r31-library:overflow=0",
+      "routeResult": "23 routes",
+      "navResult": "{\"desktop\":\"none\",\"mobile\":\"grid\"}"
+    },
+    {
+      "viewport": "mobile-320",
+      "channelResult": "home:overflow=0 needs:overflow=0 goal:overflow=0 connect:overflow=0 r31-library:overflow=0",
+      "routeResult": "23 routes",
+      "navResult": "{\"desktop\":\"none\",\"mobile\":\"grid\"}"
+    }
+  ],
+  "summary": {
+    "total": 70,
+    "passed": 70,
+    "failed": 0
+  },
+  "mockCalls": [
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 500,
+      "auth": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 200,
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 200,
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 200,
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 500,
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 429,
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "status": 401,
+      "auth": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 200,
+      "auth": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/models",
+      "status": 200,
+      "auth": true
+    }
+  ],
+  "runtimeErrors": [],
+  "checks": [
+    {
+      "section": "A 正式构建基础",
+      "name": "正式页在真实 HTTP 下加载并增强五频道",
+      "pass": true,
+      "detail": "{\"appHidden\":false,\"theme\":\"light\",\"channels\":5,\"navLinks\":5}"
+    },
+    {
+      "section": "A 正式构建基础",
+      "name": "旧内容仍在 DOM 且数量为 97 解法 / 58 术语",
+      "pass": true,
+      "detail": "{\"legacySections\":16,\"solutions\":97,\"terms\":58,\"chapters\":46,\"oldFirst\":\"r31-legacy\"}"
+    },
+    {
+      "section": "A 正式构建基础",
+      "name": "无外部资源请求",
+      "pass": true,
+      "detail": "external resources: 0"
+    },
+    {
+      "section": "A 正式构建基础",
+      "name": "所有同页链接目标存在或属于已实现的兼容路由",
+      "pass": true,
+      "detail": "781 hash links checked"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1440 五频道无横向溢出",
+      "pass": true,
+      "detail": "home:overflow=-15 needs:overflow=-15 goal:overflow=-15 connect:overflow=-15 r31-library:overflow=-15"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1440 23 个 section 路由可见且无溢出",
+      "pass": true,
+      "detail": "23 routes"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1440 导航在对应断点可见",
+      "pass": true,
+      "detail": "{\"desktop\":\"flex\",\"mobile\":\"none\"}"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1280 五频道无横向溢出",
+      "pass": true,
+      "detail": "home:overflow=-15 needs:overflow=-15 goal:overflow=-15 connect:overflow=-15 r31-library:overflow=-15"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1280 23 个 section 路由可见且无溢出",
+      "pass": true,
+      "detail": "23 routes"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1280 导航在对应断点可见",
+      "pass": true,
+      "detail": "{\"desktop\":\"flex\",\"mobile\":\"none\"}"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1024 五频道无横向溢出",
+      "pass": true,
+      "detail": "home:overflow=-15 needs:overflow=-15 goal:overflow=-15 connect:overflow=-15 r31-library:overflow=-15"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1024 23 个 section 路由可见且无溢出",
+      "pass": true,
+      "detail": "23 routes"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "desktop-1024 导航在对应断点可见",
+      "pass": true,
+      "detail": "{\"desktop\":\"flex\",\"mobile\":\"none\"}"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-390 五频道无横向溢出",
+      "pass": true,
+      "detail": "home:overflow=0 needs:overflow=0 goal:overflow=0 connect:overflow=0 r31-library:overflow=0"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-390 23 个 section 路由可见且无溢出",
+      "pass": true,
+      "detail": "23 routes"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-390 导航在对应断点可见",
+      "pass": true,
+      "detail": "{\"desktop\":\"none\",\"mobile\":\"grid\"}"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-360 五频道无横向溢出",
+      "pass": true,
+      "detail": "home:overflow=0 needs:overflow=0 goal:overflow=0 connect:overflow=0 r31-library:overflow=0"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-360 23 个 section 路由可见且无溢出",
+      "pass": true,
+      "detail": "23 routes"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-360 导航在对应断点可见",
+      "pass": true,
+      "detail": "{\"desktop\":\"none\",\"mobile\":\"grid\"}"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-320 五频道无横向溢出",
+      "pass": true,
+      "detail": "home:overflow=0 needs:overflow=0 goal:overflow=0 connect:overflow=0 r31-library:overflow=0"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-320 23 个 section 路由可见且无溢出",
+      "pass": true,
+      "detail": "23 routes"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "mobile-320 导航在对应断点可见",
+      "pass": true,
+      "detail": "{\"desktop\":\"none\",\"mobile\":\"grid\"}"
+    },
+    {
+      "section": "B 六视口与全部既有路由",
+      "name": "200% 缩放等效视口 720×490 五频道无横向溢出",
+      "pass": true,
+      "detail": "[{\"id\":\"home\",\"overflow\":-15},{\"id\":\"needs\",\"overflow\":-15},{\"id\":\"goal\",\"overflow\":-15},{\"id\":\"connect\",\"overflow\":-15},{\"id\":\"r31-library\",\"overflow\":-15}]"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #diagnose",
+      "pass": true,
+      "detail": "sec-next"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #feedback",
+      "pass": true,
+      "detail": "sec-verify"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #flow",
+      "pass": true,
+      "detail": "sec-goalflow"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #ui",
+      "pass": true,
+      "detail": "sec-ui"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #maint",
+      "pass": true,
+      "detail": "sec-maint"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #test",
+      "pass": true,
+      "detail": "sec-qa"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #environment",
+      "pass": true,
+      "detail": "sec-setup"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #database",
+      "pass": true,
+      "detail": "sec-encyclopedia"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #tools",
+      "pass": true,
+      "detail": "sec-toolkit"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #thinking",
+      "pass": true,
+      "detail": "sec-atlas"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #favorites",
+      "pass": true,
+      "detail": "r31-library"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "旧别名 #library",
+      "pass": true,
+      "detail": "r31-library"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "#commands 打开搜索",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "#command?id=ui-01 定位到解法",
+      "pass": true,
+      "detail": "sol-ui-01"
+    },
+    {
+      "section": "C 旧路由兼容",
+      "name": "#library?tab=glossary&term=… 定位到术语",
+      "pass": true,
+      "detail": "term-0"
+    },
+    {
+      "section": "D 需求发现与 Goal 工作台",
+      "name": "需求发现初始四题均未回答",
+      "pass": true,
+      "detail": "[{\"id\":\"baseline\",\"text\":\"未回答\",\"state\":\"pending\"},{\"id\":\"user\",\"text\":\"未回答\",\"state\":\"pending\"},{\"id\":\"outcome\",\"text\":\"未回答\",\"state\":\"pending\"},{\"id\":\"constraint\",\"text\":\"未回答\",\"state\":\"pending\"}]"
+    },
+    {
+      "section": "D 需求发现与 Goal 工作台",
+      "name": "四步选择式访谈：原话 + 未知 + 约束 → 可编辑简报",
+      "pass": true,
+      "detail": "已确认 / 待确认 / 已确认 / 已确认"
+    },
+    {
+      "section": "D 需求发现与 Goal 工作台",
+      "name": "简报复制与“进入 Goal”交接",
+      "pass": true,
+      "detail": "DRAFT; schema ok; contract ok; missing=4"
+    },
+    {
+      "section": "D 需求发现与 Goal 工作台",
+      "name": "Goal 输入刷新后仍可恢复",
+      "pass": true,
+      "detail": "我想缩短新用户从问题到 Goal 的路径，但不知"
+    },
+    {
+      "section": "D 需求发现与 Goal 工作台",
+      "name": "Goal 示例两次生成完全一致且通过 canonical schema/contract",
+      "pass": true,
+      "detail": "deterministic; schema ok; contract ok; complete=false; warnings=1"
+    },
+    {
+      "section": "D 需求发现与 Goal 工作台",
+      "name": "Goal 复制与 JSON / Markdown 导出",
+      "pass": true,
+      "detail": "copy ok; JSON/MD payloads ok; real download dir=enabled"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "Ctrl+K 打开搜索并聚焦输入框",
+      "pass": true,
+      "detail": "{\"visible\":true,\"active\":\"r31-search-input\"}"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "搜索返回真实索引结果并支持键盘循环焦点",
+      "pass": true,
+      "detail": "results=2; focus kept inside for 28 tab moves"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "Escape 关闭搜索并恢复触发按钮焦点",
+      "pass": true,
+      "detail": "{\"hidden\":true,\"active\":\"r31-search-btn\"}"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "搜索结果可用 Enter 激活并定位到目标",
+      "pass": true,
+      "detail": "#sol-agent-03"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "搜索查询按文本转义，不注入 HTML",
+      "pass": true,
+      "detail": "escaped text"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "“/” 可打开搜索",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "Tab 进入导航、焦点可见并用 Enter 激活频道",
+      "pass": true,
+      "detail": "hash=#needs; outline=solid"
+    },
+    {
+      "section": "E 搜索、键盘与焦点",
+      "name": "阅读字号切换可逆且跨刷新保留",
+      "pass": true,
+      "detail": "17px -> 19px; persisted"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "不安全端点被拒绝且不发起请求",
+      "pass": true,
+      "detail": "端点必须为 https，或本机的 http://localhost / http://127.0.0.1"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "AI 连接失败 HTTP 500 → 基础模式、清除会话密钥且保留 Goal 草稿",
+      "pass": true,
+      "detail": "连接失败：HTTP 500：mock models unavailable。已回到基础模式，并清除本次会话的 AI 密钥与外发同意；Goal 草稿保留。; session key/consent cleared"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "AI 连接成功但未授权 → 已验证不外发，不调用 chat",
+      "pass": true,
+      "detail": "{\"mode\":\"basic\",\"label\":\"基础模式 · 外发未授权\",\"runDisabled\":true,\"card\":\"已验证 · 未授权外发\"}"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "勾选外发同意 → AI 模式；真实请求 mock 并显示响应",
+      "pass": true,
+      "detail": "mock POST /v1/chat/completions; Authorization present; response OK"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "Goal AI 只给未采纳建议，不修改 Goal JSON",
+      "pass": true,
+      "detail": "suggestion only; draft unchanged"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "AI 调用 HTTP 500/429 → 保留连接与草稿",
+      "pass": true,
+      "detail": "500 and 429 preserve AI mode and draft"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "AI 调用 HTTP 401 → 断开 AI、清除会话密钥、保留草稿",
+      "pass": true,
+      "detail": "AI disconnected; key cleared; draft retained"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "AI 撤销按钮清除会话密钥与同意",
+      "pass": true,
+      "detail": "{\"mode\":\"basic\",\"key\":\"\",\"consent\":false,\"stored\":\"\"}"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "GitHub 未授权不能连接；授权后仅 GET 且显示固定 SHA",
+      "pass": true,
+      "detail": "2 GET calls; mode github; sha verified (mock)"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "GitHub 固定 SHA 带入 Goal 且 schema 有效",
+      "pass": true,
+      "detail": "baseline.sha=0123456789ab…; schema ok"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "AI + GitHub 同时授权 → 综合模式",
+      "pass": true,
+      "detail": "{\"label\":\"综合模式\",\"run\":false,\"gh\":false}"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "离线 → 离线·基础模式；恢复 → 综合模式；Goal 草稿不丢",
+      "pass": true,
+      "detail": "offline label: 离线 · 基础模式; restored: 综合模式"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "刷新后从会话恢复综合模式（授权不跨会话持久化）",
+      "pass": true,
+      "detail": "{\"mode\":\"smart\"}"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "撤销 GitHub 只读授权 → 回到已授权的 AI 模式并清除令牌",
+      "pass": true,
+      "detail": "{\"mode\":\"ai\"}"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "GitHub 403 → 基础模式且不猜测 SHA",
+      "pass": true,
+      "detail": "读取失败：HTTP 403：denied。已回到基础模式，不猜测仓库事实。"
+    },
+    {
+      "section": "F 连接模式、授权与降级",
+      "name": "GitHub 失败不覆盖已带入的 Goal 基线",
+      "pass": true,
+      "detail": "retained 0123456789ab…"
+    },
+    {
+      "section": "G 无 JavaScript 内容回退",
+      "name": "禁用脚本后旧内容仍可读、R3.1 增强层隐藏",
+      "pass": true,
+      "detail": "{\"appHidden\":true,\"legacyText\":110718,\"hasUi10\":true}"
+    },
+    {
+      "section": "H 运行期错误与汇总",
+      "name": "全流程未出现未捕获运行时异常",
+      "pass": true,
+      "detail": "runtime errors: 0"
+    }
+  ]
+}

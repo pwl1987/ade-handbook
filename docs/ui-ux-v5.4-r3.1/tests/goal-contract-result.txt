@@ -1,0 +1,28 @@
+PASS schema: Draft 2020-12 complete fields and conditional lifecycle rules
+PASS fixtures: READY negative sample is complete; DRAFT positive sample parses but stays incomplete
+PASS schema negatives: missing revision, extra property, write grant, DRAFT approval, invalid status
+PASS generator: deterministic without AI for identical input
+PASS generator templates: all 12 declared templates produce schema-valid candidates
+PASS generator greenfield: no repo uses N/A, missing environment stays DRAFT
+PASS generator DRAFT: missing goal, audience, scope, AC, baseline and source versions are preserved
+PASS generator DRAFT: brownfield needs full SHA and never invents N/A; short SHA is not accepted
+PASS generator refuses false readiness for placeholder text and reports a safe DRAFT
+PASS generator initial state: user-asserted pass/review/gate/progress never becomes completion evidence
+PASS generator never grants implementation: all templates only read and never self-confirm
+PASS generator automatic feature coverage: each feature gets its own AC when not supplied
+PASS generator UI adds real-user acceptance and remains DRAFT until its procedure exists
+PASS semantic AC negatives: duplicate IDs, missing tasks coverage, false pass and untested tasks
+PASS semantic review negatives: cannot skip independent review or invent accepted/released progress
+PASS task DAG: unknown dependency, self dependency and cycle are rejected
+PASS permissions: task need must be declared as future request; read-only writer cannot own writes
+PASS baseline negatives: N/A cannot smuggle addresses; brownfield needs full lowercase SHA
+PASS confirmDesign: only READY_FOR_REVIEW and complete; records digest and limited statement
+PASS reviseGoal: approved change bumps revision, invalidates approval and requires re-confirmation
+PASS export/import: JSON round-trips both DRAFT and confirmed candidates; tampering and bad JSON rejected
+PASS Markdown export: candidate warning, all sections, evidence limits and digest; no raw user HTML
+PASS AI layer: suggestions can only fill missing allowed content, never override user facts or grants
+PASS AI layer: untrusted role instructions cannot replace rule-derived authorization or initial status
+NOT_RUN tests/verify-schema.py：未安装 jsonschema 依赖；本轮以 Node 内置校验器验证 JSON Schema 与语义，原 Python 文件保持可用。
+LIMIT design validation：Goal 合同只校验结构与语义、自证摘要和可撤销设计确认；不证明外部事实、用户身份、租约、实际执行或发布权限。
+SUMMARY 24 PASS / 0 FAIL
+VERDICT PASS

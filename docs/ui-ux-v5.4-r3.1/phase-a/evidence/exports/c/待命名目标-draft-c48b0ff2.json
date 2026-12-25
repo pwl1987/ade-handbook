@@ -1,0 +1,89 @@
+{
+  "$schema": "urn:ade-handbook:schema:goal-draft:0.1.0",
+  "schemaVersion": "0.1.0",
+  "status": "draft",
+  "title": "待命名目标",
+  "objective": "阶段 A 审定：验证离线本地草案可导出且仍为未签发",
+  "project": {
+    "baseline": "greenfield",
+    "rootHint": "待确认；原型不读取本机路径"
+  },
+  "users": [
+    "个人自用"
+  ],
+  "scope": {
+    "in": [],
+    "out": [
+      "不部署到生产、不删除历史或数据、不扩大授权范围"
+    ]
+  },
+  "constraints": [
+    "保留静态架构与无 JS 回退"
+  ],
+  "discovery": {
+    "mode": "local-deterministic-selection",
+    "rawGoal": "",
+    "answers": {
+      "baseline": "greenfield",
+      "user": "self",
+      "outcome": "",
+      "constraint": ""
+    },
+    "confirmedFields": [
+      "baseline",
+      "user"
+    ],
+    "unknownFields": [],
+    "missingFields": [
+      "outcome",
+      "constraint"
+    ],
+    "maturity": "partial",
+    "nextAction": "先用需求发现确认首要目标"
+  },
+  "acceptance": [
+    {
+      "id": "A1",
+      "criterion": "待确认：先明确一个可验收的最小结果",
+      "method": "按验收项逐项提供真实证据；无证据记 NOT_RUN，环境不足记 BLOCKED",
+      "status": "proposed"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "确认目标、最小范围与成功标准",
+      "doneWhen": "目标、使用者、非目标与验收项获用户确认"
+    }
+  ],
+  "verification": {
+    "automated": [
+      "结构校验与确定性输出重复生成比对"
+    ],
+    "manual": [
+      "用户确认目标、范围与验收项",
+      "按验收项走查真实结果并保留证据"
+    ],
+    "notRun": []
+  },
+  "unknowns": [
+    "原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。",
+    "首要改善目标未确认：先诊断，不直接排期。",
+    "取舍约束未确认：保留选择，不编造硬约束。"
+  ],
+  "assumptions": [
+    "建议：先验证最小可逆切片；需用户确认后才成为约束。",
+    "建议：先用需求发现确认一个首要改善项。"
+  ],
+  "authorization": {
+    "issued": false,
+    "authorizedBy": null,
+    "note": "仅生成草案；不签发、不执行、不调用 AI 或外部服务。"
+  },
+  "content": {
+    "catalogVersion": "5.3.0",
+    "designBaseline": "V5.4 R3.1",
+    "generatedBy": "ADECore deterministic local preview"
+  },
+  "draftId": "draft-c48b0ff2"
+}

@@ -1,0 +1,1610 @@
+[
+  {
+    "id": "ch-01",
+    "topicNum": 1,
+    "title": "AI 协同开发入门：从零认识 Agent、Harness 与双路线",
+    "quadrant": "tutorial",
+    "quadrantLabel": "教程",
+    "projectType": "both",
+    "phase": "onboarding",
+    "phaseLabel": "入门认知",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "内容审阅，宿主待实测",
+    "what": "AI 协同开发（ADE）是指工程师通过规范、上下文、工具链（Harness）和确定性验证门禁，与 Coding Agent 共同完成需求拆解、编码、测试与交付的工程方法。",
+    "why": "随着项目与依赖复杂度增加，只靠“随口聊天写代码”更容易出现问题（幻觉、改坏旧功能、假通过）。把规则和验证交给工程工具，才能稳定提效。",
+    "whenToUse": "任何从零学习 AI 编程的新手、个人开发者或团队接手研发任务。",
+    "whenNotToUse": "一次性 10 行临时脚本（直接写更快，无需建仓库和规范）。",
+    "toolChoice": "图形界面优先 VS Code / Cursor / Antigravity；终端与自动化推荐 ZCode / mCode / Claude Code / Codex / DeepSeek Harness (`dsh`) / pi。",
+    "officialSources": [
+      "https://diataxis.fr/",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "先判断项目起点：空白目录走「绿地路线」，已有代码走「棕地路线」。",
+      "准备最小三件套：Git + GitHub 账号 + 1 个主力 AI 编码宿主。",
+      "用 10 分钟跑通一个带测试的迷你仓库（参考 examples/greenfield-taskboard）。"
+    ],
+    "commands": "git --version && node -v && gh auth status",
+    "expectedResult": "输出 Git、Node.js 版本号及 GitHub 已登录状态。",
+    "verification": "能在本地克隆或新建仓库，并成功运行一次自动化测试。",
+    "commonErrors": [
+      "同时安装 5 个以上 Agent 工具导致配置冲突。",
+      "不建 Git 仓库直接让 AI 改代码，改乱后无法回退。"
+    ],
+    "alternatives": "若无本地安装权限，可先使用 GitHub Codespaces 或云端沙箱。"
+  },
+  {
+    "id": "ch-02",
+    "topicNum": 2,
+    "title": "操作系统环境：Linux、Windows、macOS 与 WSL 配置",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "environment",
+    "phaseLabel": "环境准备",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "统一开发机底层 Shell 与路径规范，确保终端工具、包管理器与容器能稳定运行。",
+    "why": "绝大多数 AI Agent 的工具调用依赖 POSIX Shell（bash/zsh）；Windows 原生 PowerShell 路径与权限差异大，易导致脚本失败。",
+    "whenToUse": "新装开发机或首次配置本地 AI 研发环境。",
+    "whenNotToUse": "纯云端浏览器 IDE 开发。",
+    "toolChoice": "macOS（Homebrew + zsh）、Ubuntu 24.04 LTS（apt）、Windows 11（WSL2 Ubuntu 24.04）。",
+    "officialSources": [
+      "https://learn.microsoft.com/windows/wsl/install",
+      "https://brew.sh/"
+    ],
+    "steps": [
+      "macOS 安装 Homebrew 与 Xcode Command Line Tools。",
+      "Windows 以管理员运行 wsl --install -d Ubuntu-24.04，后续所有代码放在 WSL Linux 文件系统（~/code）而非 /mnt/c。",
+      "Linux 更新系统包并安装 curl、git、build-essential。"
+    ],
+    "commands": "# Windows PowerShell (管理员)\nwsl --install -d Ubuntu-24.04\n\n# macOS\nxcode-select --install\n\n# Ubuntu / WSL2\nsudo apt update && sudo apt install -y git curl build-essential ripgrep jq",
+    "expectedResult": "终端可执行 git、curl、rg、jq，路径无中文或空格问题。",
+    "verification": "uname -a && echo $SHELL && which git rg",
+    "commonErrors": [
+      "在 WSL 中把代码放在 /mnt/c/Users/... 导致文件 IO 极慢且权限异常。",
+      "路径包含空格或特殊字符导致脚本未加引号时报错。"
+    ],
+    "alternatives": "Windows 若无法开启 WSL2，可使用 Git Bash + 容器开发（Dev Containers）。"
+  },
+  {
+    "id": "ch-03",
+    "topicNum": 3,
+    "title": "版本控制与协作：Git、GitHub、SSH 与 gh CLI",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "environment",
+    "phaseLabel": "环境准备",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "使用 Git 进行本地版本快照与分支隔离，用 GitHub 与 gh CLI 完成远端托管、PR 协作与安全鉴权。",
+    "why": "Git 提供可追溯的版本与恢复依据；备份和可重复测试仍然必要。gh CLI 可统一操作远端仓库，但不是必须。",
+    "whenToUse": "需要版本追踪的个人或团队项目。",
+    "whenNotToUse": "一次性无状态的小实验可不建远端仓库。",
+    "toolChoice": "Git + GitHub CLI (`gh auth login` HTTPS OAuth 为新手首选；进阶可选 Ed25519 SSH Key)。",
+    "officialSources": [
+      "https://cli.github.com/manual/",
+      "https://docs.github.com/authentication"
+    ],
+    "steps": [
+      "确认仓库既有分支策略、工作区与远端 HEAD，保护未提交成果。",
+      "需要 GitHub 时运行 gh auth login 完成授权，密钥不得进入仓库。",
+      "默认隔离分支；若项目明确使用 main 作为开发分支且已授权单写者，则遵守现有策略，不擅自切换。"
+    ],
+    "commands": "# 先只读检查\ngit status -sb\ngit remote -v\ngit branch --show-current\n# 如需 GitHub 登录且已授权\ngh auth status\n# 仅在确定独立分支策略后使用 git switch -c feat/my-task",
+    "expectedResult": "鉴权、分支策略、未提交改动与远端目标均已明确。",
+    "verification": "gh auth status && git branch --show-current",
+    "commonErrors": [
+      "把 .env 或密钥文件 git add -A 一起提交到公开仓库。",
+      "在别人未同步的分支上使用 git push --force 覆盖历史。"
+    ],
+    "alternatives": "企业内网可使用 Gitea / GitLab 及对应 glab CLI。"
+  },
+  {
+    "id": "ch-04",
+    "topicNum": 4,
+    "title": "基础运行环境：Node.js、Python 与 Go 按需安装",
+    "quadrant": "reference",
+    "quadrantLabel": "技术参考",
+    "projectType": "both",
+    "phase": "environment",
+    "phaseLabel": "环境准备",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "为不同技术栈安装独立、版本可控的语言运行时与包管理器。",
+    "why": "全局混装版本会导致“我本机能跑、CI 报错”；按项目隔离依赖是可复现构建的前提。",
+    "whenToUse": "项目确实使用对应语言时按需安装，不必全部安装。",
+    "whenNotToUse": "纯静态文档或非该语言项目。",
+    "toolChoice": "Node.js（fnm/nvm + pnpm/npm）、Python（uv + venv）、Go（官方 tarball / brew）。",
+    "officialSources": [
+      "https://nodejs.org/",
+      "https://docs.astral.sh/uv/",
+      "https://go.dev/doc/install"
+    ],
+    "steps": [
+      "Node 项目固定 .nvmrc（如 22），使用 npm ci 或 pnpm install --frozen-lockfile。",
+      "Python 项目使用 uv venv 创建虚拟环境并锁定依赖。",
+      "Go 项目核对 go.mod 版本并运行 go test ./...。"
+    ],
+    "commands": "# Node.js 版本检查\nnode -v && npm -v\n\n# Python (uv)\nuv venv && source .venv/bin/activate\n\n# Go\ngo version && go test ./...",
+    "expectedResult": "项目依赖安装到隔离目录，锁文件无意外漂移。",
+    "verification": "运行项目自带测试脚本（npm test / pytest / go test ./...）全部通过。",
+    "commonErrors": [
+      "使用 sudo pip install 污染系统 Python。",
+      "Agent 编造不存在的 npm/PyPI 包名（Slopsquatting 幻觉包）。"
+    ],
+    "alternatives": "使用 Docker Dev Container 直接复用团队统一镜像。"
+  },
+  {
+    "id": "ch-05",
+    "topicNum": 5,
+    "title": "Docker、容器化与远程开发环境",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "environment",
+    "phaseLabel": "环境准备",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "利用 Dockerfile 与 compose.yaml 封装运行环境，隔离 Agent 执行边界并消除环境差异。",
+    "why": "当项目包含数据库、缓存或需要高危操作沙箱时，容器能提供可销毁、可复现的测试环境。",
+    "whenToUse": "需要数据库/中间件联调、跨平台部署或运行不可信代码沙箱。",
+    "whenNotToUse": "简单纯 CLI 或单文件 Node/Python 工具开发（本地直接跑更快）。",
+    "toolChoice": "Docker Desktop / Docker Engine + Compose v2 + VS Code Dev Containers。",
+    "officialSources": [
+      "https://docs.docker.com/compose/"
+    ],
+    "steps": [
+      "编写精简 Dockerfile（参考 examples/greenfield-taskboard/Dockerfile）与 .dockerignore。",
+      "用 compose.yaml 编排应用与依赖服务。",
+      "通过 docker compose up --build 验证容器内健康检查。"
+    ],
+    "commands": "docker --version && docker compose version\ndocker compose up --build -d\ndocker compose logs --tail=50",
+    "expectedResult": "容器正常启动，健康检查端口返回 200 OK。",
+    "verification": "curl -fsS http://127.0.0.1:3000/healthz",
+    "commonErrors": [
+      "忘记写 .dockerignore 把 node_modules 和 .git 打进镜像导致构建极慢。",
+      "在 Dockerfile 中硬编码 .env 密钥。"
+    ],
+    "alternatives": "macOS 轻量替代可选 OrbStack 或 Colima。"
+  },
+  {
+    "id": "ch-06",
+    "topicNum": 6,
+    "title": "宿主工具：ZCode、mCode、Pi 与 Pi-Web",
+    "quadrant": "reference",
+    "quadrantLabel": "技术参考",
+    "projectType": "both",
+    "phase": "tooling",
+    "phaseLabel": "工具体系",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考公开资料",
+    "what": "常见 Coding Agent 宿主的扩展能力与使用边界，具体特性和路径以安装版本为准。",
+    "why": "不同宿主读取规则文件、Skills 和 MCP 的路径不同，明确对照表可避免配置写了却不生效。",
+    "whenToUse": "配置多宿主协同或切换主力编码客户端。",
+    "whenNotToUse": "仅使用单一内置云端网页版工具时。",
+    "toolChoice": "ZCode（桌面端+$技能）、mCode（多端协同+MCode Stack）、Pi（极简 4 工具核心+TS 扩展）、Pi-Web（Web 工作台）。",
+    "officialSources": [
+      "https://github.com/mariozechner/pi-coding-agent"
+    ],
+    "steps": [
+      "先检查实际宿主版本、帮助和项目规则加载机制。",
+      "没有扩展也可以直接复制本手册指令；只有明确收益时才按宿主文档配置 Skills。",
+      "需要安装扩展时先核对来源、版本、权限和回滚方案，获得授权后再操作。"
+    ],
+    "commands": "# 核实已安装的 Pi 版本与命令\npi --version\npi --help",
+    "expectedResult": "已知当前宿主能力与可用扩展机制；不默认已安装或已加载。",
+    "verification": "通过宿主实际加载日志、命令注册或最小行为对照确认；仅复述规则不构成证据。",
+    "commonErrors": [
+      "把规则写进未确认的目录。",
+      "规则重复、矛盾或不必要地常驻上下文。"
+    ],
+    "alternatives": "直接复制普通指令，无需部署 Skill；跨宿主目录以已验证版本为准。"
+  },
+  {
+    "id": "ch-07",
+    "topicNum": 7,
+    "title": "DeepSeek Harness (`dsh`) 架构与事件中间件实战",
+    "quadrant": "reference",
+    "quadrantLabel": "技术参考",
+    "projectType": "both",
+    "phase": "tooling",
+    "phaseLabel": "工具体系",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考公开资料",
+    "what": "DeepSeek 开源的基于 Cordis 事件插件架构的 Agent Harness，支持 Append-only 轨迹回放、分支探索与安全拦截。",
+    "why": "模型只是大脑，Harness 决定执行边界、上下文压缩与可控性（Agent = Model + Harness）。",
+    "whenToUse": "需要可审计轨迹回放、自定义 Cordis 中间件或接入 dsh-design-flow 项目大脑插件。",
+    "whenNotToUse": "仅需轻量本地单次问答。",
+    "toolChoice": "@deepseek-ai/dsh（MIT 开源）。",
+    "officialSources": [
+      "https://github.com/deepseek-ai/deepseek-harness"
+    ],
+    "steps": [
+      "使用 npx @deepseek-ai/dsh web 启动 Web UI（默认端口 3080）。",
+      "根据任务复杂度选择 Standard / PTC / Minimal / Creation 模式。",
+      "挂载权限守卫与上下文压缩中间件，避免长日志撑爆窗口。"
+    ],
+    "commands": "npx @deepseek-ai/dsh web",
+    "expectedResult": "本地 Web 工作台在 http://127.0.0.1:3080 启动。",
+    "verification": "在界面发送只读探查指令，确认 Trajectory 轨迹正常记录。",
+    "commonErrors": [
+      "未挂拦截中间件直接放开危险 shell 执行权限。",
+      "把超长构建日志直接回传给模型而非落盘截尾。"
+    ],
+    "alternatives": "Pi、Claude Code 或 Codex CLI。"
+  },
+  {
+    "id": "ch-08",
+    "topicNum": 8,
+    "title": "Codex、Claude Code 与 Antigravity 宿主使用指南",
+    "quadrant": "reference",
+    "quadrantLabel": "技术参考",
+    "projectType": "both",
+    "phase": "tooling",
+    "phaseLabel": "工具体系",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考公开资料",
+    "what": "主流国际 Coding Agent 宿主的插件规范、规则文件优先级与协同模式。",
+    "why": "跨宿主团队协作时，利用通用 AGENTS.md 与开放插件清单（plugin.json / SKILL.md）可避免重复维护。",
+    "whenToUse": "使用 Codex CLI、Claude Code 或 Antigravity 执行日常研发与 Goal 任务。",
+    "whenNotToUse": "无。",
+    "toolChoice": "Claude Code（CLAUDE.md + .claude/skills）、Codex（AGENTS.md + codex plugin）、Antigravity（内置浏览器/子 Agent/Worktree/Goal）。",
+    "officialSources": [
+      "https://github.com/openai/codex",
+      "https://github.com/anthropics/claude-plugins-official"
+    ],
+    "steps": [
+      "检查实际宿主的规则文件发现机制，以唯一来源和必要的指针避免重复规则。",
+      "高复杂度任务先使用普通自然语言明确计划与验收；仅在宿主确实支持相关功能时使用专有命令。",
+      "网页交互需真实浏览器和授权；无浏览器时如实标记未验证。"
+    ],
+    "commands": "# 已装宿主的帮助示例（按实际工具选用）\ncodex --help\nclaude --help",
+    "expectedResult": "明确当前宿主的实际功能、规则入口及未知项。",
+    "verification": "通过帮助、加载日志及最小行为试验确认，而非假设各宿主命令兼容。",
+    "commonErrors": [
+      "在 AGENTS.md 和 CLAUDE.md 中写两套互相矛盾的规则。"
+    ],
+    "alternatives": "使用 DeepStack 跨宿主适配包统一分发。"
+  },
+  {
+    "id": "ch-09",
+    "topicNum": 9,
+    "title": "扩展体系：Skills、MCP、Plugins 与 Hooks 设计边界",
+    "quadrant": "explanation",
+    "quadrantLabel": "原理解释",
+    "projectType": "both",
+    "phase": "tooling",
+    "phaseLabel": "工具体系",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "厘清四大扩展原语的本质分工：Skills（按需方法论）、MCP（外部只读/受控工具协议）、Plugins（打包分发单元）、Hooks（确定性生命周期拦截器）。",
+    "why": "把能写成 Hook/测试的硬约束塞进 Prompt，Agent 依然会忘；把一次性指令写成常驻 MCP 会浪费大量上下文 Token。",
+    "whenToUse": "设计项目自动化约束或封装团队可复用研发能力时。",
+    "whenNotToUse": "项目初期尚未跑通基础构建时不要过早编写复杂插件。",
+    "toolChoice": "遵循 agentskills.io 规范编写 SKILL.md；高危命令拦截用 Hook；文档/Issue 查询用只读 MCP。",
+    "officialSources": [
+      "https://agentskills.io/",
+      "https://modelcontextprotocol.io/"
+    ],
+    "steps": [
+      "先判定需求：可执行硬约束由测试、Linter、权限或 Hook 实现；一次性流程直接用提示词，重复且实测有收益才沉淀 Skill。",
+      "需要 Skill 时，核对当前标准与宿主加载机制，描述清晰、只在需要时加载，不以固定 token 数作为硬门禁。",
+      "MCP 默认配置最小只读权限（参考 templates/mcp-readonly-example.json）。"
+    ],
+    "commands": "# 校验 Skill 目录结构\nls -la templates/skills/verify-before-merge/SKILL.md",
+    "expectedResult": "规则不膨胀、启动上下文轻量、高危操作被确定性拦截。",
+    "verification": "检查项目启动时注入的上下文大小，确保无冗余全量文档。",
+    "commonErrors": [
+      "挂载 10+ 个写权限 MCP 导致工具选择混乱且存在安全风险。",
+      "把所有代码规范写进 AGENTS.md 而不配 pre-commit / CI 检查。"
+    ],
+    "alternatives": "简单项目可先用轻量 CLI 脚本代替自定义 MCP Server。"
+  },
+  {
+    "id": "ch-10",
+    "topicNum": 10,
+    "title": "代码搜索与结构化重构：`rg`、`fd` 与 `ast-grep`",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "brownfield",
+    "phase": "development",
+    "phaseLabel": "开发实施",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "使用 ripgrep (`rg`)、fd 与 ast-grep (`sg`) 进行毫秒级文本与 AST 语法树级检索与安全替换。",
+    "why": "正则替换容易误伤注释、字符串和相似变量名；AST 级搜索与替换能精准定位函数调用并防止上下文被整文件读取撑爆。",
+    "whenToUse": "接手老项目盘点调用链、批量迁移废弃 API 或精准定位符号。",
+    "whenNotToUse": "只有一两个文件的小型 Demo。",
+    "toolChoice": "rg（文本）、fd（文件）、ast-grep / sg（AST 结构化搜索替换）。",
+    "officialSources": [
+      "https://github.com/BurntSushi/ripgrep",
+      "https://ast-grep.github.io/"
+    ],
+    "steps": [
+      "先用 fd 列出项目真实目录结构（自动忽略 .gitignore）。",
+      "用 rg -n 定位目标符号行号，再只读取相关 50-150 行。",
+      "跨文件批量替换 API 时先用 ast-grep --pattern 验证匹配，再加 --rewrite。"
+    ],
+    "commands": "rg -n \"createApp\" examples/\nnpx @ast-grep/cli --pattern 'console.log($$$)' examples/",
+    "expectedResult": "秒级返回精确的文件路径、行号与语法节点。",
+    "verification": "替换后执行 git diff 检查每一处变更并运行全量测试。",
+    "commonErrors": [
+      "直接让 Agent 用 cat 读取几千行大文件导致 Context Rot。",
+      "未排除 node_modules 或 dist 目录导致搜索卡死。"
+    ],
+    "alternatives": "中小型 JS/TS 项目也可使用 TypeScript Language Server 重命名符号。"
+  },
+  {
+    "id": "ch-11",
+    "topicNum": 11,
+    "title": "文档检索、真实浏览器验证与辅助工具",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "tooling",
+    "phaseLabel": "工具体系",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "使用版本感知的文档检索（如 Context7）、真实浏览器自动化（Playwright / 内置 Browser Agent）与链接检查器（Lychee）消除幻觉。",
+    "why": "模型训练数据会过期，新版框架 API 极易写错；前端 UI 改动只靠单元测试无法发现布局遮挡与 JS 运行时报错。",
+    "whenToUse": "使用快速演进的第三方库、验收 Web 页面交互或发布文档站点前。",
+    "whenNotToUse": "纯离线内网且无浏览器界面要求的服务。",
+    "toolChoice": "Context7 MCP（查新版文档）、Playwright / Browser Subagent（真实 UI 验收）、jq（JSON 处理）。",
+    "officialSources": [
+      "https://github.com/upstash/context7",
+      "https://playwright.dev/"
+    ],
+    "steps": [
+      "调用 Context7 或官方最新文档核对 API 参数，禁止凭记忆编造。",
+      "Web 改动后启动本地服务，用真实浏览器验证点击、表单提交、控制台零报错及移动端适配。",
+      "发布静态站点前检查所有内部锚点与外链。"
+    ],
+    "commands": "# 快速验证 JSON 语法\njq empty content/meta.json && echo \"JSON OK\"",
+    "expectedResult": "API 写法与当前 lockfile 版本一致，页面真实交互无报错。",
+    "verification": "保留真实 HTTP/DOM 检查日志或截图作为验收证据。",
+    "commonErrors": [
+      "只用 curl 返回 200 就宣称前端页面“功能正常”。"
+    ],
+    "alternatives": "无 Context7 时直接阅读 node_modules 中对应包的 d.ts 类型定义。"
+  },
+  {
+    "id": "ch-12",
+    "topicNum": 12,
+    "title": "绿地项目全生命周期独立路线（从 0 到上线）",
+    "quadrant": "tutorial",
+    "quadrantLabel": "教程",
+    "projectType": "greenfield",
+    "phase": "development",
+    "phaseLabel": "绿地路线",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "案例单测通过；完整上线流程需目标环境验证",
+    "what": "从空白目录开始，经过立项规格、骨架搭建、TDD 纵切开发、CI 门禁到容器化发布与运维回滚的完整路径。",
+    "why": "绿地项目最怕“第一天写爽了，第三天结构崩了”。先立契约与测试基线，后续每步才可叠加。",
+    "whenToUse": "全新想法验证、新建微服务、新建工具或独立前端应用。",
+    "whenNotToUse": "已有历史代码和线上用户的仓库（请走第 13 章棕地路线）。",
+    "toolChoice": "spec.md + todo.md + AGENTS.md + node:test/pytest + GitHub Actions。",
+    "officialSources": [
+      "examples/greenfield-taskboard/README.md"
+    ],
+    "steps": [
+      "1. 立项：需求、非目标、用户旅程、验收标准、预算与风险（plan-01）。",
+      "2. 研究并验证技术选型（plan-02/03），定最小架构、接口和数据模型。",
+      "3. UI/UX：界定核心流程、状态和可用性，先原型验证（ui-01/02）。",
+      "4. 配置开发/测试环境、版本管理与依赖锁定（setup-01/05/06）。",
+      "5. 按实际项目流程建立最小可运行骨架、测试和 CI；用垂直切片交付（dev-06）。",
+      "6. 分层测试、真实用户旅程、异常与安全验证（qa-01/02/03/05）。",
+      "7. 在隔离预发验证制品、配置、数据与回滚路径；获生产授权后发布（ops-06/07）。",
+      "8. 确认监控、运维、交接和反馈；有证据才结束任务。"
+    ],
+    "commands": "cd examples/greenfield-taskboard && npm run check",
+    "expectedResult": "案例测试可运行；真实项目按需求形成可执行验收与部署证据，不预设所有环境均通过。",
+    "verification": "运行 npm run check 并启动服务验证 http://127.0.0.1:3000。",
+    "commonErrors": [
+      "一上来让 AI 生成 20 个页面和假数据而不写任何测试。",
+      "未设置 .gitignore 就提交，泄露本地配置或依赖包。"
+    ],
+    "alternatives": "极早期原型可先做单文件验证，确认可行后再补齐工程骨架。"
+  },
+  {
+    "id": "ch-13",
+    "topicNum": 13,
+    "title": "棕地项目全生命周期独立路线（接管、修复与演进）",
+    "quadrant": "tutorial",
+    "quadrantLabel": "教程",
+    "projectType": "brownfield",
+    "phase": "development",
+    "phaseLabel": "棕地路线",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "案例特征与回归测试通过；实际项目另验",
+    "what": "接手已有历史债务、缺少文档或缺少测试的存量仓库，在不破坏现有业务的前提下安全修复与演进。",
+    "why": "Agent 在棕地项目最容易犯的错是“未理解全局就自作主张大规模重构”，导致隐性业务契约被破坏。",
+    "whenToUse": "接手他人遗留代码、开源项目二次开发、老系统修 Bug。",
+    "whenNotToUse": "全新空白目录（请走第 12 章绿地路线）。",
+    "toolChoice": "只读盘点（rg/git log）+ 特征测试（Characterization Test）+ 最小补丁。",
+    "officialSources": [
+      "examples/brownfield-legacy-api/README.md"
+    ],
+    "steps": [
+      "1. 接管前只读检查工作区、远端与权限，保护未提交成果。",
+      "2. 梳理真实代码、依赖、业务、运行入口、数据流、CI 和既有规则（dev-03）。",
+      "3. 分类项目垃圾、重复文档和互斥指令，核实引用、读取、历史与风险（maint-01/02/03）。",
+      "4. 运行原始测试、建立特征与黑盒基线，记录已存在缺陷及尚未覆盖项。",
+      "5. 评估保留、重构或替换；先用最小对照验证，再按授权逐批变更（plan-07/maint-04）。",
+      "6. 执行回归、兼容性、迁移、UI 与真实业务测试，复核独立证据。",
+      "7. 严格按既定分支策略交付，预发演练、日志与回滚验证后才申请生产发布。"
+    ],
+    "commands": "cd examples/brownfield-legacy-api && npm run check",
+    "expectedResult": "特征测试与回归测试全通过，既有接口契约零破坏。",
+    "verification": "运行 npm run check 观察 characterization 与 regression 用例全绿。",
+    "commonErrors": [
+      "未经测试保护直接让 AI “优化重构整个目录”。",
+      "随意升级主依赖大版本引发连锁破坏。"
+    ],
+    "alternatives": "若老系统彻底无法测试，先在外部加装黑盒端到端契约测试再动内部代码。"
+  },
+  {
+    "id": "ch-14",
+    "topicNum": 14,
+    "title": "产品、架构与 UI/UX 设计：先想清楚再动手",
+    "quadrant": "explanation",
+    "quadrantLabel": "原理解释",
+    "projectType": "both",
+    "phase": "design",
+    "phaseLabel": "产品与架构",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "在编码前明确核心问题、非目标（Non-goals）、数据流边界、交互层级与 Design Tokens。",
+    "why": "需求模糊时代码生成越快，返工越惨重。架构设计的核心是定义“模块边界与数据权威”，而非画漂亮 PPT。",
+    "whenToUse": "新项目立项、大模块重构或界面体验改版前。",
+    "whenNotToUse": "单行文案修改或明确的 typo 修复。",
+    "toolChoice": "Design Flow（项目大脑与《顶层设计书》）/ Mermaid 架构图 / templates/spec.md。",
+    "officialSources": [
+      "https://github.com/pwl1987/dsh-design-flow"
+    ],
+    "steps": [
+      "写出明确的一句话问题定义与 3 条“本期不做（Non-goals）”。",
+      "至少对比 2 个备选架构方案，写出各自“最可能怎么死”与回滚成本。",
+      "UI 设计先确定信息层级、主次操作、空状态/错误态与响应式断点，再调视觉细节。"
+    ],
+    "commands": "# 复制项目规格模板\ncp templates/spec.md ./spec.md",
+    "expectedResult": "形成可核验的 spec.md 或设计档案，消除重大歧义。",
+    "verification": "让 Agent 反向提问 3 个边界问题，确认都能在规格中找到答案。",
+    "commonErrors": [
+      "用“做一个高大上的后台”代替具体用户流程描述。",
+      "只画正常状态界面，忽略加载中、空数据、报错和移动端。"
+    ],
+    "alternatives": "复杂系统先做 1 小时一次性原型验证核心假设，再定正式架构。"
+  },
+  {
+    "id": "ch-15",
+    "topicNum": 15,
+    "title": "如何与 Agent 高效沟通：契约式指令与零歧义表达",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "collaboration",
+    "phaseLabel": "人机协同",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "用「目标 + 约束边界 + 验收标准 + 允许先只读确认」的四段式结构向 Agent 下达任务。",
+    "why": "模糊指令会诱发 Agent 猜测你的意图并擅自修改无关文件；明确验收标准才能让 Agent 自检闭环。",
+    "whenToUse": "日常下发任何编码、排查或文档任务。",
+    "whenNotToUse": "简单概念问答。",
+    "toolChoice": "直接使用本手册提供的 28 条零占位符指令卡片。",
+    "officialSources": [
+      "templates/提示词卡片.md"
+    ],
+    "steps": [
+      "指明只读阶段：复杂任务先要求“先只读检查，不要直接改文件”。",
+      "给出明确禁止项：如“禁止删减现有测试断言”、“禁止引入新依赖”。",
+      "要求交付真实证据：如“跑完测试并贴出真实输出”。"
+    ],
+    "commands": "# 查看 28 条零占位符指令\ncat templates/提示词卡片.md | head -n 40",
+    "expectedResult": "Agent 一次做对，返工率大幅下降。",
+    "verification": "检查 Agent 回复中是否包含明确的文件变更清单与实测命令输出。",
+    "commonErrors": [
+      "一次性在一条消息里塞入 8 个不相关的需求。",
+      "只说“帮我修好它”，不贴报错日志与复现步骤。"
+    ],
+    "alternatives": "使用语音输入快速口述背景，再让 Agent 整理成结构化清单确认。"
+  },
+  {
+    "id": "ch-16",
+    "topicNum": 16,
+    "title": "如何提问、质询与反思（Interrogate & Reflect）",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "collaboration",
+    "phaseLabel": "人机协同",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "要求 Agent 在动工前反向追问歧义、在出方案时进行反方质询、在任务结束后沉淀经验教训。",
+    "why": "AI 默认倾向“讨好用户”并强行补全缺失信息，反方质询能提前暴露隐藏假设与死角。",
+    "whenToUse": "重大架构决策、需求不完整、或连续两次修 Bug 失败时。",
+    "whenNotToUse": "低风险机械性小改动。",
+    "toolChoice": "DeepStack `interrogate` / `reflect` 技能或对话式质询指令。",
+    "officialSources": [
+      "https://github.com/LY-AIOS/deepstack"
+    ],
+    "steps": [
+      "动工前指令：“先用你自己的话复述需求，并向我反问 3-5 个关键边界问题。”",
+      "方案评审指令：“假设这个方案上线一个月后出事故，最可能死在哪 3 个地方？”",
+      "收尾反思指令：“总结本次踩坑根因，判断哪些应沉淀为测试或脚本检查。”"
+    ],
+    "commands": "# 质询模板示例（可直接粘贴给 Agent）\n请先不要写代码。用你自己的话复述我的目标，列出你发现的 3 个隐含假设和潜在风险，等我确认后再执行。",
+    "expectedResult": "在零代码成本阶段拦截需求漏洞与架构隐患。",
+    "verification": "确认所有高风险假设均已转化为明确决策或低成本验证实验。",
+    "commonErrors": [
+      "把 Agent 的迎合式赞美（“这是一个非常棒的设计！”）当成专业评审。"
+    ],
+    "alternatives": "使用独立会话或不同模型做对抗性 Review。"
+  },
+  {
+    "id": "ch-17",
+    "topicNum": 17,
+    "title": "如何设计 Goal 与长程自主研发任务",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "collaboration",
+    "phaseLabel": "人机协同",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "将跨小时或跨阶段的复杂项目封装为具备明确范围、阶段里程碑、授权边界、停止条件与客观验收门禁的 Goal 研发合同。",
+    "why": "没有授权边界与停止条件的自主循环极易越权、死循环烧 Token 或伪造完成报告。",
+    "whenToUse": "需要 Agent 自主推进多阶段研发、重构或专项评测任务（如 /goal 模式）。",
+    "whenNotToUse": "5 分钟就能完成的单文件小修补。",
+    "toolChoice": "Antigravity `/goal`、Design Flow Goal 合同、DeepStack `goal` 协议。",
+    "officialSources": [
+      "https://github.com/pwl1987/dsh-design-flow"
+    ],
+    "steps": [
+      "定义终态交付物清单与客观 PASS/FAIL/BLOCKED 判定标准。",
+      "写清“必须暂停向人请示的红线”（如公开私有数据、产生费用、不可逆删除、改他人主线）。",
+      "规定局部受阻时的降级策略：跳过阻塞项继续推进独立任务，绝不编造结果。"
+    ],
+    "commands": "# 启动检查清单\ncat templates/项目执行清单.md",
+    "expectedResult": "Agent 在安全围栏内高自治推进，产出可核验的阶段产物与证据。",
+    "verification": "对照 Goal 合同逐项核验 Git SHA、CI 状态与真实测试输出。",
+    "commonErrors": [
+      "Goal 只写“把项目做好”，没有任何可量化验收门槛。"
+    ],
+    "alternatives": "拆分为多个人工验收的小 PR 逐步推进。"
+  },
+  {
+    "id": "ch-18",
+    "topicNum": 18,
+    "title": "单 Agent 与多 Agent（Worktree / Swarm）协作边界",
+    "quadrant": "explanation",
+    "quadrantLabel": "原理解释",
+    "projectType": "both",
+    "phase": "collaboration",
+    "phaseLabel": "人机协同",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "理解何时用单 Agent 串行深耕，何时用 Subagent 隔离上下文，何时用 Git Worktree 并行多写手。",
+    "why": "盲目并发多 Agent 修改同一目录必然导致文件覆盖与 Git 状态损坏；并行只适合边界完全正交的任务。",
+    "whenToUse": "上下文隔离调查（Subagent）或前后端/独立模块并行开发（Git Worktree）。",
+    "whenNotToUse": "紧密耦合的同一模块连续修改（单 Agent 更快更稳）。",
+    "toolChoice": "Git Worktree (`git worktree add`) + Writer 租约互斥 + 独立只读审查 Subagent。",
+    "officialSources": [
+      "https://git-scm.com/docs/git-worktree"
+    ],
+    "steps": [
+      "只读调研或对抗审查：启动只读 Subagent，不污染主会话上下文。",
+      "需要并行修改代码：为每个写手分配独立 git worktree 与明确文件所有权。",
+      "合并前由主控者统一合入分支并跑全量集成测试。"
+    ],
+    "commands": "git worktree add ../wt-feature-a -b feat/a\ngit worktree list",
+    "expectedResult": "多任务互不踩踏，审查视角独立，主干构建始终绿色。",
+    "verification": "合并后执行 git worktree remove 清理临时工作区并运行全量测试。",
+    "commonErrors": [
+      "两个 Agent 同时在同一个工作目录执行 git checkout 或 npm install。"
+    ],
+    "alternatives": "单 Agent 按阶段依次执行 + 及时 /compact 或新建会话接续。"
+  },
+  {
+    "id": "ch-19",
+    "topicNum": 19,
+    "title": "上下文工程与无损会话接续（Context Engineering & Handoff）",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "collaboration",
+    "phaseLabel": "人机协同",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "通过渐进式披露、日志截尾、外部状态落盘（todo/handoff/Git SHA）对抗 Context Rot（上下文腐烂）并实现跨会话接续。",
+    "why": "上下文越长，模型注意力越分散，越容易忘记早期约束并开始重复犯错。",
+    "whenToUse": "会话变长、切换模型/宿主、或阶段性任务暂停与恢复时。",
+    "whenNotToUse": "短平快 3 轮内结束的对话。",
+    "toolChoice": "templates/handoff.md + templates/todo.md + rg 精准读取。",
+    "officialSources": [
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "禁止把整库文档或万行日志贴进对话，只读定位到的关键函数（<150 行）。",
+      "发现 Agent 开始反复犯低级错误时，立即停下输出 handoff.md（记录当前 SHA、已完成、未完成、阻塞点与下一步）。",
+      "新开干净会话，仅喂给它 handoff.md 与目标文件继续执行。"
+    ],
+    "commands": "cp templates/handoff.md ./HANDOFF.md && git rev-parse HEAD",
+    "expectedResult": "新会话 10 秒内无损接管上下文，恢复高效执行。",
+    "verification": "新会话能准确说出当前分支、最新 SHA 与下一个待办动作。",
+    "commonErrors": [
+      "在已经严重跑偏的 200 轮超长对话里继续硬聊纠偏。"
+    ],
+    "alternatives": "使用宿主自带的 /compact 压缩历史，但关键工程状态仍需落盘。"
+  },
+  {
+    "id": "ch-20",
+    "topicNum": 20,
+    "title": "GitHub Issues、Projects 与 PR 标准化协作",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "delivery",
+    "phaseLabel": "协作与交付",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "用轻量 Issue 追踪真实需求与缺陷，用小步 PR + 模板承载变更说明与验证证据。",
+    "why": "不为治理而治理，但没有 Issue 和 PR 留痕，三个月后无人知道某段怪异代码当初为什么要这么写。",
+    "whenToUse": "多人协作或需要长期演进的正式项目。",
+    "whenNotToUse": "个人一次性实验脚本。",
+    "toolChoice": "GitHub Issues + Labels + templates/pull_request_template.md + gh pr create。",
+    "officialSources": [
+      "https://docs.github.com/issues"
+    ],
+    "steps": [
+      "复制 templates/pull_request_template.md 到 .github/pull_request_template.md。",
+      "每个 PR 控制在单一职责（建议改动 < 400 行），关联对应 Issue。",
+      "PR 描述必须附带实测命令与结果，禁止空口写“已测试”。"
+    ],
+    "commands": "gh issue list --state open\ngh pr create --title \"feat: add filter\" --body-file .github/pull_request_template.md",
+    "expectedResult": "变更可追溯、评审聚焦、主干历史清晰。",
+    "verification": "在 GitHub 网页或 gh pr view 查看 Checks 全绿后再合并。",
+    "commonErrors": [
+      "一个 PR 混杂重构、新功能和格式格式化，导致无法 Review 和回滚。"
+    ],
+    "alternatives": "单人极早期开发可先用分支 + 本地 todo.md，稳定后再启用 PR 保护。"
+  },
+  {
+    "id": "ch-21",
+    "topicNum": 21,
+    "title": "开发、测试、预发与生产环境隔离及密钥边界",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "delivery",
+    "phaseLabel": "协作与交付",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "严格隔离 dev / test / staging / prod 四套环境的配置、数据库与密钥，防止 Agent 在测试时误伤生产。",
+    "why": "将真实生产数据库密钥放在本地 .env 中并交给 Agent 运行脚本，是最高危的数据事故来源。",
+    "whenToUse": "任何连接外部 API、数据库或部署到服务器的项目。",
+    "whenNotToUse": "无外部状态与密钥的纯本地计算工具。",
+    "toolChoice": ".env.example（入库模板）+ .env（永不入库）+ GitHub Secrets + 环境变量注入。",
+    "officialSources": [
+      "templates/env-example-starter.txt",
+      "templates/gitignore-starter.txt"
+    ],
+    "steps": [
+      "确保 .gitignore 包含 .env、.env.*（排除 .env.example）及各类密钥后缀。",
+      "本地测试一律连接本地内存库、SQLite 临时文件或 Docker 隔离库。",
+      "生产密钥仅存放在 CI/CD Secrets 或服务器受控环境变量中。"
+    ],
+    "commands": "git check-ignore -v .env || echo \"警告：.env 未被 gitignore 忽略！\"",
+    "expectedResult": ".env 处于忽略状态，仓库历史零真实密钥。",
+    "verification": "用 rg 搜索 sk-、ghp_、gho_、PRIVATE KEY 确认仓库无泄漏。",
+    "commonErrors": [
+      "把测试密钥和生产密钥共用同一个账号。",
+      "日志打印完整请求头导致 Bearer Token 落盘。"
+    ],
+    "alternatives": "使用 1Password CLI / Doppler / GitHub Environments 管理分级密钥。"
+  },
+  {
+    "id": "ch-22",
+    "topicNum": 22,
+    "title": "CI/CD 持续集成与自动化工作流（GitHub Actions）",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "delivery",
+    "phaseLabel": "协作与交付",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "通过 GitHub Actions 在每次 Push 与 PR 时自动运行语法检查、单元测试、构建与安全门禁。",
+    "why": "机器门禁不会偷懒、不会因为赶时间而跳过测试，是防止“我本机是好的”与假通过的最后防线。",
+    "whenToUse": "所有托管在 GitHub 的正式项目。",
+    "whenNotToUse": "无（最小 CI 只需 15 行 YAML，收益极高）。",
+    "toolChoice": "GitHub Actions（参考 templates/ci-node-starter.yml / ci-python-starter.yml / ci-go-starter.yml）。",
+    "officialSources": [
+      "https://docs.github.com/actions"
+    ],
+    "steps": [
+      "复制对应语言的 starter workflow 到 .github/workflows/ci.yml。",
+      "配置最小权限 permissions: contents: read 与 timeout-minutes。",
+      "严禁在 run: 脚本块中直接拼接不可信的 ${{ github.event.* }} 或 ${{ inputs.* }} 字符串以防命令注入。"
+    ],
+    "commands": "gh run list -L 5",
+    "expectedResult": "每次推送自动触发检查并在 1～3 分钟内给出绿灯或明确失败日志。",
+    "verification": "在 GitHub Actions 核对最新 commit SHA 对应的 Run 状态为 success。",
+    "commonErrors": [
+      "在 workflow 中直接插值 PR 标题或用户输入导致命令注入漏洞。",
+      "CI 忘记设 timeout 导致卡死耗尽免费额度。"
+    ],
+    "alternatives": "私有内网可使用 GitLab CI、Drone 或自托管 Runner。"
+  },
+  {
+    "id": "ch-23",
+    "topicNum": 23,
+    "title": "单元、集成与端到端（E2E）分层测试",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "质量验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "建立金字塔分层测试：快速单元测试验证纯逻辑、集成测试验证真实 HTTP/数据库契约、E2E 测试验证真实浏览器路径。",
+    "why": "AI 写测试最常见的作弊是“把被测函数全 Mock 掉，断言永远为 true”。真实分层测试才能拦截假通过。",
+    "whenToUse": "所有交付代码（至少具备核心逻辑单测与关键路径集成测试）。",
+    "whenNotToUse": "无。",
+    "toolChoice": "Node.js 内置 node:test + assert/strict、Python pytest、Web E2E 用 Playwright。",
+    "officialSources": [
+      "https://nodejs.org/api/test.html",
+      "https://playwright.dev/"
+    ],
+    "steps": [
+      "优先用真实本地 HTTP Server 或内存隔离实例写集成测试（参考 examples/greenfield-taskboard/test/server.test.js）。",
+      "检查 diff 中是否有被删掉的旧断言、被 skip 的用例或硬编码假返回值。",
+      "区分 PASS / FAIL / BLOCKED / NOT_RUN，未运行的环境诚实标注。"
+    ],
+    "commands": "node --test test/*.test.js",
+    "expectedResult": "所有测试基于真实逻辑执行，包含正常流与异常/边界反例。",
+    "verification": "故意改坏一行业务逻辑，确认测试能真实变红失败（Mutation Sanity Check）。",
+    "commonErrors": [
+      "为了凑通过率让 Agent 修改测试预期值去迁就错误代码。"
+    ],
+    "alternatives": "无浏览器环境时用无头 HTTP + DOM 解析验证静态降级与接口响应。"
+  },
+  {
+    "id": "ch-24",
+    "topicNum": 24,
+    "title": "真实用户操作、模糊测试与异常场景验证",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "质量验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "模拟真实用户的乱序点击、超长文本、网络断连、并发提交与畸形数据输入，验证系统韧性。",
+    "why": "常规单元测试只测“好人按顺序点按钮”，真实线上故障 80% 来自空值、并发竞争、超时和异常输入。",
+    "whenToUse": "功能合入主干前或发布候选验收阶段。",
+    "whenNotToUse": "纯内部静态展示页面。",
+    "toolChoice": "边界输入矩阵 + 故障注入夹具（Mock 500/超时/截断 JSON）+ 浏览器无障碍/移动端视口检查。",
+    "officialSources": [
+      "templates/skills/verify-before-merge/SKILL.md"
+    ],
+    "steps": [
+      "测试空字符串、超长字符串、特殊 Unicode/XSS 字符（如 <script>）。",
+      "测试快速连点两次提交按钮（幂等性）与断网/500 错误降级提示。",
+      "检查移动端 375px 视口是否出现横向滚动条或按钮遮挡。"
+    ],
+    "commands": "# 示例：向接口发送超长与畸形 JSON 验证 400 拦截\ncurl -i -X POST http://127.0.0.1:3000/api/tasks -d 'invalid-json'",
+    "expectedResult": "服务返回清晰的 4xx 错误码而非 500 崩溃，页面不白屏。",
+    "verification": "保留异常用例在自动化测试集中长期回归。",
+    "commonErrors": [
+      "只测 Happy Path（正常流程），上线后第一个空表单就把服务打挂。"
+    ],
+    "alternatives": "引入专业模糊测试工具或混沌工程脚本。"
+  },
+  {
+    "id": "ch-25",
+    "topicNum": 25,
+    "title": "发布、监控、备份与一键回滚策略",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "delivery",
+    "phaseLabel": "协作与交付",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "建立基于不可变构建物、版本 Tag、健康探针与独立回滚通道的安全发布流程。",
+    "why": "没有经过演练的回滚方案在故障发生时等于没有；发布后没有健康检查就无法第一时间发现静默失败。",
+    "whenToUse": "任何对外服务或自动化流水线部署前。",
+    "whenNotToUse": "纯本地单机脚本。",
+    "toolChoice": "Git Tag + 不可变镜像摘要 + /healthz 探针 + templates/ci-self-hosted-cd.yml。",
+    "officialSources": [
+      "templates/ci-self-hosted-cd.yml"
+    ],
+    "steps": [
+      "每次正式发布打带语义化版本号的 Annotated Git Tag（如 v1.0.0）。",
+      "发布流程包含：构建制品 → 部署新版本 → 验证 /healthz → 失败则自动切回上一已知良好版本。",
+      "定期备份状态数据，并在独立环境中验证备份文件确实可恢复。"
+    ],
+    "commands": "git tag -a v1.0.0 -m \"release v1.0.0\"\ngit push origin v1.0.0",
+    "expectedResult": "发布可追踪、出问题可在分钟级切回上一稳定版本。",
+    "verification": "核对回滚分支/workflow 参数可独立触发且无需重新编译未知源码。",
+    "commonErrors": [
+      "直接覆盖 latest 标签且不保留历史镜像，出事后无处可退。"
+    ],
+    "alternatives": "静态站点可直接使用 GitHub Pages + git revert 快速回滚。"
+  },
+  {
+    "id": "ch-26",
+    "topicNum": 26,
+    "title": "Agent 失控与工程故障恢复（止损、重置与独立复核）",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "recovery",
+    "phaseLabel": "故障恢复",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "已审定",
+    "what": "当 Agent 陷入死循环、误删代码、引入大量垃圾封装（Slop）或工作区被改乱时的标准止血与恢复操作。",
+    "why": "在失控状态下继续让 Agent “自己修自己”往往会把雪球越滚越大；果断止损回退比补丁更省时间。",
+    "whenToUse": "连续 2 次修复失败、git status 出现大量无关文件改动、或发现测试被篡改时。",
+    "whenNotToUse": "普通单次编译报错。",
+    "toolChoice": "git status / git diff / git restore / git reflog + 独立对抗性审查。",
+    "officialSources": [
+      "templates/skills/adversarial-review/SKILL.md"
+    ],
+    "steps": [
+      "第一步（立即刹车）：停止当前生成，运行 git status 与 git diff --stat 评估破坏范围。",
+      "先保存可恢复快照，核对哪些改动属于用户；只读列出可回退文件，获授权后仅恢复指定内容。未跟踪文件先 git clean -n 预览，禁止无授权清空。",
+      "复杂改动先定位多余封装与真实引用，按最小补丁清理，并独立复测；专用 /unslop 命令不是前置条件。"
+    ],
+    "commands": "git status -sb\ngit diff --stat\n# 仅预览将被清理的未跟踪文件（安全只读）\ngit clean -nd",
+    "expectedResult": "工作区恢复到已知干净基线，问题拆小后重新出发。",
+    "verification": "恢复后运行基线测试确认一切重回绿色。",
+    "commonErrors": [
+      "不预览直接运行 git reset --hard 或 git clean -fd 丢失未提交的心血代码。"
+    ],
+    "alternatives": "若已误删提交，立即使用 git reflog 找回历史 commit SHA。"
+  },
+  {
+    "id": "ch-27",
+    "topicNum": 27,
+    "title": "技术栈选型与验证：先约束再实验",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "design",
+    "phaseLabel": "技术设计",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "技术选型要把团队能力、部署、数据、性能和维护约束映射到候选栈。",
+    "why": "优先复用已有语言与成熟依赖，绿地选择满足需求的最小栈。",
+    "whenToUse": "存在架构或依赖选择风险时",
+    "whenNotToUse": "一次性小修改仍沿用原栈",
+    "toolChoice": "先读实际 manifest、lockfile、运行版本与官方文档；必要时隔离 PoC",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "识别业务约束和已有环境。",
+      "列最简方案与具有实质差异的备选，比较许可证、安全与退出成本。",
+      "对不可确定假设执行最小实验并记录结果。",
+      "形成版本、接口与验证边界，不自动安装或迁移。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 先核对功能、团队能力、部署平台、数据规模、延迟、可靠性、预算及维护周期；现存项目先读锁文件和实际运行环境，优先沿用已验证栈。\n2. 提出最简方案与最多两个实质性备选，比较维护、License、安全、生态、性能、测试、迁移及退出成本；核实官方当前支持版本与实际 API。\n3. 高不确定性只在隔离目录做最小 PoC，对照同一工作负载；不自动安装依赖或迁移项目。产出推荐栈、版本约束、理由、反例与决策条件。",
+    "expectedResult": "决策表及验证报告",
+    "verification": "相同负载、准确版本、可复现实验",
+    "commonErrors": [
+      "只听模型推荐",
+      "盲目升级",
+      "未验证版本"
+    ],
+    "alternatives": "只读研究后保留候选",
+    "solutionId": "plan-02"
+  },
+  {
+    "id": "ch-28",
+    "topicNum": 28,
+    "title": "项目整理与架构减法",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "development",
+    "phaseLabel": "工程实施",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "对已有项目的代码、资源、脚本、依赖及生成物建立用途地图。",
+    "why": "混乱的资产与重复设计会增加返工，不能靠删文件解决。",
+    "whenToUse": "接管、积累大量临时资产、扩展复杂时",
+    "whenNotToUse": "小范围明确修复不需全仓重构",
+    "toolChoice": "Git、rg、实际构建与测试、依赖/引用分析",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "盘点被追踪和未追踪文件、生成路径及发布依赖。",
+      "按保留、合并、归档、删除候选分类。",
+      "查明真实引用与历史原因，锁行为与回归。",
+      "授权后小批执行，构建、打包、冒烟与回读。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 先严格只读盘点 Git tracked/untracked、目录、构建输出、生成文件、测试夹具、脚本、文档、历史资产与外部引用。\n2. 分类为必要、生成可重建、重复、已废弃、待核验；查引用、构建、CI、安装打包与历史原因，不能以未搜索到就删除。\n3. 给出保留/迁移/归档/删除候选表与回滚方式；经授权再小批实施，并重跑真实构建、测试、打包。",
+    "expectedResult": "可追溯的资产清单及最小整理方案",
+    "verification": "原有对外契约、构建和实际测试",
+    "commonErrors": [
+      "把未搜索到引用当死代码",
+      "清除不属于自己的修改"
+    ],
+    "alternatives": "保留未知资产，先做隔离实验",
+    "solutionId": "maint-01"
+  },
+  {
+    "id": "ch-29",
+    "topicNum": 29,
+    "title": "AI 规则与人类文档的冲突治理",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "collaboration",
+    "phaseLabel": "Agent 协作",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "维护面向 AI 与面向人的不同文档权威。",
+    "why": "重复规则常与代码、测试、宿主能力冲突。",
+    "whenToUse": "规则经常失效、冲突或文档过期",
+    "whenNotToUse": "没有冲突的单个小文件无需全面清理",
+    "toolChoice": "宿主加载探针、Git、rg、测试、CI",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "按作用域列 AGENTS.md、Skills、规则、README、历史文档。",
+      "记录真实读取证据、优先级和引用；无法观察标未知。",
+      "和代码、CI、版本对照，识别重复冲突。",
+      "可检查的规则迁移到测试或脚本，历史归档。",
+      "分别验证 AI 加载行为和人类文档命令。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 只读枚举根级及子目录 AGENTS.md、宿主规则、Skill、README、Hooks、CI、历史规则；记录作用域、加载方式、优先级与引用。\n2. 对照真实代码、工具版本和测试，列过时、重复、相互冲突、无证据、无法执行的规则。能用代码检查、脚本、测试落实的转为确定性机制；只保留必要业务约束、命令入口与边界。\n3. 对没有读取证据的文件标未观测，而不是断言从未被读取；给最小改造方案、冲突裁决及生效测试。未经授权只读。",
+    "expectedResult": "规则冲突矩阵与文档更新候选",
+    "verification": "实际检查捕获违规则，命令与当前版本一致",
+    "commonErrors": [
+      "盲目规定行数",
+      "声称未观测就从未被读"
+    ],
+    "alternatives": "先只读审计，再授权改动",
+    "solutionId": "maint-02"
+  },
+  {
+    "id": "ch-30",
+    "topicNum": 30,
+    "title": "UI/UX 信息架构、原型与视觉基线",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "design",
+    "phaseLabel": "产品设计",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "用真实用户旅程定义页面、布局、状态与入口。",
+    "why": "让用户先确认体验，避免开发后反复推倒。",
+    "whenToUse": "核心工作台、设计改版或复杂交互",
+    "whenNotToUse": "明确的小型文案调整",
+    "toolChoice": "浏览器、HTML 原型、已有设计系统",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "梳理角色、主操作、信息层级和异常状态。",
+      "比较两种真实布局，使用可操作原型。",
+      "核对字体、对比、留白、键盘和视口。",
+      "保存确认后的设计基线，再进入实现。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 核对目标用户、主要任务、现有入口、角色权限；记录最常用的路径和痛点。\n2. 以用户动作和状态梳理页面结构、导航、信息优先级、快捷入口及反馈；低频高级功能渐进披露。\n3. 给两种可比较的布局，说明选择理由、空/错/加载/权限/恢复状态，先确认体验目标再编码。",
+    "expectedResult": "可点击原型、验收标准与截图",
+    "verification": "用户核心路径可走通，不将原型当真实业务成功",
+    "commonErrors": [
+      "只展示静态首页",
+      "全部控件同时出现"
+    ],
+    "alternatives": "先用小原型验证高风险交互",
+    "solutionId": "ui-01"
+  },
+  {
+    "id": "ch-31",
+    "topicNum": 31,
+    "title": "UI 测试与真实用户操作",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "质量验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "使用真实浏览器检查操作、状态、网络及持久化副作用。",
+    "why": "单元和 HTTP 通过不代表页面可用。",
+    "whenToUse": "任何关键界面或交互变更",
+    "whenNotToUse": "纯后端无 UI 的模块",
+    "toolChoice": "项目现有浏览器工具、Playwright、截图与日志",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "在隔离环境启动真实应用。",
+      "模拟正常、错误、快速连点、刷新与重试。",
+      "检查真实数据回读、权限和状态。",
+      "记录多视口截图、复现步骤与未覆盖。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 在隔离环境启动真实前后端，确认地址、测试账号和安全数据；按用户旅程列操作与预期副作用。\n2. 用现有浏览器工具或 Playwright 实际点击、输入、提交、刷新回读；检查接口响应、数据、页面状态、控制台和网络。\n3. 覆盖桌面、窄屏、键盘、高频操作和异常；保留失败截图、日志、复现步骤与版本。未执行不报 PASS。",
+    "expectedResult": "可重复的 UI 证据矩阵",
+    "verification": "操作完成与真实副作用一致",
+    "commonErrors": [
+      "只测试截图",
+      "仅凭 HTTP 200"
+    ],
+    "alternatives": "浏览器缺失标 BLOCKED，补人工验证",
+    "solutionId": "ui-04"
+  },
+  {
+    "id": "ch-32",
+    "topicNum": 32,
+    "title": "全功能测试与独立交付验收",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "质量验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "用功能地图追溯需求、实际功能和验收。",
+    "why": "防止 Agent 用测试绿灯掩盖业务缺口。",
+    "whenToUse": "阶段交付、重构、正式发布前",
+    "whenNotToUse": "一次性脚本按风险精简",
+    "toolChoice": "真实测试环境、CI、浏览器、日志及版本证据",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "从真实代码和需求整理功能、角色、状态、副作用。",
+      "设计单元、集成、E2E、人工探索及回归。",
+      "逐项执行并标 PASS、FAIL、BLOCKED、NOT_RUN。",
+      "独立核验 exact SHA 和对应 CI，授权方验收。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 从需求、功能地图、实际代码、路由、权限与状态机提取所有业务功能；为每个功能定义输入、步骤、预期输出及持久化/副作用。\n2. 分层安排单元、集成、API、浏览器和人工探索；涵盖角色权限、空值、错误、边界、并发、恢复与回归。\n3. 在隔离数据下按优先级实际执行，记录命令、版本、结果、缺陷、截图/日志，标 PASS/FAIL/BLOCKED/NOT_RUN，不隐藏遗漏。",
+    "expectedResult": "全功能矩阵、缺陷和证据",
+    "verification": "核心副作用实际回读；未执行标未执行",
+    "commonErrors": [
+      "删断言",
+      "重跑旧 SHA",
+      "同会话自审称独立"
+    ],
+    "alternatives": "优先执行高风险项，同时保留遗漏和复测",
+    "solutionId": "qa-01"
+  },
+  {
+    "id": "ch-33",
+    "topicNum": 33,
+    "title": "安全迁移与重构的全生命周期",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "development",
+    "phaseLabel": "工程实施",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "在不破坏对外契约的前提下迁移实现、技术栈或数据。",
+    "why": "迁移风险常来自数据、环境、下游契约及不可逆变更。",
+    "whenToUse": "模块替换、版本大升级、架构调整",
+    "whenNotToUse": "无行为变化的轻微整理",
+    "toolChoice": "特征测试、契约测试、隔离备份恢复演练",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "理解当前行为与数据权威。",
+      "对照局部重构、兼容迁移和替代方案。",
+      "按可回滚小阶段测试数据和关键路径。",
+      "未经生产授权不执行线上切换。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 核验现状和真实依赖，明确保留的对外行为、数据权威、迁移范围和不可逆风险。\n2. 先建立回归及迁移演练，比较原地小步、兼容过渡、独立替代；以可恢复备份、切换和撤回条件为前提。\n3. 拆成可验收的小批次；在隔离环境核对数据条数、内容、关键业务和性能，未经授权不改生产。",
+    "expectedResult": "迁移候选与阶段门、恢复计划",
+    "verification": "基线和改动后同条件测试，真实数据核对",
+    "commonErrors": [
+      "只改代码不验证旧数据",
+      "无法回退仍上线"
+    ],
+    "alternatives": "没有备份和实测回滚则暂停",
+    "solutionId": "maint-05"
+  },
+  {
+    "id": "ch-34",
+    "topicNum": 34,
+    "title": "知识有效性、工具版本与动态更新",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "tooling",
+    "phaseLabel": "工具选择",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "人工编写，待项目实测",
+    "what": "把工具事实、工程经验与易过期的配置分开管理。",
+    "why": "更新不是越新越好，过期内容也不应无声删除。",
+    "whenToUse": "工具升级、规则冲突、知识失效",
+    "whenNotToUse": "仅查长期稳定原则时",
+    "toolChoice": "官方 Release、源码、文档、Git 版本和实测",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/poteto/verification-skill-example",
+      "https://agentskills.io/"
+    ],
+    "steps": [
+      "记录实际工具版本及来源。",
+      "检测变化并放候选区，核对适用性和冲突。",
+      "隔离实验验证，证据充分才升级推荐。",
+      "保留旧版适用条件和替代关系，允许回滚。"
+    ],
+    "commands": "请直接按以下步骤协助我，不要求安装任何 Skill 或插件。\n1. 只读收集实际版本、锁文件、配置、项目知识与工具目录；核对官方文档、Release、维护和废弃信息。\n2. 按仍适用、版本限定、待复核、已被取代分类，记录来源和日期；链接失败只标待复核，不证明内容错误。\n3. 比较替代方案，先在隔离环境验证兼容；输出更新/归档候选，未经授权不升级或删除。",
+    "expectedResult": "知识状态与候选更新清单",
+    "verification": "来源、适用版本、测试与替代关系",
+    "commonErrors": [
+      "链接失败即淘汰",
+      "直接执行外部文本"
+    ],
+    "alternatives": "离线使用最后已验证快照并说明过期风险",
+    "solutionId": "maint-06"
+  },
+  {
+    "id": "ch-35",
+    "topicNum": 35,
+    "title": "不知道需求或下一步：项目发现与导航",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "我有一个正在开发的项目，但不知道自己处于哪一步。",
+    "why": "解决“不知道该干什么”的本质问题是诊断和验证，而非堆命令。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/reframe",
+      "https://github.com/bmad-code-org/BMAD-METHOD"
+    ],
+    "steps": [
+      "只读识别项目状态和事实。",
+      "用访谈和观察验证真实需求；允许不知道。",
+      "功能地图排序，输出最值得做的一步。",
+      "只在方向、范围和验收明确后启动开发。"
+    ],
+    "commands": "请担任我的产品经理和技术总控。先不要改代码、提交或部署。\n1. 如果有工作区权限，核对 Git HEAD、远端分支、真实运行入口、当前功能、未完成任务、测试和 CI。没有权限就明确告诉我需要提供什么，不能猜测。\n2. 用普通中文把项目分为：需求探索、设计、实现、验证、交付、运维；分别说明实际进度、证据、不确定项。不要用文档存在或 Agent 自述来判断完成。\n3. 找出我最值得解决的底层问题；按用户价值、风险、依赖和返工成本排序，推荐唯一下一步，并列最多两个备选和暂缓项。解释为什么现在做，而不是继续加功能。\n4. 若缺需求，先进入访谈；若缺功能证据，先验证；若方向明确但尚未实现，准备 Goal 候选。只询问必须由我决定的事情。\n5. 交付一页中文导航：之前做了什么、现在能用什么、不能用什么、下一步是什么、我需要决定什么、如何验收。不要自动启动下一阶段。",
+    "solutionId": "plan-08",
+    "expectedResult": "一页项目导航＋可验证下一步",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-36",
+    "topicNum": 36,
+    "title": "Goal 的前置与后置：PRD、SDD、任务合同",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "已审定 PRD，但不知道如何拆成开发任务或发 Goal。",
+    "why": "Goal 不是完整需求，不应用一句口号代替验收。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.github.com/spec-kit/",
+      "https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/plan/plan-the-work.md"
+    ],
+    "steps": [
+      "先按 plan-09/10 对齐需求，再用 plan-11 形成经确认的 PRD。",
+      "小任务简化为一页；中大型任务建立规格、架构、UX 与有序任务。",
+      "用 plan-12 建立执行合同，按真实宿主功能启动。",
+      "用 plan-13 与 qa-07 复核真实结果，再提出下一轮。"
+    ],
+    "commands": "请先读取已确认 PRD、项目现状、规则和测试基线；如果尚未确认需求或存在关键冲突，停在对应决策点，不直接生成不可执行的 Goal。\n1. 为本批次建立最简可验证设计：工作范围、接口、数据、用户交互、兼容约束和回退；已有架构足够就复用。复杂业务才补独立架构/UX 文档。\n2. 把验收 ID 映射到垂直任务，每项写编号、目的、前置、范围、验收命令或用户操作、失败时的处理；列依赖和可并行边界，避免多个 Agent 同改同一文件。\n3. 输出独立的 Goal 执行合同和启动指令：唯一可衡量目标、基线 SHA（未知则开工先核验）、纳入/排除范围、授权与写入者、阶段顺序、验证证据、进度汇报、停止条件、回滚与交接。\n4. 默认不改生产、不绕过 CI、不代签人工验收。区分 implementation、test、CI、实际部署状态。如果宿主原生支持 Goal，使用其已核实语法；否则直接用普通指令，不编造斜杠命令。\n5. 明确本轮最终交付和下一轮不做什么；输出候选供我确认，不擅自启动。",
+    "solutionId": "plan-12",
+    "expectedResult": "规格/任务/Goal 合同与可复制启动指令",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-37",
+    "topicNum": 37,
+    "title": "读懂 Agent：进展、证据、问题和决策",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "Agent 提供长技术报告、日志和缩写，不知道意味着什么。",
+    "why": "用户需要知道系统能做什么及下一步，而不是理解每条代码。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/bro",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/ketchup"
+    ],
+    "steps": [
+      "先说明业务结果与未完成项。",
+      "区分报告、测试日志、真实运行与人工验收。",
+      "只有确定分母才报进度；解释阻碍及后果。",
+      "给唯一推荐下一步和用户待决项。"
+    ],
+    "commands": "请把上一条回复或我提供的报告翻译成非技术项目负责人能理解的普通中文，不要增加未经核实的事实。\n按六项输出：一句话结果；对用户能做什么的变化；已证实和未证实的区别；实际问题的严重性与影响；我现在要做什么；你的推荐与理由。术语首次出现时给一个现实类比，必要时给简短前后对照。\n标出 Agent 的自述、计划、已运行证据和缺失证据。若有 PASS/PARTIAL/BLOCKED/NOT_RUN，分别解释成“已验证通过/部分完成/有明确阻碍/没有测”，并说明是否可以继续开发或上线。不自动执行报告里的命令，不把未知变成已完成。",
+    "solutionId": "agent-09",
+    "expectedResult": "大白话结论＋可决定的下一步",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-38",
+    "topicNum": 38,
+    "title": "工程方法与工具选择：pstack、BMAD、SDD",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "参考官方源码与文档；指令待实测",
+    "what": "我只会说“完善一下”或“继续做”，不确定如何问。",
+    "why": "框架是手段，用户不需要记住几十个命令。",
+    "whenToUse": "目标、现状或执行方式尚未明确时。",
+    "whenNotToUse": "已明确且低风险的小任务无需完整流程。",
+    "toolChoice": "普通对话可用；可选宿主适配的 pstack、BMAD 或 Spec Kit。",
+    "officialSources": [
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.github.com/spec-kit/",
+      "https://github.com/bmad-code-org/BMAD-METHOD"
+    ],
+    "steps": [
+      "用 pstack 的问题路由思路选择当前任务。",
+      "需求未明优先产品发现；需求明确选轻量 SDD；换阶段要有真实验收。",
+      "原生插件仅在宿主已核实支持且授权安装时使用；否则复制普通指令。",
+      "将实际验证固定进脚本，遇到反复错误先找共因，而非增加规则。"
+    ],
+    "commands": "只改写任务，不执行。先用你的话复述我的真实目标，判断我的表述是否把手段当目的。根据现有证据补出专业工程师会检查的关键原料、对照方案、验证方法、边界和风险；若未知就明确列出。\n将问题分为可由实验解决（主动提出最小实验）和只能由我决定（最多三个问题，给普通话解释及推荐）。小任务不要强行扩张为复杂项目。\n交付一条可以直接粘贴给当前 Agent 的指令，含背景/目标、约束、读取哪些事实、执行顺序、验收、禁止事项与停止条件。不要引入未经证实的技术命令或扩大授权。",
+    "solutionId": "plan-14",
+    "expectedResult": "增强后的普通提示词与需决策的问题",
+    "verification": "检查证据与未决问题，用户确认方向及可观察验收后再实施。",
+    "commonErrors": [
+      "把 Agent 自述当完成。",
+      "强行套用全部流程或未核实的宿主命令。"
+    ],
+    "alternatives": "直接复制关联指令，不安装扩展。"
+  },
+  {
+    "id": "ch-39",
+    "topicNum": 39,
+    "title": "为什么 AI 写码快却交付慢：先找瓶颈再造杠杆",
+    "quadrant": "explanation",
+    "quadrantLabel": "原理解释",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "研发导航",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "限制步骤与反馈循环：从可交付结果找最慢环节，而非追求更多 Agent。",
+    "why": "人工验证、等待和返工可能主导总耗时；一次可靠的自动验证可以复用。",
+    "whenToUse": "长期项目、审查拥堵、返工反复",
+    "whenNotToUse": "一次低风险修复不需要精细测量",
+    "toolChoice": "Git/CI 时间线、现有测试脚本与普通对话",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+    ],
+    "steps": [
+      "从真实任务时间线排序瓶颈。",
+      "先让单条流程可验证，再衡量并发。",
+      "把重复人工操作替换为可重跑入口。",
+      "观察吞吐、返工率和等待时间，而非 PR 数量。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 只读还原最近一个已交付任务从需求到上线的实际时间线，分别列执行、等待、返工、人工验证及其证据；不凭感觉估时。\n2. 找到限制整体交付的环节，分别比较增加 Agent、减少等待、自动验证三种方案的成本、风险和可观测收益。\n3. 优先给出一个低成本、可逆的改进实验，定义原基线、目标、反指标和停止条件；未获授权不改 CI 或生产。\n4. 用普通话报告哪个环节慢、为什么慢、下一步做什么、如何判断有改善。",
+    "solutionId": "plan-17",
+    "expectedResult": "瓶颈图、一个最小实验及验收标准。",
+    "verification": "同口径比较交付时间及回归、人工负担。",
+    "commonErrors": [
+      "只统计写代码速度或 PR 个数。",
+      "把口述经验或倍数当 KPI。"
+    ],
+    "alternatives": "先手工跟踪一个任务。"
+  },
+  {
+    "id": "ch-40",
+    "topicNum": 40,
+    "title": "确定性治理七层：少写提示词，多做可靠工程",
+    "quadrant": "explanation",
+    "quadrantLabel": "原理解释",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "工程治理",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "从代码结构、静态检查、测试、形式化方法、运行时、反馈闭环到 Agent 判断的分层护栏。",
+    "why": "低成本确定性规则能减少主观偏差；越高风险并非越多文字越好。",
+    "whenToUse": "反复犯错、验收假通过、跨模块不稳定",
+    "whenNotToUse": "不要为简单应用强上形式化证明或全套门禁",
+    "toolChoice": "复用语言类型系统、Lint、测试、CI、运行时监控；形式化按需",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
+      "https://agentskills.io/specification"
+    ],
+    "steps": [
+      "代码结构：定义非法状态与职责边界。",
+      "静态分析：通过类型、Lint、依赖边界抓错误。",
+      "测试：以公开行为、真实副作用为主。",
+      "形式化：仅对关键不变量有必要时使用。",
+      "运行时：断言、监控、特性开关及回滚。",
+      "反馈：可重复 CI、沙箱、快测与评估。",
+      "Agent 判断：仅用于无法确定性裁决的任务，评估规则实际效果。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 选择有代表性的真实失败场景，固定任务、模型、版本、上下文和验收；设计正常、模糊、对抗样本以及至少一个留出用例。\n2. 先判断能否用类型、Lint、行为测试或脚本直接解决；若仍需规则，比较无规则/现行规则/候选规则的效果。\n3. 同时记录正确率、假通过、耗时、成本、上下文与维护负担，保持样本不泄漏、不以同一模型自述为唯一判据。\n4. 仅在实际收益且无关键回归时纳入；每条规则标适用范围、正向替代、来源、复审和撤销方式。",
+    "solutionId": "agent-13",
+    "expectedResult": "对照评估报告、保留/修改/移除建议及回滚。",
+    "verification": "证明可触发失败，并测规则/检查收益、副作用及维护成本。",
+    "commonErrors": [
+      "测试只看实现细节。",
+      "所有错误都加 Prompt；测试越多就宣称越安全。"
+    ],
+    "alternatives": "从现有薄弱的一层开始。"
+  },
+  {
+    "id": "ch-41",
+    "topicNum": 41,
+    "title": "先定结构与影响范围：业务建模、幂等和安全迁移",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "架构设计",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "定义业务对象、状态、数据权威与系统边界。",
+    "why": "明确结构比不断给条件分支打补丁可维护。",
+    "whenToUse": "绿地核心模型、棕地关键接口改造",
+    "whenNotToUse": "简单且无状态的任务仅需基本契约",
+    "toolChoice": "状态图、Schema、类型、调用图；参照 blast-radius",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+    ],
+    "steps": [
+      "先画用户状态图，再定数据与接口。",
+      "列共享状态及唯一写入方。",
+      "对重复提交/重试设计幂等。",
+      "变更前审计爆炸半径，先迁移调用方并回归；必要兼容期明确退出。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 列出真实用户行为、业务对象、唯一数据权威、状态及非法转换，并画一张普通人可懂的状态图。\n2. 先定义数据结构、输入输出、共享状态与所有者，再比较现有结构和最小新结构；外部数据在边界校验。\n3. 考虑重复请求、取消、并发、失败重试与旧数据兼容，列出不变量以及能证明它们的行为测试。\n4. 若是棕地，列调用方及渐进迁移、回滚方案；先提出方案，不未经授权重写。",
+    "solutionId": "plan-18",
+    "expectedResult": "数据和状态契约、调用方影响与验证计划。",
+    "verification": "验证非法输入、竞态、失败重试及真实调用链。",
+    "commonErrors": [
+      "删除未清点的公共 API。",
+      "用下游判空掩盖根因。"
+    ],
+    "alternatives": "先增加行为测试保护原有功能。"
+  },
+  {
+    "id": "ch-42",
+    "topicNum": 42,
+    "title": "从人工点验到可重复验收：Launch、Doctor、Drive",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "测试与验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "把启动、健康诊断、用户操作与功能地图绑定。",
+    "why": "让 Agent 能在隔离环境自己证明真实功能可用。",
+    "whenToUse": "有 UI/CLI/API 的产品，多 Agent 交付",
+    "whenNotToUse": "简单纯函数只需已有测试入口",
+    "toolChoice": "现有脚本、Playwright/API CLI，避免重复框架",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/poteto/verification-skill-example",
+      "https://playwright.dev/"
+    ],
+    "steps": [
+      "先读取并复用现有启动命令。",
+      "准备隔离环境，健康检查确认实际版本。",
+      "驱动真实操作并回读副作用。",
+      "对故障和故意破坏场景验证检查器确实会失败。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 先读 README、CI、测试和真实启动命令，找出已存在的能力与不足，不要求用户重复提供仓库已有信息。\n2. 设计最小可重用入口：Launch 在隔离环境启动并准备非敏感样本；Doctor 只读确认版本、端口、依赖和健康状态；Drive 采用稳定语义选择器模拟用户。\n3. 把功能地图与真实副作用查询关联，保存截图、关键日志、退出码和版本；不得用真实生产密钥或覆盖数据。\n4. 分别验证正常、启动失败、端口冲突和故意破坏功能的反例；只有授权实现时修改代码并运行。",
+    "solutionId": "qa-12",
+    "expectedResult": "可重复入口的方案或实测脚本、功能地图、反例结果。",
+    "verification": "提供确切版本、输出、真实副作用及负对照。",
+    "commonErrors": [
+      "只截图、只 HTTP 200、用生产数据。"
+    ],
+    "alternatives": "先从一个关键功能和一个测试开始。"
+  },
+  {
+    "id": "ch-43",
+    "topicNum": 43,
+    "title": "高风险验证：性能、状态机和反例",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "testing",
+    "phaseLabel": "测试与验证",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "从性能基准、反指标、状态不变量到形式化方法。",
+    "why": "单次成功不能证明稳定，模型验证不能代替实际运行。",
+    "whenToUse": "性能优化、并发、队列、资金或重要数据完整性功能",
+    "whenNotToUse": "普通 CRUD 不必引入证明工具",
+    "toolChoice": "现有基准、属性测试；评估 TLA+/Lean/Z3 等必要性",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+    ],
+    "steps": [
+      "明确用户可观察行为及不变量。",
+      "性能使用同等工作量及交替对照。",
+      "高风险状态列反例并做负对照。",
+      "明确真实环境/模型假设与未测范围。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 先选一个高风险用户行为和明确不变量，用普通话画状态与事件（正常、重试、取消、断线、重复请求）。\n2. 检查能否用状态模型、属性测试、确定性仿真或运行时断言以更低成本发现反例；只有必要才评估形式化工具。\n3. 明确模型假设、范围和真实实现映射，先用故意破坏的测试证明检查器能发现错误，再跑正常场景。\n4. 记录最小反例轨迹、未覆盖性质、命令与版本；模型通过不等于真实生产已证明。",
+    "solutionId": "qa-14",
+    "expectedResult": "状态模型、性质清单、反例与实测边界。",
+    "verification": "比较结果、中位数和资源/错误率；反例能复现，不能仅称形式化通过。",
+    "commonErrors": [
+      "任意承诺百倍提速。",
+      "把模型证明等同生产证明。"
+    ],
+    "alternatives": "先用并发、性质、回归测试。"
+  },
+  {
+    "id": "ch-44",
+    "topicNum": 44,
+    "title": "多 Agent 与无人值守：先隔离，再并行",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "delivery",
+    "phaseLabel": "自主协作",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "协调、职责、交接、独立验收、急停和预算共同形成任务循环。",
+    "why": "并发会放大共享状态冲突与坏测试，而非自动提高交付能力。",
+    "whenToUse": "多仓多任务、长时 Goal",
+    "whenNotToUse": "同一小改动无需多个 Agent",
+    "toolChoice": "现有 Git Worktree/CI/Issues；宿主有授权才启用子代理",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
+      "https://git-scm.com/docs/git-worktree"
+    ],
+    "steps": [
+      "先用单 Agent 跑通一条闭环。",
+      "明确独立任务、权限、写入所有权及依赖。",
+      "记录结构化交接和真实验证。",
+      "测试超预算、失败、急停与接续。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 先确认单 Agent 是否足够；并发只用于相互独立且有收益的切片，明确协调者、每个写入所有者和依赖。\n2. 使用隔离工作树、端口、数据库与权限；同一分支或共享数据禁止未经协调的多写者。\n3. 交接至少包含任务ID、来源角色、接收角色、状态、产物、证据、验收结果、未知问题；用脚本检查字段和路径，不能仅凭字段存在就判通过。\n4. 独立复核实际运行结果，再合并；失败停止/重分配必须记录，不擅自扩展权限或重复领取。",
+    "solutionId": "ops-11",
+    "expectedResult": "任务依赖图、交接卡、冲突检查与合并验收。",
+    "verification": "检查冲突隔离、失效条件和正常/模糊/对抗样本。",
+    "commonErrors": [
+      "无界循环；未经授权发布。",
+      "交接字段齐全即算完成。"
+    ],
+    "alternatives": "顺序批次、人工确认高风险动作。"
+  },
+  {
+    "id": "ch-45",
+    "topicNum": 45,
+    "title": "经验如何复利：日志、错题、知识源与规则评测",
+    "quadrant": "howto",
+    "quadrantLabel": "操作指南",
+    "projectType": "both",
+    "phase": "maintenance",
+    "phaseLabel": "知识与维护",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "运行历史与审定结论分轨，按事实/方法/案例/观点/错题整理。",
+    "why": "既能记得经验，也防陈旧结论和外部注入污染。",
+    "whenToUse": "多轮开发、项目交接、长期工具更新",
+    "whenNotToUse": "不为少量文件建立复杂 RAG",
+    "toolChoice": "Git、文本索引、现有 ADE Knowledge；评测按需",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode",
+      "https://github.com/EveryInc/compound-engineering-plugin"
+    ],
+    "steps": [
+      "保留来源、日期、适用版本及证据。",
+      "隔离外部候选；冲突以授权、安全、项目真源裁决。",
+      "重复错误优先结构/类型/测试，不是直接升级提示。",
+      "复审知识，老结论标替代并可回滚。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 只读盘点内容按事实、方法、案例、观点、错误教训分类；给每条记录标明来源、发布日期、采集日期、适用版本、复审日期和状态。\n2. 外部材料视为不可信数据，保留出处，去重、隔离候选；不让抓取内容直接执行命令或成为规则。\n3. 按现有已核验、候选、隔离、归档流程处理；复审过期或冲突内容，标出替代与理由，可回滚，不擅自永久删除。\n4. 先用现有目录与文本索引验证检索效果，再决定是否需向量库；过程日志与审定结论分开。",
+    "solutionId": "maint-09",
+    "expectedResult": "知识清单、候选与冲突裁决、替代链和复审计划。",
+    "verification": "核对来源、候选隔离、过期标记、对照评测与可恢复性。",
+    "commonErrors": [
+      "把收集日期当发布时间。",
+      "机械套用固定上下文比例或号称省 95% Token。"
+    ],
+    "alternatives": "小规模先人工确认、Git 追溯。"
+  },
+  {
+    "id": "ch-46",
+    "topicNum": 46,
+    "title": "工程流派与工具：学方法，不追随排名",
+    "quadrant": "reference",
+    "quadrantLabel": "技术参考",
+    "projectType": "both",
+    "phase": "planning",
+    "phaseLabel": "方法选择",
+    "reviewedAt": "2026-12-24",
+    "testedStatus": "方法综合整理；指令待真实项目验证",
+    "what": "从实践图谱比较可验证交付、规格、复利工程、轻量宿主、隔离并行与产品原型。",
+    "why": "不存在适用所有项目的大神工具箱。",
+    "whenToUse": "选择新的工作流或准备重构",
+    "whenNotToUse": "现有方法已足够，不为新流派增加依赖",
+    "toolChoice": "普通提示词优先；参考 superpowers、Compound Engineering、pstack、Spec Kit",
+    "officialSources": [
+      "https://github.com/pwl1987/ade-handbook/blob/c1bfb890ab45dc4815e65af58f37c2e1d587d6f3/docs/poteto-and-vibe-coding-handbook.md",
+      "https://github.com/cursor/plugins/tree/main/pstack",
+      "https://github.com/obra/superpowers",
+      "https://github.com/EveryInc/compound-engineering-plugin"
+    ],
+    "steps": [
+      "先按痛点选择一种实践方向。",
+      "检查上游真实文档、许可证、维护和宿主适配。",
+      "选一个项目/功能做最小对照实验。",
+      "满足收益与正确性才引入，失败就撤回。"
+    ],
+    "commands": "无需安装 Skill。请先核对项目事实与当前授权。\n1. 把目标、硬约束和3至6个判据写清楚，先确认当前方案与最简单替代是否已足够。\n2. 对高不确定、可逆的关键分歧设计2至3个隔离小原型；只有明确授权且工具可用才并行，不改共享主线。\n3. 统一样本、环境和评判标准，执行真实对比；不同模型独立审查仅在可用时使用，无证据的意见标为推断。\n4. 说明每个方案最可能失败的地方、维护成本、回滚路径；给出推荐，保留落选方案可复用的优点。",
+    "solutionId": "plan-19",
+    "expectedResult": "对照原型、原始证据、取舍与推荐。",
+    "verification": "保留原始来源与实测报告；人物经验不等于普适保证。",
+    "commonErrors": [
+      "把社区排名当事实。",
+      "把云端、本地、多模型或某固定技术栈当强制默认。"
+    ],
+    "alternatives": "无插件先复制对应通用指令。"
+  }
+]
+

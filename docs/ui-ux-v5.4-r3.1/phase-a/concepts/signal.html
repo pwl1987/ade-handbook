@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>信号台 · ADE 阶段 A 候选 C</title>
+<meta name="description" content="ADE V5.4 R3.1 阶段 A 候选 C：深色、键盘优先的研发信号台，可点击设计原型。">
+<style>html{background:#0b1118;color:#edf3fa}</style>
+<link rel="stylesheet" href="signal.css">
+</head>
+<body data-concept="C" data-route="home">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" aria-label="ADE 信号台 首页">
+      <span class="brand-mark" aria-hidden="true">ADE</span>
+      <span><b>信号台</b><small>V5.4 R3.1 · 候选 C</small></span>
+    </a>
+    <nav id="mainnav" class="mainnav" aria-label="五个频道"></nav>
+    <div class="top-actions">
+      <span class="signal-chip"><i aria-hidden="true"></i>AI 未连接</span>
+      <button class="signal-chip" id="openConnect" type="button" aria-haspopup="dialog"><i class="off" aria-hidden="true"></i>GitHub 未连接</button>
+      <button class="k-button" id="openSearch" type="button" aria-label="搜索内容，快捷键 Command 或 Control 加 K"><span aria-hidden="true">⌕</span><span>搜索</span><kbd>⌘K</kbd></button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><noscript><div style="max-width:760px;margin:30px auto;padding:24px;border:1px solid #2a3b4e;border-radius:12px"><h1 style="margin-top:0">信号台需要 JavaScript 才能运行可点击交互</h1><p>这是阶段 A 设计原型，不是正式产品。无 JavaScript 时正式 ADE 页面应读取 <a href="../../../../index.html" style="color:#78e3f2">正式构建的静态百科</a>（若已构建），或直接阅读 <a href="../../../../README.md" style="color:#78e3f2">项目 README</a>。五频道内容与 R2/R3 有效条目均来自 <code>content/</code> 真源，本原型不存储或替代它们。</p><p>无 JavaScript 时原型无法选择、搜索或导出；这是阶段 B 必须保留的正式页面回退能力，不是本原型的已完成项。</p></div></noscript></main>
+<footer class="site-foot"><div id="siteFoot"></div></footer>
+<nav class="mobile-tabs" id="mobileTabs" aria-label="移动端五频道"></nav>
+<div class="overlay" id="searchOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+  <div class="search-dialog">
+    <div class="search-bar"><span aria-hidden="true" style="color:#78e3f2">⌕</span><h2 id="searchTitle" class="sr-only">搜索本机内容</h2><input id="globalSearchInput" type="search" placeholder="搜索 95 条指令、46 章百科、58 个术语…" autocomplete="off" aria-controls="searchResults"><button class="search-close" id="closeSearch" type="button" aria-label="关闭搜索">✕</button></div>
+    <div class="search-results" id="searchResults" aria-live="polite"></div>
+  </div>
+</div>
+<div class="overlay modal-overlay" id="connectOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="connectTitle">
+  <div class="modal-dialog">
+    <div class="modal-head"><h2 id="connectTitle">连接与能力边界</h2><button class="modal-close" id="closeConnect" type="button" aria-label="关闭连接与能力边界">✕</button></div>
+    <div class="modal-body" id="connectBody"></div>
+    <div class="modal-foot"><span class="tag tag-amber">设计预览 · 未连接任何真实服务</span><span class="grow"></span><button class="btn btn-lime btn-sm" id="closeConnectBottom" type="button">知道了，保持离线</button></div>
+  </div>
+</div>
+<div class="toast" id="sigToast" role="status" aria-live="polite"></div>
+<script src="../shared/catalog.js"></script>
+<script src="../shared/core.js"></script>
+<script src="signal.js"></script>
+</body>
+</html>

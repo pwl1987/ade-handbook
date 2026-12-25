@@ -1,0 +1,1116 @@
+{
+  "phase": "ADE V5.4 R3.1 阶段 D",
+  "comparison": "baseline-v1-before-mobile-overflow-fix vs actual",
+  "generatedAt": "2026-12-25T09:37:19+08:00",
+  "thresholds": {
+    "channelDelta": 2,
+    "maxChangedRatio": 0.0001,
+    "maxMeanAbsDelta": 0.02,
+    "justification": "同一 Chrome/视口/DSF=1/固定字体/主题/数据/状态；大于 2/255 的单通道差异计变化。0.01% 约为 1440×980 的 141 像素；一次文本、字号、导航、主题或布局变更通常影响远大于此。"
+  },
+  "summary": {
+    "pairs": 48,
+    "passed": 24,
+    "failed": 24,
+    "allPass": false
+  },
+  "baseline": {
+    "manifest": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/manifest.json",
+    "build": {
+      "gitHead": "9d2e5f0c69d9667138b100d032d547791ad917e5",
+      "indexSha256": "17e77446d61a680b7adc4645f51fc7e5a6ad207b08503bd8916db86660573a13",
+      "indexPath": "index.html"
+    },
+    "provenance": "阶段 A 用户组合审定没有交付单一组合原型文件。阶段 B 将“B 骨架 + A 排版/字号 + C 步骤状态标签、浅色唯一主题”的正式实现冻结为本阶段组合参考基线；这是视觉回归基线，不代替用户最终人工验收。原始 B 原型保留作设计来源对照。"
+  },
+  "actual": {
+    "manifest": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/manifest.json",
+    "build": {
+      "gitHead": "9d2e5f0c69d9667138b100d032d547791ad917e5",
+      "indexSha256": "5d6237678134548bf05d0a0f95875bfd57e3e3addf89e0411718cfb032cff383",
+      "indexPath": "index.html"
+    }
+  },
+  "pairs": [
+    {
+      "viewport": "desktop-1024",
+      "state": "connect",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/connect.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/connect.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "goal",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/goal.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/goal.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "goal-filled",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/goal-filled.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/goal-filled.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "home",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/home.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/home.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "library",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/library.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/library.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "needs",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/needs.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/needs.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "needs-brief",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/needs-brief.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/needs-brief.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "search",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1024/search.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1024/search.png",
+      "width": 1024,
+      "height": 800,
+      "changedPixels": 0,
+      "totalPixels": 819200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "connect",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/connect.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/connect.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "goal",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/goal.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/goal.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "goal-filled",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/goal-filled.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/goal-filled.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "home",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/home.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/home.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "library",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/library.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/library.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "needs",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/needs.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/needs.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "needs-brief",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/needs-brief.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/needs-brief.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "search",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1280/search.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1280/search.png",
+      "width": 1280,
+      "height": 900,
+      "changedPixels": 0,
+      "totalPixels": 1152000,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "connect",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/connect.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/connect.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "goal",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/goal.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/goal.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "goal-filled",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/goal-filled.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/goal-filled.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "home",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/home.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/home.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "library",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/library.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/library.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "needs",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/needs.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/needs.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "needs-brief",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/needs-brief.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/needs-brief.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "search",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/desktop-1440/search.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/desktop-1440/search.png",
+      "width": 1440,
+      "height": 980,
+      "changedPixels": 0,
+      "totalPixels": 1411200,
+      "changedRatio": 0.0,
+      "meanAbsDelta": 0.0,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": true,
+      "changedBBox": null,
+      "diffImage": null
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "connect",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/connect.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/connect.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 142326,
+      "totalPixels": 224000,
+      "changedRatio": 0.635383929,
+      "meanAbsDelta": 7.733216,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        320,
+        687
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/connect.png"
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "goal",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/goal.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/goal.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 129967,
+      "totalPixels": 224000,
+      "changedRatio": 0.580209821,
+      "meanAbsDelta": 7.368817,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        320,
+        687
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/goal.png"
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "goal-filled",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/goal-filled.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/goal-filled.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 147121,
+      "totalPixels": 224000,
+      "changedRatio": 0.656790179,
+      "meanAbsDelta": 12.85192,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        320,
+        687
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/goal-filled.png"
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "home",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/home.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/home.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 69742,
+      "totalPixels": 224000,
+      "changedRatio": 0.311348214,
+      "meanAbsDelta": 4.167126,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        69,
+        320,
+        700
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/home.png"
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "library",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/library.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/library.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 129365,
+      "totalPixels": 224000,
+      "changedRatio": 0.577522321,
+      "meanAbsDelta": 10.256031,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        320,
+        694
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/library.png"
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "needs",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/needs.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/needs.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 113486,
+      "totalPixels": 224000,
+      "changedRatio": 0.506633929,
+      "meanAbsDelta": 4.810571,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        320,
+        687
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/needs.png"
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "needs-brief",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/needs-brief.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/needs-brief.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 137610,
+      "totalPixels": 224000,
+      "changedRatio": 0.614330357,
+      "meanAbsDelta": 13.648618,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        320,
+        687
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/needs-brief.png"
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "search",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-320/search.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-320/search.png",
+      "width": 320,
+      "height": 700,
+      "changedPixels": 136070,
+      "totalPixels": 224000,
+      "changedRatio": 0.607455357,
+      "meanAbsDelta": 42.054272,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        8,
+        320,
+        700
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-320/search.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "connect",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/connect.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/connect.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 128341,
+      "totalPixels": 288000,
+      "changedRatio": 0.445628472,
+      "meanAbsDelta": 8.943944,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        360,
+        794
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/connect.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "goal",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/goal.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/goal.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 109176,
+      "totalPixels": 288000,
+      "changedRatio": 0.379083333,
+      "meanAbsDelta": 5.440429,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        360,
+        787
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/goal.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "goal-filled",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/goal-filled.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/goal-filled.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 120598,
+      "totalPixels": 288000,
+      "changedRatio": 0.418743056,
+      "meanAbsDelta": 7.803174,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        360,
+        787
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/goal-filled.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "home",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/home.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/home.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 36846,
+      "totalPixels": 288000,
+      "changedRatio": 0.1279375,
+      "meanAbsDelta": 3.233723,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        69,
+        360,
+        800
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/home.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "library",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/library.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/library.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 123118,
+      "totalPixels": 288000,
+      "changedRatio": 0.427493056,
+      "meanAbsDelta": 6.988572,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        360,
+        794
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/library.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "needs",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/needs.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/needs.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 103440,
+      "totalPixels": 288000,
+      "changedRatio": 0.359166667,
+      "meanAbsDelta": 3.564324,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        360,
+        787
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/needs.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "needs-brief",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/needs-brief.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/needs-brief.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 115825,
+      "totalPixels": 288000,
+      "changedRatio": 0.402170139,
+      "meanAbsDelta": 6.066917,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        360,
+        787
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/needs-brief.png"
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "search",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-360/search.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-360/search.png",
+      "width": 360,
+      "height": 800,
+      "changedPixels": 140466,
+      "totalPixels": 288000,
+      "changedRatio": 0.487729167,
+      "meanAbsDelta": 29.488853,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        14,
+        360,
+        800
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-360/search.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "connect",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/connect.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/connect.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 32030,
+      "totalPixels": 329160,
+      "changedRatio": 0.0973083,
+      "meanAbsDelta": 6.084328,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        390,
+        838
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/connect.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "goal",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/goal.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/goal.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 12492,
+      "totalPixels": 329160,
+      "changedRatio": 0.037951148,
+      "meanAbsDelta": 2.100709,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        390,
+        831
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/goal.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "goal-filled",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/goal-filled.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/goal-filled.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 16035,
+      "totalPixels": 329160,
+      "changedRatio": 0.048714911,
+      "meanAbsDelta": 2.767356,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        390,
+        831
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/goal-filled.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "home",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/home.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/home.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 15872,
+      "totalPixels": 329160,
+      "changedRatio": 0.048219711,
+      "meanAbsDelta": 2.145377,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        775,
+        390,
+        844
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/home.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "library",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/library.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/library.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 34377,
+      "totalPixels": 329160,
+      "changedRatio": 0.104438571,
+      "meanAbsDelta": 5.933375,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        390,
+        838
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/library.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "needs",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/needs.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/needs.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 12492,
+      "totalPixels": 329160,
+      "changedRatio": 0.037951148,
+      "meanAbsDelta": 2.078981,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        390,
+        831
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/needs.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "needs-brief",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/needs-brief.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/needs-brief.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 16748,
+      "totalPixels": 329160,
+      "changedRatio": 0.050881031,
+      "meanAbsDelta": 2.911082,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        0,
+        390,
+        831
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/needs-brief.png"
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "search",
+      "baseline": "docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline-v1-before-mobile-overflow-fix/mobile-390/search.png",
+      "actual": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/mobile-390/search.png",
+      "width": 390,
+      "height": 844,
+      "changedPixels": 67555,
+      "totalPixels": 329160,
+      "changedRatio": 0.205234536,
+      "meanAbsDelta": 6.511843,
+      "threshold": {
+        "channelDelta": 2,
+        "maxChangedRatio": 0.0001,
+        "maxMeanAbsDelta": 0.02
+      },
+      "pass": false,
+      "changedBBox": [
+        0,
+        84,
+        390,
+        844
+      ],
+      "diffImage": "docs/ui-ux-v5.4-r3.1/phase-d/visual/diff-v1-before-overflow-fix/mobile-390/search.png"
+    }
+  ]
+}

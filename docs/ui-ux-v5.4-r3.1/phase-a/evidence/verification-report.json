@@ -1,0 +1,1851 @@
+{
+  "generatedAt": "2026-12-25T00:45:59.972Z",
+  "scope": "Phase A candidate prototypes only — user design approval remains pending; NOT formal Phase D or DESIGN_APPROVED.",
+  "environment": {
+    "browser": "local Chrome headless via CDP; fresh process per candidate in final run",
+    "origin": "local loopback ephemeral port",
+    "transport": "real HTTP static server",
+    "viewports": [
+      "1440×980 desktop",
+      "390×844 mobile"
+    ],
+    "deterministicTime": "none in app"
+  },
+  "totals": {
+    "checks": 186,
+    "passed": 186,
+    "failed": 0,
+    "informational": 6
+  },
+  "server": {
+    "requests": 115,
+    "nonGetRequests": 0
+  },
+  "captures": [
+    "screenshots/a-desktop-home.png",
+    "screenshots/a-desktop-needs.png",
+    "screenshots/a-desktop-goal.png",
+    "screenshots/a-mobile-home.png",
+    "screenshots/a-mobile-needs.png",
+    "screenshots/a-mobile-goal.png",
+    "screenshots/a-desktop-needs-brief.png",
+    "screenshots/a-desktop-goal-preview.png",
+    "screenshots/a-desktop-search.png",
+    "screenshots/a-desktop-connect.png",
+    "screenshots/b-desktop-home.png",
+    "screenshots/b-desktop-needs.png",
+    "screenshots/b-desktop-goal.png",
+    "screenshots/b-mobile-home.png",
+    "screenshots/b-mobile-needs.png",
+    "screenshots/b-mobile-goal.png",
+    "screenshots/b-desktop-needs-brief.png",
+    "screenshots/b-desktop-goal-preview.png",
+    "screenshots/b-desktop-search.png",
+    "screenshots/b-desktop-connect.png",
+    "screenshots/c-desktop-home.png",
+    "screenshots/c-desktop-needs.png",
+    "screenshots/c-desktop-goal.png",
+    "screenshots/c-mobile-home.png",
+    "screenshots/c-mobile-needs.png",
+    "screenshots/c-mobile-goal.png",
+    "screenshots/c-desktop-needs-unsure.png",
+    "screenshots/c-desktop-needs-brief.png",
+    "screenshots/c-desktop-goal-preview.png",
+    "screenshots/c-desktop-search.png",
+    "screenshots/c-desktop-connect.png",
+    "screenshots/a-desktop-nojs.png",
+    "screenshots/b-desktop-nojs.png",
+    "screenshots/c-desktop-nojs.png"
+  ],
+  "metrics": [
+    {
+      "concept": "a",
+      "route": "home",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1202,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 710,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "先别翻完 整个百科。 你现在， 卡在哪一步？",
+          "px": 61.2
+        }
+      ],
+      "buttons": 7,
+      "links": 15,
+      "inputs": 1,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "a",
+      "route": "needs",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1961,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 1020,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "只回答你现在知道的。 不确定，也是一种回答。",
+          "px": 52
+        }
+      ],
+      "buttons": 4,
+      "links": 12,
+      "inputs": 17,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "a",
+      "route": "goal",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1594,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 804,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "把选择收成草案， 签发仍然由你决定。",
+          "px": 52
+        }
+      ],
+      "buttons": 4,
+      "links": 13,
+      "inputs": 6,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "a",
+      "route": "home",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2241,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 710,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "先别翻完 整个百科。 你现在， 卡在哪一步？",
+          "px": 41.34
+        }
+      ],
+      "buttons": 7,
+      "links": 15,
+      "inputs": 1,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "a",
+      "route": "needs",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2908,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 1020,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "只回答你现在知道的。 不确定，也是一种回答。",
+          "px": 31.2
+        }
+      ],
+      "buttons": 4,
+      "links": 12,
+      "inputs": 17,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "a",
+      "route": "goal",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2344,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 804,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "把选择收成草案， 签发仍然由你决定。",
+          "px": 31.2
+        }
+      ],
+      "buttons": 4,
+      "links": 13,
+      "inputs": 6,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "b",
+      "route": "home",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1420,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 797,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "卡住的时候， 先找对路。",
+          "px": 73.6
+        }
+      ],
+      "buttons": 2,
+      "links": 24,
+      "inputs": 0,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "b",
+      "route": "needs",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1617,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 802,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "四道题，在一页里看清。",
+          "px": 51.2
+        }
+      ],
+      "buttons": 4,
+      "links": 15,
+      "inputs": 18,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "b",
+      "route": "goal",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1739,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 1009,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "边改边看， 草案自己证明一致。",
+          "px": 51.2
+        }
+      ],
+      "buttons": 10,
+      "links": 16,
+      "inputs": 7,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "b",
+      "route": "home",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2683,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 797,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "卡住的时候， 先找对路。",
+          "px": 43.68
+        }
+      ],
+      "buttons": 2,
+      "links": 24,
+      "inputs": 0,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "b",
+      "route": "needs",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2651,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 802,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "四道题，在一页里看清。",
+          "px": 33.54
+        }
+      ],
+      "buttons": 4,
+      "links": 15,
+      "inputs": 18,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "b",
+      "route": "goal",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 3095,
+      "overflowX": false,
+      "bodyFontPx": 17,
+      "mainFontPx": 17,
+      "mainTextLength": 1009,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "边改边看， 草案自己证明一致。",
+          "px": 33.54
+        }
+      ],
+      "buttons": 10,
+      "links": 16,
+      "inputs": 7,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "c",
+      "route": "home",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1320,
+      "overflowX": false,
+      "bodyFontPx": 16,
+      "mainFontPx": 16,
+      "mainTextLength": 899,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "不要猜下一站， 先看信号。",
+          "px": 76
+        }
+      ],
+      "buttons": 2,
+      "links": 29,
+      "inputs": 0,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "c",
+      "route": "needs",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1408,
+      "overflowX": false,
+      "bodyFontPx": 16,
+      "mainFontPx": 16,
+      "mainTextLength": 747,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "把想法压成四条信号。",
+          "px": 58
+        }
+      ],
+      "buttons": 7,
+      "links": 12,
+      "inputs": 18,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "c",
+      "route": "goal",
+      "kind": "desktop",
+      "width": 1440,
+      "height": 980,
+      "viewport": {
+        "width": 1440,
+        "height": 980
+      },
+      "scrollWidth": 1440,
+      "scrollHeight": 1348,
+      "overflowX": false,
+      "bodyFontPx": 16,
+      "mainFontPx": 16,
+      "mainTextLength": 935,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "三步装订， 右边就是成品草案。",
+          "px": 58
+        }
+      ],
+      "buttons": 15,
+      "links": 13,
+      "inputs": 4,
+      "navLabels": [
+        "我的研发导航",
+        "完整研发流程",
+        "问题与指令库",
+        "环境与工具中心",
+        "知识百科"
+      ],
+      "outside": []
+    },
+    {
+      "concept": "c",
+      "route": "home",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2714,
+      "overflowX": false,
+      "bodyFontPx": 16,
+      "mainFontPx": 16,
+      "mainTextLength": 899,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "不要猜下一站， 先看信号。",
+          "px": 46.8
+        }
+      ],
+      "buttons": 2,
+      "links": 29,
+      "inputs": 0,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "c",
+      "route": "needs",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2443,
+      "overflowX": false,
+      "bodyFontPx": 16,
+      "mainFontPx": 16,
+      "mainTextLength": 747,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "把想法压成四条信号。",
+          "px": 31
+        }
+      ],
+      "buttons": 7,
+      "links": 12,
+      "inputs": 18,
+      "navLabels": [],
+      "outside": []
+    },
+    {
+      "concept": "c",
+      "route": "goal",
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 390,
+      "scrollHeight": 2270,
+      "overflowX": false,
+      "bodyFontPx": 16,
+      "mainFontPx": 16,
+      "mainTextLength": 880,
+      "h1Count": 1,
+      "h1s": [
+        {
+          "text": "三步装订， 右边就是成品草案。",
+          "px": 31
+        }
+      ],
+      "buttons": 14,
+      "links": 13,
+      "inputs": 4,
+      "navLabels": [],
+      "outside": []
+    }
+  ],
+  "results": [
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-01-home",
+      "ok": true,
+      "detail": "{\"route\":\"home\",\"len\":710,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#home\",\"h1\":\"先别翻完\\n整个百科。\\n你现在，\\n卡在哪一步？\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-02-diagnose",
+      "ok": true,
+      "detail": "{\"route\":\"diagnose\",\"len\":447,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#diagnose\",\"h1\":\"先判断现状，\\n再决定下一步。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-03-needs",
+      "ok": true,
+      "detail": "{\"route\":\"needs\",\"len\":1020,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#needs\",\"h1\":\"只回答你现在知道的。\\n不确定，也是一种回答。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-04-feedback",
+      "ok": true,
+      "detail": "{\"route\":\"feedback\",\"len\":368,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#feedback\",\"h1\":\"看不懂报告，\\n先拆成三层。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-05-flow",
+      "ok": true,
+      "detail": "{\"route\":\"flow\",\"len\":353,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#flow\",\"h1\":\"不是每一步都做。\\n缺什么，补什么。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-06-goal",
+      "ok": true,
+      "detail": "{\"route\":\"goal\",\"len\":804,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#goal\",\"h1\":\"把选择收成草案，\\n签发仍然由你决定。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-07-ui",
+      "ok": true,
+      "detail": "{\"route\":\"ui\",\"len\":622,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#ui\",\"h1\":\"好设计的标准，\\n是实际运行也一致。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-08-maint",
+      "ok": true,
+      "detail": "{\"route\":\"maint\",\"len\":893,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#maint\",\"h1\":\"先减，再加。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-09-test",
+      "ok": true,
+      "detail": "{\"route\":\"test\",\"len\":792,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#test\",\"h1\":\"不能只看接口 200。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-10-commands",
+      "ok": true,
+      "detail": "{\"route\":\"commands\",\"len\":6687,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#commands\",\"h1\":\"95 条解法，\\n复制就能用。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-11-command",
+      "ok": true,
+      "detail": "{\"route\":\"command?id=ui-01\",\"len\":508,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#command?id=ui-01\",\"h1\":\"设计 UI/UX：先确定用户旅程与信息架构\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-12-favorites",
+      "ok": true,
+      "detail": "{\"route\":\"favorites\",\"len\":196,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#favorites\",\"h1\":\"收藏与最近使用。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-13-environment",
+      "ok": true,
+      "detail": "{\"route\":\"environment\",\"len\":540,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#environment\",\"h1\":\"连接可以失败，\\n基础能力不该消失。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-14-database",
+      "ok": true,
+      "detail": "{\"route\":\"database\",\"len\":229,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#database\",\"h1\":\"数据库配置助手。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-15-tools",
+      "ok": true,
+      "detail": "{\"route\":\"tools\",\"len\":1034,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#tools\",\"h1\":\"四种宿主，\\n一套通用指令。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-16-library",
+      "ok": true,
+      "detail": "{\"route\":\"library?tab=chapters\",\"len\":1442,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#library?tab=chapters\",\"h1\":\"内容没有缩水，\\n只是放在该在的地方。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-17-library",
+      "ok": true,
+      "detail": "{\"route\":\"library?tab=glossary\",\"len\":3506,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#library?tab=glossary\",\"h1\":\"内容没有缩水，\\n只是放在该在的地方。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-18-thinking",
+      "ok": true,
+      "detail": "{\"route\":\"thinking\",\"len\":857,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#thinking\",\"h1\":\"先问对问题，\\n再找方法。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "route-smoke-19-atlas",
+      "ok": true,
+      "detail": "{\"route\":\"atlas\",\"len\":2783,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#atlas\",\"h1\":\"36 个 p tack 技能对照，\\n以及 18 份研究来源。\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "layout-desktop-home",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1202,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":710,\"h1Count\":1,\"h1s\":[{\"text\":\"先别翻完 整个百科。 你现在， 卡在哪一步？\",\"px\":61.2}],\"buttons\":7,\"links\":15,\"inputs\":1,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "layout-desktop-needs",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1961,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":1020,\"h1Count\":1,\"h1s\":[{\"text\":\"只回答你现在知道的。 不确定，也是一种回答。\",\"px\":52}],\"buttons\":4,\"links\":12,\"inputs\":17,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "layout-desktop-goal",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1594,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":804,\"h1Count\":1,\"h1s\":[{\"text\":\"把选择收成草案， 签发仍然由你决定。\",\"px\":52}],\"buttons\":4,\"links\":13,\"inputs\":6,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "layout-mobile-home",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2241,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":710,\"h1Count\":1,\"h1s\":[{\"text\":\"先别翻完 整个百科。 你现在， 卡在哪一步？\",\"px\":41.34}],\"buttons\":7,\"links\":15,\"inputs\":1,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "layout-mobile-needs",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2908,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":1020,\"h1Count\":1,\"h1s\":[{\"text\":\"只回答你现在知道的。 不确定，也是一种回答。\",\"px\":31.2}],\"buttons\":4,\"links\":12,\"inputs\":17,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "layout-mobile-goal",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2344,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":804,\"h1Count\":1,\"h1s\":[{\"text\":\"把选择收成草案， 签发仍然由你决定。\",\"px\":31.2}],\"buttons\":4,\"links\":13,\"inputs\":6,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "home-no-external-resource",
+      "ok": true,
+      "detail": "{\"count\":2,\"external\":[]}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "home-cta-to-needs",
+      "ok": true,
+      "detail": "#needs"
+    },
+    {
+      "concept": "a:routes",
+      "id": "keyboard-tab-moves-focus",
+      "ok": true,
+      "detail": "{\"before\":{\"tag\":\"A\",\"id\":\"\",\"cls\":\"\",\"name\":\"\",\"text\":\"我的研发导航\"},\"after\":{\"tag\":\"A\",\"id\":\"\",\"cls\":\"\",\"name\":\"\",\"text\":\"项目诊断\"}}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "keyboard-focus-indicator-visible",
+      "ok": true,
+      "detail": "{\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"boxShadow\":\"none\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "needs-native-radio-arrow-key",
+      "ok": true,
+      "detail": "{\"qFirst\":{\"name\":\"baseline\",\"value\":\"greenfield\"},\"needState\":{\"checked\":[{\"name\":\"baseline\",\"value\":\"brownfield\"}],\"questions\":4,\"allVisible\":true,\"submitDisabled\":false,\"hint\":\"已选择：已有项目（棕地）\"}}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "needs-four-questions-one-page",
+      "ok": true,
+      "detail": "{\"questions\":4,\"allVisible\":true}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "needs-partial-answer-reaches-brief",
+      "ok": true,
+      "detail": "{\"exists\":true,\"head\":\"我的研发导航\\n项目诊断\\n需求发现\\n读懂 Agent 反馈\\n我的研发导航 / 选择式需求发现\\n只回答你现在知道的。\\n不确定，也是一种回答。\\n\\n四道题，只问影响方向的事。四题同页可随时改选或留作待确认；我们会把已确认、待确认与建议严格分开。\\n\\n已确认 1/4 · 部分确认\\n本地确定性 · 非 AI · 不外发\\n你的需求简报\\n\\n这是根据你的选择生成的草图，不是访谈结论，也不是已签发合同。下一步可以把它带入 Goal 草案继续修改。\\n\\n项目从哪里开始？\\n已有项目（棕地）\\n谁最先使用它？\\n未回答（待确认）\\n最想先改善哪一件事？\\n未回答（待确认）\\n这次最不能牺牲什么？\\n未回答（待确认）\\n已确认（来自你的选择）\\n项目从哪里开始？ 已有项目（棕地）\\n仍待确认（不当作事实）\\n原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。\\n主要使用者未确认：先访谈，不把猜测当事实。\\n首要改善目标未确认：先诊断，不直接排期。\\n取舍约束未确认：保留选择，\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "needs-edit-returns-with-answers",
+      "ok": true,
+      "detail": "{\"questions\":4,\"allVisible\":true,\"checked\":1}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "needs-to-goal-route",
+      "ok": true,
+      "detail": "#goal"
+    },
+    {
+      "concept": "a:routes",
+      "id": "goal-validation-pass",
+      "ok": true,
+      "detail": "✓ 统一草案结构校验通过 · 1 项任务 · 1 项验收 · 待确认 4 项"
+    },
+    {
+      "concept": "a:routes",
+      "id": "goal-json-parses",
+      "ok": true,
+      "detail": "{\n  \"$schema\": \"urn:ade-handbook:schema:goal-draft:0.1.0\",\n  \"schemaVersion\": \"0.1.0\",\n  \"status\": \"draft\",\n  \"title\": \"待命名目标\",\n  \"objective\": \"阶段 A 审定：验证离线本地草案可导出且仍为未签发\",\n  \"project\": {\n    \"baseline\": \"brownfield\",\n   "
+    },
+    {
+      "concept": "a:routes",
+      "id": "goal-draft-contract",
+      "ok": true,
+      "detail": "{\"validShape\":true,\"statusDraft\":true,\"notIssued\":true,\"objective\":true,\"tasks\":1,\"acceptance\":1,\"unknowns\":4,\"draftId\":\"draft-975e1b4e\",\"schema\":\"urn:ade-handbook:schema:goal-draft:0.1.0\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "goal-draft-summary",
+      "ok": true,
+      "detail": {
+        "draftId": "draft-975e1b4e",
+        "schema": "urn:ade-handbook:schema:goal-draft:0.1.0",
+        "status": "draft",
+        "issued": false,
+        "tasks": 1,
+        "acceptance": 1,
+        "unknowns": 4
+      },
+      "informational": true
+    },
+    {
+      "concept": "a:routes",
+      "id": "goal-deterministic-regenerate",
+      "ok": true,
+      "detail": "{\"same\":true,\"first\":\"draft-975e1b4e\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "preview-markdown-contains-objective",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-975e1b4e\n> 生成方式：ADECore deterministic local preview · 内容目录 5.3.0 · 设计基线 V5.4 R3.1\n> 需求发现：partial · 已确认 1/4 · 未调用 "
+    },
+    {
+      "concept": "a:routes",
+      "id": "preview-json-parses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "a:routes",
+      "id": "preview-json-draft-shape",
+      "ok": true,
+      "detail": "{\"validShape\":true,\"statusDraft\":true,\"notIssued\":true,\"objective\":true,\"tasks\":1,\"acceptance\":1,\"unknowns\":4,\"draftId\":\"draft-975e1b4e\",\"schema\":\"urn:ade-handbook:schema:goal-draft:0.1.0\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "preview-json-summary",
+      "ok": true,
+      "detail": {
+        "draftId": "draft-975e1b4e",
+        "schema": "urn:ade-handbook:schema:goal-draft:0.1.0",
+        "status": "draft",
+        "issued": false,
+        "tasks": 1,
+        "acceptance": 1,
+        "unknowns": 4
+      },
+      "informational": true
+    },
+    {
+      "concept": "a:routes",
+      "id": "copy-markdown-works",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-975e1b4e\n> 生成方式：ADECore deterministic local preview · 内容目录 5.3.0 · 设计基线 V5.4 R3.1\n> 需求发现：part"
+    },
+    {
+      "concept": "a:routes",
+      "id": "copy-json-works-and-not-issued",
+      "ok": true,
+      "detail": "{\n  \"$schema\": \"urn:ade-handbook:schema:goal-draft:0.1.0\",\n  \"schemaVersion\": \"0.1.0\",\n  \"status\": \"draft\",\n  \"title\": \"待命名目标\",\n  \"objective\": \"阶段 A 审定：验证离线本地草案可导出且仍为未签发\",\n  \"project\": {\n    \"baseline"
+    },
+    {
+      "concept": "a:routes",
+      "id": "download-creates-both-files",
+      "ok": true,
+      "detail": "[\"待命名目标-draft-975e1b4e.json\",\"待命名目标-draft-975e1b4e.md\"]"
+    },
+    {
+      "concept": "a:routes",
+      "id": "downloaded-markdown-matches-export",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-975e1b4e\n> 生成方式：ADECore determini"
+    },
+    {
+      "concept": "a:routes",
+      "id": "downloaded-json-parses-draft",
+      "ok": true,
+      "detail": "{\"draftId\":\"draft-975e1b4e\",\"status\":\"draft\",\"issued\":false}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "downloads-match-preview-and-clipboard",
+      "ok": true,
+      "detail": "{\"fileDraft\":\"draft-975e1b4e\",\"previewDraft\":\"draft-975e1b4e\",\"clipboardDraft\":\"draft-975e1b4e\",\"clipboardMdLength\":1074,\"fileMdLength\":1074}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "local-draft-persisted",
+      "ok": true,
+      "detail": "[\"ade.phase-a.v1.focus.overrides\",\"ade.phase-a.v1.focus.answers\",\"ade.phase-a.v1.focus.lastPreview\"]"
+    },
+    {
+      "concept": "a:routes",
+      "id": "persistence-restores-objective-after-reload",
+      "ok": true,
+      "detail": "阶段 A 审定：验证离线本地草案可导出且仍为未签发"
+    },
+    {
+      "concept": "a:routes",
+      "id": "offline-local-draft-continues",
+      "ok": true,
+      "detail": "{\"online\":false,\"offlineText\":\"# 待命名目标\\n\\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 \"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "offline-simulated-not-network-verified",
+      "ok": true,
+      "detail": "navigator.onLine=false via CDP; this is a local-loaded-page degradation check, not an offline reload/PWA test."
+    },
+    {
+      "concept": "a:routes",
+      "id": "search-keyboard-open",
+      "ok": true,
+      "detail": "{\"focused\":true,\"opened\":true}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "search-input-autofocus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "a:routes",
+      "id": "search-real-input-has-results",
+      "ok": true,
+      "detail": "{\"text\":\"找到 14 条（最多显示 14 条）\\n\\n解法\\nGoal 已经在跑：进度、证据与下一批次\\n调研、设计与技术选型 · 原创通用指令；待真实宿主实测 · plan-13\\n解法\\n长时 Goal 的黑匣子：看懂 Agent 整夜做了什么\\nAgent 自身出问题 · 方法已整理；真实宿主待实测 · agent-12\\n解法\\n将目标转成 Goal 研发任务与启动指令\\n调研、设计与技术选型 · 待真实宿主实测 · plan-06\\n解法\\n把 PRD 转成架\",\"length\":855,\"controls\":14}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "search-escape-closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "a:routes",
+      "id": "search-focus-restored",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"id\":\"openSearch\",\"cls\":\"tool-btn\",\"name\":\"\",\"text\":\"搜索\\n⌘K\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "connect-keyboard-open",
+      "ok": true,
+      "detail": "{\"focused\":true,\"open\":true}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "connect-modes-and-evidence-boundary-shown",
+      "ok": true,
+      "detail": "{\"missing\":[],\"text\":\"当前状态（模拟，不是实测）\\n基础 · 始终可用\\n\\n本地规则、需求发现、Goal 草案、现有知识库与可复制指令。离线或连接失败不丢输入。\\n\\nAI · 未连接\\n\\n不调用任何模型。若正式接入，只可在授权范围内给出建议，不能删必填字段或替代人工验收。\\n\\nGitHub · 未连接\\n\\n不读取仓库事实。页面不会显示虚假的 HEAD、CI 或文件状态；提供可复制指令供本地 Agent 核验。\\n\\n综合 · 按基础运行\\n\\n连接相互独立、失败独立降级；撤销授权后清除该来源快照与出站同意，但保留偏好与 Goal 输入。\\n\\n证据边界\\n\\n本原型不请求真实授权、不连接 GitHub、OpenAI 兼容 API 或任何外部服务，也不在本机运行命令。所有状态均为设计\"}"
+    },
+    {
+      "concept": "a:routes",
+      "id": "connect-escape-closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "a:routes",
+      "id": "connect-focus-restored",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"id\":\"openConnect\",\"cls\":\"tool-btn status-btn\",\"name\":\"\",\"text\":\"未连接 · 基础可用\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-01-home",
+      "ok": true,
+      "detail": "{\"route\":\"home\",\"len\":797,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#home\",\"h1\":\"卡住的时候，\\n先找对路。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-02-diagnose",
+      "ok": true,
+      "detail": "{\"route\":\"diagnose\",\"len\":383,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#diagnose\",\"h1\":\"先只读，再下判断。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-03-needs",
+      "ok": true,
+      "detail": "{\"route\":\"needs\",\"len\":802,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#needs\",\"h1\":\"四道题，在一页里看清。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-04-feedback",
+      "ok": true,
+      "detail": "{\"route\":\"feedback\",\"len\":330,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#feedback\",\"h1\":\"把报告拆成三层，\\n就不容易被“做完了”吓住。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-05-flow",
+      "ok": true,
+      "detail": "{\"route\":\"flow\",\"len\":423,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#flow\",\"h1\":\"八站路牌，\\n按需要出发。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-06-goal",
+      "ok": true,
+      "detail": "{\"route\":\"goal\",\"len\":1009,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#goal\",\"h1\":\"边改边看，\\n草案自己证明一致。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-07-ui",
+      "ok": true,
+      "detail": "{\"route\":\"ui\",\"len\":827,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#ui\",\"h1\":\"设计不是画完就算，\\n要让真实产品也对得上。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-08-maint",
+      "ok": true,
+      "detail": "{\"route\":\"maint\",\"len\":867,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#maint\",\"h1\":\"先减，再加。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-09-test",
+      "ok": true,
+      "detail": "{\"route\":\"test\",\"len\":767,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#test\",\"h1\":\"不只看接口 200。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-10-commands",
+      "ok": true,
+      "detail": "{\"route\":\"commands\",\"len\":6683,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#commands\",\"h1\":\"95 条解法，\\n拿来就能复制。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-11-command",
+      "ok": true,
+      "detail": "{\"route\":\"command?id=ui-01\",\"len\":489,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#command?id=ui-01\",\"h1\":\"设计 UI/UX：先确定用户旅程与信息架构\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-12-favorites",
+      "ok": true,
+      "detail": "{\"route\":\"favorites\",\"len\":157,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#favorites\",\"h1\":\"收藏与最近使用。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-13-environment",
+      "ok": true,
+      "detail": "{\"route\":\"environment\",\"len\":528,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#environment\",\"h1\":\"连接可以失败，\\n基础能力不能跟着消失。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-14-database",
+      "ok": true,
+      "detail": "{\"route\":\"database\",\"len\":225,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#database\",\"h1\":\"数据库配置助手。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-15-tools",
+      "ok": true,
+      "detail": "{\"route\":\"tools\",\"len\":1032,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#tools\",\"h1\":\"四种宿主，\\n一套通用指令。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-16-library",
+      "ok": true,
+      "detail": "{\"route\":\"library?tab=chapters\",\"len\":1432,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#library?tab=chapters\",\"h1\":\"内容没有缩水，\\n只是按需展开。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-17-library",
+      "ok": true,
+      "detail": "{\"route\":\"library?tab=glossary\",\"len\":3496,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#library?tab=glossary\",\"h1\":\"内容没有缩水，\\n只是按需展开。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-18-thinking",
+      "ok": true,
+      "detail": "{\"route\":\"thinking\",\"len\":811,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#thinking\",\"h1\":\"先问对问题，再找方法。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "route-smoke-19-atlas",
+      "ok": true,
+      "detail": "{\"route\":\"atlas\",\"len\":2847,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#atlas\",\"h1\":\"36 个技能对照，\\n18 份研究来源。\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "layout-desktop-home",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1420,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":797,\"h1Count\":1,\"h1s\":[{\"text\":\"卡住的时候， 先找对路。\",\"px\":73.6}],\"buttons\":2,\"links\":24,\"inputs\":0,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "layout-desktop-needs",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1617,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":802,\"h1Count\":1,\"h1s\":[{\"text\":\"四道题，在一页里看清。\",\"px\":51.2}],\"buttons\":4,\"links\":15,\"inputs\":18,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "layout-desktop-goal",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1739,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":1009,\"h1Count\":1,\"h1s\":[{\"text\":\"边改边看， 草案自己证明一致。\",\"px\":51.2}],\"buttons\":10,\"links\":16,\"inputs\":7,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "layout-mobile-home",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2683,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":797,\"h1Count\":1,\"h1s\":[{\"text\":\"卡住的时候， 先找对路。\",\"px\":43.68}],\"buttons\":2,\"links\":24,\"inputs\":0,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "layout-mobile-needs",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2651,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":802,\"h1Count\":1,\"h1s\":[{\"text\":\"四道题，在一页里看清。\",\"px\":33.54}],\"buttons\":4,\"links\":15,\"inputs\":18,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "layout-mobile-goal",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":3095,\"overflowX\":false,\"bodyFontPx\":17,\"mainFontPx\":17,\"mainTextLength\":1009,\"h1Count\":1,\"h1s\":[{\"text\":\"边改边看， 草案自己证明一致。\",\"px\":33.54}],\"buttons\":10,\"links\":16,\"inputs\":7,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "home-no-external-resource",
+      "ok": true,
+      "detail": "{\"count\":4,\"external\":[]}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "home-cta-to-needs",
+      "ok": true,
+      "detail": "#needs"
+    },
+    {
+      "concept": "b:routes",
+      "id": "keyboard-tab-moves-focus",
+      "ok": true,
+      "detail": "{\"before\":{\"tag\":\"A\",\"id\":\"\",\"cls\":\"\",\"name\":\"\",\"text\":\"我的研发导航\"},\"after\":{\"tag\":\"A\",\"id\":\"\",\"cls\":\"\",\"name\":\"\",\"text\":\"项目诊断\"}}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "keyboard-focus-indicator-visible",
+      "ok": true,
+      "detail": "{\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"boxShadow\":\"none\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "needs-native-radio-updates-live-brief",
+      "ok": true,
+      "detail": "{\"qFirst\":{\"name\":\"b-baseline\",\"value\":\"greenfield\"},\"needState\":{\"checked\":[{\"name\":\"b-baseline\",\"value\":\"brownfield\"}],\"submitDisabled\":false,\"count\":\"1/4\\n已回答\",\"aside\":\"正在形成\\nLIVE · 本地确定性\\n已回答 1/4，继续补全\\n\\n你的每次选择都会即时反映在这里。未回答或选“不确定”的项目会保留为待确认，不会变成事实。\\n\\n项目从哪里开始\\n已有项目（棕地）\\n谁最先使用它\\n尚未回答\\n最想先改善哪一件事\\n尚未回答\\n这次最不能牺牲什么\\n尚未回答\\n原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。 等 4 项\\n建议下一步：先用需求发现确认首要目标\\n给出草案后仍可修改；不会自动进入 Goal 或执行。\"}}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "needs-partial-selection-count",
+      "ok": true,
+      "detail": "{\"count\":\"2/4\\n已回答\",\"submitDisabled\":false}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "needs-partial-brief-semantics",
+      "ok": true,
+      "detail": "{\"exists\":true,\"head\":\"我的研发导航\\n项目诊断\\n需求发现\\n读懂 Agent 反馈\\n1\\nSTOP 01\\n判断现状\\n2\\nSTOP 02\\n发现需求\\n3\\nSTOP 03\\n形成 Goal\\n4\\nSTOP 04\\n真实产品验证\\n已确认 2/4 · 部分确认\\n本地确定性 · 非 AI · 不外发\\n需求简报已生成\\n\\n这是根据你的选择生成的设计草案，不是访谈结论，也不是已签发合同。你可以先改回答，或带入 Goal 工作台继续补充具体验收。\\n\\n项目从哪里开始？\\n已有项目（棕地）\\n谁最先使用它？\\n个人自用\\n最想先改善哪一件事？\\n未回答（待确认）\\n这次最不能牺牲什么？\\n未回答（待确认）\\n\\n原始目标：（未填写，保持待确认）\\n\\n已确认（来自你的选择）\\n已有项目（棕地）\\n个人自用\\n仍待确认（不当作事实）\\n原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。\\n首要改善目标未确认：先诊断，不直接排期。\\n取舍约束未确认：保留选择，不编造硬约束。\\n建议（非事实）\\n建议：先验证最小可逆切片；需用户确认后才成为约束。\\n建议：先用需求发现确认一个首要改善项。\\n← 修改回答\\n复制简报\\n带入 Goal 工作台\\n→\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "needs-edit-returns-with-answers",
+      "ok": true,
+      "detail": "{\"checked\":2,\"submit\":true}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "needs-to-goal-route",
+      "ok": true,
+      "detail": "#goal"
+    },
+    {
+      "concept": "b:routes",
+      "id": "goal-live-validation-pass",
+      "ok": true,
+      "detail": "完整研发流程\nGoal 工作台\nUI / UX 设计与验收\n整理与重构\n测试与发布\n1\nSTOP 01\n判断现状\n2\nSTOP 02\n发现需求\n3\nSTOP 03\n形成 Goal\n4\nSTOP 04\n真实产品验证\n完整研发流程 / GOAL 工作台\n边改边看，\n草案自己证明一致。\n\n右侧不是聊天，而是同一个确定性内核的实时结果。你改任意字段，结构校验、任务与验收同步更新；导出永远是未签发草案。\n\n1\n目标与基线\n必需内容\n目标是什么\n可验证的结果，不是愿望\n草案短标题\n可自动\n项目基线\n可覆盖\n全新项目（绿地）\n已有项目（棕地）\n旧系统迁移\n待确认，需先"
+    },
+    {
+      "concept": "b:routes",
+      "id": "goal-json-parses",
+      "ok": true,
+      "detail": "{\n  \"$schema\": \"urn:ade-handbook:schema:goal-draft:0.1.0\",\n  \"schemaVersion\": \"0.1.0\",\n  \"status\": \"draft\",\n  \"title\": \"待命名目标\",\n  \"objective\": \"阶段 A 审定：验证离线本地草案可导出且仍为未签发\",\n  \"project\": {\n    \"baseline\": \"brownfield\",\n   "
+    },
+    {
+      "concept": "b:routes",
+      "id": "goal-draft-contract",
+      "ok": true,
+      "detail": "{\"validShape\":true,\"statusDraft\":true,\"notIssued\":true,\"objective\":true,\"tasks\":1,\"acceptance\":1,\"unknowns\":3,\"draftId\":\"draft-04955189\",\"schema\":\"urn:ade-handbook:schema:goal-draft:0.1.0\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "goal-draft-summary",
+      "ok": true,
+      "detail": {
+        "draftId": "draft-04955189",
+        "schema": "urn:ade-handbook:schema:goal-draft:0.1.0",
+        "status": "draft",
+        "issued": false,
+        "tasks": 1,
+        "acceptance": 1,
+        "unknowns": 3
+      },
+      "informational": true
+    },
+    {
+      "concept": "b:routes",
+      "id": "goal-deterministic-same-input",
+      "ok": true,
+      "detail": "{\"same\":true,\"first\":\"draft-04955189\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "preview-markdown-contains-objective",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-04955189\n> 生成方式：ADECore deterministic local preview · 内容目录 5.3.0 · 设计基线 V5.4 R3.1\n> 需求发现：partial · 已确认 2/4 · 未调用 "
+    },
+    {
+      "concept": "b:routes",
+      "id": "preview-json-parses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "b:routes",
+      "id": "preview-json-draft-shape",
+      "ok": true,
+      "detail": "{\"validShape\":true,\"statusDraft\":true,\"notIssued\":true,\"objective\":true,\"tasks\":1,\"acceptance\":1,\"unknowns\":3,\"draftId\":\"draft-04955189\",\"schema\":\"urn:ade-handbook:schema:goal-draft:0.1.0\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "preview-json-summary",
+      "ok": true,
+      "detail": {
+        "draftId": "draft-04955189",
+        "schema": "urn:ade-handbook:schema:goal-draft:0.1.0",
+        "status": "draft",
+        "issued": false,
+        "tasks": 1,
+        "acceptance": 1,
+        "unknowns": 3
+      },
+      "informational": true
+    },
+    {
+      "concept": "b:routes",
+      "id": "copy-markdown-works",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-04955189\n> 生成方式：ADECore deterministic local preview · 内容目录 5.3.0 · 设计基线 V5.4 R3.1\n> 需求发现：part"
+    },
+    {
+      "concept": "b:routes",
+      "id": "copy-json-works-and-not-issued",
+      "ok": true,
+      "detail": "{\n  \"$schema\": \"urn:ade-handbook:schema:goal-draft:0.1.0\",\n  \"schemaVersion\": \"0.1.0\",\n  \"status\": \"draft\",\n  \"title\": \"待命名目标\",\n  \"objective\": \"阶段 A 审定：验证离线本地草案可导出且仍为未签发\",\n  \"project\": {\n    \"baseline"
+    },
+    {
+      "concept": "b:routes",
+      "id": "download-creates-both-files",
+      "ok": true,
+      "detail": "[\"待命名目标-draft-04955189.json\",\"待命名目标-draft-04955189.md\"]"
+    },
+    {
+      "concept": "b:routes",
+      "id": "downloaded-markdown-matches-export",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-04955189\n> 生成方式：ADECore determini"
+    },
+    {
+      "concept": "b:routes",
+      "id": "downloaded-json-parses-draft",
+      "ok": true,
+      "detail": "{\"draftId\":\"draft-04955189\",\"status\":\"draft\",\"issued\":false}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "downloads-match-preview-and-clipboard",
+      "ok": true,
+      "detail": "{\"fileDraft\":\"draft-04955189\",\"previewDraft\":\"draft-04955189\",\"clipboardDraft\":\"draft-04955189\",\"clipboardMdLength\":1048,\"fileMdLength\":1048}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "local-draft-persisted",
+      "ok": true,
+      "detail": "[\"ade.phase-a.v1.wayfinder.overrides\",\"ade.phase-a.v1.wayfinder.briefLocked\",\"ade.phase-a.v1.wayfinder.answers\"]"
+    },
+    {
+      "concept": "b:routes",
+      "id": "persistence-restores-objective-after-reload",
+      "ok": true,
+      "detail": "阶段 A 审定：验证离线本地草案可导出且仍为未签发"
+    },
+    {
+      "concept": "b:routes",
+      "id": "offline-local-draft-continues",
+      "ok": true,
+      "detail": "{\"online\":false,\"offlineText\":\"目标\\n\\n阶段 A 审定：验证离线本地草案可导出且仍为未签发（离线继续编辑）\\n\\n基线与使用者\\n已有项目（棕地）\\n个人自用\\n范围 · 包含\\n\\n待确认\\n\\n非目标\\n不部署到生产、不删除历史或数据、不扩大授权范围\\n约束\\n\\n待确认\\n\\n验收标准 · 1 项\\nA1 待确认：先明确一个可验收的最小\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "offline-simulated-not-network-verified",
+      "ok": true,
+      "detail": "navigator.onLine=false via CDP; local loaded-page draft only, not offline reload."
+    },
+    {
+      "concept": "b:routes",
+      "id": "search-keyboard-open",
+      "ok": true,
+      "detail": "{\"focused\":true,\"opened\":true}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "search-input-autofocus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "b:routes",
+      "id": "search-real-input-has-results",
+      "ok": true,
+      "detail": "{\"text\":\"找到 12 条本机内容结果 · 点击打开对应条目\\n\\n指令\\nGoal 已经在跑：进度、证据与下一批次\\n调研、设计与技术选型 · 原创通用指令；待真实宿主实测 · Agent 说完成了或工作时间很长，我不知道实际做了什么。\\n指令\\n长时 Goal 的黑匣子：看懂 Agent 整夜做了什么\\nAgent 自身出问题 · 方法已整理；真实宿主待实测 · 无人值守任务记录太多、只给结论或失去现场。\\n指令\\n将目标转成 Goal 研发任务与启动指令\\n调研\",\"length\":998,\"controls\":12}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "search-escape-closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "b:routes",
+      "id": "search-focus-restored",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"id\":\"openSearch\",\"cls\":\"b-tool\",\"name\":\"\",\"text\":\"搜索\\n⌘K\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "connect-keyboard-open",
+      "ok": true,
+      "detail": "{\"focused\":true,\"open\":true}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "connect-modes-and-evidence-boundary-shown",
+      "ok": true,
+      "detail": "{\"missing\":[],\"text\":\"当前模拟状态\\n基础 · 可用\\n\\n本地规则、需求选择、Goal 草案、内容库与复制指令。离线、连接失败时保留输入。\\n\\nAI · 未连接\\n\\n不调用模型。正式接入后 AI 建议不可删必填字段，不能替代人工验收。\\n\\nGitHub · 未连接\\n\\n不读取远端事实；不展示虚构的 HEAD、CI、文件与进度。\\n\\n综合 · 独立降级\\n\\n授权撤销时清除对应来源快照与出站同意，保留偏好与 Goal 输入；恢复需重新授权。\\n\\n设计预览的证据边界\\n\\n本原型不请求真实授权、不连接 GitHub 或 OpenAI 兼容 API、不执行命令。四模式真实行为将在阶段 B 实施、阶段 D 验证；未执行项必须记 NOT_RUN，不能当作通过。\\n\\n来源\\n\\nmode-cap\"}"
+    },
+    {
+      "concept": "b:routes",
+      "id": "connect-escape-closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "b:routes",
+      "id": "connect-focus-restored",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"id\":\"openConnect\",\"cls\":\"b-tool tool-status\",\"name\":\"\",\"text\":\"离线启动\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-01-home",
+      "ok": true,
+      "detail": "{\"route\":\"home\",\"len\":899,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#home\",\"h1\":\"不要猜下一站，\\n先看信号。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-02-diagnose",
+      "ok": true,
+      "detail": "{\"route\":\"diagnose\",\"len\":321,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#diagnose\",\"h1\":\"先只读，再下判断。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-03-needs",
+      "ok": true,
+      "detail": "{\"route\":\"needs\",\"len\":747,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#needs\",\"h1\":\"把想法压成四条信号。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-04-feedback",
+      "ok": true,
+      "detail": "{\"route\":\"feedback\",\"len\":327,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#feedback\",\"h1\":\"把报告拆成三层，\\n不被“做完了”吓住。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-05-flow",
+      "ok": true,
+      "detail": "{\"route\":\"flow\",\"len\":423,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#flow\",\"h1\":\"八站路牌，\\n按需要出发。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-06-goal",
+      "ok": true,
+      "detail": "{\"route\":\"goal\",\"len\":935,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#goal\",\"h1\":\"三步装订，\\n右边就是成品草案。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-07-ui",
+      "ok": true,
+      "detail": "{\"route\":\"ui\",\"len\":762,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#ui\",\"h1\":\"设计不是画完就算，\\n要让真实产品也对得上。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-08-maint",
+      "ok": true,
+      "detail": "{\"route\":\"maint\",\"len\":867,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#maint\",\"h1\":\"先减，再加。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-09-test",
+      "ok": true,
+      "detail": "{\"route\":\"test\",\"len\":767,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#test\",\"h1\":\"不只看接口 200。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-10-commands",
+      "ok": true,
+      "detail": "{\"route\":\"commands\",\"len\":6683,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#commands\",\"h1\":\"95 条解法，\\n拿来就能复制。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-11-command",
+      "ok": true,
+      "detail": "{\"route\":\"command?id=ui-01\",\"len\":489,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#command?id=ui-01\",\"h1\":\"设计 UI/UX：先确定用户旅程与信息架构\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-12-favorites",
+      "ok": true,
+      "detail": "{\"route\":\"favorites\",\"len\":157,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#favorites\",\"h1\":\"收藏与最近使用。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-13-environment",
+      "ok": true,
+      "detail": "{\"route\":\"environment\",\"len\":528,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#environment\",\"h1\":\"连接可以失败，\\n基础能力不能跟着消失。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-14-database",
+      "ok": true,
+      "detail": "{\"route\":\"database\",\"len\":225,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#database\",\"h1\":\"数据库配置助手。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-15-tools",
+      "ok": true,
+      "detail": "{\"route\":\"tools\",\"len\":1032,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#tools\",\"h1\":\"四种宿主，\\n一套通用指令。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-16-library",
+      "ok": true,
+      "detail": "{\"route\":\"library?tab=chapters\",\"len\":1432,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#library?tab=chapters\",\"h1\":\"内容没有缩水，\\n只是按需展开。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-17-library",
+      "ok": true,
+      "detail": "{\"route\":\"library?tab=glossary\",\"len\":3496,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#library?tab=glossary\",\"h1\":\"内容没有缩水，\\n只是按需展开。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-18-thinking",
+      "ok": true,
+      "detail": "{\"route\":\"thinking\",\"len\":811,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#thinking\",\"h1\":\"先问对问题，再找方法。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "route-smoke-19-atlas",
+      "ok": true,
+      "detail": "{\"route\":\"atlas\",\"len\":2846,\"hasBad\":false,\"overflowX\":false,\"hash\":\"#atlas\",\"h1\":\"36 个技能对照，\\n18 份研究来源。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "layout-desktop-home",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1320,\"overflowX\":false,\"bodyFontPx\":16,\"mainFontPx\":16,\"mainTextLength\":899,\"h1Count\":1,\"h1s\":[{\"text\":\"不要猜下一站， 先看信号。\",\"px\":76}],\"buttons\":2,\"links\":29,\"inputs\":0,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "layout-desktop-needs",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1408,\"overflowX\":false,\"bodyFontPx\":16,\"mainFontPx\":16,\"mainTextLength\":747,\"h1Count\":1,\"h1s\":[{\"text\":\"把想法压成四条信号。\",\"px\":58}],\"buttons\":7,\"links\":12,\"inputs\":18,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "layout-desktop-goal",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":1440,\"height\":980},\"scrollWidth\":1440,\"scrollHeight\":1348,\"overflowX\":false,\"bodyFontPx\":16,\"mainFontPx\":16,\"mainTextLength\":935,\"h1Count\":1,\"h1s\":[{\"text\":\"三步装订， 右边就是成品草案。\",\"px\":58}],\"buttons\":15,\"links\":13,\"inputs\":4,\"navLabels\":[\"我的研发导航\",\"完整研发流程\",\"问题与指令库\",\"环境与工具中心\",\"知识百科\"],\"outside\":[]}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "layout-mobile-home",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2714,\"overflowX\":false,\"bodyFontPx\":16,\"mainFontPx\":16,\"mainTextLength\":899,\"h1Count\":1,\"h1s\":[{\"text\":\"不要猜下一站， 先看信号。\",\"px\":46.8}],\"buttons\":2,\"links\":29,\"inputs\":0,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "layout-mobile-needs",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2443,\"overflowX\":false,\"bodyFontPx\":16,\"mainFontPx\":16,\"mainTextLength\":747,\"h1Count\":1,\"h1s\":[{\"text\":\"把想法压成四条信号。\",\"px\":31}],\"buttons\":7,\"links\":12,\"inputs\":18,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "layout-mobile-goal",
+      "ok": true,
+      "detail": "{\"viewport\":{\"width\":390,\"height\":844},\"scrollWidth\":390,\"scrollHeight\":2270,\"overflowX\":false,\"bodyFontPx\":16,\"mainFontPx\":16,\"mainTextLength\":880,\"h1Count\":1,\"h1s\":[{\"text\":\"三步装订， 右边就是成品草案。\",\"px\":31}],\"buttons\":14,\"links\":13,\"inputs\":4,\"navLabels\":[],\"outside\":[]}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "home-no-external-resource",
+      "ok": true,
+      "detail": "{\"count\":4,\"external\":[]}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "home-cta-to-needs",
+      "ok": true,
+      "detail": "#needs"
+    },
+    {
+      "concept": "c:routes",
+      "id": "keyboard-tab-moves-focus",
+      "ok": true,
+      "detail": "{\"before\":{\"tag\":\"A\",\"id\":\"\",\"cls\":\"\",\"name\":\"\",\"text\":\"我的研发导航\"},\"after\":{\"tag\":\"A\",\"id\":\"\",\"cls\":\"\",\"name\":\"\",\"text\":\"项目诊断\"}}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "keyboard-focus-indicator-visible",
+      "ok": true,
+      "detail": "{\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\",\"boxShadow\":\"none\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "needs-native-radio-arrow-updates-cockpit",
+      "ok": true,
+      "detail": "{\"qFirst\":{\"name\":\"sig-baseline\",\"value\":\"greenfield\"},\"needState\":{\"checked\":[{\"name\":\"sig-baseline\",\"value\":\"brownfield\"}],\"submitDisabled\":false,\"meter\":\"1/4\",\"verdict\":\"研判卡 · 实时\\n1/4 已确认\\n草案轮廓出现，\\n还有空白。\\n\\n只把你点过的选项算作已确认。“不确定”和未回答不会暗地里变成事实。\\n\\n项目从哪里开始\\n谁最先使用它\\n未回答\\n最想先改善哪一件事\\n未回答\\n这次最不能牺牲什么\\n未回答\\n待确认 4 项：原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。 等\\n建议下一步：先用需求发现确认首要目标\\n\\n给出草案后仍可修改；不会自动进入 Goal、执行或外发。\",\"tag\":\"1/4 已确认\"}}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "unsure-preset-stays-pending",
+      "ok": true,
+      "detail": "{\"checked\":4,\"submitDisabled\":false,\"meter\":\"4/4\",\"verdict\":\"研判卡 · 实时\\n全部待确认\\n先不下结论，\\n把待确认留白。\\n\\n只把你点过的选项算作已确认。“不确定”和未回答不会暗地里变成事实。\\n\\n项目从哪里开始\\n请推荐（待确认）\\n谁最先使用它\\n请推荐（待确认）\\n最想先改善哪一件事\\n请推荐（待确认）\\n这次最不能牺牲什么\\n请推荐（待确认）\\n待确认 5 项：原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。 等\\n建议下一步：先做只读项目诊断\\n\\n给出草案后仍可修改；不会自动进入 Goal、执行或外发。\",\"tag\":\"全部待确认\",\"bar\":\"100%\",\"pendingRows\":4}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "needs-clear-resets-selection-and-submit",
+      "ok": true,
+      "detail": "{\"meter\":\"0/4\",\"disabled\":true,\"checked\":0}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "needs-partial-selection-cockpit",
+      "ok": true,
+      "detail": "{\"meter\":\"2/4\",\"submitDisabled\":false,\"tag\":\"2/4 已确认\",\"verdict\":\"研判卡 · 实时\\n2/4 已确认\\n草案轮廓出现，\\n还有空白。\\n\\n只把你点过的选项算作已确认。“不确定”和未回答不会暗地里变成事实。\\n\\n项目从哪里开始\\n谁最先使用它\\n最想先改善哪一件事\\n未回答\\n这次最不能牺牲什么\\n未回答\\n待确认 3 项：原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。 等\\n建议下一步：先用需求发现确认首要目标\\n\\n给出草案后仍可修改；不会自动进入 Goal、执行或外发。\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "needs-partial-brief-semantics",
+      "ok": true,
+      "detail": "{\"exists\":true,\"head\":\"我的研发导航\\n项目诊断\\n需求发现\\n读懂 Agent 反馈\\n我的研发导航 / 研判简报\\n需求信号\\n已收束。\\n\\n已确认 2/4 · 存在待确认 本地确定性 · 非 AI · 未外发\\n\\n2/4\\n信号已选 · 已收束\\n这是根据你的选择生成的设计草案，不是访谈结论。\\n\\n“已确认”只表示你点了那个选项；具体项目事实仍需独立核验。带入 Goal 后仍可补充或修改。\\n\\n项目从哪里开始？\\n全新项目（绿地）\\n谁最先使用它？\\n个人自用\\n最想先改善哪一件事？\\n未回答（待确认）\\n这次最不能牺牲什么？\\n未回答（待确认）\\n已确认（你的选择）\\n全新项目（绿地）\\n个人自用\\n仍待确认（不是事实）\\n原始目标未填写；当前标题是基于选择生成的暂定名，需用户确认。\\n首要改善目标未确认：先诊断，不直接排期。\\n取舍约束未确认：保留选择，不编造硬约束。\\n建议（非事实）\\n建议：先验证最小可逆切片；需用户确认后才成为约束。\\n建议：先用需求发现确认一个首要改善项。\\n\\n原始目标：未填写（待确认）\\n\\n← 修改选择\\n复制简报\\n带入 Goal 工作台\\n→\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "needs-to-goal-route",
+      "ok": true,
+      "detail": "#goal"
+    },
+    {
+      "concept": "c:routes",
+      "id": "goal-step1-editable-valid",
+      "ok": true,
+      "detail": "{\"valid\":\"✓ 结构有效\",\"prevDisabled\":true,\"editor\":true}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "goal-step2-boundaries",
+      "ok": true,
+      "detail": "{\"next\":true,\"prevDisabled\":false,\"constraints\":true,\"scope\":true}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "goal-step3-acceptance",
+      "ok": true,
+      "detail": "{\"nextDisabled\":true,\"acceptance\":true,\"confirm\":true}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "goal-manual-confirmation-is-tracked-not-signoff",
+      "ok": true,
+      "detail": "{\"count\":\"1\",\"pill\":true}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "preview-markdown-contains-objective",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-c48b0ff2\n> 生成方式：ADECore deterministic local preview · 内容目录 5.3.0 · 设计基线 V5.4 R3.1\n> 需求发现：partial · 已确认 2/4 · 未调用 "
+    },
+    {
+      "concept": "c:routes",
+      "id": "preview-json-parses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "c:routes",
+      "id": "preview-json-draft-shape",
+      "ok": true,
+      "detail": "{\"validShape\":true,\"statusDraft\":true,\"notIssued\":true,\"objective\":true,\"tasks\":1,\"acceptance\":1,\"unknowns\":3,\"draftId\":\"draft-c48b0ff2\",\"schema\":\"urn:ade-handbook:schema:goal-draft:0.1.0\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "preview-json-summary",
+      "ok": true,
+      "detail": {
+        "draftId": "draft-c48b0ff2",
+        "schema": "urn:ade-handbook:schema:goal-draft:0.1.0",
+        "status": "draft",
+        "issued": false,
+        "tasks": 1,
+        "acceptance": 1,
+        "unknowns": 3
+      },
+      "informational": true
+    },
+    {
+      "concept": "c:routes",
+      "id": "copy-markdown-works",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-c48b0ff2\n> 生成方式：ADECore deterministic local preview · 内容目录 5.3.0 · 设计基线 V5.4 R3.1\n> 需求发现：part"
+    },
+    {
+      "concept": "c:routes",
+      "id": "copy-json-works-and-not-issued",
+      "ok": true,
+      "detail": "{\n  \"$schema\": \"urn:ade-handbook:schema:goal-draft:0.1.0\",\n  \"schemaVersion\": \"0.1.0\",\n  \"status\": \"draft\",\n  \"title\": \"待命名目标\",\n  \"objective\": \"阶段 A 审定：验证离线本地草案可导出且仍为未签发\",\n  \"project\": {\n    \"baseline"
+    },
+    {
+      "concept": "c:routes",
+      "id": "download-creates-both-files",
+      "ok": true,
+      "detail": "[\"待命名目标-draft-c48b0ff2.json\",\"待命名目标-draft-c48b0ff2.md\"]"
+    },
+    {
+      "concept": "c:routes",
+      "id": "downloaded-markdown-matches-export",
+      "ok": true,
+      "detail": "# 待命名目标\n\n> 状态：DRAFT · 未签发 · 授权人：无 · 不执行\n> 仅生成草案；不签发、不执行、不调用 AI 或外部服务。\n> Schema：urn:ade-handbook:schema:goal-draft:0.1.0 · 版本 0.1.0 · draftId：draft-c48b0ff2\n> 生成方式：ADECore determini"
+    },
+    {
+      "concept": "c:routes",
+      "id": "downloaded-json-parses-draft",
+      "ok": true,
+      "detail": "{\"draftId\":\"draft-c48b0ff2\",\"status\":\"draft\",\"issued\":false}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "downloads-match-preview-and-clipboard",
+      "ok": true,
+      "detail": "{\"fileDraft\":\"draft-c48b0ff2\",\"previewDraft\":\"draft-c48b0ff2\",\"clipboardDraft\":\"draft-c48b0ff2\",\"clipboardMdLength\":1044,\"fileMdLength\":1044}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "local-draft-persisted",
+      "ok": true,
+      "detail": "[\"ade.phase-a.v1.signal.overrides\",\"ade.phase-a.v1.signal.briefOpen\",\"ade.phase-a.v1.signal.answers\",\"ade.phase-a.v1.signal.goalStep\",\"ade.phase-a.v1.signal.confirmedSteps\"]"
+    },
+    {
+      "concept": "c:routes",
+      "id": "persistence-restores-goal-step-and-confirmations",
+      "ok": true,
+      "detail": "{\"restoredStep\":\"2\",\"valid\":\"✓ 结构有效\",\"confirm\":\"1\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "persistence-restores-objective-after-reload",
+      "ok": true,
+      "detail": "{\"value\":\"阶段 A 审定：验证离线本地草案可导出且仍为未签发\",\"valid\":\"✓ 结构有效\",\"confirm\":\"1\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "offline-local-draft-continues",
+      "ok": true,
+      "detail": "{\"online\":false,\"offlineText\":\"待命名目标\\n\\ndraft-03716b10\\nurn:ade-handbook:schema:goal-draft:0.1.0 · status draft\\n\\n结构校验通过\\n全新项目（绿地）\\n个人自用\\n人工核对 1/3 部分\\n目标\\n\\n阶段 A 审定：验证离线本地草案可导出且仍为未签\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "offline-simulated-not-network-verified",
+      "ok": true,
+      "detail": "navigator.onLine=false via CDP; local loaded-page draft only, not offline reload."
+    },
+    {
+      "concept": "c:routes",
+      "id": "search-keyboard-open",
+      "ok": true,
+      "detail": "{\"focused\":true,\"opened\":true}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "search-input-autofocus",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "c:routes",
+      "id": "search-real-input-has-results",
+      "ok": true,
+      "detail": "{\"text\":\"找到 12 条本机快照结果 · 点击打开对应条目\\n\\n指令\\nGoal 已经在跑：进度、证据与下一批次\\n调研、设计与技术选型 · 原创通用指令；待真实宿主实测 · Agent 说完成了或工作时间很长，我不知道实际做了什么。\\n指令\\n长时 Goal 的黑匣子：看懂 Agent 整夜做了什么\\nAgent 自身出问题 · 方法已整理；真实宿主待实测 · 无人值守任务记录太多、只给结论或失去现场。\\n指令\\n将目标转成 Goal 研发任务与启动指令\\n调研\",\"length\":998,\"controls\":12}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "search-escape-closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "c:routes",
+      "id": "search-focus-restored",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"id\":\"openSearch\",\"cls\":\"k-button\",\"name\":\"\",\"text\":\"⌕\\n搜索\\n⌘K\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "connect-keyboard-open",
+      "ok": true,
+      "detail": "{\"focused\":true,\"open\":true}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "connect-modes-and-evidence-boundary-shown",
+      "ok": true,
+      "detail": "{\"missing\":[],\"text\":\"当前模拟状态\\n基础 · 可用\\n\\n本地规则、需求选择、Goal 草案、内容库与复制指令。离线、连接失败时保留输入。\\n\\nAI · 未连接\\n\\n不调用模型。正式接入后 AI 建议不可删必填字段，不能替代人工验收。\\n\\nGitHub · 未连接\\n\\n不读取远端事实；不展示虚构的 HEAD、CI、文件与进度。\\n\\n综合 · 独立降级\\n\\n授权撤销时清除对应来源快照与出站同意，保留偏好与 Goal 输入；恢复需重新授权。\\n\\n设计预览的证据边界\\n\\n本原型不请求真实授权、不连接 GitHub 或 OpenAI 兼容 API、不执行命令。四模式真实行为将在阶段 B 实施、阶段 D 验证；未执行项必须记 NOT_RUN，不能当作通过。\\n\\n来源\\n\\nmode-cap\"}"
+    },
+    {
+      "concept": "c:routes",
+      "id": "connect-escape-closes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "concept": "c:routes",
+      "id": "connect-focus-restored",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"id\":\"openConnect\",\"cls\":\"signal-chip\",\"name\":\"\",\"text\":\"GitHub 未连接\"}"
+    },
+    {
+      "concept": "run",
+      "id": "no-uncaught-browser-exceptions",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "concept": "a",
+      "id": "no-js-fallback-visible",
+      "ok": true,
+      "detail": "{\"missing\":[],\"text\":\"跳到主要内容\\n\\n无脚本回退 · 内容仍可阅读\\n\\nADE 焦点台 · 先决定下一步\\n\\n这是阶段 A 候选 A 的静态回退。交互式选择、Goal 生成与搜索需要 JavaScript；没有脚本时，你仍可直接打开原有正式百科并复制指令，不需要安装任何 Skill，不需要 AI。\\n\\n打开正式 ADE 百科（v5.3.0 静态页） ·\\n\\n五频道\\n我的研发导航：先判断下一步；不确定时可直接复制通用诊断指令给当前 Agent。\\n完整研发流程：判断现状 → 发现需求 → 审查功能 → 确认 PRD → 设计/架构 → 生成 Goal → 执行验收 → 进度与下一轮。\\n问题与指令库：95 条可复制指令，分为调研设计、UI/UX、质量测试、日常开发、Agent 问题、环境配置、知识治理、交付进阶等主题。\\n环境与工具中心：基础模式无\"}"
+    },
+    {
+      "concept": "b",
+      "id": "no-js-fallback-visible",
+      "ok": true,
+      "detail": "{\"missing\":[],\"text\":\"跳到主要内容\\n\\n无脚本回退 · 静态可读\\n\\nADE 路标 · 先看地图，再迈一步\\n\\n这是阶段 A 候选 B 的静态回退。交互式选择、Goal 生成和搜索需要 JavaScript；没有脚本时，仍可直接打开正式 ADE 百科并复制通用指令，不需要安装 Skill、不需要 AI。\\n\\n打开正式 ADE 百科（v5.3.0）\\n\\n四站旅程\\n判断现状：先只读核验真实仓库与阶段，不盲目开发。\\n发现需求：用选择反推问题、使用者、首要结果与约束；不知道就标待确认。\\n形成 Goal：同输入同输出的草案，含范围、验收、任务、待确认，永远未签发。\\n真实产品验证：候选由用户审定，正式产品用同一浏览器和视口做视觉与功能验证。\\n五频道\\n\\n我的研发导航 · 完整研发流程 · 问题与指令库（95 条可复制指令）· 环境与工具中心（四种连接模式，\"}"
+    },
+    {
+      "concept": "c",
+      "id": "no-js-fallback-visible",
+      "ok": true,
+      "detail": "{\"missing\":[],\"text\":\"跳到主要内容\\nADE\\n信号台\\nV5.4 R3.1 · 候选 C\\nAI 未连接\\nGitHub 未连接\\n⌕\\n搜索\\n⌘K\\n信号台需要 JavaScript 才能运行可点击交互\\n\\n这是阶段 A 设计原型，不是正式产品。无 JavaScript 时正式 ADE 页面应读取 正式构建的静态百科（若已构建），或直接阅读 项目 README。五频道内容与 R2/R3 有效条目均来自 content/ 真源，本原型不存储或替代它们。\\n\\n无 JavaScript 时原型无法选择、搜索或导出；这是阶段 B 必须保留的正式页面回退能力，不是本原型的已完成项。\"}"
+    },
+    {
+      "concept": "c",
+      "id": "scope",
+      "ok": true,
+      "detail": {
+        "phase": "A prototype verification only",
+        "browser": "local real Chrome via CDP",
+        "origin": "http://127.0.0.1:55946",
+        "requestCount": 115,
+        "onlyLocalHTTP": true,
+        "note": "Not DESIGN_APPROVED; not Phase D visual parity of formal product; not formal Phase B/C implementation."
+      },
+      "informational": true
+    }
+  ],
+  "limits": [
+    "Prototype verification uses real Chrome and real HTTP, but does not exercise the formal site build.",
+    "Offline check is local-loaded-page draft continuation via CDP navigator.onLine=false; not an offline reload/PWA test.",
+    "Connection states are simulated explanation text only; no real GitHub or AI authorization was requested.",
+    "No third-party skills installed; no project data sent externally."
+  ]
+}
