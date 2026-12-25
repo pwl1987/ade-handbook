@@ -1,0 +1,68 @@
+# ADE V5.4 R3.1 · 阶段 D：视觉一致性与真实产品测试
+
+> **状态：本地正式构建实测完成（2026-12-25）。** `functional-report.json` 70/70 PASS；冻结基线 vs 实际 48/48 对、0 差异像素。真实第三方授权、第二浏览器引擎与人工独立验收的边界见文末。
+
+## 1. 环境与入口
+
+- 候选工作区：`/Users/pwl/code/ade-handbook`，分支 `design/v5.4-r3.1`；本轮未合并 main、未部署 Pages、未创建 Release。
+- OS：macOS 27.0.1（Darwin 27.0.0）；Node `v26.13.0`；Google Chrome `159.0.8154.113`，headless 经 CDP 驱动；字体/主题/数据固定为本地环境与浅色主题。
+- 正式构建：`node scripts/build.mjs`，由本地 HTTP `http://127.0.0.1:4174/` 提供 `index.html` 与生成文件；不是 `file://`，不是独立原型 HTML。
+- 视口：`1440×980`、`1280×900`、`1024×800`、`390×844`、`360×800`、`320×700`；另有 200% 缩放等效 `720×490` 的路由溢出检查。
+- 视觉状态（每视口 8 个，共 48 对）：`home`、`needs`、`needs-brief`、`goal`、`goal-filled`、`connect`、`library`、`search`。
+
+## 2. 基线来源（重要范围说明）
+
+阶段 A 用户审定的是**组合**（B 首页与 Goal 骨架 + A 排版/字号 + C 步骤状态标签，浅色主题），没有交付一个单一的组合原型 HTML。因此阶段 B 把落实该组合的正式产品冻结为「组合参考基线」：
+
+- `visual/baseline/manifest.json` 记录 `baselineProvenance` 原文：阶段 A 没有单一组合原型；正式实现冻结为组合参考基线；原始 B 原型保留作设计来源对照，不替代用户最终人工验收。
+- 基线 `indexSha256 = 5d6237678134548bf05d0a0f95875bfd57e3e3addf89e0411718cfb032cff383`，与当前 `index.html` 一致。
+- 因而本报告的 PASS 是**正式产品对已审定组合参考基线的像素回归**，不是把阶段 A 的 B 单方案 HTML 当作像素模板。若要求对原始单方案 HTML 做逐像素比较，本轮没有把该范围计入 PASS；原始 B 原型仅作设计来源。
+
+## 3. 视觉回归结果
+
+| 项目 | 结果 | 证据 |
+|---|---|---|
+| 冻结基线 vs 实际，48 对 | **48/48 PASS，0 changed pixels** | [evidence/visual-parity-report.json](evidence/visual-parity-report.json) |
+| 阈值 | 每像素任一通道差 `>2/255` 计变化；变化像素比例 `≤0.0001`（0.01%）；全图平均绝对通道差 `≤0.02` | 报告 `thresholds` 与 `justification`；同 Chrome/视口/DSF=1/固定字体/主题/数据/状态 |
+| 基线、实际截图 | 各 48 张，`visual/baseline/` 与 `visual/actual/` | `manifest.json` 的 build/index SHA、状态与逐张 metrics |
+| 旧缺陷基线 vs 实际（修复前） | 24/48 失败；全部 24 个移动视口对（320/360/390 × 8 状态）受影响；最大变化比例 0.6568、最大平均差 42.05 | [evidence/visual-diff-before-overflow-fix.json](evidence/visual-diff-before-overflow-fix.json)、`visual/diff-v1-before-overflow-fix/` |
+| 缺陷修复与复测 | 旧工具页长 URL 在移动端造成横向溢出；在 `scripts/r31/design.css` 为 legacy 文本补 `overflow-wrap:anywhere`，重建后 6 个视口无横向溢出；原缺陷基线保留，随后冻结修复后的组合参考基线并重拍 | `verify-formal.mjs` 的视口/溢出检查；`visual/baseline-v1-before-mobile-overflow-fix/` 与 `visual/baseline/` |
+
+差异图在 `visual/diff/`（48 对零差异时无差异像素，报告 `diffImage` 为 null）；旧缺陷的差异图在 `visual/diff-v1-before-overflow-fix/`。没有为了消除失败修改基线；先修复真实产品，再保留旧基线与旧差异报告，并重新建立修复后参考基线。
+
+## 4. 真实产品功能与旅程结果
+
+- [evidence/functional-report.json](evidence/functional-report.json)：**70/70 检查通过，0 failed，0 runtime errors**；`routeIds` 23 个（五频道/工作台 5 + legacy section 18）在 6 个视口全部可达且无横向溢出；`720×490` 等效 200% 缩放五频道无溢出。
+- 覆盖：真实 HTTP 加载与五频道；97 解法/58 术语/46 章保留；无外部资源请求；同页链接目标存在或属于已实现兼容路由；旧别名；四题需求发现（原话/未知/约束→可编辑简报）、复制与 Goal 交接；Goal 刷新恢复、确定性、canonical schema/contract、复制与 JSON/Markdown 下载；`Ctrl+K`/`/`/Escape/Enter/Tab` 焦点；XSS 转义；字号持久化。
+- 失败与恢复路径（全部使用本地 mock，不代表真实第三方）：AI 端点不安全拒绝、未授权不外发、500/429 保留草稿、401 清会话并回基础；GitHub 未授权拒绝、只读 GET、固定 SHA 带入 Goal、403 不猜 SHA；AI+GitHub 综合模式；离线强制基础、恢复综合、草稿不丢；刷新从会话恢复综合模式；撤销 AI/GitHub 权限；禁用脚本后旧内容可读且增强层隐藏。
+- 模拟/真实边界：`functional-report.json` 的 `mode` 明确为“本地真实 HTTP 构建 + 本地 mock AI + 页面内 mock GitHub 只读”；`mockCalls` 记录 9 次 mock 调用。**没有**真实 GitHub 账号/私库授权、真实 OpenAI 兼容服务、真实网络外发、真实商业模型或真实生产部署。
+
+## 5. 未运行 / 阻塞 / 不得声称通过
+
+| 项 | 状态 | 原因 |
+|---|---|---|
+| 真实 GitHub 只读授权端到端（含真实私有仓库） | **NOT_RUN / BLOCKED** | 没有用户授权凭证/私库访问；只做了本地 mock 与协议边界验证 |
+| 真实 OpenAI 兼容 API 连接与外发同意端到端 | **NOT_RUN / BLOCKED** | 没有提供 API 凭证与授权端点；未调用收费或外部模型 |
+| 第二浏览器引擎（Firefox/Safari）真实回归 | **NOT_RUN** | 本轮只有 Chrome 159 headless；不把 Chrome 通过写成跨引擎通过 |
+| 人工屏幕阅读器、真实用户探索性测试与独立人工验收 | **NOT_RUN / 待用户** | 自动断言不能替代人工可访问性与可用性评估；最终合并/发布仍待用户批准 |
+| 原 R3/R3.1 的其余未覆盖项 | **保留原状态 / PARTIAL 或 NOT_RUN** | 见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md) 与 `ADE-V5.4-R3.1-验收矩阵.md` 的诚实对账；不把本轮 70 项冒充原 108 项全部通过 |
+
+## 6. 复跑命令
+
+```bash
+# 在仓库根，先构建再运行
+node scripts/build.mjs
+node docs/ui-ux-v5.4-r3.1/phase-d/tests/verify-formal.mjs
+
+# 视觉基线/实际截图（需本机 Chrome，脚本启动本地 HTTP 与 CDP）
+node docs/ui-ux-v5.4-r3.1/phase-d/tests/capture-visual.mjs baseline
+node docs/ui-ux-v5.4-r3.1/phase-d/tests/capture-visual.mjs actual
+PY=/Users/pwl/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3
+"$PY" docs/ui-ux-v5.4-r3.1/phase-d/tests/visual-diff.py \
+  docs/ui-ux-v5.4-r3.1/phase-d/visual/baseline \
+  docs/ui-ux-v5.4-r3.1/phase-d/visual/actual \
+  docs/ui-ux-v5.4-r3.1/phase-d/visual/diff \
+  docs/ui-ux-v5.4-r3.1/phase-d/evidence/visual-parity-report.json
+```
+
+截图/差分是工作树内实测；最终候选提交 SHA 的 CI 记录见 [`FINAL_DELIVERY.md`](FINAL_DELIVERY.md)。阶段 A 的 186/186 原型检查与阶段 D 的正式产品检查不能互相替代。

@@ -1,5 +1,9 @@
 # ADE V5.4 R3.1 设计候选
 
+> **2026-12-25 状态更新（先看这里）**：用户已组合审定设计（B 首页/Goal 骨架 + A 排版/字号 + C 步骤状态标签，不采用暗色主题）。阶段 B/C/D 已执行本地实现与实测，当前门禁、未通过项和下一步见 [phase-d/FINAL_DELIVERY.md](phase-d/FINAL_DELIVERY.md)、[phase-d/ACCEPTANCE_MATRIX_UPDATE.md](phase-d/ACCEPTANCE_MATRIX_UPDATE.md)、[phase-b/README.md](phase-b/README.md)、[phase-c/CONTENT_ENHANCEMENT.md](phase-c/CONTENT_ENHANCEMENT.md)。
+>
+> **以下为阶段 A 候选包历史说明**：其中“未实施 / 无 PR / 全部 PARTIAL”等结论是阶段 A 时点文字，已被阶段 B/C/D 的当前证据取代；最终合并/发布仍未授权。
+
 打开 `ADE-V5.4-R3.1-交互原型.html`（离线独立 HTML，无服务端）；`svg/` 内 20 路由各两尺寸可编辑设计板。首页/移动 Goal PNG 是 SVG 渲染，不是浏览器截图。所有连接/模型/本地存储状态均为演示或离线规则，无真实凭证输入或真实网络。
 
 ## 包内内容
@@ -27,7 +31,7 @@ python tests/verify-schema.py   # 需 jsonschema；本机未安装，未运行
 
 这些命令的第一行 `node` 浏览器/模块测试需在仓库根使用；若仅解压设计包，纯文档/数据/JSON 可直接查看，运行脚本所需 `scripts/` 位于仓库而不是本设计包内。Node 内置模块测试不安装依赖；Chrome 脚本需要本机已有 `/Applications/Google Chrome.app`。`python tests/verify-schema.py` 仍需外部 `jsonschema`，本机记录为 NOT_RUN，不得写成通过。
 
-## 当前结论（2026-12-25）
+## 阶段 A 时点结论（历史快照）
 
 - **设计候选，不是生产发布。** `design-candidate.json` 保持设计候选身份；未部署、未合并 main、未开 PR、未批准实施。
 - R31-02～07 模块与数据验证通过；R31-08 真实 Chrome 单引擎自测：六视口×20 路由、720px 等效重排、键盘 Tab/Enter、禁用存储、配置下载/导回、强制复制失败提示与无外网检查通过；修复了工具页 390/360/320 横向溢出。

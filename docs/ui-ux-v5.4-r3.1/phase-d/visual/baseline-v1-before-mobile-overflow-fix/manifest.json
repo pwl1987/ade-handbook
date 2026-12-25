@@ -1,0 +1,1016 @@
+{
+  "phase": "V5.4 R3.1 阶段 D 视觉状态截图",
+  "mode": "baseline",
+  "generatedAt": "2026-12-25T01:31:45.256Z",
+  "baseUrl": "http://127.0.0.1:4174/",
+  "browser": "local Google Chrome headless via CDP",
+  "environment": {
+    "viewport": [
+      {
+        "width": 1440,
+        "height": 980,
+        "mobile": false,
+        "label": "desktop-1440"
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "mobile": false,
+        "label": "desktop-1280"
+      },
+      {
+        "width": 1024,
+        "height": 800,
+        "mobile": false,
+        "label": "desktop-1024"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mobile": true,
+        "label": "mobile-390"
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "mobile": true,
+        "label": "mobile-360"
+      },
+      {
+        "width": 320,
+        "height": 700,
+        "mobile": true,
+        "label": "mobile-320"
+      }
+    ],
+    "deviceScaleFactor": 1,
+    "prefersReducedMotion": "reduce",
+    "theme": "light (唯一已审定主题)",
+    "data": "构建产物内嵌真实内容；状态示例为界面明确标注的模拟示例"
+  },
+  "baselineProvenance": "阶段 A 用户组合审定没有交付单一组合原型文件。阶段 B 将“B 骨架 + A 排版/字号 + C 步骤状态标签、浅色唯一主题”的正式实现冻结为本阶段组合参考基线；这是视觉回归基线，不代替用户最终人工验收。原始 B 原型保留作设计来源对照。",
+  "build": {
+    "gitHead": "9d2e5f0c69d9667138b100d032d547791ad917e5",
+    "indexSha256": "17e77446d61a680b7adc4645f51fc7e5a6ad207b08503bd8916db86660573a13",
+    "indexPath": "index.html"
+  },
+  "states": [
+    {
+      "id": "home",
+      "route": "home",
+      "description": "首页 / 暖纸浅色默认主题"
+    },
+    {
+      "id": "needs",
+      "route": "needs",
+      "description": "需求发现 / 四题未回答"
+    },
+    {
+      "id": "needs-brief",
+      "route": "needs",
+      "description": "需求发现 / 示例已填入，步骤状态变为已确认",
+      "prep": "needs-demo"
+    },
+    {
+      "id": "goal",
+      "route": "goal",
+      "description": "Goal 工作台 / 空草稿与缺口"
+    },
+    {
+      "id": "goal-filled",
+      "route": "goal",
+      "description": "Goal 工作台 / 示例草稿、实时预览与导出可用",
+      "prep": "goal-demo"
+    },
+    {
+      "id": "connect",
+      "route": "connect",
+      "description": "连接 / 四种模式与授权边界"
+    },
+    {
+      "id": "library",
+      "route": "r31-library",
+      "description": "知识库 / 解法、章节、术语入口"
+    },
+    {
+      "id": "search",
+      "route": "home",
+      "description": "首页 / 本地搜索浮层与中文查询结果",
+      "prep": "search-visual"
+    }
+  ],
+  "screenshots": [
+    {
+      "viewport": "desktop-1440",
+      "state": "home",
+      "route": "home",
+      "file": "baseline/desktop-1440/home.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "needs",
+      "route": "needs",
+      "file": "baseline/desktop-1440/needs.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 1035,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "需求发现",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "needs-brief",
+      "route": "needs",
+      "file": "baseline/desktop-1440/needs-brief.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 1035,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "需求发现",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "goal",
+      "route": "goal",
+      "file": "baseline/desktop-1440/goal.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 2700,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "Goal 工作台",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "goal-filled",
+      "route": "goal",
+      "file": "baseline/desktop-1440/goal-filled.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 2700,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "Goal 工作台",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "connect",
+      "route": "connect",
+      "file": "baseline/desktop-1440/connect.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 4440,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "连接",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "library",
+      "route": "r31-library",
+      "file": "baseline/desktop-1440/library.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 5757,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "知识库",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1440",
+      "state": "search",
+      "route": "home",
+      "file": "baseline/desktop-1440/search.png",
+      "metrics": {
+        "innerWidth": 1440,
+        "innerHeight": 980,
+        "scrollWidth": 1425,
+        "scrollHeight": 121972,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": true,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "home",
+      "route": "home",
+      "file": "baseline/desktop-1280/home.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "needs",
+      "route": "needs",
+      "file": "baseline/desktop-1280/needs.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 1003,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "需求发现",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "needs-brief",
+      "route": "needs",
+      "file": "baseline/desktop-1280/needs-brief.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 1003,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "需求发现",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "goal",
+      "route": "goal",
+      "file": "baseline/desktop-1280/goal.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 2655,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "Goal 工作台",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "goal-filled",
+      "route": "goal",
+      "file": "baseline/desktop-1280/goal-filled.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 2655,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "Goal 工作台",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "connect",
+      "route": "connect",
+      "file": "baseline/desktop-1280/connect.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 4382,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "连接",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "library",
+      "route": "r31-library",
+      "file": "baseline/desktop-1280/library.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 5685,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "知识库",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1280",
+      "state": "search",
+      "route": "home",
+      "file": "baseline/desktop-1280/search.png",
+      "metrics": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollWidth": 1265,
+        "scrollHeight": 121875,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": true,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "home",
+      "route": "home",
+      "file": "baseline/desktop-1024/home.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "needs",
+      "route": "needs",
+      "file": "baseline/desktop-1024/needs.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 984,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "需求发现",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "needs-brief",
+      "route": "needs",
+      "file": "baseline/desktop-1024/needs-brief.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 984,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "需求发现",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "goal",
+      "route": "goal",
+      "file": "baseline/desktop-1024/goal.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 2614,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "Goal 工作台",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "goal-filled",
+      "route": "goal",
+      "file": "baseline/desktop-1024/goal-filled.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 2614,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "Goal 工作台",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "connect",
+      "route": "connect",
+      "file": "baseline/desktop-1024/connect.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 4320,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "连接",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "library",
+      "route": "r31-library",
+      "file": "baseline/desktop-1024/library.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 5834,
+        "routeTop": 86,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "知识库",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "desktop-1024",
+      "state": "search",
+      "route": "home",
+      "file": "baseline/desktop-1024/search.png",
+      "metrics": {
+        "innerWidth": 1024,
+        "innerHeight": 800,
+        "scrollWidth": 1009,
+        "scrollHeight": 131989,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": true,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "home",
+      "route": "home",
+      "file": "baseline/mobile-390/home.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 249980,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "needs",
+      "route": "needs",
+      "file": "baseline/mobile-390/needs.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 249980,
+        "scrollY": 1875,
+        "routeTop": 89,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "needs-brief",
+      "route": "needs",
+      "file": "baseline/mobile-390/needs-brief.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 250021,
+        "scrollY": 1875,
+        "routeTop": 89,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "goal",
+      "route": "goal",
+      "file": "baseline/mobile-390/goal.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 249980,
+        "scrollY": 4512,
+        "routeTop": 89,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "goal-filled",
+      "route": "goal",
+      "file": "baseline/mobile-390/goal-filled.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 249980,
+        "scrollY": 4512,
+        "routeTop": 89,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "connect",
+      "route": "connect",
+      "file": "baseline/mobile-390/connect.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 249980,
+        "scrollY": 7502,
+        "routeTop": 89,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "连接",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "library",
+      "route": "r31-library",
+      "file": "baseline/mobile-390/library.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 249980,
+        "scrollY": 10023,
+        "routeTop": 89,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "知识库",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-390",
+      "state": "search",
+      "route": "home",
+      "file": "baseline/mobile-390/search.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 857,
+        "scrollWidth": 396,
+        "scrollHeight": 249980,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": true,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "home",
+      "route": "home",
+      "file": "baseline/mobile-360/home.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266548,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "needs",
+      "route": "needs",
+      "file": "baseline/mobile-360/needs.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266548,
+        "scrollY": 1830,
+        "routeTop": 156,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "needs-brief",
+      "route": "needs",
+      "file": "baseline/mobile-360/needs-brief.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266589,
+        "scrollY": 1830,
+        "routeTop": 156,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "goal",
+      "route": "goal",
+      "file": "baseline/mobile-360/goal.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266548,
+        "scrollY": 4517,
+        "routeTop": 156,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "goal-filled",
+      "route": "goal",
+      "file": "baseline/mobile-360/goal-filled.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266548,
+        "scrollY": 4517,
+        "routeTop": 156,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "connect",
+      "route": "connect",
+      "file": "baseline/mobile-360/connect.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266548,
+        "scrollY": 7504,
+        "routeTop": 156,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "连接",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "library",
+      "route": "r31-library",
+      "file": "baseline/mobile-360/library.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266548,
+        "scrollY": 10060,
+        "routeTop": 156,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "知识库",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-360",
+      "state": "search",
+      "route": "home",
+      "file": "baseline/mobile-360/search.png",
+      "metrics": {
+        "innerWidth": 396,
+        "innerHeight": 880,
+        "scrollWidth": 396,
+        "scrollHeight": 266548,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": true,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "home",
+      "route": "home",
+      "file": "baseline/mobile-320/home.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288737,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "needs",
+      "route": "needs",
+      "file": "baseline/mobile-320/needs.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288737,
+        "scrollY": 1846,
+        "routeTop": 243,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "needs-brief",
+      "route": "needs",
+      "file": "baseline/mobile-320/needs-brief.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288799,
+        "scrollY": 1846,
+        "routeTop": 243,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "goal",
+      "route": "goal",
+      "file": "baseline/mobile-320/goal.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288737,
+        "scrollY": 4782,
+        "routeTop": 243,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "goal-filled",
+      "route": "goal",
+      "file": "baseline/mobile-320/goal-filled.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288737,
+        "scrollY": 4782,
+        "routeTop": 243,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "connect",
+      "route": "connect",
+      "file": "baseline/mobile-320/connect.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288737,
+        "scrollY": 7832,
+        "routeTop": 243,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "library",
+      "route": "r31-library",
+      "file": "baseline/mobile-320/library.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288737,
+        "scrollY": 10566,
+        "routeTop": 243,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "知识库",
+        "searchOpen": false,
+        "modeLabel": "基础模式"
+      }
+    },
+    {
+      "viewport": "mobile-320",
+      "state": "search",
+      "route": "home",
+      "file": "baseline/mobile-320/search.png",
+      "metrics": {
+        "innerWidth": 397,
+        "innerHeight": 867,
+        "scrollWidth": 397,
+        "scrollHeight": 288737,
+        "scrollY": 0,
+        "routeTop": 69,
+        "routeVisible": true,
+        "h1": "把模糊想法，\n走成一条可验证的路。",
+        "activeChannel": "首页",
+        "searchOpen": true,
+        "modeLabel": "基础模式"
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { integrateIndexHtml } from './r31/integrate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(__dirname, '..');
@@ -11,6 +12,49 @@ function escHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function solutionExtraLines(s) {
+  const lines = [];
+  if (s.applicable) lines.push(`- **适用场景**：${s.applicable}`);
+  if (s.notApplicable) lines.push(`- **不适用场景**：${s.notApplicable}`);
+  if (Array.isArray(s.steps) && s.steps.length) {
+    lines.push('- **具体操作**：');
+    s.steps.forEach((step, index) => lines.push(`  ${index + 1}. ${step}`));
+  }
+  if (Array.isArray(s.acceptance) && s.acceptance.length) {
+    lines.push('- **验收方法**：');
+    s.acceptance.forEach((item) => lines.push(`  - ${item}`));
+  }
+  if (Array.isArray(s.failurePaths) && s.failurePaths.length) {
+    lines.push('- **失败路径**：');
+    s.failurePaths.forEach((item) => lines.push(`  - ${item}`));
+  }
+  if (Array.isArray(s.sources) && s.sources.length) {
+    lines.push('- **可信来源**：');
+    s.sources.forEach((source) => lines.push(`  - [${source.title}](${source.url}) — ${source.note}`));
+  }
+  return lines;
+}
+
+function solutionExtraHtml(s) {
+  const blocks = [];
+  const addText = (label, value, className) => {
+    if (value) blocks.push(`<div class="sol-block ${className}"><div class="sol-label">${label}</div><p>${escHtml(value)}</p></div>`);
+  };
+  const addList = (label, items, className) => {
+    if (!Array.isArray(items) || !items.length) return;
+    blocks.push(`<div class="sol-block ${className}"><div class="sol-label">${label}</div><ul>${items.map((item) => `<li>${escHtml(item)}</li>`).join('')}</ul></div>`);
+  };
+  addText('适用场景', s.applicable, 'applicable');
+  addText('不适用场景', s.notApplicable, 'not-applicable');
+  addList('具体操作', s.steps, 'steps');
+  addList('验收方法', s.acceptance, 'acceptance');
+  addList('失败路径', s.failurePaths, 'failure-paths');
+  if (Array.isArray(s.sources) && s.sources.length) {
+    blocks.push(`<div class="sol-block sources"><div class="sol-label">可信来源</div><ul>${s.sources.map((source) => `<li><a href="${escHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escHtml(source.title)}</a> — ${escHtml(source.note)}</li>`).join('')}</ul></div>`);
+  }
+  return blocks.length ? `<div class="sol-extra">${blocks.join('')}</div>` : '';
 }
 
 export function loadSources(rootDir = DEFAULT_ROOT) {
@@ -46,7 +90,8 @@ export function generatePromptsMd({ meta, solutions }) {
     lines.push(s.prompt);
     lines.push('```');
     lines.push(`- **做完你会拿到什么**：${s.deliverable}`);
-    lines.push(`- **不行 / 另一种情况**：${s.fallback}`, '');
+    lines.push(`- **不行 / 另一种情况**：${s.fallback}`);
+    lines.push(...solutionExtraLines(s), '');
   }
   return lines.join('\n');
 }
@@ -168,7 +213,8 @@ export function generateHandbookMd({ meta, chapters = [], solutions, glossary })
       lines.push(s.prompt);
       lines.push('```');
       lines.push(`- **做完你会拿到什么**：${s.deliverable}`);
-      lines.push(`- **不行 / 另一种情况**：${s.fallback}`, '');
+      lines.push(`- **不行 / 另一种情况**：${s.fallback}`);
+      lines.push(...solutionExtraLines(s), '');
     }
   }
 
@@ -324,6 +370,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
               <p>${escHtml(s.fallback)}</p>
             </div>
           </div>
+          ${solutionExtraHtml(s)}
           ${termPills ? `<div class="sol-terms"><span>关联术语：</span>${termPills}</div>` : ''}
         </article>`;
       })
@@ -1195,6 +1242,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
         input?.addEventListener('input', () => renderCmd(input.value));
 
         document.addEventListener('keydown', (e) => {
+          if (document.documentElement.classList.contains('r31-enhanced')) return;
           if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
             backdrop?.classList.contains('open') ? closeCmd() : openCmd();
@@ -1284,7 +1332,7 @@ export function generateIndexHtml({ meta, chapters = [], solutions, glossary }) 
 export function buildAllOutputs(rootDir = DEFAULT_ROOT) {
   const sources = loadSources(rootDir);
   return {
-    'index.html': generateIndexHtml(sources),
+    'index.html': integrateIndexHtml(generateIndexHtml(sources), sources),
     'downloads/ADE-AI协同开发小白实战手册.md': generateHandbookMd(sources),
     'templates/提示词卡片.md': generatePromptsMd(sources),
     'templates/黑话速查表.md': generateGlossaryMd(sources)
