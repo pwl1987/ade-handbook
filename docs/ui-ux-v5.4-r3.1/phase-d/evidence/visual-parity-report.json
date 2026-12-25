@@ -1,7 +1,7 @@
 {
   "phase": "ADE V5.4 R3.1 阶段 D",
   "comparison": "baseline vs actual",
-  "generatedAt": "2026-12-25T09:37:18+08:00",
+  "generatedAt": "2026-12-25T10:03:44+08:00",
   "thresholds": {
     "channelDelta": 2,
     "maxChangedRatio": 0.0001,
@@ -26,8 +26,8 @@
   "actual": {
     "manifest": "docs/ui-ux-v5.4-r3.1/phase-d/visual/actual/manifest.json",
     "build": {
-      "gitHead": "9d2e5f0c69d9667138b100d032d547791ad917e5",
-      "indexSha256": "5d6237678134548bf05d0a0f95875bfd57e3e3addf89e0411718cfb032cff383",
+      "gitHead": "4cfd60915a11d3274bb11b385b68ed51cf42d2df",
+      "indexSha256": "1c8d17801d5352427c0c03d74329e5bc6f15b0d0b56c89d1ef870b534219f04b",
       "indexPath": "index.html"
     }
   },

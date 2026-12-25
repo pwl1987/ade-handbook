@@ -1,7 +1,7 @@
 {
   "phase": "V5.4 R3.1 阶段 D 视觉状态截图",
   "mode": "actual",
-  "generatedAt": "2026-12-25T01:36:46.598Z",
+  "generatedAt": "2026-12-25T02:03:43.989Z",
   "baseUrl": "http://127.0.0.1:4174/",
   "browser": "local Google Chrome headless via CDP",
   "environment": {
@@ -50,8 +50,8 @@
   },
   "baselineProvenance": "对照 phase-d/visual/baseline 中冻结的组合参考基线；不得修改基线。",
   "build": {
-    "gitHead": "9d2e5f0c69d9667138b100d032d547791ad917e5",
-    "indexSha256": "5d6237678134548bf05d0a0f95875bfd57e3e3addf89e0411718cfb032cff383",
+    "gitHead": "4cfd60915a11d3274bb11b385b68ed51cf42d2df",
+    "indexSha256": "1c8d17801d5352427c0c03d74329e5bc6f15b0d0b56c89d1ef870b534219f04b",
     "indexPath": "index.html"
   },
   "states": [

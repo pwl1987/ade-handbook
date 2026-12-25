@@ -476,16 +476,20 @@ try {
     assert(r.status.includes('端点必须为 https'), 'status=' + r.status); assert(r.mode === 'basic', 'mode=' + r.mode); assert(mock.calls.length === beforeCalls, 'request was sent');
     return r.status.slice(0, 70);
   });
-  await test('AI 连接失败 HTTP 500 → 基础模式且保留 Goal 草稿', async () => {
+  await test('AI 连接失败 HTTP 500 → 基础模式、清除会话密钥且保留 Goal 草稿', async () => {
     mock.models = 500;
     await setValue('#r31-ai-endpoint', MOCK_ENDPOINT); await setValue('#r31-ai-model', 'mock-a'); await setValue('#r31-ai-key', 'fake-test-key-not-a-real-secret');
     await setChecked('#r31-ai-consent', false);
     await click('#r31-ai-connect'); await waitFor(`document.getElementById('r31-ai-status').textContent.includes('连接失败：HTTP 500')`, 5000, 'AI connect 500');
     const r = await js(`({ mode: document.getElementById('r31-app').dataset.mode, status: document.getElementById('r31-ai-status').textContent, draft: document.getElementById('r31-goal-json').textContent })`);
-    assert(r.mode === 'basic', 'mode=' + r.mode); assert(r.draft === draftBefore, 'goal draft changed'); return r.status.slice(0, 90);
+    const cleared = await js(`({ keyInput: document.getElementById('r31-ai-key').value, consent: document.getElementById('r31-ai-consent').checked, storedKey: sessionStorage.getItem('ade_r31_ai_key') || '', storedConsent: sessionStorage.getItem('ade_r31_ai_consent') || '' })`);
+    assert(r.mode === 'basic', 'mode=' + r.mode); assert(r.draft === draftBefore, 'goal draft changed');
+    assert(cleared.keyInput === '' && cleared.consent === false && cleared.storedKey === '' && cleared.storedConsent === '', JSON.stringify(cleared));
+    return r.status.slice(0, 90) + '; session key/consent cleared';
   });
   await test('AI 连接成功但未授权 → 已验证不外发，不调用 chat', async () => {
     mock.models = 200; const chatBefore = mock.calls.filter((c) => c.path === '/v1/chat/completions').length;
+    await setValue('#r31-ai-key', 'fake-test-key-not-a-real-secret');
     await click('#r31-ai-connect'); await waitFor(`document.getElementById('r31-ai-status').textContent.startsWith('已验证 ·')`, 5000, 'AI connect 200');
     const r = await js(`({ mode: document.getElementById('r31-app').dataset.mode, label: document.getElementById('r31-mode-label').textContent, runDisabled: document.getElementById('r31-ai-run').disabled, card: (document.querySelector('[data-mode-card="ai"] .r31-mode-state') || {}).textContent || '' })`);
     assert(r.mode === 'basic', 'mode=' + r.mode); assert(r.runDisabled, 'run not disabled before consent'); assert(r.card.includes('未授权外发'), 'card=' + r.card); assert(mock.calls.filter((c) => c.path === '/v1/chat/completions').length === chatBefore, 'chat called before consent');

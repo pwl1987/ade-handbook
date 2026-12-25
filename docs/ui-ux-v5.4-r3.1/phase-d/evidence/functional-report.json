@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T01:59:53.882Z",
+  "generatedAt": "2026-12-25T02:03:00.241Z",
   "baseUrl": "http://127.0.0.1:4174/",
   "mode": "real HTTP local build; local mock for AI; in-page mock for GitHub read-only (not a real third-party verification)",
   "viewports": [
@@ -486,9 +486,9 @@
     },
     {
       "section": "F 连接模式、授权与降级",
-      "name": "AI 连接失败 HTTP 500 → 基础模式且保留 Goal 草稿",
+      "name": "AI 连接失败 HTTP 500 → 基础模式、清除会话密钥且保留 Goal 草稿",
       "pass": true,
-      "detail": "连接失败：HTTP 500：mock models unavailable。已回到基础模式，Goal 草稿保留。"
+      "detail": "连接失败：HTTP 500：mock models unavailable。已回到基础模式，并清除本次会话的 AI 密钥与外发同意；Goal 草稿保留。; session key/consent cleared"
     },
     {
       "section": "F 连接模式、授权与降级",

@@ -495,9 +495,16 @@
         renderMode(); statusOk('#r31-ai-status', '已验证 · ' + model + ' · ' + models.length + ' 个模型 · 密钥只在本次会话保存');
         announce('AI 连接已验证。未勾选外发同意时不会发送你的材料。', 'ok');
       }).catch(function (error) {
-        state.ai.connected = false; writeSession('ade_r31_ai_conn', JSON.stringify(state.ai));
-        renderMode(); statusError('#r31-ai-status', '连接失败：' + error.message + '。已回到基础模式，Goal 草稿保留。');
-        announce('AI 连接失败，已降级到基础模式。', 'warn');
+        state.ai.connected = false;
+        state.aiKey = '';
+        state.aiConsent = false;
+        writeSession('ade_r31_ai_conn', JSON.stringify(state.ai));
+        writeSession('ade_r31_ai_key', '');
+        writeSession('ade_r31_ai_consent', '');
+        var keyInput = $('#r31-ai-key'); if (keyInput) keyInput.value = '';
+        var consentInput = $('#r31-ai-consent'); if (consentInput) consentInput.checked = false;
+        renderMode(); statusError('#r31-ai-status', '连接失败：' + error.message + '。已回到基础模式，并清除本次会话的 AI 密钥与外发同意；Goal 草稿保留。');
+        announce('AI 连接失败，已降级到基础模式并清除本次会话的 AI 密钥与外发同意。', 'warn');
       }).finally(function () { if (button) { button.disabled = false; button.textContent = '验证连接（只读）'; } });
     } catch (error) {
       statusError('#r31-ai-status', error.message); announce(error.message, 'warn');
