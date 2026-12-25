@@ -8,6 +8,10 @@
 >
 > **以下为阶段 A 候选包历史说明**：其中“未实施 / 无 PR / 全部 PARTIAL”等结论是阶段 A 时点文字，已被阶段 B/C/D 的当前证据取代；最终合并/发布仍未授权。
 
+> **2026-12-25 PR #2 合并与 Pages 状态更正（当前状态）**：PR #2 已以 Squash and merge 合并到 main，合并提交为 `164066c`（完整 `164066c9a6183f8ba48537cbc261558b7d18bc47`）。Pages 为 legacy 自动部署，源为 main 根目录 /；合并后已触发 pages-build-deployment run 51720033841 并成功。未创建 Release、未手动部署。Pages URL：<https://pwl1987.github.io/ade-handbook/>。公开可访问范围：首页、设计包 zip（3,426,403 字节）、R31 记录、phase-d 截图均通过 Pages 可访问；这是公开仓库内容的镜像，不是新增泄露。视觉门仍为 `ACCEPT_WITH_LIMITS`（仅限已审定基线 48/48、0 差异像素，不是最终人工验收通过、不是无限制 PASS）；系统 Safari、Firefox、真实第三方仍为 `NOT_RUN`；独立复核仍为 `PENDING`（Reviewer 为空、未代填）；生产发布仍为 `NO-GO`（指未 Release、未手动部署）。本次仅更正松散 Markdown 记录，未改代码、未改 Pages 设置、未重打或修改 zip、未创建 Release、未手动部署、未 force push。
+>
+> 上方“R31 收尾轮更新”及阶段 A 历史说明中的 PR、合并、发布状态为当时记录；当前合并与 Pages 状态以本更正为准。
+
 打开 `ADE-V5.4-R3.1-交互原型.html`（离线独立 HTML，无服务端）；`svg/` 内 20 路由各两尺寸可编辑设计板。首页/移动 Goal PNG 是 SVG 渲染，不是浏览器截图。所有连接/模型/本地存储状态均为演示或离线规则，无真实凭证输入或真实网络。
 
 ## 包内内容与文档索引
